@@ -3,6 +3,7 @@
 #include <godot_cpp/core/class_db.hpp>
 
 #include <cmath>
+#include <chrono>
 
 using namespace godot;
 
@@ -13,6 +14,8 @@ void HordeCore::_bind_methods() {
 								 "player_radius", "player_mass"),
 			&HordeCore::step);
 	ClassDB::bind_method(D_METHOD("ensure_grid", "reg", "snap"), &HordeCore::ensure_grid);
+	ClassDB::bind_method(D_METHOD("set_profiling_enabled", "enabled"), &HordeCore::set_profiling_enabled);
+	ClassDB::bind_method(D_METHOD("get_profile_us"), &HordeCore::get_profile_us);
 
 	ClassDB::bind_method(D_METHOD("get_snap"), &HordeCore::get_snap);
 	ClassDB::bind_method(D_METHOD("get_sep_vel"), &HordeCore::get_sep_vel);
@@ -51,6 +54,23 @@ void HordeCore::configure(double p_inv_cell, int64_t p_max_cells) {
 	cell_fill.resize(cells);
 }
 
+void HordeCore::set_profiling_enabled(bool p_enabled) {
+	profiling_enabled = p_enabled;
+	for (int64_t &value : profile_us) {
+		value = 0;
+	}
+}
+
+PackedInt64Array HordeCore::get_profile_us() const {
+	PackedInt64Array result;
+	result.resize(4);
+	int64_t *out = result.ptrw();
+	for (int i = 0; i < 4; i++) {
+		out[i] = profile_us[i];
+	}
+	return result;
+}
+
 void HordeCore::step(const PackedInt32Array &p_reg, const PackedVector2Array &p_pos,
 		const PackedVector2Array &p_snap, const PackedVector2Array &p_sep_vel,
 		const PackedFloat32Array &p_radius, const PackedFloat32Array &p_mass,
@@ -58,6 +78,22 @@ void HordeCore::step(const PackedInt32Array &p_reg, const PackedVector2Array &p_
 		const PackedFloat32Array &p_contact_r2, const PackedFloat32Array &p_contact_damage,
 		const PackedByteArray &p_dead, const Vector2 &p_player_pos,
 		double p_player_radius, double p_player_mass) {
+	// C8.1: при выключенном профилировании таймер не вызывается.
+	using Clock = std::chrono::steady_clock;
+	const bool measure = profiling_enabled;
+	Clock::time_point last;
+	if (measure) {
+		last = Clock::now();
+	}
+	const auto mark = [&](int slot) {
+		if (!measure) {
+			return;
+		}
+		const auto now = Clock::now();
+		profile_us[slot] = std::chrono::duration_cast<std::chrono::microseconds>(now - last).count();
+		last = now;
+	};
+
 	const int64_t count = p_reg.size();
 	const int32_t *reg = p_reg.ptr();
 	// Копии массивов Horde: первая запись ниже даёт ядру свой буфер с теми же числами.
@@ -77,10 +113,14 @@ void HordeCore::step(const PackedInt32Array &p_reg, const PackedVector2Array &p_
 		hi = hi.max(p);
 	}
 	_fit_grid(lo, hi);
+	mark(0);
 	_build_grid(reg, count, s, snap.size());
+	mark(1);
 	_push_apart(reg, count, p_radius.ptr(), p_mass.ptr(), p_response.ptr(), p_max_push.ptr(),
 			p_player_pos, p_player_radius, p_player_mass);
+	mark(2);
 	_touch_player(reg, count, p_contact_r2.ptr(), p_contact_damage.ptr(), p_dead.ptr(), p_player_pos);
+	mark(3);
 }
 
 void HordeCore::ensure_grid(const PackedInt32Array &p_reg, const PackedVector2Array &p_snap) {

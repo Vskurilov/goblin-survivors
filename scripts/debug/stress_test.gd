@@ -31,6 +31,19 @@ const COLUMNS: Array[String] = [
 	"deaths", "kills", "damage_per_s", "xp_dropped", "xp_picked", "xp_on_map", "xp_lost",
 	"levels", "level_signals", "windows", "crowd_overlaps", "touching", "note",
 ]
+# C8.1: порядок соответствует накопителям Horde и Shots.
+const PROFILE_NAMES: Array[String] = [
+	"horde_total", "horde_core", "horde_snapshot", "horde_grid",
+	"horde_separation", "horde_contact", "horde_bridge", "horde_act",
+	"horde_retire", "horde_upload", "effects", "shots_physics", "shots_draw",
+]
+const PROFILE_SHOTS_DRAW: int = 12
+const ARROW_COLUMNS: Array[String] = [
+	"arrows_requested", "arrows_avg", "arrows_min", "arrows_max",
+	"arrows_after_spawn_avg", "arrows_after_spawn_min", "arrows_after_spawn_max",
+	"arrows_spawn_attempts", "arrows_fired", "arrows_retired",
+	"arrows_actual_end", "shots_actual_end",
+]
 ## Части кадра в окне: до физики, скрипты физики, шаг физики, процесс, после процесса, отрисовка, искусственная задержка.
 const PART_COUNT := 7
 
@@ -85,6 +98,11 @@ const PART_COUNT := 7
 ## чтобы сравнить с GDScript. Чем считали на самом деле, пишет заголовок CSV:
 ## core=C++, core=GDScript или что чем, если библиотека загрузилась не вся.
 @export var native_core: bool = true
+## C8.1: детальные замеры Horde и Shots.
+@export var profiling_enabled: bool = false
+
+var _profile_native: bool = false
+var _profile_native_detail: bool = false
 
 
 ## Метка конца скриптов: последний узел в физике и в процессе.
@@ -126,6 +144,19 @@ class Span extends RefCounted:
 	var damage0 := 0.0
 	var kills0 := 0
 	var targets_max := 0
+	# Обычные массивы по ссылке: без копирования истории при append().
+	var profile_samples: Array[Array] = []
+	var arrow_samples: int = 0
+	var arrow_sum: int = 0
+	var arrow_min: int = -1
+	var arrow_max: int = 0
+	var arrow_spawn_samples: int = 0
+	var arrow_spawn_sum: int = 0
+	var arrow_spawn_min: int = -1
+	var arrow_spawn_max: int = 0
+	var arrow_attempts: int = 0
+	var arrow_fired: int = 0
+	var arrow_retired: int = 0
 
 
 var _current: int = Scenario.RAMP
@@ -222,6 +253,10 @@ func _ready() -> void:
 	_level_ui = _main.get_node("LevelUpUI")
 	_ema_parts.resize(PART_COUNT)
 	_setup_game()
+	_horde.set_profiling_enabled(profiling_enabled)
+	_shots.set_profiling_enabled(profiling_enabled)
+	_profile_native = _horde.uses_native_core()
+	_profile_native_detail = _horde.native_profiling_available()
 	_setup_probes()
 	_setup_overlay()
 	_run()
@@ -483,8 +518,20 @@ func _set_crowd(count: int) -> void:
 
 func _physics_process(delta: float) -> void:
 	_shooter.global_position = _player.global_position
-	for i in _arrow_target - _arrows_alive:
+	var missing: int = maxi(0, _arrow_target - _arrows_alive)
+	for i in missing:
 		_arrow_weapon.spawn_projectile(_shooter, Vector2.from_angle(randf() * TAU))
+	if _span != null and _current == Scenario.PROJECTILES:
+		var s := _span
+		s.arrow_attempts += missing
+		s.arrow_spawn_samples += 1
+		s.arrow_spawn_sum += _arrows_alive
+		if s.arrow_spawn_samples == 1:
+			s.arrow_spawn_min = _arrows_alive
+			s.arrow_spawn_max = _arrows_alive
+		else:
+			s.arrow_spawn_min = mini(s.arrow_spawn_min, _arrows_alive)
+			s.arrow_spawn_max = maxi(s.arrow_spawn_max, _arrows_alive)
 	if _walking:
 		# Круг радиусом около 400 px при скорости игрока 200.
 		_walk_angle += delta * 0.5
@@ -560,6 +607,10 @@ func _open_span(kind: String, load_desc: String) -> void:
 	_span.counters = _c.duplicate()
 	_span.damage0 = _damage_total()
 	_span.kills0 = _player.kills
+	if profiling_enabled:
+		_span.profile_samples.resize(PROFILE_NAMES.size())
+		for i in PROFILE_NAMES.size():
+			_span.profile_samples[i] = []
 
 
 func _close_span() -> Dictionary:
@@ -623,6 +674,8 @@ func _close_span() -> Dictionary:
 		"levels": _player.level - _level0, "level_signals": _c["level_signals"], "windows": _c["windows"],
 		"note": _join_note(s.note, _abort),
 	}
+	_append_profile_row(row, s)
+	_append_arrows_row(row, s)
 	return row
 
 
@@ -644,6 +697,20 @@ func _on_physics_frame() -> void:
 	_tick_start = now
 
 
+func _sample_arrows_end() -> void:
+	if _span == null:
+		return
+	var s := _span
+	s.arrow_samples += 1
+	s.arrow_sum += _arrows_alive
+	if s.arrow_samples == 1:
+		s.arrow_min = _arrows_alive
+		s.arrow_max = _arrows_alive
+	else:
+		s.arrow_min = mini(s.arrow_min, _arrows_alive)
+		s.arrow_max = maxi(s.arrow_max, _arrows_alive)
+
+
 func _on_physics_end() -> void:
 	var now := Time.get_ticks_usec()
 	if _tick_start > 0:
@@ -652,6 +719,8 @@ func _on_physics_end() -> void:
 		if not get_tree().paused:
 			_f_ticks += 1
 			_game_ticks += 1
+			if _current == Scenario.PROJECTILES:
+				_sample_arrows_end()
 	_tick_end = now
 
 
@@ -715,7 +784,79 @@ func _end_frame(now: int) -> void:
 	frame_ended.emit()
 
 
+## C8.1: очищаем накопители даже вне окна, чтобы не учитывать разгон.
+func _collect_profile_frame() -> void:
+	var values := _horde.take_profile_us()
+	values.append_array(_shots.take_profile_us())
+	if _span == null:
+		return
+	for i in PROFILE_NAMES.size():
+		var deferred_metric: bool = (
+			i == Horde.ProfileSlot.RETIRE
+			or i == Horde.ProfileSlot.UPLOAD
+			or i == PROFILE_SHOTS_DRAW
+		)
+		if not deferred_metric and _f_ticks == 0:
+			continue
+		if not _profile_native:
+			if i == Horde.ProfileSlot.CORE or i == Horde.ProfileSlot.BRIDGE:
+				continue
+		elif not _profile_native_detail:
+			if i >= Horde.ProfileSlot.SNAPSHOT and i <= Horde.ProfileSlot.BRIDGE:
+				continue
+		_span.profile_samples[i].append(values[i])
+
+
+func _append_profile_row(row: Dictionary, s: Span) -> void:
+	if not profiling_enabled:
+		return
+	for i in PROFILE_NAMES.size():
+		var samples: Array = s.profile_samples[i]
+		if samples.is_empty():
+			continue
+		var total_us: int = 0
+		for value: int in samples:
+			total_us += value
+		var metric_name: String = PROFILE_NAMES[i]
+		row[metric_name + "_ms"] = float(total_us) / float(samples.size()) / 1000.0
+		samples.sort()
+		var p99_index: int = int(0.99 * float(samples.size() - 1))
+		row[metric_name + "_p99_ms"] = float(samples[p99_index]) / 1000.0
+
+
+## Диагностика стрел: пересчёт реестра выполняется вне окна замера.
+func _append_arrows_row(row: Dictionary, s: Span) -> void:
+	if _current != Scenario.PROJECTILES:
+		return
+	row["arrows_requested"] = _arrow_target
+	row["arrows_spawn_attempts"] = s.arrow_attempts
+	row["arrows_fired"] = s.arrow_fired
+	row["arrows_retired"] = s.arrow_retired
+	if s.arrow_samples > 0:
+		row["arrows_avg"] = float(s.arrow_sum) / float(s.arrow_samples)
+		row["arrows_min"] = s.arrow_min
+		row["arrows_max"] = s.arrow_max
+	if s.arrow_spawn_samples > 0:
+		row["arrows_after_spawn_avg"] = float(s.arrow_spawn_sum) / float(s.arrow_spawn_samples)
+		row["arrows_after_spawn_min"] = s.arrow_spawn_min
+		row["arrows_after_spawn_max"] = s.arrow_spawn_max
+	var actual_arrows: int = 0
+	for shot in _shots.alive_rows():
+		if _shots.owner_of(shot) == _shooter:
+			actual_arrows += 1
+	row["arrows_actual_end"] = actual_arrows
+	row["shots_actual_end"] = _shots.alive_count()
+	if actual_arrows != _arrows_alive:
+		row["note"] = _join_note(row["note"], "счётчик стрел не совпадает с реестром")
+	if _shots.alive_count() != _projectiles_alive:
+		row["note"] = _join_note(row["note"], "счётчик снарядов не совпадает с реестром")
+	if s.arrow_spawn_samples > 0 and s.arrow_spawn_min < _arrow_target:
+		row["note"] = _join_note(row["note"], "тестовые стрелы не пополняются до цели")
+
+
 func _account_frame(frame_ms: float, parts: PackedFloat64Array) -> void:
+	if profiling_enabled:
+		_collect_profile_frame()
 	_ui_frames += 1
 	_ui_ticks += _f_ticks
 	if _f_ticks > 0:
@@ -763,6 +904,8 @@ func _on_shot_fired(shot: int) -> void:
 	elif owner_actor == _shooter:
 		kind = 2
 		_arrows_alive += 1
+		if _span != null and _current == Scenario.PROJECTILES:
+			_span.arrow_fired += 1
 	else:
 		var owner_row := _shots.owner_row_of(shot)
 		if owner_row >= 0 and _horde.is_dead(owner_row):
@@ -786,6 +929,8 @@ func _on_shot_retired(shot: int) -> void:
 	_proj_kind.erase(shot)
 	if kind == 2:
 		_arrows_alive -= 1
+		if _span != null and _current == Scenario.PROJECTILES:
+			_span.arrow_retired += 1
 	elif kind == 1:
 		var hits: int = _proj_hits.get(shot, 0)
 		_proj_hits.erase(shot)
@@ -851,6 +996,16 @@ func _new_csv_path(prefix: String) -> String:
 	return "user://stress/%s_%s.csv" % [prefix, stamp]
 
 
+## Старые столбцы сохраняются; новые добавляются в конец.
+func _columns() -> PackedStringArray:
+	var columns := PackedStringArray(COLUMNS)
+	for metric_name in PROFILE_NAMES:
+		columns.append(metric_name + "_ms")
+		columns.append(metric_name + "_p99_ms")
+	columns.append_array(PackedStringArray(ARROW_COLUMNS))
+	return columns
+
+
 func _write_header() -> void:
 	if FileAccess.file_exists(_csv_path):
 		return
@@ -869,7 +1024,10 @@ func _write_header() -> void:
 		RenderingServer.get_current_rendering_driver_name(), window.x, window.y, view.x, view.y, camera_zoom])
 	file.store_line("# physics_tps=%d | max_steps_project=%d | vsync=%s | ramp/projectiles/death: 1 шаг физики за кадр" % [
 		Engine.physics_ticks_per_second, _project_max_steps, "off" if _draw_signals else "headless"])
-	file.store_line(",".join(COLUMNS))
+	file.store_line("# profiling=%s | native_profile_detail=%s" % [
+		str(profiling_enabled), str(_profile_native_detail)])
+	file.store_line("# profile_basis: physics=tick_frames; deferred=all_frames")
+	file.store_line(",".join(_columns()))
 	file.close()
 
 
@@ -884,7 +1042,7 @@ func _core_label() -> String:
 
 func _write_row(row: Dictionary) -> void:
 	var cells: PackedStringArray = []
-	for column in COLUMNS:
+	for column in _columns():
 		var value: Variant = row.get(column, "")
 		if value is float:
 			cells.append("%.3f" % value)
@@ -951,6 +1109,7 @@ func _apply_cmdline() -> void:
 			"seed": stress_seed = value.to_int()
 			"quit": quit_when_done = value == "1"
 			"native": native_core = value == "1"
+			"profile": profiling_enabled = value == "1"
 
 
 func _ints(text: String) -> Array[int]:

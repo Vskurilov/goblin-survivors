@@ -34,6 +34,11 @@ const EVENT: int = 5
 ## Выключено или в библиотеке нет ShotsCore — считают сами эти функции на GDScript.
 @export var native_core: bool = true
 
+# C8.1: физика и отложенная отрисовка снарядов.
+var profiling_enabled: bool = false
+var _profile_physics_us: int = 0
+var _profile_draw_us: int = 0
+
 
 ## Заряд снаряда: снимок атакующих статов оружия в момент выстрела (WeaponData.arm_carrier).
 ## Апгрейд, взятый позже, летящий снаряд не меняет. Эффект при ударе берёт из заряда
@@ -261,11 +266,27 @@ func uses_native_core() -> bool:
 	return _core != null
 
 
+func set_profiling_enabled(enabled: bool) -> void:
+	profiling_enabled = enabled
+	_profile_physics_us = 0
+	_profile_draw_us = 0
+
+
+func take_profile_us() -> PackedInt64Array:
+	var result := PackedInt64Array([_profile_physics_us, _profile_draw_us])
+	_profile_physics_us = 0
+	_profile_draw_us = 0
+	return result
+
+
 func _physics_process(delta: float) -> void:
 	# Снаряд, выпущенный в этом цикле, летит со следующего шага, как раньше новый узел.
 	var count := _order.size()
 	if count == 0:
 		return
+	var started: int = 0
+	if profiling_enabled:
+		started = Time.get_ticks_usec()
 	var frame := Engine.get_physics_frames()
 	if _core != null:
 		_step_core(count, frame, delta)
@@ -274,6 +295,8 @@ func _physics_process(delta: float) -> void:
 	_free_rows.append_array(_leaving)
 	_leaving.clear()
 	_queue_draw()
+	if profiling_enabled:
+		_profile_physics_us += Time.get_ticks_usec() - started
 
 
 ## Шаг ядром на C++. Ядро ищет цели всех снарядов шага разом, по убитым на начало шага.
@@ -564,6 +587,9 @@ func _queue_draw() -> void:
 ## Позиции снарядов — в буферы MultiMesh, по видам в порядке появления, буферы —
 ## в отрисовку. Отложенный вызов: после шага и после выстрелов вне шага, доходит и на паузе.
 func _draw_shots() -> void:
+	var started: int = 0
+	if profiling_enabled:
+		started = Time.get_ticks_usec()
 	_draw_queued = false
 	var kinds := _views.size()
 	for kind in kinds:
@@ -592,6 +618,8 @@ func _draw_shots() -> void:
 		if count > 0:
 			RenderingServer.multimesh_set_buffer(rid, buffers[kind])
 		RenderingServer.multimesh_set_visible_instances(rid, count)
+	if profiling_enabled:
+		_profile_draw_us += Time.get_ticks_usec() - started
 
 
 ## Буферы видов на GDScript (путь без ядра): поворот, масштаб и позиция каждого снаряда.

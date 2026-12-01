@@ -56,6 +56,26 @@ const STRIDE: int = 12
 ## Выключено или библиотека не загружена — считают сами эти функции на GDScript.
 @export var native_core: bool = true
 
+# C8.1: порядок накопителей совпадает с PROFILE_NAMES стресс-теста.
+enum ProfileSlot {
+	TOTAL,
+	CORE,
+	SNAPSHOT,
+	GRID,
+	SEPARATION,
+	CONTACT,
+	BRIDGE,
+	ACT,
+	RETIRE,
+	UPLOAD,
+	EFFECTS,
+	COUNT
+}
+
+var profiling_enabled: bool = false
+var _native_profile_detail: bool = false
+var _profile_us := PackedInt64Array()
+
 ## Сколько врагов касаются игрока в этом шаге.
 var touching_player: int = 0
 ## Сколько раз враг перекрыт соседом в этом шаге (пара считается дважды) — мера плотности толпы.
@@ -404,6 +424,7 @@ func despawn_far(center: Vector2, limit: float) -> void:
 func use_native_core(on: bool) -> void:
 	native_core = on
 	_core = null
+	_native_profile_detail = false
 	if not on:
 		return
 	if not ClassDB.class_exists(&"HordeCore"):
@@ -411,6 +432,8 @@ func use_native_core(on: bool) -> void:
 		return
 	_core = ClassDB.instantiate(&"HordeCore")
 	_core.call(&"configure", INV_CELL, MAX_CELLS)
+	if profiling_enabled:
+		set_profiling_enabled(true)
 
 
 ## Считает ли толпу ядро на C++.
@@ -418,7 +441,45 @@ func uses_native_core() -> bool:
 	return _core != null
 
 
+## C8.1: старая DLL работает, но без внутренних замеров.
+func set_profiling_enabled(enabled: bool) -> void:
+	profiling_enabled = enabled
+	_profile_us.resize(ProfileSlot.COUNT)
+	_profile_us.fill(0)
+	_native_profile_detail = (
+		_core != null
+		and _core.has_method(&"set_profiling_enabled")
+		and _core.has_method(&"get_profile_us")
+	)
+	if _native_profile_detail:
+		_core.call(&"set_profiling_enabled", enabled)
+	elif enabled and _core != null:
+		push_warning("C8.1: ядро HordeCore без профилирования. Пересобери GDExtension.")
+
+
+func native_profiling_available() -> bool:
+	return _native_profile_detail
+
+
+## Забирает накопленное время за кадр, включая несколько шагов.
+func take_profile_us() -> PackedInt64Array:
+	var result := _profile_us.duplicate()
+	_profile_us.fill(0)
+	return result
+
+
+func _profile_add(slot: int, started: int) -> int:
+	var now := Time.get_ticks_usec()
+	_profile_us[slot] += now - started
+	return now
+
+
 func _physics_process(delta: float) -> void:
+	var total_start: int = 0
+	var stage_start: int = 0
+	if profiling_enabled:
+		total_start = Time.get_ticks_usec()
+
 	touching_player = 0
 	overlaps = 0
 	_grid_ok = false
@@ -426,18 +487,49 @@ func _physics_process(delta: float) -> void:
 		_player_pos = _player.global_position
 		var count := _reg.size()
 		if count > 0:
+			if profiling_enabled:
+				stage_start = Time.get_ticks_usec()
 			if _core != null:
 				_core_step(delta)
+				if profiling_enabled:
+					var core_elapsed := Time.get_ticks_usec() - stage_start
+					_profile_us[ProfileSlot.CORE] += core_elapsed
+					if _native_profile_detail:
+						var native_us: PackedInt64Array = _core.call(&"get_profile_us")
+						_profile_us[ProfileSlot.SNAPSHOT] += native_us[0]
+						_profile_us[ProfileSlot.GRID] += native_us[1]
+						_profile_us[ProfileSlot.SEPARATION] += native_us[2]
+						_profile_us[ProfileSlot.CONTACT] += native_us[3]
+						var native_total: int = native_us[0] + native_us[1] + native_us[2] + native_us[3]
+						# Остаток: вызов, получение данных, применение урона.
+						_profile_us[ProfileSlot.BRIDGE] += maxi(0, core_elapsed - native_total)
 			else:
 				_read_positions(count)
+				if profiling_enabled:
+					stage_start = _profile_add(ProfileSlot.SNAPSHOT, stage_start)
 				_build_grid(count)
 				_grid_ok = true
+				if profiling_enabled:
+					stage_start = _profile_add(ProfileSlot.GRID, stage_start)
 				_push_apart(count)
+				if profiling_enabled:
+					stage_start = _profile_add(ProfileSlot.SEPARATION, stage_start)
 				_touch_player(count, delta)
+				if profiling_enabled:
+					_profile_add(ProfileSlot.CONTACT, stage_start)
 	# Тики эффектов — до хода врагов, как раньше: убитый тиком в этом шаге не ходит.
 	if _effects != null:
+		if profiling_enabled:
+			stage_start = Time.get_ticks_usec()
 		_effects.step(delta)
+		if profiling_enabled:
+			_profile_add(ProfileSlot.EFFECTS, stage_start)
+	if profiling_enabled:
+		stage_start = Time.get_ticks_usec()
 	_act(delta)
+	if profiling_enabled:
+		_profile_add(ProfileSlot.ACT, stage_start)
+		_profile_add(ProfileSlot.TOTAL, total_start)
 
 
 ## Ход строк в порядке появления, как раньше шли узлы врагов: оттенок, потом — если
@@ -826,9 +918,18 @@ func _queue_frame_end() -> void:
 ## отрисовка получает новые позиции и цвета. Отложенный вызов доходит и на паузе.
 func _frame_end() -> void:
 	_end_queued = false
+	var started: int = 0
 	if not _leaving.is_empty():
+		if profiling_enabled:
+			started = Time.get_ticks_usec()
 		_retire()
+		if profiling_enabled:
+			_profile_add(ProfileSlot.RETIRE, started)
+	if profiling_enabled:
+		started = Time.get_ticks_usec()
 	_upload()
+	if profiling_enabled:
+		_profile_add(ProfileSlot.UPLOAD, started)
 
 
 ## Убранные в этом кадре уходят из реестра, по порядку уборки, и их стаки снимаются,

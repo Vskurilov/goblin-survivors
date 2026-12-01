@@ -4,6 +4,7 @@
 #include <godot_cpp/variant/packed_byte_array.hpp>
 #include <godot_cpp/variant/packed_float32_array.hpp>
 #include <godot_cpp/variant/packed_int32_array.hpp>
+#include <godot_cpp/variant/packed_int64_array.hpp>
 #include <godot_cpp/variant/packed_vector2_array.hpp>
 #include <godot_cpp/variant/vector2.hpp>
 
@@ -25,6 +26,10 @@ class HordeCore : public RefCounted {
 public:
 	// Те же числа, что у Horde: INV_CELL = 1.0 / CELL и MAX_CELLS. Зовётся один раз.
 	void configure(double p_inv_cell, int64_t p_max_cells);
+
+	// C8.1: времена этапов последнего шага ядра.
+	void set_profiling_enabled(bool p_enabled);
+	PackedInt64Array get_profile_us() const;
 
 	// Шаг толпы в начале шага физики Horde. snap и sep_vel — массивы Horde: ядро копирует их
 	// и переписывает строки реестра, остальные строки остаются как были.
@@ -74,6 +79,10 @@ private:
 	int64_t overlaps = 0;
 	int64_t touching = 0;
 	double contact_total = 0.0;
+
+	// C8.1: снимок и границы, сетка, расталкивание, контакт (мкс).
+	bool profiling_enabled = false;
+	int64_t profile_us[4] = {};
 
 	void _fit_grid(const Vector2 &p_lo, const Vector2 &p_hi);
 	void _build_grid(const int32_t *p_reg, int64_t p_count, const Vector2 *p_snap, int64_t p_rows);
