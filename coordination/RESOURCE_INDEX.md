@@ -1,6 +1,6 @@
 # Beardnhorde — Resource Index
 
-Updated: 2026-12-02. Owner: Project Coordinator.
+Updated: 2026-12-02. Version: 1.1. Owner: Project Coordinator.
 
 This index is the navigation point for shared project resources. GitHub remains the source of truth for current code and engineering documentation. Google Drive stores large artifacts and backups. ChatGPT Project provides shared working context; chat-local attachments are not assumed to be available across chats.
 
@@ -42,6 +42,7 @@ This index is the navigation point for shared project resources. GitHub remains 
 | RES-004 | QA instructions and reports | [qa/](https://github.com/Vskurilov/goblin-survivors/tree/main/qa) | Current committed documents |
 | RES-005 | C8.1a/b test evidence | Google Drive QA folders / GitHub QA reports | Register each artifact with SHA-256 when received |
 | RES-006 | Continuity protocol, role STATE templates and acceptance tests | [CONTINUITY_PROTOCOL.md](CONTINUITY_PROTOCOL.md) / [CONTINUITY_ACCEPTANCE_TEST.md](CONTINUITY_ACCEPTANCE_TEST.md) | Approved 02.12.2026; active STATE files are maintained by each role in its delegated path |
+| RES-007 | Milestone archive protocol and manifest template | [MILESTONE_ARCHIVE_PROTOCOL.md](MILESTONE_ARCHIVE_PROTOCOL.md) / [manifest template](templates/MILESTONE_ARCHIVE_MANIFEST_TEMPLATE.md) | DEC-011 approved 02.12.2026; role-owned uploads, integrity checks and coordinator registration; first operational use pending |
 
 ## Operating rules
 
@@ -51,7 +52,11 @@ This index is the navigation point for shared project resources. GitHub remains 
 4. Do not assume chat-local attachments are shared between chats. Prefer GitHub/Drive links and project-level sources.
 5. The Drive root is currently private to the connected Google account; sharing with other humans or accounts requires an explicit permissions decision.
 6. Never place secrets, personal data or confidential artifacts in the public GitHub repository.
-7. For every backup, record creation date, source commit, archive checksum, size, and restore test status in BACKUP_LOG.md.
+7. For every full/incremental project backup, record creation date, source commit, archive checksum, size, and restore test status in BACKUP_LOG.md.
+8. After each major milestone, each producing role archives its own unique reproducibility artifacts in the role's approved Drive folder and supplies a manifest. First check this index and Drive for an existing identical artifact.
+9. Register milestone packages here with stable ID ARC-<MILESTONE>-<ROLE>-NNN, canonical Drive folder/file links, owner, milestone, source code SHA, admin HEAD, size, SHA-256, and verification state. The manifest lists every file.
+10. A role verifies the uploaded file after upload (metadata and, where possible, uploaded bytes). If SHA-256 cannot be independently checked, record that limitation and mark the package PARTIAL/BLOCKED, never PASS.
+11. Do not alter Drive sharing, ownership, retention or delete/overwrite existing artifacts without explicit approval from the project lead.
 
 ## Approved cross-role resource workflow (02.12.2026)
 
@@ -83,3 +88,33 @@ The role owner creates and updates their own STATE. Do not write another role's 
 ## Coordinator verification — RES-001 (02.12.2026)
 
 The original project ZIP in the current project container was independently hashed by the coordinator: 63,921,425 bytes, SHA-256 `249514daa530126996166124c6461343031e8adebd00173b502a72006852828e`. Google Drive metadata for RES-001 returned the identical size and SHA-256, parent Historical (ID `1XvkBa4XswmdnVLcYq550kOqK5tIcc2vq`), shared=false. Existing canonical file retained; no duplicate, move, replacement or sharing change. Drive bytes were not downloaded or independently rehashed. Historical reference only; current code is GitHub main.
+
+## Approved milestone archive workflow — DEC-011 (02.12.2026)
+
+The project lead approved mandatory role-owned archiving after every major milestone. The detailed normative procedure is [MILESTONE_ARCHIVE_PROTOCOL.md](MILESTONE_ARCHIVE_PROTOCOL.md); manifest: [MILESTONE_ARCHIVE_MANIFEST_TEMPLATE.md](templates/MILESTONE_ARCHIVE_MANIFEST_TEMPLATE.md).
+
+### Canonical Drive destinations
+
+- Developer: [Patches](https://drive.google.com/drive/folders/1cu80UXUyC4CmGuwsKHzR3Weihtmiqcfx), [DLL](https://drive.google.com/drive/folders/1ZlsJcDb7JgU4O4wcdam5u4KPO0EPWz6H), [Handoffs](https://drive.google.com/drive/folders/1vH3jaedfSMX-PEI-yc-ecx2y0nC2KV6d) under 03_DEVELOPMENT.
+- QA: [CSV](https://drive.google.com/drive/folders/1S4troO6WCvaVlFqJ-JPUxQcsGUzvvtO2), [Logs](https://drive.google.com/drive/folders/1LV3I7DYBwD-ktftUqiT8FzkPR-zXYrA6), [Traces](https://drive.google.com/drive/folders/1Vc4wbqPwmrsaWd8WkbuLLbV9FnIGi_Vw), [Videos](https://drive.google.com/drive/folders/18pnQ2jV2Z7f67-YdApCHvlQPH48TXMv_), [Reports](https://drive.google.com/drive/folders/1O0ZF0awHObIgt4Xv9ROQ8CWHg4bv6O5R) under 02_QA.
+- Coordinator: [Full backups](https://drive.google.com/drive/folders/1F8qRk4Yn4HWt5Axm8iHg_X-WzJuDEqGT) and [Incremental backups](https://drive.google.com/drive/folders/1gtnq6sp-c_OwwjAJotSOxLSGEiK-WwHY) under 04_BACKUPS; separate project backup process, not the role-artifact upload destination.
+
+Use existing category folders and create a milestone subfolder only if needed. The current folder tree is already registered above; this documentation change did not create or move Drive files. Keep the Drive root private to the connected account unless the project lead explicitly approves a permissions change.
+
+### Package identity and verification
+
+- Stable package ID: ARC-<MILESTONE>-<ROLE>-NNN, e.g. ARC-C8.1A-QA-001.
+- Suggested filename: <MILESTONE>__<ROLE>__<ARTIFACT>__<CODE-SHA7>__RUN-<NN>.<ext>.
+- One manifest per role/package; list every file, purpose, source SHA-256, uploaded Drive file ID and URL, MIME, size in bytes, upload date, integrity-check method/result, source SHA/test run and limitations.
+- Reuse an existing file when its content hash matches. Never upload duplicate copies just to satisfy the process.
+- GitHub remains canonical for source code, committed text documentation, TASKS, DEV_LOG, STATE and QA verdicts. Drive stores large/binary/run artifacts and immutable reproducibility packages not already available in GitHub.
+
+### Archive states
+
+- PASS: all required unique files uploaded or validly reused, links and metadata verified, file integrity verified, manifest registered by coordinator.
+- PARTIAL: some artifacts uploaded, or integrity/access verification incomplete; missing items listed.
+- BLOCKED: upload/access is unavailable or a required artifact cannot be obtained; exact error and owner recorded.
+- NO ARCHIVE ARTIFACTS: role produced no unique external artifact; reason recorded and coordinator confirms.
+- ARCHIVE PENDING: role submitted a package, but coordinator readback/registration is not complete.
+
+Milestone acceptance and archive status are independent. An accepted milestone may remain ARCHIVE PENDING, but it is not called fully archived until coordinator verification. A milestone archive is not a full project backup.

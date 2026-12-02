@@ -106,7 +106,20 @@
 - Не объявлять свой срез принятым; приёмка принадлежит руководителю.
 - Не менять и не ослаблять QA-тесты ради PASS.
 
-## 11. Источники, проверенные при checkpoint
+## 11. Milestone archive checkpoint
+
+- Milestone ID / дата:
+- Статус роли: READY / PARTIAL / BLOCKED / NO ARCHIVE ARTIFACTS:
+- Package ID / manifest link:
+- Drive folder / file IDs:
+- Файлы: назначение, размер, SHA-256, связь с игровым SHA и build/run:
+- Проверка uploaded bytes / метод / результат:
+- Дубликаты, исключения и блокеры:
+- Coordinator registration: PENDING / PASS / PARTIAL / BLOCKED:
+
+Загружать только собственные уникальные технические артефакты. GitHub code/docs не дублировать. Право GitHub записи остаётся только plans/DEVELOPER_STATE.md.
+
+## 12. Источники, проверенные при checkpoint
 
 | Источник | Что проверено | Полная ссылка / SHA |
 |---|---|---|

@@ -1,6 +1,6 @@
 # Beard ’n’ Horde — журнал разработки и решений
 
-Версия 1.0 | 02.12.2026 | Ответственный: координатор. Журнал добавляется по событиям, а не переписывается задним числом.
+Версия 1.1 | 02.12.2026 | Ответственный: координатор. Журнал добавляется по событиям, а не переписывается задним числом.
 
 ## Источники и достоверность
 
@@ -308,3 +308,42 @@ TASKS v1.8 закрывает ADM-011. Координатор обновляет
 - RES-001: исторический ZIP уже находится в Drive Historical, ID `1Ti6WXBs8owaL-mYvWN7fS3FtFDO_IG3Z`. Координатор сверил размер 63 921 425 байт и SHA-256 локального исходного ZIP, вычисленный заново, с Drive metadata: `249514daa530126996166124c6461343031e8adebd00173b502a72006852828e`. Совпадение; повторная загрузка не нужна. Drive bytes не скачивались; доступ не изменялся. Исторический архив не заменяет актуальный GitHub код или C8.1a handoff v2.
 
 Другие инженерные задачи и критерии не изменены. Godot, сборки, игровые тесты, замеры и мутации в этой сессии NOT RUN.
+
+## 02.12.2026 — DEC-011 / ADM-012: принят и опубликован регламент milestone archive
+
+**Решение руководителя:** согласовано обязательное архивирование уникальных воспроизводимых материалов каждой ролью после крупного milestone и при закрытии соответствующей передачи.
+
+### Принцип и границы
+
+- GitHub остаётся источником истины для кода, committed documentation, TASKS, DEV_LOG, STATE и QA verdict.
+- Google Drive хранит крупные бинарные и воспроизводимые артефакты: DLL/builds, raw CSV, logs, traces, videos, screenshots, test packages и другие материалы, не имеющие уже доступного канонического файла.
+- Роль архивирует только собственные уникальные результаты. Перед upload проверяет RESOURCE_INDEX и Drive на дубликаты; при совпадающем SHA использует существующий ресурс.
+- Каждая роль создаёт manifest с milestone ID, ролью, игровым SHA, административным HEAD, именами/размерами/MIME, SHA-256, реальными Drive file IDs/URLs, методом проверки и ограничениями.
+- Координатор проверяет manifest/metadata и регистрирует package ARC-* в RESOURCE_INDEX. Роль не объявляет archive PASS до проверки; координатор не загружает чужие материалы вместо владельца.
+- Если артефактов нет — NO ARCHIVE ARTIFACTS; недоступность Drive — BLOCKED/PARTIAL с точной ошибкой. Не заявлять PASS без проверки загруженных байтов или обоснованного checksum verification.
+- Приёмка milestone руководителем и archive status независимы. Архив milestone не равен full backup; project-level BK-* регистрируются только в BACKUP_LOG.
+- Никаких изменений полномочий, GitHub ACL, Drive sharing, retention, удаления или перезаписи архивов этим решением не предоставлено.
+
+### Документы и шаблоны
+
+Опубликованы:
+- [MILESTONE_ARCHIVE_PROTOCOL.md](MILESTONE_ARCHIVE_PROTOCOL.md) — обязательная процедура.
+- [PROJECT_RULES.md](PROJECT_RULES.md) v1.4 — правило 27.
+- [ROLES.md](ROLES.md) v1.3 — роли и ответственность.
+- [CONTINUITY_PROTOCOL.md](CONTINUITY_PROTOCOL.md) v1.1 — archive checkpoint для трёх ролей.
+- [RESOURCE_INDEX.md](RESOURCE_INDEX.md) v1.1 — папки, IDs, реестр и workflow.
+- [BACKUP_LOG.md](BACKUP_LOG.md) v1.1 — разграничение ARC-* и BK-*.
+- Три STATE-шаблона получили секцию milestone archive; добавлен [MILESTONE_ARCHIVE_MANIFEST_TEMPLATE.md](templates/MILESTONE_ARCHIVE_MANIFEST_TEMPLATE.md).
+
+### Ответственность и критерии
+
+- Developer: собственные build/DLL/patch/handoff артефакты → 03_DEVELOPMENT.
+- QA: собственные raw CSV/logs/traces/videos/test evidence → 02_QA; QA report остаётся в GitHub.
+- Coordinator: проверка, RESOURCE_INDEX, TASKS/DEV_LOG, project backup по отдельному BK-процессу → 04_BACKUPS.
+- Другие назначенные роли применяют тот же принцип owner-based upload.
+
+### Состояние внедрения
+
+**ADM-012 — CLOSED (документация опубликована).** Первая фактическая загрузка по новому протоколу не выполнялась и будет проверена на следующем крупном milestone. В рамках текущего изменения Google Drive не менялся: существующие папки использованы как канонические destinations; новые папки и файлы не создавались. RES-001 не перемещался и не дублировался. Игровой код не менялся; по состоянию перед коммитом a38ea3f6ddf29fcd383a2a9e42e6fa3996f4f77b, compare с игровым SHA bbe494e7ba127b560aba87d233551e53f1ab78de — 63 ahead / 0 behind, 16 административных/QA путей, игровых файлов в diff нет.
+
+**Не выполнено в рамках ADM-012:** upload новых файлов, создание Drive subfolders, download/re-hash новых Drive объектов, изменение permissions/sharing/retention, полный project backup или restore test. Это документальное внедрение, не проверка фактического upload pipeline.

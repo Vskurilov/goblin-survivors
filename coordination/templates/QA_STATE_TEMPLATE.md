@@ -80,7 +80,21 @@
 - QA рекомендует verdict; окончательную приёмку выполняет руководитель.
 - Не выдавать статический анализ или чужие тесты за собственный запуск.
 
-## 9. Источники, проверенные при checkpoint
+## 9. Milestone archive checkpoint
+
+- Milestone ID / дата:
+- Статус роли: READY / PARTIAL / BLOCKED / NO ARCHIVE ARTIFACTS:
+- Package ID / manifest link:
+- Drive folder / file IDs:
+- Raw CSV / logs / traces / video / scene/config files: имена, размеры и SHA-256:
+- Связь с QA report ID, verdict, игровым SHA и run/environment:
+- Проверка uploaded bytes / метод / результат:
+- Дубликаты, исключения и блокеры:
+- Coordinator registration: PENDING / PASS / PARTIAL / BLOCKED:
+
+QA report/verdict остаётся каноническим в GitHub qa/; Drive хранит большие первичные доказательства. QA не изменяет coordination/.
+
+## 10. Источники, проверенные при checkpoint
 
 | Источник | Что проверено | Полная ссылка / SHA |
 |---|---|---|
