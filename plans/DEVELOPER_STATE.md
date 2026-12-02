@@ -1,27 +1,27 @@
 # DEVELOPER_STATE — рабочее состояние разработчика
 
-**Дата CHECKPOINT:** 2026-12-02T23:23:00+03:00 (время поручения)  
+**Дата CHECKPOINT:** 2026-12-02T23:37:00+03:00 (время поручения QA-RELEASE-001)
 **Роль / владелец:** программист и соавтор / разработчик  
 **Разрешённый путь записи:** `plans/DEVELOPER_STATE.md` — только этот файл  
-**Административный HEAD до STATE-коммита:** `194a04f9d9a0f5947a067328114b635cc3d8f368`  
+**Административный HEAD до STATE-коммита:** `520489f0b72778bfd168f2822725267738bede42`
 **Игровой SHA main:** `bbe494e7ba127b560aba87d233551e53f1ab78de`  
 **База исторического кандидата:** `e832a45983b37111b5a9b1c45a5c92f6fbca97cd`  
 **SHA-256 патча:** `5077bc7280fc6c253ab3c8bd944a72f75b6fef17cf9c7f5a8f8374b7f602661e`  
-**Предыдущий STATE commit:** `18d4bfa684957d3af989735f18241dc4f2b3ddc5`; blob до записи: `dde98403b6df2600764be9112c042e68e61be3ad`  
+**Предыдущий STATE commit:** `16561080b4454ce3364317bcba442cca62ef503f`; blob до записи: `4fc4e72af3544805ba28e630000a09eafebfd8bc`
 **Commit этого CHECKPOINT:** сообщается координатору после публикации, diff и readback; самоссылочный SHA в файл не включается.
 
-> Актуальный снимок по ADM-011, не новый implementation checkpoint или QA verdict. Исторические снимки и CT-01—CT-08 сохранены в Git по предыдущему STATE commit; устаревшие статусы заменены по более поздним первоисточникам.
+> CHECKPOINT подготовки процедуры QA-RELEASE-001; не новый игровой или QA verdict. ADM-011 закрыта. Временный launcher/preset и экспорт только предложены; выполнение ожидает отдельного согласования руководителя.
 
 ## 1. Текущая позиция
 
-- **C8.1a — Lifecycle & Separation Fix:** окончательно принят руководителем 02.12.2026 с независимым QA verdict **PASS WITH RISKS** на `bbe494e7ba127b560aba87d233551e53f1ab78de` (DEC-010, [DEV_LOG](../coordination/DEV_LOG.md), [TASKS v1.7](../coordination/TASKS.md), [QA-C8.1a-FINAL](../qa/reports/C8.1/QA-C8.1a-FINAL.md)).
+- **C8.1a — Lifecycle & Separation Fix:** окончательно принят руководителем 02.12.2026 с независимым QA verdict **PASS WITH RISKS** на `bbe494e7ba127b560aba87d233551e53f1ab78de` (DEC-010, [DEV_LOG](../coordination/DEV_LOG.md), [TASKS v1.9](../coordination/TASKS.md), [QA-C8.1a-FINAL](../qa/reports/C8.1/QA-C8.1a-FINAL.md)).
 - Согласованный объём: QA-001/002, lifecycle regression test, native C++ и GDScript fallback. Не входит перенос поведения врагов _act, изменение баланса, спавна, оружия, камеры, сцен, профилирования или новая архитектура орды.
 - C8.1b — отдельный срез, не оценён и не принят; отдельные handoff, согласование архитектуры/объёма/критериев, кандидат/patch, тесты, diff, независимый QA и решение руководителя обязательны. Объём не реконструировать догадками.
 - DEC-001: завершить C8.1a/b, затем геймплей. DEV-C8.2 (пакетное движение/расталкивание) отложен до обоснования сопоставимыми измерениями, PERF-001 и явного решения руководителя. Обычная нагрузка руководителя arrows=0 без использующих параметр врагов — не дефект.
 
 ## 2. Активная задача
 
-**ADM-011 — OPEN в TASKS v1.7.** Разработчик выполняет свой CHECKPOINT; критерий ролевой части — отдельный STATE-коммит, единственный изменённый путь и readback. Координатор проверяет оба ролевых STATE и закрывает ADM-011 в реестре. Разработчик не редактирует реестр.
+**QA-RELEASE-001 — в работе, подготовка процедуры (TASKS v1.9).** Руководитель согласовал переход 02.12.2026. BOOTSTRAP выполнен; ADM-011 CLOSED/PASS по TASKS/DEV_LOG. Предлагаемая процедура: настоящий Windows x86_64 Release export на чистой отдельной копии bbe494e с неизменённым .gdextension, обеими исходными DLL и неизменёнными игровыми скриптами; временные launcher, пустая стартовая сцена и export preset только после согласования. Runtime NOT RUN.
 
 | ID | Статус |
 |---|---|
@@ -29,6 +29,7 @@
 | QA-C8.1a-FINAL / QA-DOC-C8.1a-FINAL | CLOSED — отчёт и QA index опубликованы коммитом `a32db8975df3b181dc5d59d36eb39c84db33a200` |
 | QA-001 / QA-002 | CLOSED; не переоткрывать без нового воспроизведения |
 | QA-C8.1AB | По C8.1a завершена; C8.1b выделен отдельно |
+| ADM-011 | CLOSED / PASS; координатор сверил оба STATE, итог `502a7c8febdc5ac58f0334dbcca7f1207f626c26` |
 | ADM-010 / ADM-006 | CLOSED — преемственность трёх ролей и первый финальный независимый QA-отчёт |
 | DOC-001 | Частично выполнена; TASKS/DEV_LOG и QA index синхронизированы; корневая/экспортная README и технические документы требуют сверки |
 | DEV-C8.1b / QA-C8.1b-FINAL | Не оценён, не принят; отдельный QA не начинался |
@@ -39,9 +40,9 @@
 ## 3. Последняя завершённая контрольная точка
 
 - [Игровой коммит C8.1a](https://github.com/Vskurilov/goblin-survivors/commit/bbe494e7ba127b560aba87d233551e53f1ab78de), родитель `5fbc6f1d800a3d097665b421dc4107f904838bcd`. Приёмка DEC-010 зарегистрирована [36afa5d](https://github.com/Vskurilov/goblin-survivors/commit/36afa5d220358313aa236f0921d35bbf069f5e87); финальный QA опубликован [a32db89](https://github.com/Vskurilov/goblin-survivors/commit/a32db8975df3b181dc5d59d36eb39c84db33a200); TASKS v1.7 и DEV_LOG синхронизированы [d0743a6](https://github.com/Vskurilov/goblin-survivors/commit/d0743a608f2a603d67c00031b6ee6beef3007192).
-- [Compare game → main](https://github.com/Vskurilov/goblin-survivors/compare/bbe494e7ba127b560aba87d233551e53f1ab78de...194a04f9d9a0f5947a067328114b635cc3d8f368): 57 коммитов вперёд, 0 назад; 16 путей только coordination/, ролевые STATE и QA-документация; игровых файлов в diff нет. Первоначальный HEAD `dc54c57d1d9ae81b8c3f9b21f064302ed41a94d1` изменился в ходе подготовки: проверен отдельный diff QA STATE-коммита до `194a04f9d9a0f5947a067328114b635cc3d8f368` (только qa/QA_STATE.md); developer blob не изменился. Запись выполняется на новой точке, чужие изменения не затираются.
+- [Compare game → main](https://github.com/Vskurilov/goblin-survivors/compare/bbe494e7ba127b560aba87d233551e53f1ab78de...520489f0b72778bfd168f2822725267738bede42): 62 ahead / 0 behind, 16 административных/QA путей; игровой diff после C8.1a пуст. TASKS v1.9 и координаторский STATE подтверждают QA-RELEASE-001.
 - ADM-010 закрыта: CT-01—CT-08 всех трёх ролей пройдены в предыдущих сессиях; [закрывающий коммит](https://github.com/Vskurilov/goblin-survivors/commit/cf855cc4e0279bce879a257e65d5dc53f66e77b9). В этой сессии CT не запускались.
-- В текущем CHECKPOINT сверены HEAD, compare, собственный предыдущий STATE, TASKS, DEV_LOG, COORDINATOR_STATE, QA-C8.1a-FINAL, протокол, шаблон, ролевые правила и индекс. Расхождение старого STATE (ADM-010 открыта, C8.1a/публикация/финальный QA не закрыты) разрешается по более поздним явным решениям и каноническому реестру. Изменяется только собственный STATE.
+- В текущем BOOTSTRAP прочитаны TASKS v1.9, DEV_LOG, COORDINATOR_STATE, RESOURCE_INDEX, DEVELOPER_STATE, FINAL, правила/протокол и игровой код на bbe494e. Устаревший статус ADM-011 в прежнем STATE заменён каноническим CLOSED. Анализ .gdextension, lifecycle test, Horde/ Shots native guards, C++ bindings, stress CLI, export template restrictions Godot 4.6 выполнен статически.
 
 Состав игрового коммита (по финальному QA, не изменения этого CHECKPOINT):
 - bin/libhorde_core.windows.template_debug.x86_64.dll
@@ -79,11 +80,11 @@
 | Baseline CSV, scene diffs | [QA-C8.1AB-002](../qa/reports/C8.1/QA-C8.1AB-002.md), [CSV folder](https://drive.google.com/drive/folders/1S4troO6WCvaVlFqJ-JPUxQcsGUzvvtO2) | Raw baseline и точные scene hashes/diffs не подтверждены финальным QA |
 | RES-001 | SHA-256 `249514daa530126996166124c6461343031e8adebd00173b502a72006852828e` | [Исторический архив](https://drive.google.com/file/d/1Ti6WXBs8owaL-mYvWN7fS3FtFDO_IG3Z/view?usp=drivesdk); [RESOURCE_INDEX](../coordination/RESOURCE_INDEX.md); не переоткрывался |
 
-Идентичность SHA DLL не доказывает воспроизводимость сборки из исходников. Handoff, patch, kit, DLL bytes, raw CSV, архив и папки Drive заново не открывались; прежние сведения о пустых папках и Library-доступе не считать проверкой текущей доступности. Канонические ссылки на отдельные артефакты требуется зарегистрировать через координатора.
+Идентичность SHA DLL не доказывает воспроизводимость сборки из исходников. В этой сессии проверены локальные копии handoff v2 (24 753 байта, SHA-256 e98a5508b0387120e1101fcf83a5b83e7c24aeffd008549baeabbaf2440e5fdc), patch (SHA совпал), kit (70 084 bytes, CRC OK, SHA-256 fdfbeecbf44d33a5d86bc6c2105b7d85a1f5d33b3ec03a9ec20e85eaa8ac3e23), S1–S4 (SHA совпали с FINAL). Все семь reference blob SHA совпадают с bbe494e. В run_parity_diagnostic.py и run_parity_remaining.py найдена одинаковая исходная диагностическая проба SHA-256 df40c3a4b4df3c7863b21a0e2373251b2c5c1d901a5f656d2f1bd92e9240af12 (19 177 bytes); прежние runner рассчитаны на e832a45+patch, не запускать их напрямую на bbe494e. RES-001: Drive metadata и локальный SHA совпадают; повторное скачивание не требуется. Drive Patches/Handoffs/DLL/Logs/Traces/Reports вернули пустые списки; канонические ссылки на отдельные C8.1a материалы не найдены, локальная доступность подтверждена; координатору зарегистрировать при архивировании. GitHub tree подтверждает наличие двух DLL и размеры; новые SHA-256 байтов DLL в этой сессии не вычислялись.
 
 ## 6. Проверки и измерения
 
-**В этой сессии:** GitHub HEAD/compare и документальная сверка — выполнены. Новый игровой/QA verdict не выдавался. Сборка, Godot import/smoke на чистом bbe494e, runtime/export Release, lifecycle parity test, C++ mutation/rebuild, RAMP/PROJECTILES/MASS_DEATH, profiling-off, gem/despawn и callback/reentrancy, повторное хеширование DLL/patch/CSV — **NOT RUN**.
+**В этой сессии:** GitHub HEAD/compare, документальная и статическая сверка исходников, локальных хешей patch/kit/handoff/S1–S4 и Drive metadata — выполнены. Подготовлена процедура QA-RELEASE-001. Godot, экспорт, запуск Debug/Release, smoke/lifecycle, trace, C++ mutation/rebuild, замеры, повторное хеширование DLL и CSV — NOT RUN. Новый verdict не выдавался.
 
 **Исторические результаты независимого QA (не новые тесты):** [001](../qa/reports/C8.1/QA-C8.1AB-001.md), [002](../qa/reports/C8.1/QA-C8.1AB-002.md), [FINAL](../qa/reports/C8.1/QA-C8.1a-FINAL.md). QA-C8.1AB-002 — PASS WITH RISKS только для e832a45 + patch. Финальный QA — отдельный PASS WITH RISKS по bbe494e: статическая сверка состава/объёма и DLL, предыдущие функциональные материалы, решение руководителя. Не переносить факт запуска локального кандидата на чистый bbe494e.
 
@@ -104,7 +105,7 @@
 | ID | Статус / факт | Следующее действие и владелец |
 |---|---|---|
 | DEBT-QA-003 | OPEN, принятый исторический техдолг; strict parity NOT PASS | Отдельный handoff и согласование, подтверждённый parity результат; разработчик + QA; не отключать assertions |
-| QA-RELEASE-001 | OPEN; Release runtime/export и новый smoke NOT RUN | QA + разработчик, руководитель предоставляет среду; загрузка опубликованной Release DLL, native load, smoke/lifecycle, лог на bbe494e |
+| QA-RELEASE-001 | В работе; процедура предложена, выполнение не согласовано; runtime/export NOT RUN | Руководитель согласует изолированные тестовые изменения и запускает; QA проверяет доказательства |
 | QA-NATIVE-001 | OPEN; C++ mutation/rebuild NOT RUN | Разработчик + QA: изолированная C++ мутация, пересборка, целевой FAIL и restored PASS |
 | PERF-C8.1a | OPEN; separation +16,9% при 3000 | Руководитель + разработчик, QA проверяет: RAMP 2000/3000, идентичные сцены, baseline raw CSV, scene diff/hash, mean/P99/max/separation |
 | QA-LIFECYCLE-001 | OPEN; полное покрытие отсутствует | Разработчик + QA: per-target gem/drop и callback/reentrancy assertions по согласованному handoff |
@@ -116,19 +117,20 @@
 
 ## 8. Зависимости и передача
 
-- Координатор: readback обоих STATE для ADM-011, регистрация канонических артефактов и оставшейся DOC-001; не изменяет STATE разработчика.
+- Координатор: регистрация канонических артефактов, статуса подготовки QA-RELEASE-001 и DOC-001; ADM-011 уже закрыта; не изменяет STATE разработчика.
 - Руководитель: определяет очередность остаточных задач и C8.1b, предоставляет Windows/Godot runtime при необходимости, утверждает отдельную архитектуру и критерии до реализации; интеграция игрового кода и окончательная приёмка за ним.
 - QA: независимый запуск и заключение по отдельным QA-задачам, строгая parity сохраняется.
-- Разработчик: тестовая поддержка и материалы по согласованному поручению; не начинает C8.1b, C8.2, DEBT-QA-003 или иные исправления в рамках ADM-011. Новых игровых артефактов нет.
+- Разработчик: тестовая поддержка и материалы по согласованному поручению; не начинает C8.1b, C8.2, DEBT-QA-003 или иные исправления в рамках QA-RELEASE-001. Новых игровых артефактов нет.
 
 ## 9. Точный следующий шаг
 
-**Действие (предложенная очередность, не утверждённое решение):** начать с QA-RELEASE-001 как отдельной проверки уже принятого среза без изменения исходников. После согласования подготовить совместно с QA проверяемый пакет запуска опубликованной Release DLL на чистой копии bbe494e; проверить выбор native backend и согласованные smoke/lifecycle сценарии, передать логи QA.  
-**Исполнитель:** разработчик — подготовка и техническая поддержка; QA — независимая проверка; руководитель — предоставляет/согласует среду и очередность.  
-**Предусловия:** отдельное согласование начала/критериев, доступ к точному игровому SHA, Release DLL и подходящей Windows/Godot 4.6.3 среде, согласованный handoff v2 и тестовые материалы; идентификация DLL по ожидаемому SHA-256; без изменений игрового main.  
-**Ожидаемый результат:** SHA-привязанные Release runtime/load и smoke/lifecycle логи, явный PASS/FAIL/NOT RUN и ограничения, переданные QA.  
-**Критерий завершения:** независимый отчёт QA подтверждает загрузку Release native backend и согласованный smoke/lifecycle либо фиксирует воспроизводимый дефект; координатор обновляет статус по результату. Никакой автоматической приёмки C8.1b.  
-**Административное действие сейчас:** передать координатору SHA/ссылку STATE-коммита, проверку единственного пути и readback для ADM-011.
+**Действие:** руководитель согласует предложенный изолированный метод QA-RELEASE-001. Только после согласования создаётся свежая отдельная копия bbe494e, выполняется чистый Debug smoke, готовятся временные test-only main loop launcher(s), пустая сцена и Windows Desktop export preset. Обычный редакторский запуск не доказательство Release; в Godot 4.6 стандартный export template может не поддерживать CLI --script/--scene. Использовать настоящий --export-release, неизменённый bin/horde_core.gdextension, без пересборки/переименования/подмены DLL. Изолировать user data. До/после — SHA-256 DLL, diff исходников; в export каталоге только Release horde DLL. Фактический Load Image подтверждать Windows Process Monitor по PID процесса, пути DLL и SUCCESS, хеш загруженного файла; test launcher проверяет release=true, debug=false, editor=false, HordeCore/ ShotsCore и lifecycle_version=1. Сохранить неизменённый lifecycle test, его exit code/marker и строгие проверки. Трассы mixed/pack/mortal на release native и контрольном fallback по прежним точным параметрам, сравнить сырые данные с историческими Debug B/C; строгую cross-backend parity не ослаблять, QA-003 NOT PASS/accepted debt. При расхождениях — независимая оценка, а не автоматическое оправдание.
+
+**Предусловия:** Windows x86_64, Godot 4.6.3 и совпадающие export templates, место для изолированной копии, Process Monitor или эквивалентное доказательство загрузки, доступ к исходной пробе и сырым S3/S4. Запуск и экспорт пока NOT RUN; в контейнере Godot и PowerShell не обнаружены. Временные файлы ещё не созданы.
+
+**Ожидаемые артефакты:** полный SHA, исходные и экспортные хеши DLL, версия/параметры, preset и diff test-only, исходники launcher/probe, команды/exit/timeout/PID, import/export/runtime logs, module load evidence, полные trace и строгие сравнения, ограничения и ошибки. Передать QA и координатору ссылки/хеши.
+
+**Критерий:** PASS только после доказанного Release runtime, native Horde/ Shots в native ветке, lifecycle assertions и отсутствия новых расхождений в согласованных проверках. Strict cross-backend сохраняет FAIL на подтверждённом QA-003, не превращать его в PASS. FAIL — воспроизводимое нарушение; BLOCKED — нет среды/доказательств/неясное расхождение; NOT RUN — тест не выполнялся. Итоговый verdict и отчёт — независимый QA, не разработчик. C8.1a принят; C8.1b/C8.2/QA-003 не начинать.
 
 ## 10. Границы полномочий
 
@@ -138,14 +140,14 @@
 
 | Источник (на HEAD до записи) | Blob SHA / назначение |
 |---|---|
-| [TASKS v1.7](../coordination/TASKS.md) | `1cd38ef102f65739f2a18573a0db63768f51320e` — канонические статусы |
-| [DEV_LOG](../coordination/DEV_LOG.md) | `fc11498d7d5c8586f318f13e1b606ca562b8135c` — DEC-001, DEC-010, закрытие ADM-010, публикация QA |
-| [COORDINATOR_STATE](../coordination/COORDINATOR_STATE.md) | `674087029060272d3be6668518689fad3ad178da` — ADM-011 |
+| [TASKS v1.9](../coordination/TASKS.md) | `338c2eaf4932432417f0272c6b16f0370e3c0a54` — QA-RELEASE-001, ADM-011 CLOSED |
+| [DEV_LOG](../coordination/DEV_LOG.md) | `6d35f1ba64538bbc7e9d5de024c3d191b70f5fef` — DEC-001, DEC-010, закрытие ADM-011, согласованный переход |
+| [COORDINATOR_STATE](../coordination/COORDINATOR_STATE.md) | `3a99c2eb14f26c58e9be7d147de43a0aa6c96453` — QA-RELEASE-001 |
 | [QA-C8.1a-FINAL](../qa/reports/C8.1/QA-C8.1a-FINAL.md) | `8f9bb0e3d4405c05f039b8246e136da09f617bb7` — финальный verdict, состав, доказательства и NOT RUN |
 | [CONTINUITY_PROTOCOL](../coordination/CONTINUITY_PROTOCOL.md) | `f2cc5c37fdd2f38d55a8015edcac4a343d5885e2` — CHECKPOINT |
 | [DEVELOPER_STATE_TEMPLATE](../coordination/templates/DEVELOPER_STATE_TEMPLATE.md) | `aedf4f40370459eb730eeae43b1211bc6f172837` — структура |
 | [ROLES](../coordination/ROLES.md) / [PROJECT_RULES](../coordination/PROJECT_RULES.md) | `603e2065bf0ba6840f4cb444e64de2cfe8953eb1` / `fb9ddd03103a5ceb79f3ec5b7f4bae8968ccbf41` — полномочия |
-| [RESOURCE_INDEX](../coordination/RESOURCE_INDEX.md) | `68328da107f27b80fa25524e57900dbfcc894316` — навигация |
-| [Предыдущий DEVELOPER_STATE](https://github.com/Vskurilov/goblin-survivors/blob/18d4bfa684957d3af989735f18241dc4f2b3ddc5/plans/DEVELOPER_STATE.md) | `dde98403b6df2600764be9112c042e68e61be3ad` — прежние CT, инженерные контракты, хеши и история доказательств |
+| [RESOURCE_INDEX](../coordination/RESOURCE_INDEX.md) | `a66e02d96d5e4e669cd855c6e7b8b86424e3736c` — навигация |
+| [Предыдущий DEVELOPER_STATE](https://github.com/Vskurilov/goblin-survivors/blob/16561080b4454ce3364317bcba442cca62ef503f/plans/DEVELOPER_STATE.md) | `4fc4e72af3544805ba28e630000a09eafebfd8bc` — предыдущий CHECKPOINT ADM-011 |
 
-**Не перепроверено в этом CHECKPOINT:** сырые артефакты, runtime, сборки, измерения, полнота покрытия, канонические Drive-копии, C8.1b handoff. См. разделы 5–7 и FINAL §5.5. При новом BOOTSTRAP вновь получить HEAD и игровой SHA отдельно, прочитать актуальные TASKS/DEV_LOG и этот STATE, не считать записанный административный HEAD текущим после публикации.
+**Не перепроверено в этом CHECKPOINT:** runtime, экспорт, сборки, измерения, полное покрытие, байты DLL, baseline CSV/scene diffs, C8.1b handoff. Канонические Drive-папки проверены, нужные C8.1a файлы не найдены. Следующий BOOTSTRAP сверяет HEAD и игровой SHA отдельно.
