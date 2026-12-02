@@ -52,6 +52,19 @@ This index is the navigation point for shared project resources. GitHub remains 
 6. Never place secrets, personal data or confidential artifacts in the public GitHub repository.
 7. For every backup, record creation date, source commit, archive checksum, size, and restore test status in BACKUP_LOG.md.
 
+## Approved cross-role resource workflow (02.12.2026)
+
+Approved by the project lead. This procedure applies to the coordinator, QA, developer and other project roles when using shared project resources.
+
+1. At the start of work, open this `RESOURCE_INDEX.md` from the current GitHub `main`.
+2. Find the resource by its stable ID and use the registered canonical location/link and integrity metadata.
+3. Open the original resource in its canonical store (GitHub or Google Drive); do not rely on a chat-local copy when a registered shared source exists.
+4. Do not ask the project lead to reattach or re-upload a resource that is already registered and accessible through the connected integrations.
+5. If access fails, report the role/chat, resource ID and canonical link, connector used, and exact error. Do not silently create a duplicate or replace the registered resource.
+6. Treat chat-local attachments as local unless their availability through a shared source is explicitly confirmed.
+
+Scope: this workflow standardizes discovery and access; it does not grant Google Drive permissions or imply access by other Google accounts. The current Drive root remains private to the connected account unless separately shared. Keep GitHub authoritative for code and committed engineering documentation; keep large binaries and evidence in their registered Drive locations.
+
 ## Access validation
 
 On 2026-12-02, read-only Google Drive metadata access to RES-001 was reported independently from both QA and developer role chats. Both reports identify the same file ID, MIME type, size and SHA-256; QA additionally confirms the parent chain `Historical` → `01_ARCHIVES` → `Beardnhorde`, while the developer report confirms the file's parent is Historical. This confirms Google Drive connector access from these two role chats under the connected account. Drive reports `shared=false` (developer also reports `drive_id=null` and `source_visibility_status=not_shared`), so access by other Google accounts is not established. These checks were metadata-only: the archive was not downloaded or modified, and the SHA-256 was read from Drive metadata rather than recomputed from the bytes in these sessions. This does not independently prove availability through ChatGPT Project Sources or in role chats not yet tested.
