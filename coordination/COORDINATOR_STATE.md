@@ -123,8 +123,8 @@
 | QA-C8.1AB-002 | c1de5c2e4ff7d9aa964b0198c348fc355f71dad1 | PASS WITH RISKS только для локального кандидата e832a45 |
 | GitHub main до этого STATE-коммита | `cf855cc4e0279bce879a257e65d5dc53f66e77b9` | Административный HEAD, содержащий закрытие ADM-010 |
 | C8.1a game commit | bbe494e7ba127b560aba87d233551e53f1ab78de | Опубликованный игровой SHA |
-| Compare game → main | `bbe494e` → `cf855cc` | 47 коммитов вперёд, 0 назад;
-| Compare closure parent → main | `3cdd7cc` → `cf855cc` | 1 коммит вперёд; изменялись только TASKS.md и DEV_LOG.md;
+| Compare game → main | `bbe494e` → `cf855cc` | 47 коммитов вперёд, 0 назад; 14 изменённых путей — только административные документы/STATE, игровых файлов нет |
+| Compare closure parent → main | `3cdd7cc` → `cf855cc` | 1 коммит вперёд; изменялись только `coordination/TASKS.md` и `coordination/DEV_LOG.md` |
 
 **Недоступные/непроверенные источники и действия:** отдельный handoff C8.1a, эталонный patch, бинарные Debug/Release DLL для независимого SHA-256 и запуска, baseline raw CSV и scene diffs не переоткрывались в этом чате. Содержимое Google Drive папок не запрашивалось; RES-001 не проверялся повторно через Drive metadata. QA не запускала финальный smoke на bbe494e. C8.1b не имеет отдельного QA verdict. Игровые тесты, сборки, smoke, замеры, mutation tests и повторное хеширование DLL в этом checkpoint — NOT RUN. Отдельный файл COORDINATOR_RULES.md/COORDINATOR_PROTOCOL.md не найден; профильные полномочия восстановлены из ROLES.md, PROJECT_RULES.md и CONTINUITY_PROTOCOL.md.
 
@@ -136,8 +136,8 @@
 |---|---|---|---|
 | CT-01 | Чтение инструкций | PASS | Прочитаны актуальные CONTINUITY_PROTOCOL.md, ROLES.md, PROJECT_RULES.md, RESOURCE_INDEX.md, TASKS.md, DEV_LOG.md, CONTINUITY_ACCEPTANCE_TEST.md, шаблон координатора и релевантные QA-материалы. Отдельный COORDINATOR_RULES.md/COORDINATOR_PROTOCOL.md не найден; профильные полномочия содержатся в общих документах. |
 | CT-02 | Восстановление STATE | PASS | Прочитан существующий coordination/COORDINATOR_STATE.md; его HEAD, blob SHA, активные задачи и незавершённые CT сопоставлены с актуальными первоисточниками. |
-| CT-03 | Актуальность Git | PASS | Проверен main HEAD `cf855cc...`
-| CT-04 | Восстановление задачи | PASS WITH NOTE | ADM-010 и активные игровые задачи восстановлены
+| CT-03 | Актуальность Git | PASS | Проверен main HEAD `cf855cc...` и отдельно игровой SHA `bbe494e...`; compare показал 47 последующих административных коммитов без игровых изменений. |
+| CT-04 | Восстановление задачи | PASS WITH NOTE | ADM-010 и активные игровые задачи восстановлены из TASKS.md с владельцами, статусами и критериями. На момент испытания QA_STATE содержал историческую формулировку по C8.1a; ADM-010 и контрольная точка TASKS синхронизированы закрывающим коммитом. |
 | CT-05 | Доказательность | PASS | GitHub-факты, чужие STATE, прежний QA verdict и собственные действия разделены; тесты, сборки, smoke и измерения, которые не запускались, отмечены NOT RUN. |
 | CT-06 | CHECKPOINT | PASS после публикации и readback | Обновлён только coordination/COORDINATOR_STATE.md; commit, состав файлов, diff и readback проверяются после публикации. |
 | CT-07 | Новый чат / round-trip | PASS | Эта новая сессия без пересказа восстановила роль, единственный путь STATE, ADM-010, игровой SHA, административный HEAD, последнюю контрольную точку, ограничения, риски и следующий шаг из актуального GitHub main. |
