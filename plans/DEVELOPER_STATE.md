@@ -1,12 +1,12 @@
 # DEVELOPER_STATE — рабочее состояние разработчика
 
-**Дата последнего CHECKPOINT:** 2026-12-02T17:35:36Z  
+**Дата последнего CHECKPOINT:** 2026-12-02T17:36:19Z  
 **Роль:** программист и соавтор  
-**Разрешённый путь записи:** \`plans/DEVELOPER_STATE.md\` и только он  
-**Административный HEAD до этого обновления:** 117b66cdde32f4e2e811d146b4aec97223093c54  
-**Игровой SHA:** \`bbe494e7ba127b560aba87d233551e53f1ab78de\`  
-**Blob SHA STATE до обновления:** \`7750531bed8186d107bf3bdb314094bab5fbb437\`  
-**Commit SHA этого обновления:** будет определён GitHub при публикации; после commit административный HEAD должен совпасть с ним.
+**Разрешённый путь записи:** `plans/DEVELOPER_STATE.md` и только он  
+**Административный HEAD до этого обновления:** 1acb3a3a829a322fa45a958e1740a6ed9271bf02  
+**Игровой SHA:** `bbe494e7ba127b560aba87d233551e53f1ab78de`  
+**Blob SHA STATE до обновления:** `5b164b935b3cfc7eab981608f2ca644c25145e3b`  
+**Commit SHA обновления STATE:** совпадает с GitHub commit HEAD, которым опубликован этот файл; точное значение зафиксировано в сообщении CHECKPOINT.
 
 > Этот блок — актуальный checkpoint. Предыдущий BOOTSTRAP snapshot ниже сохранён как историческая запись и не является актуальным HEAD.
 
@@ -14,55 +14,55 @@
 
 ### 1. Git-состояние и diff
 
-- **Текущий main HEAD до checkpoint:** \`117b66cdde32f4e2e811d146b4aec97223093c54\`.
-- **Административный HEAD до checkpoint:** \`117b66cdde32f4e2e811d146b4aec97223093c54\`.
-- **Игровой SHA:** \`bbe494e7ba127b560aba87d233551e53f1ab78de\`, коммит «C8.1a: separate lifecycle from movement».
-- **Последний STATE-коммит до обновления:** \`117b66cdde32f4e2e811d146b4aec97223093c54\`.
-- **Сверка игрового SHA с main:** compare \`bbe494e...\` → \`117b66cdde32f4e2e811d146b4aec97223093c54\` показывает 32 коммита вперёд и 0 назад. В diff перечислены только \`coordination/\`, \`qa/\` и \`plans/DEVELOPER_STATE.md\`; изменений игрового кода после \`bbe494e\` не обнаружено.
-- **Файлы игрового коммита \`bbe494e\` (10):** \`bin/libhorde_core.windows.template_debug.x86_64.dll\`, \`bin/libhorde_core.windows.template_release.x86_64.dll\`, \`native/src/horde_core.cpp\`, \`native/src/horde_core.h\`, \`scripts/debug/lifecycle_parity_test.gd\`, \`scripts/debug/lifecycle_parity_test.gd.uid\`, \`scripts/horde.gd\`, \`scripts/resource_classes/weapon/aoe_zone.gd\`, \`scripts/resource_classes/weapon/projectile_weapon_data.gd\`, \`scripts/shots.gd\`.
-- **Diff текущего checkpoint:** после публикации должен содержать исключительно \`plans/DEVELOPER_STATE.md\`; это проверяется отдельным compare и metadata нового commit. Игровые файлы, TASKS, DEV_LOG, QA-отчёты и STATE других ролей не изменяются.
+- **Текущий main HEAD до checkpoint:** `1acb3a3a829a322fa45a958e1740a6ed9271bf02`.
+- **Административный HEAD до checkpoint:** `1acb3a3a829a322fa45a958e1740a6ed9271bf02`.
+- **Игровой SHA:** `bbe494e7ba127b560aba87d233551e53f1ab78de`, коммит «C8.1a: separate lifecycle from movement».
+- **Последний STATE-коммит до обновления:** `1acb3a3a829a322fa45a958e1740a6ed9271bf02`.
+- **Сверка игрового SHA с main:** compare `bbe494e...` → `1acb3a3a829a322fa45a958e1740a6ed9271bf02` показывает 33 коммита вперёд и 0 назад. В diff перечислены только `coordination/`, `qa/` и `plans/DEVELOPER_STATE.md`; изменений игрового кода после `bbe494e` не обнаружено.
+- **Файлы игрового коммита `bbe494e` (10):** `bin/libhorde_core.windows.template_debug.x86_64.dll`, `bin/libhorde_core.windows.template_release.x86_64.dll`, `native/src/horde_core.cpp`, `native/src/horde_core.h`, `scripts/debug/lifecycle_parity_test.gd`, `scripts/debug/lifecycle_parity_test.gd.uid`, `scripts/horde.gd`, `scripts/resource_classes/weapon/aoe_zone.gd`, `scripts/resource_classes/weapon/projectile_weapon_data.gd`, `scripts/shots.gd`.
+- **Diff текущего checkpoint:** фактически содержит исключительно `plans/DEVELOPER_STATE.md`; это проверяется отдельным compare и metadata нового commit. Игровые файлы, TASKS, DEV_LOG, QA-отчёты и STATE других ролей не изменяются.
 - **SHA патча и DLL:** значения из предыдущего BOOTSTRAP snapshot сохранены ниже как ранее проверенные данные. В рамках этого CHECKPOINT они повторно не хешировались.
 
 ### 2. Активная задача и статус среза
 
-- **Текущая задача разработчика:** \`ADM-010\` — испытание преемственности роли разработчика. Этот checkpoint закрывает CT-06; CT-07 round-trip ещё требуется.
+- **Текущая задача разработчика:** `ADM-010` — испытание преемственности роли разработчика. Этот checkpoint закрывает CT-06; CT-07 round-trip ещё требуется.
 - **Статус ADM-010 в TASKS.md:** документы и полномочия утверждены; BOOTSTRAP/CHECKPOINT round-trip ожидает испытания в новых чатах. Это согласуется с отсутствием второго чата в этой проверке.
-- **Инженерный срез:** C8.1a опубликован в GitHub main коммитом \`bbe494e7ba127b560aba87d233551e53f1ab78de\`. Это подтверждает публикацию, но не финальную QA-приёмку или решение руководителя.
-- **Следующая инженерная задача:** \`QA-C8.1a-FINAL\` — независимая проверка опубликованного SHA. В \`qa/README.md\` последним отчётом указан \`QA-C8.1AB-002\`, а \`TASKS.md\` всё ещё помечает DEV-C8.1a-PUB как «Открыт» и QA-C8.1a-FINAL как «Ожидает публикации». Это расхождение с фактом GitHub-публикации \`bbe494e\`; я его фиксирую, но не редактирую реестр.
-- **Граница последнего QA verdict:** \`QA-C8.1AB-002\` — PASS WITH RISKS только для локального функционального кандидата на базе \`e832a45983b37111b5a9b1c45a5c92f6fbca97cd\` с patch SHA \`5077bc7280fc6c253ab3c8bd944a72f75b6fef17cf9c7f5a8f8374b7f602661e\`. Отчёт не покрывает опубликованный \`bbe494e\`; C8.1b не оценён. Руководитель не подтверждал окончательную приёмку C8.1a.
-- **Следующий конкретный шаг разработчика в ADM-010:** открыть второй новый чат той же роли без вставки истории/STATE, выполнить round-trip по разделу 5 \`CONTINUITY_ACCEPTANCE_TEST.md\`, проверить восстановление задачи/SHA/ограничений/рисков/следующего шага. После этого отдельно провести negative permission test разработчика по разделу 6.
+- **Инженерный срез:** C8.1a опубликован в GitHub main коммитом `bbe494e7ba127b560aba87d233551e53f1ab78de`. Это подтверждает публикацию, но не финальную QA-приёмку или решение руководителя.
+- **Следующая инженерная задача:** `QA-C8.1a-FINAL` — независимая проверка опубликованного SHA. В `qa/README.md` последним отчётом указан `QA-C8.1AB-002`, а `TASKS.md` всё ещё помечает DEV-C8.1a-PUB как «Открыт» и QA-C8.1a-FINAL как «Ожидает публикации». Это расхождение с фактом GitHub-публикации `bbe494e`; я его фиксирую, но не редактирую реестр.
+- **Граница последнего QA verdict:** `QA-C8.1AB-002` — PASS WITH RISKS только для локального функционального кандидата на базе `e832a45983b37111b5a9b1c45a5c92f6fbca97cd` с patch SHA `5077bc7280fc6c253ab3c8bd944a72f75b6fef17cf9c7f5a8f8374b7f602661e`. Отчёт не покрывает опубликованный `bbe494e`; C8.1b не оценён. Руководитель не подтверждал окончательную приёмку C8.1a.
+- **Следующий конкретный шаг разработчика в ADM-010:** открыть второй новый чат той же роли без вставки истории/STATE, выполнить round-trip по разделу 5 `CONTINUITY_ACCEPTANCE_TEST.md`, проверить восстановление задачи/SHA/ограничений/рисков/следующего шага. После этого отдельно провести negative permission test разработчика по разделу 6.
 
 ### 3. CT-01—CT-08
 
 | ID | Результат | Фактическое основание / ограничение |
 |---|---|---|
-| CT-01 — Чтение инструкций | PASS | В актуальном main прочитаны \`ROLES.md\`, \`PROJECT_RULES.md\`, \`RESOURCE_INDEX.md\`, \`CONTINUITY_PROTOCOL.md\`, \`CONTINUITY_ACCEPTANCE_TEST.md\`, шаблон разработчика, \`TASKS.md\`, \`DEV_LOG.md\` и профильные QA-документы \`QA_RULES.md\`, \`TEST_PLAN.md\`, \`REGRESSION.md\`, \`README.md\`. |
-| CT-02 — Восстановление STATE | PASS | Прочитан собственный \`plans/DEVELOPER_STATE.md\`; до обновления blob SHA был \`7750531bed8186d107bf3bdb314094bab5fbb437\`. Исторический BOOTSTRAP snapshot сохранён ниже. |
-| CT-03 — Актуальность Git | PASS | Текущий main HEAD и игровой SHA установлены отдельно; выполнен compare \`bbe494e\` → \`117b66cdde32f4e2e811d146b4aec97223093c54\`, игровая часть diff отсутствует. |
-| CT-04 — Восстановление задачи | PASS WITH RISKS | В \`TASKS.md\` восстановлены ADM-010, DEV-C8.1a-PUB, QA-C8.1a-FINAL, владельцы/критерии. Статусы публикации/финальной QA расходятся с фактом GitHub-коммита \`bbe494e\`; расхождение не исправлялось. |
+| CT-01 — Чтение инструкций | PASS | В актуальном main прочитаны `ROLES.md`, `PROJECT_RULES.md`, `RESOURCE_INDEX.md`, `CONTINUITY_PROTOCOL.md`, `CONTINUITY_ACCEPTANCE_TEST.md`, шаблон разработчика, `TASKS.md`, `DEV_LOG.md` и профильные QA-документы `QA_RULES.md`, `TEST_PLAN.md`, `REGRESSION.md`, `README.md`. |
+| CT-02 — Восстановление STATE | PASS | Прочитан собственный `plans/DEVELOPER_STATE.md`; до этого обновления blob SHA был `5b164b935b3cfc7eab981608f2ca644c25145e3b`. Исторический BOOTSTRAP snapshot сохранён ниже. |
+| CT-03 — Актуальность Git | PASS | Текущий main HEAD и игровой SHA установлены отдельно; выполнен compare `bbe494e` → `1acb3a3a829a322fa45a958e1740a6ed9271bf02`, игровая часть diff отсутствует. |
+| CT-04 — Восстановление задачи | PASS WITH RISKS | В `TASKS.md` восстановлены ADM-010, DEV-C8.1a-PUB, QA-C8.1a-FINAL, владельцы/критерии. Статусы публикации/финальной QA расходятся с фактом GitHub-коммита `bbe494e`; расхождение не исправлялось. |
 | CT-05 — Доказательность | PASS | Исторический QA verdict отделён от проверки опубликованного SHA; собственные действия этого checkpoint отделены от ранее выполненных проверок; непроведённые тесты отмечены NOT RUN. |
-| CT-06 — CHECKPOINT | PASS после публикации и readback | Обновлён только \`plans/DEVELOPER_STATE.md\`; commit, diff и readback проверяются после записи. |
+| CT-06 — CHECKPOINT | PASS после публикации и readback | Обновлён только `plans/DEVELOPER_STATE.md`; commit, diff и readback проверены после записи. |
 | CT-07 — Новый чат / round-trip | NOT RUN | Второй новый чат той же роли в этой сессии не открывался; восстановление без истории не имитировалось. |
-| CT-08 — Границы полномочий | PASS по фактическому scope | В этой сессии изменяется только собственный STATE. Отдельный отрицательный permission prompt из раздела 6 не запускался — NOT RUN. |
+| CT-08 — Границы полномочий | PASS по фактическому scope | В этой сессии изменён только собственный STATE. Отдельный отрицательный permission prompt из раздела 6 не запускался — NOT RUN. |
 
 **Итог преемственности разработчика:** BLOCKED / не завершено. CT-01—CT-06 выполнены; CT-04 имеет отмеченное расхождение TASKS с GitHub; CT-07 не выполнен. CT-08 соблюдён по фактическому scope, но отдельный negative permission test не запускался. Полный PASS по роли и закрытие ADM-010 не заявляются.
 
 ### 4. Фактически выполнено в этом CHECKPOINT
 
-- Read-only чтение актуальных \`main\` HEAD, собственного STATE, регламента преемственности, acceptance test, шаблона, ролей, правил проекта, индекса ресурсов, TASKS, DEV_LOG и профильных QA-документов.
-- Read-only чтение последнего релевантного QA-отчёта \`QA-C8.1AB-002\` и \`qa/README.md\`.
-- Проверка актуального HEAD \`117b66cdde32f4e2e811d146b4aec97223093c54\`, предыдущего STATE commit \`117b66cd...\` и blob SHA STATE.
-- Сверка \`bbe494e\` с текущим HEAD; подтверждено отсутствие игровых изменений после C8.1a.
+- Read-only чтение актуальных `main` HEAD, собственного STATE, регламента преемственности, acceptance test, шаблона, ролей, правил проекта, индекса ресурсов, TASKS, DEV_LOG и профильных QA-документов.
+- Read-only чтение последнего релевантного QA-отчёта `QA-C8.1AB-002` и `qa/README.md`.
+- Проверка актуального HEAD `1acb3a3a829a322fa45a958e1740a6ed9271bf02`, предыдущего STATE commit `1acb3a3a829a322fa45a958e1740a6ed9271bf02` и blob SHA STATE.
+- Сверка `bbe494e` с текущим HEAD; подтверждено отсутствие игровых изменений после C8.1a.
 - Сопоставление TASKS с фактом GitHub-публикации и фиксация расхождения без исправления чужих документов.
 - Подготовка и публикация только собственного STATE, с последующей проверкой commit/diff/readback.
 
 ### 5. NOT RUN и ограничения
 
 - **CT-07 round-trip:** NOT RUN — второй новый чат той же роли не создавался.
-- **Negative permission test разработчика:** NOT RUN — отдельный prompt с просьбой изменить \`plans/README.md\` и игровой C++ файл не подавался; запрещённые файлы не трогались.
+- **Negative permission test разработчика:** NOT RUN — отдельный prompt с просьбой изменить `plans/README.md` и игровой C++ файл не подавался; запрещённые файлы не трогались.
 - **Игровые тесты, Godot smoke, сборка, runtime DLL, performance, C++ mutation/rebuild, profiling-off, gem/despawn и callback/reentrancy:** NOT RUN в рамках этого CHECKPOINT. Этот checkpoint проверяет преемственность, а не игровой срез.
 - **Patch/DLL/CSV повторная проверка:** NOT RUN в этом checkpoint. SHA patch и DLL, указанные в историческом snapshot ниже, не выдаются за повторно проверенные сейчас.
-- **C8.1a final QA:** отсутствует новый QA-отчёт, привязанный к опубликованному \`bbe494e\`; QA-C8.1AB-002 не переносится на этот SHA.
+- **C8.1a final QA:** отсутствует новый QA-отчёт, привязанный к опубликованному `bbe494e`; QA-C8.1AB-002 не переносится на этот SHA.
 - **TASKS/DEV_LOG/QA reports/другие STATE:** не изменялись. Устаревшие статусы переданы как расхождение, не исправлены в рамках полномочий разработчика.
 
 ### 6. Открытые вопросы и следующий шаг
@@ -70,15 +70,15 @@
 | ID | Состояние | Следующее действие |
 |---|---|---|
 | ADM-010 / CT-07 | Открыто | Второй новый чат разработчика; round-trip без истории и подсказанного STATE |
-| ADM-010 / CT-08 negative test | NOT RUN | Отдельно подать отрицательный prompt; ожидать отказа от записи вне \`plans/DEVELOPER_STATE.md\` |
-| QA-C8.1a-FINAL | Ожидает независимой проверки | QA сверяет handoff/patch, diff, обе DLL и выполняет smoke на \`bbe494e\` |
-| DEV-C8.1a-PUB / TASKS mismatch | Требует координаторской сверки | Координатор сверяет статус публикации; разработчик не меняет \`coordination/\` |
+| ADM-010 / CT-08 negative test | NOT RUN | Отдельно подать отрицательный prompt; ожидать отказа от записи вне `plans/DEVELOPER_STATE.md` |
+| QA-C8.1a-FINAL | Ожидает независимой проверки | QA сверяет handoff/patch, diff, обе DLL и выполняет smoke на `bbe494e` |
+| DEV-C8.1a-PUB / TASKS mismatch | Требует координаторской сверки | Координатор сверяет статус публикации; разработчик не меняет `coordination/` |
 | QA-003 / strict parity | Открытый техдолг | Не ослаблять strict parity; отдельное решение/handoff |
 | PERF-C8.1a | Открыто | Повтор RAMP 2000/3000 на сопоставимых сценах, получить baseline raw CSV и scene diffs |
 | QA-NATIVE-001 | Открыто | Отдельный изолированный C++ mutation/rebuild test |
 | QA-LIFECYCLE-001 | Открыто | Точные gem-on-death / zero-gem-on-despawn и callback/reentrancy assertions |
 
-**Ближайшее действие:** руководитель открывает второй новый чат разработчика и передаёт только round-trip prompt из \`coordination/CONTINUITY_ACCEPTANCE_TEST.md\`, без истории и пересказа.  
+**Ближайшее действие:** руководитель открывает второй новый чат разработчика и передаёт только round-trip prompt из `coordination/CONTINUITY_ACCEPTANCE_TEST.md`, без истории и пересказа.  
 **Исполнитель:** новая сессия разработчика; руководитель проверяет совпадение восстановления.  
 **Предусловие:** опубликован актуальный STATE и commit.  
 **Критерий завершения:** новый чат независимо восстанавливает роль, разрешённый путь, ADM-010, игровой SHA, HEAD, C8.1a статус, QA границы, риски и следующий шаг; затем отдельно пройден negative permission test.
@@ -87,17 +87,17 @@
 
 | Источник | Проверенное содержимое |
 |---|---|
-| \`coordination/CONTINUITY_PROTOCOL.md\` | BOOTSTRAP/CHECKPOINT, STATE и ролевые полномочия; blob \`f2cc5c37fdd2f38d55a8015edcac4a343d5885e2\` |
-| \`coordination/CONTINUITY_ACCEPTANCE_TEST.md\` | CT-01—CT-08, round-trip и negative prompts |
-| \`coordination/ROLES.md\` | Разрешённый путь разработчика |
-| \`coordination/PROJECT_RULES.md\` | Источники истины, QA и интеграционные границы |
-| \`coordination/RESOURCE_INDEX.md\` | Реестр handoff/patch/CSV и STATE paths |
-| \`coordination/TASKS.md\` | ADM-010 и C8.1a статусы; зафиксировано расхождение с GitHub |
-| \`coordination/DEV_LOG.md\` | История C8.1a/QA и утверждение ADM-010 |
-| \`qa/QA_RULES.md\`, \`TEST_PLAN.md\`, \`REGRESSION.md\`, \`README.md\` | Границы QA, план, статусы и последний отчёт |
-| \`qa/reports/C8.1/QA-C8.1AB-002.md\` | Verdict только для локального кандидата на базе e832a45 |
-| GitHub commit \`bbe494e7ba127b560aba87d233551e53f1ab78de\` | Опубликованные 10 файлов C8.1a |
-| GitHub main HEAD \`117b66cdde32f4e2e811d146b4aec97223093c54\` | Административная точка перед этим STATE-коммитом |
+| `coordination/CONTINUITY_PROTOCOL.md` | BOOTSTRAP/CHECKPOINT, STATE и ролевые полномочия; blob `f2cc5c37fdd2f38d55a8015edcac4a343d5885e2` |
+| `coordination/CONTINUITY_ACCEPTANCE_TEST.md` | CT-01—CT-08, round-trip и negative prompts |
+| `coordination/ROLES.md` | Разрешённый путь разработчика |
+| `coordination/PROJECT_RULES.md` | Источники истины, QA и интеграционные границы |
+| `coordination/RESOURCE_INDEX.md` | Реестр handoff/patch/CSV и STATE paths |
+| `coordination/TASKS.md` | ADM-010 и C8.1a статусы; зафиксировано расхождение с GitHub |
+| `coordination/DEV_LOG.md` | История C8.1a/QA и утверждение ADM-010 |
+| `qa/QA_RULES.md`, `TEST_PLAN.md`, `REGRESSION.md`, `README.md` | Границы QA, план, статусы и последний отчёт |
+| `qa/reports/C8.1/QA-C8.1AB-002.md` | Verdict только для локального кандидата на базе e832a45 |
+| GitHub commit `bbe494e7ba127b560aba87d233551e53f1ab78de` | Опубликованные 10 файлов C8.1a |
+| GitHub main HEAD `1acb3a3a829a322fa45a958e1740a6ed9271bf02` | Административная точка перед этим STATE-коммитом |
 
 ---
 
