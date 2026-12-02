@@ -1,23 +1,24 @@
 # QA_STATE — рабочее состояние QA
 
-**Статус:** CHECKPOINT ADM-011 — синхронизация после окончательной приёмки C8.1a.  
-**Дата checkpoint:** 2026-12-02T23:23:00+03:00  
+**Статус:** CHECKPOINT ARC-C8.1A-QA-001 — архивирование QA-доказательств C8.1a; роль QA PARTIAL, coordinator validation PENDING.  
+**Дата checkpoint:** 2026-12-03T00:10:00+03:00  
 **Роль:** независимый QA  
 **Владелец:** QA-инженер  
-**Последний проверенный административный HEAD до STATE-коммита:** `dc54c57d1d9ae81b8c3f9b21f064302ed41a94d1`  
+**Последний проверенный административный HEAD до STATE-коммита:** `4866d00c186ad2f1f37ca43b3acd2c98ff5a602b`  
 **Последний QA-проверенный и текущий игровой SHA:** `bbe494e7ba127b560aba87d233551e53f1ab78de`  
-**Blob QA_STATE до обновления:** `50bf780f7c672500200f0f4196a114cc51d2a267`
+**Blob QA_STATE до обновления:** `00fc485ca7c033b1fb14ca7c041625f3195fdf9a`
 
 > Навигационный снимок, не новый QA-отчёт и не новый verdict. SHA этого STATE-коммита и результат readback передаются координатору после публикации.
 
 ## 1. Текущая позиция
 
-- **ADM-011 (P2):** QA синхронизирует только `qa/QA_STATE.md` отдельным коммитом. В TASKS v1.7 общая задача OPEN до синхронизации STATE разработчика и проверки координатором. QA не закрывает ADM-011 в реестре.
-- **Последняя завершённая игровая контрольная точка:** C8.1a принят руководителем 02.12.2026 с **PASS WITH RISKS** на `bbe494e7ba127b560aba87d233551e53f1ab78de`; [DEC-010](../coordination/DEV_LOG.md), [TASKS v1.7](../coordination/TASKS.md).
-- **Последний опубликованный отчёт:** [QA-C8.1a-FINAL](reports/C8.1/QA-C8.1a-FINAL.md), опубликован вместе с QA index коммитом [a32db8975df3b181dc5d59d36eb39c84db33a200](https://github.com/Vskurilov/goblin-survivors/commit/a32db8975df3b181dc5d59d36eb39c84db33a200). QA-C8.1a-FINAL, QA-DOC-C8.1a-FINAL, DEV-C8.1a и DEV-C8.1a-PUB закрыты. QA-C8.1AB завершена только в части C8.1a.
-- **Git:** [compare игрового SHA → проверенный HEAD](https://github.com/Vskurilov/goblin-survivors/compare/bbe494e7ba127b560aba87d233551e53f1ab78de...dc54c57d1d9ae81b8c3f9b21f064302ed41a94d1): 56 коммитов вперёд, 0 назад; 16 изменённых путей только coordination/, ролевые STATE и QA-документация. Игровых файлов в результирующем diff нет.
-- **ADM-010:** CLOSED; CT-01—CT-08 всех трёх ролей пройдены, включая round-trip и negative permission tests; [закрывающий коммит cf855cc4e0279bce879a257e65d5dc53f66e77b9](https://github.com/Vskurilov/goblin-survivors/commit/cf855cc4e0279bce879a257e65d5dc53f66e77b9), TASKS/DEV_LOG. Исторический QA checkpoint [e4cda00662078d2b9044647ca82ab5ecbae44790](https://github.com/Vskurilov/goblin-survivors/commit/e4cda00662078d2b9044647ca82ab5ecbae44790) сохраняет исходные результаты CT; повтор CT в ADM-011 не требовался.
-- **Что изменилось:** прежний QA_STATE предшествовал финальному QA и решению руководителя. Устаревшие статусы заменены по TASKS v1.7, DEV_LOG, COORDINATOR_STATE и опубликованному отчёту. История сохранена в Git. C8.1b остаётся не оценённым и не принятым.
+- **Активная QA-задача:** QA-RELEASE-001 — подготовка процедуры; runtime NOT RUN. Руководитель согласовал проверку Release export в отдельной копии точного SHA bbe494e; разработчик готовит процедуру, руководитель выполняет локальные действия, QA независимо проверяет результат. Игровой код и DLL main не изменяются.
+- **Последняя завершённая игровая контрольная точка:** C8.1a принят руководителем 02.12.2026 с **PASS WITH RISKS** на bbe494e7ba127b560aba87d233551e53f1ab78de (DEC-010). QA-001/002 закрыты; QA-003 остаётся отдельным принятым техническим долгом.
+- **Последний опубликованный QA-отчёт:** [QA-C8.1a-FINAL](reports/C8.1/QA-C8.1a-FINAL.md), опубликован вместе с QA index коммитом [a32db897](https://github.com/Vskurilov/goblin-survivors/commit/a32db8975df3b181dc5d59d36eb39c84db33a200). C8.1b не оценён и не принят.
+- **Архив C8.1a:** пакет ARC-C8.1A-QA-001, статус QA **PARTIAL**; 10 уникальных raw evidence файлов, 12,135,478 bytes; manifest [в Google Drive](https://docs.google.com/document/d/1DmCXNSeO4373RtLHdDSSSUSulVuFAzRG/edit?usp=drivesdk&ouid=115819884184443148935&rtpof=true&sd=true). SHA-256 исходных и скачанных обратно байтов совпали для всех 10 файлов. Coordinator readback/registration ожидается; детали и блокеры — §10.
+- **Git:** compare игрового SHA → проверенный HEAD [4866d00](https://github.com/Vskurilov/goblin-survivors/compare/bbe494e7ba127b560aba87d233551e53f1ab78de...4866d00c186ad2f1f37ca43b3acd2c98ff5a602b): 66 коммитов вперёд, 0 назад; 19 изменённых путей только coordination/, plans/DEVELOPER_STATE.md, qa/QA_STATE.md, qa/README.md и QA reports. Игровых файлов в результирующем diff нет.
+- **ADM-012 / DEC-011:** документы архивации опубликованы и изучены. Первое фактическое QA-архивирование выполнено этим checkpoint; пакет пока PARTIAL, не fully archived. Координатору требуется собственная проверка и регистрация.
+- **ADM-010:** CLOSED; CT-01—CT-08 всех трёх ролей пройдены в предыдущих сессиях, включая round-trip и negative permission tests; повтор не требуется.
 
 ## 2. Область последней проверки
 
@@ -68,6 +69,7 @@
 - Для PERF-C8.1a нужны baseline raw CSV, baseline P99/max и точные scene diff/hash; повтор RAMP 2000/3000 на ПК руководителя. Данные прежнего отчёта не являются новыми измерениями или многоплатформенной сертификацией.
 - В ADM-011 использован GitHub для чтения документов и compare. Windows/Godot runtime и среда нативной пересборки не проверялись и не использовались; игровых тестов, сборок, замеров, мутаций и повторного хеширования не выполнялось.
 - Handoff v2, эталонный patch, исходные ZIP/CSV/traces, DLL bytes и Drive RES-001/RES-005 не переоткрывались в этом административном checkpoint. Их повторная доступность не установлена. Сведения о прошлых проверках — из отчётов, не из повторного чтения байтов. Каноническая навигация: [RESOURCE_INDEX](../coordination/RESOURCE_INDEX.md).
+- **Archive checkpoint 2026-12-03:** QA повторно открыла raw bytes шести candidate CSV и ZIP evidence S1–S4 только для архивирования, без повторного запуска тестов. Загружено 10 файлов в 02_QA; source SHA-256 совпал с SHA-256 raw download из Drive и с Drive metadata; CRC всех четырёх ZIP PASS. Отдельных видео/скриншотов в доступном C8.1a QA evidence inventory не найдено. Baseline CSV и kit/runner sources остались недоступны как raw bytes; пакет PARTIAL, см. §10.
 - Отсутствие доказательств не означает PASS. Strict parity остаётся активной и красной.
 
 ## 6. Зависимости
@@ -82,15 +84,19 @@
 
 ## 7. Точный следующий шаг QA
 
-**Действие:** передать координатору опубликованный ADM-011 STATE-коммит, его diff и readback для общей сверки ADM-011. После административной передачи ближайшая предлагаемая отдельная проверка — QA-RELEASE-001 совместно с разработчиком; не запускать без доступного runtime и согласованной организации проверки. Это не изменение приоритетов TASKS.  
-**Проверяемый SHA:** `bbe494e7ba127b560aba87d233551e53f1ab78de`; при изменении main повторно разделить административный HEAD и игровой SHA.  
-**Входные материалы:** для ADM-011 — STATE, commit/diff/readback; для отдельной QA-RELEASE-001 — опубликованная Release DLL, тестовый проект на точном SHA, Godot runtime, сценарии и логи.  
-**Ожидаемый артефакт:** текущий STATE-коммит и отчёт координатору; для Release — отдельный QA-отчёт с уникальным ID, окружением, SHA и логами.  
-**Критерий завершения:** QA-часть ADM-011 — единственный изменённый путь qa/QA_STATE.md, проверенный diff и readback; закрытие всей ADM-011 — координатором после синхронизации обеих ролей. QA-RELEASE-001 — подтверждённая native load и функциональный smoke/lifecycle в Release на точном SHA, отдельно от Debug. C8.1b требует самостоятельной приёмки.
+**Действие:** передать координатору manifest пакета ARC-C8.1A-QA-001 и полный список Drive file IDs/URLs из manifest для независимого readback, сверки metadata/SHA и регистрации в RESOURCE_INDEX/TASKS/DEV_LOG. До coordinator validation архивный статус QA остаётся PARTIAL, не PASS.
+
+**Проверяемый SHA:** игровой bbe494e7ba127b560aba87d233551e53f1ab78de; административный HEAD до этого STATE-коммита 4866d00c186ad2f1f37ca43b3acd2c98ff5a602b. Исторические тестовые ZIP/CSV имеют базу e832a45983b37111b5a9b1c45a5c92f6fbca97cd + patch SHA-256 5077bc7280fc6c253ab3c8bd944a72f75b6fef17cf9c7f5a8f8374b7f602661e; не приписывать им новый runtime прогон на bbe494e.
+
+**Входные материалы:** manifest ARC-C8.1A-QA-001; 10 архивированных файлов; отсутствующие baseline CSV, C8.1a-kit.zip и parity runner scripts перечислены в manifest с Library IDs и точным raw-byte materialization error.
+
+**Ожидаемый артефакт:** coordinator readback/registration и отдельный archive status в реестре. Для закрытия неполноты QA требуется восстановить raw baseline CSV и исходные bytes воспроизводимого kit/scripts либо получить документированное решение руководителя принять ограничение PARTIAL.
+
+**Следующая QA-проверка:** QA-RELEASE-001 — после доступного Windows/Godot Release runtime и согласованного запуска; отдельный QA-отчёт с точным SHA, окружением, логами и NOT RUN/результатами. Архивирование не заменяет и не меняет этот приоритет.
 
 ## 8. Границы полномочий
 
-- В ADM-011 разрешено изменить только `qa/QA_STATE.md`. QA-отчёты, TASKS, DEV_LOG, код, STATE других ролей и настройки репозитория не изменять.
+- В этом checkpoint разрешено изменить только `qa/QA_STATE.md`. QA-отчёты, TASKS, DEV_LOG, coordination/, plans/, игровой код, STATE других ролей и настройки репозитория не изменять.
 - QA рекомендует verdict; только руководитель окончательно принимает срез. Предыдущие заключения не переписывать; новая проверка — новый отчёт.
 - Не выдавать чтение отчётов, статическую проверку и чужие тесты за собственный запуск. Не ослаблять parity assertions.
 - ADM-010 закрыта; её исторические CT-доказательства хранятся в Git и DEV_LOG. Не повторять CT без отдельной задачи.
@@ -108,7 +114,29 @@
 | [CONTINUITY_PROTOCOL](../coordination/CONTINUITY_PROTOCOL.md), [QA template](../coordination/templates/QA_STATE_TEMPLATE.md) | CHECKPOINT и структура STATE | `f2cc5c37fdd2f38d55a8015edcac4a343d5885e2`; `6cf4890b367f187b9743eacc05ef5311cb6f59aa` |
 | [PROJECT_RULES](../coordination/PROJECT_RULES.md), [ROLES](../coordination/ROLES.md), [QA_RULES](QA_RULES.md) | Полномочия и доказательность | Ссылки на документы в проверенном HEAD |
 | [RESOURCE_INDEX](../coordination/RESOURCE_INDEX.md), [TEST_PLAN](TEST_PLAN.md), [REGRESSION](REGRESSION.md) | Навигация и методика | Ссылки на документы в проверенном HEAD |
-| QA_STATE до обновления | Устаревшие статусы и исторические CT | `50bf780f7c672500200f0f4196a114cc51d2a267` |
+| MILESTONE_ARCHIVE_PROTOCOL.md | DEC-011, порядок загрузки, SHA-256, manifest, coordinator readback и статусы | `4250c4a7ba0160333816e6f9ceb10c955f3d2570` |
+| MILESTONE_ARCHIVE_MANIFEST_TEMPLATE.md | Обязательные поля manifest | `2b1ed0b6ff071977cc02b2d6e86913bd1532c98a` |
+| CONTINUITY_PROTOCOL.md | CHECKPOINT и milestone archive обязанности QA | `45f11d545a1f76ad20882f9cf0cb445e1563fbe8` |
+| RESOURCE_INDEX.md | Канонические 02_QA folders и RES-005 | `3815ac530b2ce514ed8f4f14f50856ac6cfff0f1` |
+| TASKS.md / DEV_LOG.md | Текущие задачи и решения DEC-011/ADM-012 | `a12985f3fa560a847f25ea04bc8ceb352aa9dcc5`; `b496c90d05e8f4388e695aed58629b0d6c5af704` |
+| QA_STATE до обновления | Исторические статусы и ADM-011 checkpoint | `00fc485ca7c033b1fb14ca7c041625f3195fdf9a` |
 | [Git compare](https://github.com/Vskurilov/goblin-survivors/compare/bbe494e7ba127b560aba87d233551e53f1ab78de...dc54c57d1d9ae81b8c3f9b21f064302ed41a94d1) | 56 ahead / 0 behind, 16 административных путей | `dc54c57d1d9ae81b8c3f9b21f064302ed41a94d1` |
 
 **Не переоткрыты:** оригинальные handoff/patch, DLL bytes, ZIP, raw CSV, traces и сцены; Drive не проверялся. Повторных игровых тестов и измерений нет. Доказательства прежних QA сохранены в опубликованном FINAL и историческом STATE, а не дублированы целиком здесь.
+
+## 10. Milestone archive — DEC-011 / ARC-C8.1A-QA-001
+
+**Milestone:** C8.1a — Lifecycle & Separation Fix.  
+**Package ID:** ARC-C8.1A-QA-001.  
+**Role archive status:** **PARTIAL**.  
+**Coordinator validation:** **PENDING**.  
+**Manifest:** [ARC-C8.1A-QA-001__MANIFEST.md](https://docs.google.com/document/d/1DmCXNSeO4373RtLHdDSSSUSulVuFAzRG/edit?usp=drivesdk&ouid=115819884184443148935&rtpof=true&sd=true); Drive file ID 1DmCXNSeO4373RtLHdDSSSUSulVuFAzRG; SHA-256 d20043633ba083ba43b33ea90ff47de34241528880a6be6fdb1a7f619269069d.
+
+- **Destination:** [02_QA](https://drive.google.com/drive/folders/1dp7_1X-TpykjF9f2PAHd7HxV4C89XLcL); CSV/C8.1a, Logs/C8.1a, Traces/C8.1a, Reports/C8.1a. One RAMP CSV is in the existing CSV parent folder because it was uploaded before CSV/C8.1a was created; its parent was not changed.
+- **Uploaded evidence:** 6 CSV + 4 ZIP, 10 files, 12,135,478 bytes. Manifest contains every filename, MIME, byte size, source SHA-256, Drive ID/URL and uploaded SHA-256.
+- **Integrity:** metadata/parent/size/MIME readback PASS for all 10; raw Drive download and local SHA-256 PASS for all 10; source and uploaded bytes match exactly; ZIP CRC PASS for S1–S4; link access through connected account PASS. No sharing/ownership/retention changes.
+- **Deduplication:** exact-name Drive search and pre-upload folder listings found no existing copies. Duplicate (2)/(3) ZIP attachments had identical SHA-256; only one copy per unique hash uploaded. Candidate CSV unsuffixed Library records were not byte-verified, so no identity claim is made for those copies.
+- **Missing evidence / reason for PARTIAL:** six baseline CSVs are Library metadata only and raw-byte materialization failed with the exact error: “This Project file does not have an authorized raw-byte materialization path.” C8.1a-kit.zip and run_parity_diagnostic.py / run_parity_remaining.py have the same limitation. Their Library IDs, names and sizes are in the manifest; no SHA was invented and none were uploaded. No standalone videos/screenshots were present in the accessible QA evidence set.
+- **Evidence boundary:** archived test files are from the local candidate based on e832a45983b37111b5a9b1c45a5c92f6fbca97cd plus patch SHA 5077bc7280fc6c253ab3c8bd944a72f75b6fef17cf9c7f5a8f8374b7f602661e; milestone acceptance remains on published bbe494e7ba127b560aba87d233551e53f1ab78de. Archive checkpoint did not run Godot, rebuild native code, repeat measurements or change QA verdict.
+- **Coordinator action:** read back manifest and files, register package in RESOURCE_INDEX and record PARTIAL in TASKS/DEV_LOG. QA cannot mark coordinator validation PASS. Package is not fully archived until this validation and the missing evidence is resolved or the limitation is explicitly accepted by the leader.
+
