@@ -7,7 +7,7 @@
 **Игровой SHA main:** `bbe494e7ba127b560aba87d233551e53f1ab78de`  
 **База исторического кандидата:** `e832a45983b37111b5a9b1c45a5c92f6fbca97cd`  
 **SHA-256 патча:** `5077bc7280fc6c253ab3c8bd944a72f75b6fef17cf9c7f5a8f8374b7f602661e`  
-**Предыдущий STATE commit:** `a38ea3f6ddf29fcd383a2a9e42e6fa3996f4f77b`; blob до записи: `abbfaee9fd3dfcdfa5d016857da878ef50656f09`
+**Предыдущий STATE commit:** `f6d8d7f24a6bb9c3ad06418cb5299b18dda1ec1f`; blob до записи: `aa4010a0c13ed3199ae80a6d055503ffb2b1d374`
 **Commit этого CHECKPOINT:** сообщается координатору после публикации, diff и readback; самоссылочный SHA в файл не включается.
 
 > CHECKPOINT после согласования метода QA-RELEASE-001 и подготовки runner kit. Игровой код/DLL не менялись; runtime/export NOT RUN; независимый QA verdict не выдавался. ADM-011 CLOSED; ADM-012 опубликована координатором.
