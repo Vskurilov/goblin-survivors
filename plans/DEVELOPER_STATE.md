@@ -3,11 +3,11 @@
 **Дата CHECKPOINT:** 2026-12-03T00:30:13+03:00 (runner kit подготовлен после согласования руководителя)
 **Роль / владелец:** программист и соавтор / разработчик  
 **Разрешённый путь записи:** `plans/DEVELOPER_STATE.md` — только этот файл  
-**Административный HEAD до STATE-коммита:** `9524013d02bd5ce319623c797b9a584e1d958a9c`
+**Административный HEAD до STATE-коммита:** `c3da9c493ca63256597945f42fcb9f712a30d7cc`
 **Игровой SHA main:** `bbe494e7ba127b560aba87d233551e53f1ab78de`  
 **База исторического кандидата:** `e832a45983b37111b5a9b1c45a5c92f6fbca97cd`  
 **SHA-256 патча:** `5077bc7280fc6c253ab3c8bd944a72f75b6fef17cf9c7f5a8f8374b7f602661e`  
-**Предыдущий STATE commit:** `f6d8d7f24a6bb9c3ad06418cb5299b18dda1ec1f`; blob до записи: `aa4010a0c13ed3199ae80a6d055503ffb2b1d374`
+**Предыдущий STATE commit:** `c3da9c493ca63256597945f42fcb9f712a30d7cc`; blob до записи: `38adfd89b95314d06ecbcb95f00d65615054497f`
 **Commit этого CHECKPOINT:** сообщается координатору после публикации, diff и readback; самоссылочный SHA в файл не включается.
 
 > CHECKPOINT после согласования метода QA-RELEASE-001 и подготовки runner kit. Игровой код/DLL не менялись; runtime/export NOT RUN; независимый QA verdict не выдавался. ADM-011 CLOSED; ADM-012 опубликована координатором.
@@ -21,7 +21,7 @@
 
 ## 2. Активная задача
 
-**QA-RELEASE-001 — в работе; изолированный runner kit подготовлен после согласования руководителем 03.12.2026.** Метод: настоящий Windows x86_64 Release export на чистом клоне игрового SHA `bbe494e7ba127b560aba87d233551e53f1ab78de`, неизменённый `bin/horde_core.gdextension`, исходные Debug/Release DLL и игровой код. Подготовлен `QA-RELEASE-001-Runner-Kit.zip` (4 605 804 bytes, SHA-256 `59c893593b497571af36f36069e3d24ce89ac141a853e5be05fd284810336fcf`), 15 файлов: PowerShell runner, два test-only MainLoop launcher, исходная trace probe и шесть исторических B/C Debug baselines S3/S4. Runner включает Debug control, Release lifecycle positive/negative sensitivity, шесть Release trace, полный strict parity и проверку фактически загруженного DLL path/hash через `Get-Process -Module` (Process Monitor fallback). Пакет подготовлен статически; PowerShell/Godot/GDScript runtime не запускались. QA-RELEASE-001 runtime/export NOT RUN; независимого verdict нет.
+**QA-RELEASE-001 — в работе; изолированный runner kit подготовлен после согласования руководителем 03.12.2026.** Метод: настоящий Windows x86_64 Release export на чистом клоне игрового SHA `bbe494e7ba127b560aba87d233551e53f1ab78de`, неизменённый `bin/horde_core.gdextension`, исходные Debug/Release DLL и игровой код. Подготовлен `QA-RELEASE-001-Runner-Kit.zip` (4 606 252 bytes, SHA-256 `d963e4d6a81b1ee2343b4e5385d1f97b0e9dbcb6718c35451b211a7d5fff764e`), 15 файлов: PowerShell runner, два test-only MainLoop launcher, исходная trace probe и шесть исторических B/C Debug baselines S3/S4. Runner включает Debug control, Release lifecycle positive/negative sensitivity, шесть Release trace, полный strict parity и проверку фактически загруженного DLL path/hash через `Get-Process -Module` (Process Monitor fallback). Пакет подготовлен статически; PowerShell/Godot/GDScript runtime не запускались. QA-RELEASE-001 runtime/export NOT RUN; независимого verdict нет.
 
 | ID | Статус |
 |---|---|
@@ -71,7 +71,7 @@
 | Артефакт | SHA / версия | Статус и расположение |
 |---|---|---|
 | C8.1a published | `bbe494e7ba127b560aba87d233551e53f1ab78de` | [GitHub](https://github.com/Vskurilov/goblin-survivors/commit/bbe494e7ba127b560aba87d233551e53f1ab78de) — принят |
-| QA-RELEASE-001 Runner Kit | ZIP 4 605 804 bytes; SHA-256 `59c893593b497571af36f36069e3d24ce89ac141a853e5be05fd284810336fcf`; runner PS1 SHA-256 `37add4b15747bdcacb342a32be704d4f50e0547f9c64245c7faef5f9a8f6270e`; probe SHA-256 `df40c3a4b4df3c7863b21a0e2373251b2c5c1d901a5f656d2f1bd92e9240af12` | Подготовлен статически, 15 файлов, не исполнен; передан руководителю в чате; не GitHub/Drive |
+| QA-RELEASE-001 Runner Kit | ZIP 4 606 252 bytes; SHA-256 `d963e4d6a81b1ee2343b4e5385d1f97b0e9dbcb6718c35451b211a7d5fff764e`; runner PS1 SHA-256 `4a3208c3ee2643cba7fac5116ceca508adb8c9301f2022f13d90b854e4661971`; probe SHA-256 `df40c3a4b4df3c7863b21a0e2373251b2c5c1d901a5f656d2f1bd92e9240af12` | Подготовлен статически, 15 файлов, не исполнен; передан руководителю в чате; не GitHub/Drive |
 | C8.1a-lifecycle-separation.patch | SHA-256 `5077bc7280fc6c253ab3c8bd944a72f75b6fef17cf9c7f5a8f8374b7f602661e` | Исторически прочитан и хеширован разработчиком из Library; не отдельный файл GitHub; [Patches](https://drive.google.com/drive/folders/1cu80UXUyC4CmGuwsKHzR3Weihtmiqcfx) — папка, не ссылка на файл |
 | C8.1a-handoff.md | v2, 02.12.2026, 24 753 bytes | Исторически прочитан из Library; не отдельный файл GitHub; [Handoffs](https://drive.google.com/drive/folders/1vH3jaedfSMX-PEI-yc-ecx2y0nC2KV6d) — папка, не ссылка на файл |
 | Debug DLL | SHA-256 `983341df72370d9982f4071a0a59c26147fc5c8e5a4a057982ec4ee71169e45e` | 435 200 bytes; Git blob `4dd52e3fcd57a09eb513d83686cbb7737b810174`; подтверждено прежним QA |
@@ -143,7 +143,7 @@
 - **Статус роли:** READY — runner package создан и передан руководителю в чате; это не archive PASS и не завершённый milestone.
 - **Package ID / manifest link:** не назначен; оформить в Drive manifest при milestone archive checkpoint.
 - **Drive folder / file IDs:** загрузки нет. Целевой путь по RESOURCE_INDEX: 03_DEVELOPMENT/Handoffs; новые папки и sharing не менялись.
-- **Файлы:** QA-RELEASE-001-Runner-Kit.zip, 4 605 804 bytes, SHA-256 59c893593b497571af36f36069e3d24ce89ac141a853e5be05fd284810336fcf; связь — game SHA bbe494e.
+- **Файлы:** QA-RELEASE-001-Runner-Kit.zip, 4 606 252 bytes, SHA-256 d963e4d6a81b1ee2343b4e5385d1f97b0e9dbcb6718c35451b211a7d5fff764e; связь — game SHA bbe494e.
 - **Проверка bytes:** локальный ZIP создан и повторно прочитан; SHA-256 подтверждён в активном контейнере. Uploaded bytes не проверялись, так как Drive upload отложен до завершения QA-RELEASE-001.
 - **Исключения/блокеры:** PowerShell/Godot/GDScript не запускались; package statically prepared only. При закрытии milestone developer archives the runner package and unique technical evidence to approved Drive folder, prepares role manifest and sends it to coordinator. Coordinator registration PENDING.
 
