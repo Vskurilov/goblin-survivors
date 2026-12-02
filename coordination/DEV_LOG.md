@@ -169,3 +169,63 @@ QA-003 зарегистрирован как отдельный принятый
 - В рамках ADM-010 не запускались игровые сборки, Godot smoke, C++ mutation/rebuild, lifecycle-тесты, RAMP 2000/3000 или повторное хеширование DLL/patch/CSV. Они отмечены NOT RUN и остаются в самостоятельных задачах.
 
 **Итог:** все критерии ADM-010 выполнены; статус задачи в TASKS.md изменён на **Закрыт**. Игровой SHA остался `bbe494e`. QA-C8.1a-FINAL, DEV-C8.1a-PUB, DEV-C8.1b и связанные технические долги остаются самостоятельными открытыми пунктами.
+
+## 02.12.2026 — DEC-010: окончательная приёмка C8.1a (QA-C8.1a-FINAL)
+
+**Решение руководителя: C8.1a ПРИНЯТ и ЗАКРЫТ с вердиктом QA PASS WITH RISKS.** Проверенный игровой SHA: `bbe494e7ba127b560aba87d233551e53f1ab78de`. QA recommendation was received as the final report transferred to the coordinator on 02.12.2026; the project lead explicitly directed registration of final acceptance. The decision applies only to C8.1a.
+
+### Проверенная версия и состав
+
+- Коммит [`bbe494e`](https://github.com/Vskurilov/goblin-survivors/commit/bbe494e7ba127b560aba87d233551e53f1ab78de) находится в истории `main`; его diff содержит ровно 10 файлов:
+  1. `bin/libhorde_core.windows.template_debug.x86_64.dll`
+  2. `bin/libhorde_core.windows.template_release.x86_64.dll`
+  3. `native/src/horde_core.cpp`
+  4. `native/src/horde_core.h`
+  5. `scripts/debug/lifecycle_parity_test.gd`
+  6. `scripts/debug/lifecycle_parity_test.gd.uid`
+  7. `scripts/horde.gd`
+  8. `scripts/resource_classes/weapon/aoe_zone.gd`
+  9. `scripts/resource_classes/weapon/projectile_weapon_data.gd`
+  10. `scripts/shots.gd`
+- SHA-256 Debug DLL: `983341df72370d9982f4071a0a59c26147fc5c8e5a4a057982ec4ee71169e45e`.
+- SHA-256 Release DLL: `038884967a6c975d0195cc2ca51292a14d0c79e1411300aef9cb0acf39b478d2`.
+- DLL hashes match the expected values according to QA-C8.1a-FINAL and the published-binary hash records in [DEVELOPER_STATE.md](../plans/DEVELOPER_STATE.md). Hash verification establishes binary identity, not successful runtime/export in Godot.
+- Последний проверенный административный HEAD до этого acceptance-коммита: `6fde4735aaa3bbac6b7953a862826a821b0fe46c`. Compare `bbe494e` → `6fde473`: 49 коммитов вперёд, 0 назад; 14 изменённых путей — только coordination/ и ролевые STATE, игровых файлов после игрового SHA нет.
+
+### QA-вердикт и закрытые дефекты
+
+QA-C8.1a-FINAL выдал **PASS WITH RISKS** по опубликованному `bbe494e`. Подтверждены:
+- исправление QA-001: совпадающие тела и нулевой separation;
+- исправление QA-002: lifecycle, invalidation устаревших целей и недоступность удалённых объектов;
+- наличие обоих исправлений в опубликованном исходном коде;
+- предыдущие функциональные и регрессионные испытания обоих дефектов;
+- четыре намеренные регрессионные поломки, обнаруженные автоматическими тестами;
+- отсутствие существенной общей деградации средних performance показателей в ранее проведённых стресс-тестах.
+
+**QA-001 — CLOSED.** Исправление подтверждено на опубликованном SHA; повторное открытие — только при новом воспроизведении.
+
+**QA-002 — CLOSED.** Исправление подтверждено на опубликованном SHA; повторное открытие — только при новом воспроизведении.
+
+### QA-003 — принятый технический долг
+
+Историческое расхождение порядка retire/hit и row IDs между C++ и GDScript не является новой регрессией C8.1a и вынесено из его объёма. Долг остаётся открытым под `DEBT-QA-003`. Строгие cross-backend parity assertions **не отключаются**; parity-тест остаётся активным и красным. Parity PASS не заявляется. Исправление или изменение этого решения требует отдельного handoff/среза и отдельного решения руководителя.
+
+### Остаточные задачи, не блокирующие принятие C8.1a
+
+| ID | Владелец | Остаток / критерий |
+|---|---|---|
+| `QA-RELEASE-001` | QA + разработчик; руководитель предоставляет runtime при необходимости | Отдельный функциональный запуск Release DLL в Godot, подтверждение native load и smoke/lifecycle сценариев. В финальном аудите Godot повторно не запускался. |
+| `QA-NATIVE-001` | Разработчик + QA | C++ source mutation, пересборка, ожидаемый отказ целевого теста и PASS после восстановления. Четыре GDScript/bridge mutations не заменяют native mutation coverage. |
+| `PERF-C8.1a` | Руководитель + разработчик; QA проверяет | Повтор RAMP 2000–3000 на идентичных сценах; сверка baseline raw CSV и scene hashes/diffs; mean/P99/max и separation cost. Отдельный риск: +16,9% (+0,255 мс) separation component на 3000. |
+| `QA-LIFECYCLE-001` | Разработчик + QA | Per-target gem/drop: один на настоящую смерть при наличии ресурса, ноль на despawn; callback/reentrancy assertions по handoff. |
+| `QA-DOC-C8.1a-FINAL` | QA | Опубликовать собственный QA-C8.1a-FINAL.md в `qa/reports/C8.1/` и обновить индекс. Координатор получил отчёт сообщением, но файл отсутствует в репозитории и не создаётся координатором. |
+
+Эти задачи не отменяют принятие функционального объёма C8.1a и не дают основания ослаблять QA assertions.
+
+### Граница приёмки и публикация QA-отчёта
+
+C8.1a принят на `bbe494e`. C8.1b не оценён и не принят; ему необходимы отдельные handoff, candidate/patch, diff, тесты, независимый QA verdict и решение руководителя.
+
+На момент фиксации каталог `qa/reports/C8.1/` содержит только QA-C8.1AB-001 и QA-C8.1AB-002; файл QA-C8.1a-FINAL.md не опубликован. QA не создавала коммит в рамках переданного аудита. Координатор не редактирует `qa/`; в DEV_LOG регистрируется полученный verdict и создаётся отдельная задача QA на публикацию собственного отчёта.
+
+**Итог:** C8.1a окончательно принят руководителем с рисками; QA-001/002 закрыты; QA-003 ведётся как открытый принятый технический долг с активной строгой parity-проверкой; оставшиеся ограничения назначены отдельным задачам. C8.1b остаётся вне приёмки.
