@@ -79,3 +79,7 @@ Use `CONTINUITY_PROTOCOL.md` as the mandatory BOOTSTRAP/CHECKPOINT procedure and
 - QA: `qa/QA_STATE.md`
 
 The role owner creates and updates their own STATE. Do not write another role's STATE. STATE files are navigation snapshots, not replacements for the task registry, decision log, technical handoff or QA report.
+
+## Coordinator verification — RES-001 (02.12.2026)
+
+The original project ZIP in the current project container was independently hashed by the coordinator: 63,921,425 bytes, SHA-256 `249514daa530126996166124c6461343031e8adebd00173b502a72006852828e`. Google Drive metadata for RES-001 returned the identical size and SHA-256, parent Historical (ID `1XvkBa4XswmdnVLcYq550kOqK5tIcc2vq`), shared=false. Existing canonical file retained; no duplicate, move, replacement or sharing change. Drive bytes were not downloaded or independently rehashed. Historical reference only; current code is GitHub main.
