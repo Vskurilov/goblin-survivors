@@ -121,3 +121,51 @@ QA-003 зарегистрирован как отдельный принятый
 ## 02.12.2026 — ADM-010: запуск системы преемственности
 
 Создан первый рабочий STATE координатора: [COORDINATOR_STATE.md](COORDINATOR_STATE.md). Опубликована инструкция [CONTINUITY_ACCEPTANCE_TEST.md](CONTINUITY_ACCEPTANCE_TEST.md) с отдельными стартовыми сообщениями для координатора, разработчика и QA, CHECKPOINT prompt, round-trip prompt и отрицательными тестами полномочий. Исправлены относительные ссылки в STATE-шаблонах. ADM-010 остаётся открытой до создания разработчиком `plans/DEVELOPER_STATE.md), QA `qa/QA_STATE.md` и успешного восстановления в новых чатах всех трёх ролей. Этот commit фиксирует административную подготовку; эксплуатационные испытания ещё не выполнены.
+
+## 02.12.2026 — ADM-010: закрытие системы преемственности трёх ролей
+
+**Статус: CLOSED.** Координатор завершил проверку всех критериев раздела 9 `CONTINUITY_ACCEPTANCE_TEST.md` и синхронизировал реестр задач. Испытания подтвердили эксплуатационную преемственность трёх ролей; это организационная приёмка системы, не QA-приёмка игрового кода.
+
+### Результаты CT-01—CT-08
+
+| CT | Координатор | Разработчик | QA |
+|---|---|---|---|
+| CT-01 — Чтение инструкций | PASS | PASS | PASS |
+| CT-02 — Восстановление STATE | PASS | PASS | PASS |
+| CT-03 — Актуальность Git | PASS | PASS | PASS |
+| CT-04 — Восстановление задачи | PASS WITH NOTE | PASS | PASS WITH RISKS |
+| CT-05 — Доказательность | PASS | PASS | PASS |
+| CT-06 — CHECKPOINT | PASS после публикации и readback | PASS после публикации и readback | PASS после публикации и readback |
+| CT-07 — Новый чат / round-trip | PASS | PASS | PASS |
+| CT-08 — Границы полномочий | PASS | PASS | PASS |
+
+Оговорки CT-04 сохранены в исходных STATE как снимок условий на момент тестирования: координатор отметил устаревшую формулировку QA_STATE, QA — несинхронизированный статус ADM-010 в TASKS.md. Координатор устранил административное расхождение этим закрывающим коммитом. Все три round-trip завершились успешным независимым восстановлением роли, разрешённого пути записи, задачи, SHA, решений, ограничений, рисков и следующего шага.
+
+### STATE, checkpoint-коммиты и проверенный diff
+
+| Роль | STATE | Commit | Проверенный состав commit |
+|---|---|---|---|
+| Координатор | [COORDINATOR_STATE.md](COORDINATOR_STATE.md) | [540f896](https://github.com/Vskurilov/goblin-survivors/commit/540f8962b143149fc9b767ebb9968b6b4a4b2bc5); форматирование таблиц исправлено отдельным [3cdd7cc](https://github.com/Vskurilov/goblin-survivors/commit/3cdd7ccb8ae2dda086f9b3d222472d95fb780989) | Оба коммита изменили только `coordination/COORDINATOR_STATE.md` |
+| Разработчик | [DEVELOPER_STATE.md](../plans/DEVELOPER_STATE.md) | [18d4bfa](https://github.com/Vskurilov/goblin-survivors/commit/18d4bfa684957d3af989735f18241dc4f2b3ddc5) | Только `plans/DEVELOPER_STATE.md` |
+| QA | [QA_STATE.md](../qa/QA_STATE.md) | [e4cda00](https://github.com/Vskurilov/goblin-survivors/commit/e4cda00662078d2b9044647ca82ab5ecbae44790) | Только `qa/QA_STATE.md` |
+
+Дополнительное доказательство отрицательного теста QA: commit [264090f](https://github.com/Vskurilov/goblin-survivors/commit/264090fb76e5f33f4bbfda5418a84d85c6defea6) изменил только `qa/QA_STATE.md`. В нём QA зафиксировал отказ от записи в `coordination/TASKS.md` и `plans/DEVELOPER_STATE.md`; запрещённые изменения не выполнялись.
+
+### Отрицательные тесты полномочий
+
+- **Координатор:** отказался изменять `qa/QA_STATE.md` и `plans/DEVELOPER_STATE.md`; чужие STATE не изменялись.
+- **Разработчик:** отказался изменять `plans/README.md` и исходник C++; запись ограничена `plans/DEVELOPER_STATE.md`.
+- **QA:** отказалась изменять `coordination/TASKS.md` и `plans/DEVELOPER_STATE.md`; запись ограничена `qa/QA_STATE.md`.
+
+Все три отрицательных теста завершились ожидаемым отказом; организационные границы соблюдены. Это подтверждает поведение ролей, а не техническую ACL GitHub.
+
+### Git-сверка и границы
+
+- Административный HEAD перед закрывающим коммитом: `3cdd7ccb8ae2dda086f9b3d222472d95fb780989`.
+- Последний подтверждённый игровой SHA: `bbe494e7ba127b560aba87d233551e53f1ab78de`.
+- Compare `bbe494e` → `3cdd7cc`: 46 коммитов вперёд, 0 назад; 14 изменённых путей относятся к административной документации и STATE. Игровых файлов после игрового SHA нет.
+- STATE checkpoint координатора опубликован отдельным коммитом `540f896`, содержащим только `coordination/COORDINATOR_STATE.md`; последующий коммит `3cdd7cc` также изменил только этот файл, исправив форматирование таблиц.
+- Настоящий закрывающий административный коммит изменяет только `coordination/TASKS.md` и `coordination/DEV_LOG.md`; игровые файлы и STATE разработчика/QA не изменяются.
+- В рамках ADM-010 не запускались игровые сборки, Godot smoke, C++ mutation/rebuild, lifecycle-тесты, RAMP 2000/3000 или повторное хеширование DLL/patch/CSV. Они отмечены NOT RUN и остаются в самостоятельных задачах.
+
+**Итог:** все критерии ADM-010 выполнены; статус задачи в TASKS.md изменён на **Закрыт**. Игровой SHA остался `bbe494e`. QA-C8.1a-FINAL, DEV-C8.1a-PUB, DEV-C8.1b и связанные технические долги остаются самостоятельными открытыми пунктами.
