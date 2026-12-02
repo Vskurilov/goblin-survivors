@@ -1,6 +1,6 @@
 # COORDINATOR_STATE — рабочее состояние координатора
 
-**Дата checkpoint:** 2026-12-02T20:44:40Z (последний проверенный базовый HEAD; STATE опубликован отдельным следующим коммитом).  
+**Дата checkpoint:** 2026-12-02T21:02:30Z (время базового административного коммита, после которого выполнен этот STATE checkpoint).  
 **Роль / владелец:** координатор.  
 **Последний проверенный административный HEAD до STATE-коммита:** `4bb59c0334c967a9293a7445decaba6e912da366`.  
 **Последний подтверждённый игровой SHA:** `bbe494e7ba127b560aba87d233551e53f1ab78de`.  
@@ -92,7 +92,7 @@
 | DEV_LOG.md | `b496c90d05e8f4388e695aed58629b0d6c5af704` | DEC-011/ADM-012, старт QA-RELEASE-001 и прежние решения |
 | COORDINATOR_STATE до записи | `3a99c2eb14f26c58e9be7d147de43a0aa6c96453`; [предыдущий STATE](https://github.com/Vskurilov/goblin-survivors/blob/520489f0b72778bfd168f2822725267738bede42/coordination/COORDINATOR_STATE.md) | Закрытие ADM-011, постановка QA-RELEASE-001 |
 | QA_STATE.md | `00fc485ca7c033b1fb14ca7c041625f3195fdf9a` | Актуальный QA checkpoint ADM-011 |
-| DEVELOPER_STATE.md | `4fc4e72af3544805ba28e630000a09eafebfd8bc` | Актуальный технический checkpoint ADM-011 |
+| DEVELOPER_STATE.md | `abbfaee9fd3dfcdfa5d016857da878ef50656f09` | Актуальный технический checkpoint QA-RELEASE-001, commit a38ea3f |
 | QA-C8.1a-FINAL | `8f9bb0e3d4405c05f039b8246e136da09f617bb7` | Вердикт и границы доказательств |
 | CONTINUITY_PROTOCOL | `45f11d545a1f76ad20882f9cf0cb445e1563fbe8` | v1.1, BOOTSTRAP/CHECKPOINT и milestone archive checkpoint |
 | ROLES | `2269f303e86f76127920741abb4e25e88b3f3eed` | v1.3, обязанности по milestone archive; права не расширены |
