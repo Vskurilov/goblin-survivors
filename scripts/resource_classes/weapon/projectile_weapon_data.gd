@@ -56,6 +56,8 @@ func spawn_projectile(shooter: Actor, direction: Vector2) -> void:
 ## Выстрел врага — строки t в Horde: снаряд летит из её позиции и бьёт игрока.
 ## Номер стрелка снаряд хранит вместе с его generation: свой выстрел его не заденет.
 func spawn_row_projectile(horde: Horde, t: int, direction: Vector2) -> void:
+	if horde.is_dead(t):
+		return
 	_assemble(horde, horde.pos[t], direction, Horde.FOES, null, t, horde.generation(t))
 
 ## Единственное место сборки снаряда — и для игрока, и для врагов. Снаряд — строка Shots

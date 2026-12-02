@@ -7,6 +7,26 @@
 
 using namespace godot;
 
+namespace {
+// QA-001: только для нулевого расстояния. Пара получает противоположные направления.
+// Целочисленный выбор и те же константы в Horde._coincident_direction.
+Vector2 coincident_direction(int32_t t, int32_t j) {
+	constexpr real_t q = real_t(0.7071067811865476);
+	const Vector2 directions[8] = {
+		Vector2(1, 0), Vector2(q, q), Vector2(0, 1), Vector2(-q, q),
+		Vector2(-1, 0), Vector2(-q, -q), Vector2(0, -1), Vector2(q, -q)
+	};
+	if (j < 0) { // Игрок — не строка реестра.
+		return directions[t & 7];
+	}
+	const int64_t lo = MIN(t, j);
+	const int64_t hi = MAX(t, j);
+	const int64_t bucket = ((lo * 73856093) ^ (hi * 19349663)) & 7;
+	const Vector2 direction = directions[bucket];
+	return t < j ? direction : -direction;
+}
+} // namespace
+
 void HordeCore::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("configure", "inv_cell", "max_cells"), &HordeCore::configure);
 	ClassDB::bind_method(D_METHOD("step", "reg", "pos", "snap", "sep_vel", "radius", "mass", "response",
@@ -16,6 +36,7 @@ void HordeCore::_bind_methods() {
 	ClassDB::bind_method(D_METHOD("ensure_grid", "reg", "snap"), &HordeCore::ensure_grid);
 	ClassDB::bind_method(D_METHOD("set_profiling_enabled", "enabled"), &HordeCore::set_profiling_enabled);
 	ClassDB::bind_method(D_METHOD("get_profile_us"), &HordeCore::get_profile_us);
+	ClassDB::bind_method(D_METHOD("lifecycle_version"), &HordeCore::lifecycle_version);
 
 	ClassDB::bind_method(D_METHOD("get_snap"), &HordeCore::get_snap);
 	ClassDB::bind_method(D_METHOD("get_sep_vel"), &HordeCore::get_sep_vel);
@@ -76,7 +97,7 @@ void HordeCore::step(const PackedInt32Array &p_reg, const PackedVector2Array &p_
 		const PackedFloat32Array &p_radius, const PackedFloat32Array &p_mass,
 		const PackedFloat32Array &p_response, const PackedFloat32Array &p_max_push,
 		const PackedFloat32Array &p_contact_r2, const PackedFloat32Array &p_contact_damage,
-		const PackedByteArray &p_dead, const Vector2 &p_player_pos,
+		const PackedByteArray &p_inactive, const Vector2 &p_player_pos,
 		double p_player_radius, double p_player_mass) {
 	// C8.1: при выключенном профилировании таймер не вызывается.
 	using Clock = std::chrono::steady_clock;
@@ -117,9 +138,9 @@ void HordeCore::step(const PackedInt32Array &p_reg, const PackedVector2Array &p_
 	_build_grid(reg, count, s, snap.size());
 	mark(1);
 	_push_apart(reg, count, p_radius.ptr(), p_mass.ptr(), p_response.ptr(), p_max_push.ptr(),
-			p_player_pos, p_player_radius, p_player_mass);
+			p_inactive.ptr(), p_player_pos, p_player_radius, p_player_mass);
 	mark(2);
-	_touch_player(reg, count, p_contact_r2.ptr(), p_contact_damage.ptr(), p_dead.ptr(), p_player_pos);
+	_touch_player(reg, count, p_contact_r2.ptr(), p_contact_damage.ptr(), p_inactive.ptr(), p_player_pos);
 	mark(3);
 }
 
@@ -186,8 +207,8 @@ void HordeCore::_build_grid(const int32_t *p_reg, int64_t p_count, const Vector2
 // толчка — масса соседа к сумме масс; плюс толчок от игрока; итог × separation_response,
 // не больше предела. Порядок сложения тот же: клетки сетки по рядам, в клетке — по порядку.
 void HordeCore::_push_apart(const int32_t *p_reg, int64_t p_count, const float *p_radius, const float *p_mass,
-		const float *p_response, const float *p_max_push, const Vector2 &p_player_pos,
-		double p_player_radius, double p_player_mass) {
+		const float *p_response, const float *p_max_push, const uint8_t *p_inactive,
+		const Vector2 &p_player_pos, double p_player_radius, double p_player_mass) {
 	const Vector2 *s = snap.ptr();
 	const int32_t *cell_at = cell_of.ptr();
 	const int32_t *cnt = cell_count.ptr();
@@ -199,6 +220,10 @@ void HordeCore::_push_apart(const int32_t *p_reg, int64_t p_count, const float *
 	int64_t overlap_count = 0;
 	for (int64_t i = 0; i < p_count; i++) {
 		const int32_t t = p_reg[i];
+		if (p_inactive[t]) {
+			out[t] = Vector2();
+			continue;
+		}
 		const Vector2 p = s[t];
 		const double ri = p_radius[t];
 		const double mi = p_mass[t];
@@ -214,17 +239,21 @@ void HordeCore::_push_apart(const int32_t *p_reg, int64_t p_count, const float *
 				const int64_t last = first + cnt[cc];
 				for (int64_t k = first; k < last; k++) {
 					const int32_t j = in_cells[k];
-					if (j == t) {
+					if (j == t || p_inactive[j]) {
 						continue;
 					}
 					const Vector2 offset = p - s[j];
 					const double reach = ri + double(p_radius[j]);
 					const double d2 = offset.length_squared();
-					if (d2 < reach * reach && d2 > 0.0) {
-						const double d = std::sqrt(d2);
+					if (d2 < reach * reach) {
 						const double mj = p_mass[j];
-						// Vector2 * число: число сначала становится float, как в GDScript.
-						push += offset * real_t((reach - d) / d * mj / (mi + mj));
+						if (d2 == 0.0) {
+							push += coincident_direction(t, j) * real_t(reach * mj / (mi + mj));
+						} else {
+							const double d = std::sqrt(d2);
+							// Vector2 * число: число сначала становится float, как в GDScript.
+							push += offset * real_t((reach - d) / d * mj / (mi + mj));
+						}
 						overlap_count += 1;
 					}
 				}
@@ -233,9 +262,13 @@ void HordeCore::_push_apart(const int32_t *p_reg, int64_t p_count, const float *
 		const Vector2 to_me = p - p_player_pos;
 		const double reach_p = ri + p_player_radius;
 		const double dp2 = to_me.length_squared();
-		if (dp2 < reach_p * reach_p && dp2 > 0.0) {
-			const double dp = std::sqrt(dp2);
-			push += to_me * real_t((reach_p - dp) / dp * p_player_mass / (mi + p_player_mass));
+		if (dp2 < reach_p * reach_p) {
+			if (dp2 == 0.0) {
+				push += coincident_direction(t, -1) * real_t(reach_p * p_player_mass / (mi + p_player_mass));
+			} else {
+				const double dp = std::sqrt(dp2);
+				push += to_me * real_t((reach_p - dp) / dp * p_player_mass / (mi + p_player_mass));
+			}
 		}
 		out[t] = (push * real_t(p_response[t])).limit_length(real_t(p_max_push[t]));
 	}
@@ -245,17 +278,16 @@ void HordeCore::_push_apart(const int32_t *p_reg, int64_t p_count, const float *
 // Horde._touch_player: центры ближе, чем hurt_radius игрока плюс радиус тела врага.
 // Урон всех касающихся складывается, Horde наносит его одним take_damage.
 void HordeCore::_touch_player(const int32_t *p_reg, int64_t p_count, const float *p_contact_r2,
-		const float *p_contact_damage, const uint8_t *p_dead, const Vector2 &p_player_pos) {
+		const float *p_contact_damage, const uint8_t *p_inactive, const Vector2 &p_player_pos) {
 	const Vector2 *s = snap.ptr();
 	double total = 0.0;
 	int64_t touching_count = 0;
 	for (int64_t i = 0; i < p_count; i++) {
 		const int32_t t = p_reg[i];
+		if (p_inactive[t]) {
+			continue;
+		}
 		if (double(p_player_pos.distance_squared_to(s[t])) < double(p_contact_r2[t])) {
-			// Убитый в этом шаге ждёт уборки, но уже не бьёт.
-			if (p_dead[t]) {
-				continue;
-			}
 			total += double(p_contact_damage[t]);
 			touching_count += 1;
 		}

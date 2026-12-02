@@ -30,6 +30,8 @@ public:
 	// C8.1: времена этапов последнего шага ядра.
 	void set_profiling_enabled(bool p_enabled);
 	PackedInt64Array get_profile_us() const;
+	// C8.1a: старое ядро не умеет исключать удалённых из расталкивания.
+	int64_t lifecycle_version() const { return 1; }
 
 	// Шаг толпы в начале шага физики Horde. snap и sep_vel — массивы Horde: ядро копирует их
 	// и переписывает строки реестра, остальные строки остаются как были.
@@ -38,7 +40,7 @@ public:
 			const PackedFloat32Array &p_radius, const PackedFloat32Array &p_mass,
 			const PackedFloat32Array &p_response, const PackedFloat32Array &p_max_push,
 			const PackedFloat32Array &p_contact_r2, const PackedFloat32Array &p_contact_damage,
-			const PackedByteArray &p_dead, const Vector2 &p_player_pos,
+			const PackedByteArray &p_inactive, const Vector2 &p_player_pos,
 			double p_player_radius, double p_player_mass);
 
 	// Сетка для запроса вне шага (Horde._ensure_grid): по снимку Horde, без копии позиций.
@@ -87,10 +89,10 @@ private:
 	void _fit_grid(const Vector2 &p_lo, const Vector2 &p_hi);
 	void _build_grid(const int32_t *p_reg, int64_t p_count, const Vector2 *p_snap, int64_t p_rows);
 	void _push_apart(const int32_t *p_reg, int64_t p_count, const float *p_radius, const float *p_mass,
-			const float *p_response, const float *p_max_push, const Vector2 &p_player_pos,
-			double p_player_radius, double p_player_mass);
+			const float *p_response, const float *p_max_push, const uint8_t *p_inactive,
+			const Vector2 &p_player_pos, double p_player_radius, double p_player_mass);
 	void _touch_player(const int32_t *p_reg, int64_t p_count, const float *p_contact_r2,
-			const float *p_contact_damage, const uint8_t *p_dead, const Vector2 &p_player_pos);
+			const float *p_contact_damage, const uint8_t *p_inactive, const Vector2 &p_player_pos);
 };
 
 } // namespace godot

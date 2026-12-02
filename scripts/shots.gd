@@ -330,7 +330,7 @@ func _step_core(count: int, frame: int, delta: float) -> void:
 ## останавливает шаг, как раньше пауза останавливала следующие узлы.
 func _strike_all(events: PackedInt32Array, targets: PackedInt32Array, count: int, delta: float) -> int:
 	var horde := _horde
-	var deaths := horde.deaths if horde != null else 0
+	var revision := horde.target_revision if horde != null else 0
 	var player_alive := horde != null and horde.is_player_alive()
 	var tree := get_tree()
 	for i in range(0, events.size(), EVENT):
@@ -340,7 +340,7 @@ func _strike_all(events: PackedInt32Array, targets: PackedInt32Array, count: int
 		if n > 0:
 			var first := events[i + 2]
 			struck = targets.slice(first, first + n)
-			if horde.deaths != deaths or (player_alive and not horde.is_player_alive()):
+			if horde.target_revision != revision or (player_alive and not horde.is_player_alive()):
 				struck = _query(shot) if events[i + 4] else _alive_only(struck)
 		if not struck.is_empty():
 			_strike(shot, struck)
@@ -406,6 +406,9 @@ func _strike(shot: int, targets: PackedInt32Array) -> void:
 	var charge := _charge[shot]
 	var horde := _horde
 	for target in targets:
+		# Сигнал/урон предыдущей цели могли убрать следующую цель того же снаряда.
+		if horde.is_dead(target):
+			continue
 		hit.emit(shot, target)
 		var final_damage = WeaponData.roll_crit(charge.damage, charge.crit_chance, charge.crit_mult)
 		horde.hurt(target, final_damage)

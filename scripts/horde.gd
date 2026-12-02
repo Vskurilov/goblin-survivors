@@ -84,6 +84,9 @@ var overlaps: int = 0
 var damage_dealt: float = 0.0
 ## Сколько врагов убито за всё время. По нему Shots видит, что посреди шага кто-то умер.
 var deaths: int = 0
+## QA-002: меняется при каждой потере доступной цели (смерть ИЛИ уход).
+## Shots сверяет с ним результаты пакетного поиска; deaths остаётся счётчиком убийств.
+var target_revision: int = 0
 
 # ---------------------------------------------------------------- строки
 # Колонки: номер строки — индекс во всех сразу. Числа врага копируются при появлении,
@@ -113,6 +116,8 @@ var _gen := PackedInt32Array()
 var _dead := PackedByteArray()
 # Убран из игры (убит или отстал), в конце кадра уйдёт из реестра.
 var _removed := PackedByteArray()
+# Единая маска для горячих циклов и обеих DLL: _dead OR _removed (включая свободные строки).
+var _inactive := PackedByteArray()
 var _health := PackedFloat64Array()
 # Снимок позиций на начало шага: по нему толчок, касания и удары, как раньше по телам физики.
 var _snap := PackedVector2Array()
@@ -229,6 +234,7 @@ func spawn(data: EnemyData, at: Vector2) -> int:
 	_behavior[t] = behavior
 	_dead[t] = 0
 	_removed[t] = 0
+	_inactive[t] = 0
 	_health[t] = data.health
 	pos[t] = at
 	_snap[t] = at
@@ -268,15 +274,16 @@ func spawn(data: EnemyData, at: Vector2) -> int:
 	return t
 
 
-## Убирает врага из игры: убит или отстал. До конца кадра строка остаётся в реестре,
-## как раньше узел до queue_free: удары этого кадра мёртвого пропускают, а сетка кадра
-## не ломается. В конце кадра уходит из реестра в том же порядке, что и раньше.
+## Убирает врага из игры сразу логически; строка остаётся в сетке до конца кадра,
+## но все потребители пропускают её по маске _inactive. Уход не считается смертью.
 func remove(target: int) -> void:
-	if target < 0 or _removed[target]:
+	if target < 0 or target >= _removed.size() or _removed[target]:
 		return
 	_removed[target] = 1
+	_inactive[target] = 1
 	if not _dead[target]:
 		_alive -= 1
+		target_revision += 1
 	_leaving.append(target)
 	_queue_frame_end()
 
@@ -286,10 +293,10 @@ func remove(target: int) -> void:
 ## не принимает, вспышка, здоровье не ниже нуля, на нуле — смерть: сигнал died, гем,
 ## уборка. effect — эффект, чей тик нанёс урон: вспышка его цветом. Прямой удар — null.
 func hurt(target: int, amount: float, effect: StatusEffectData = null) -> void:
+	if is_dead(target):
+		return
 	if target == PLAYER:
 		_player.take_damage(amount, effect)
-		return
-	if _dead[target]:
 		return
 	flash(target, effect.tint_color if effect != null else HIT_FLASH_COLOR)
 	var before := _health[target]
@@ -300,6 +307,8 @@ func hurt(target: int, amount: float, effect: StatusEffectData = null) -> void:
 		return
 	# Смерть — событие: флаг поднят до сигнала, подписчик видит уже мёртвого.
 	_dead[target] = 1
+	_inactive[target] = 1
+	target_revision += 1
 	deaths += 1
 	if not _removed[target]:
 		_alive -= 1
@@ -324,6 +333,8 @@ func apply_effect(target: int, effect: StatusEffectData, carrier: Object = null)
 
 ## Вспышка удара цветом color. Врагу оттенок ляжет в его следующем ходе.
 func flash(target: int, color: Color) -> void:
+	if is_dead(target):
+		return
 	if target == PLAYER:
 		_player.flash_hit(color)
 		return
@@ -334,6 +345,8 @@ func flash(target: int, color: Color) -> void:
 
 ## Последний наложенный стак цели сменился. Зовёт EffectTable, null — стаков не осталось.
 func show_stack_tint(target: int, effect: StatusEffectData) -> void:
+	if is_dead(target):
+		return
 	if target == PLAYER:
 		_player.show_stack_tint(effect)
 		return
@@ -355,10 +368,12 @@ func set_speed_mult(target: int, mult: float) -> void:
 		speed_mult[target] = mult
 
 
+## Историческое имя API: true означает, что цель недоступна для симуляции.
+## _dead отдельно хранит факт смерти, _removed — факт ухода, _inactive — их объединение.
 func is_dead(target: int) -> bool:
 	if target == PLAYER:
-		return _player.is_dead
-	return _dead[target] != 0
+		return not is_player_alive()
+	return target < 0 or target >= _inactive.size() or _inactive[target] != 0
 
 
 ## Жив ли игрок как цель: удары врагов ищут его, только пока он жив.
@@ -373,7 +388,7 @@ func generation(target: int) -> int:
 
 ## Тот ли это враг, что был при generation: строка ещё не ушла и не досталась другому.
 func is_same(target: int, gen: int) -> bool:
-	return target >= 0 and _gen[target] == gen
+	return target >= 0 and target < _gen.size() and _reg_at[target] >= 0 and _gen[target] == gen
 
 
 func data_of(target: int) -> EnemyData:
@@ -397,7 +412,7 @@ func alive_count() -> int:
 func alive_rows() -> PackedInt32Array:
 	var rows := PackedInt32Array()
 	for t in _order:
-		if not _dead[t] and not _removed[t]:
+		if not _inactive[t]:
 			rows.append(t)
 	return rows
 
@@ -431,6 +446,10 @@ func use_native_core(on: bool) -> void:
 		push_warning("Ядро толпы на C++ не загружено (bin/horde_core.gdextension): толпу считает GDScript.")
 		return
 	_core = ClassDB.instantiate(&"HordeCore")
+	if _core == null or not _core.has_method(&"lifecycle_version") or int(_core.call(&"lifecycle_version")) < 1:
+		push_warning("C8.1a: старая DLL HordeCore. До пересборки толпу считает GDScript.")
+		_core = null
+		return
 	_core.call(&"configure", INV_CELL, MAX_CELLS)
 	if profiling_enabled:
 		set_profiling_enabled(true)
@@ -543,8 +562,7 @@ func _act(delta: float) -> void:
 	var player_alive := is_instance_valid(_player) and not _player.is_dead
 	# Игрок в этом цикле не двигается: его позиция одна на всех.
 	var player_pos := _player.global_position if player_alive else Vector2.ZERO
-	var dead := _dead
-	var removed := _removed
+	var inactive := _inactive
 	var pending := _tint_pending
 	var p_arr := pos
 	var sep := _sep_vel
@@ -553,7 +571,7 @@ func _act(delta: float) -> void:
 		var t: int = order[k]
 		# Убитый или убранный ждёт конца кадра: ход и атака ему уже не положены.
 		# Тики эффектов прошли раньше: убитый тиком сюда уже мёртвым.
-		if dead[t] or removed[t]:
+		if inactive[t]:
 			continue
 		if pending[t]:
 			_update_tint(t, delta)
@@ -561,6 +579,9 @@ func _act(delta: float) -> void:
 			continue
 		var behavior := behaviors[t]
 		var velocity: Vector2 = behavior.get_velocity(self, t, player_pos, delta) + sep[t]
+		# Пользовательское поведение может синхронно убрать свою строку.
+		if inactive[t]:
+			continue
 		p_arr[t] += velocity * delta
 		behavior.try_attack(self, t, player_pos, delta)
 	if player_alive:
@@ -609,7 +630,7 @@ func query_hits(shape: HitShape, at: Vector2, hit_enemies: bool, hit_player: boo
 		var y1 := clampi(int((at.y + reach - _origin.y) * INV_CELL), 0, h - 1)
 		var snap := _snap
 		var hit_radius := _hit_radius
-		var dead := _dead
+		var inactive := _inactive
 		var cnt := _cell_count
 		var start := _cell_start
 		var sorted := _sorted
@@ -625,8 +646,8 @@ func query_hits(shape: HitShape, at: Vector2, hit_enemies: bool, hit_player: boo
 					var lim := bound + r
 					if d2 >= lim * lim:
 						continue
-					# Убитый в этом шаге ждёт уборки, но уже не цель.
-					if dead[j] or j == exclude:
+					# Убитый или ушедший ждёт уборки, но уже не цель.
+					if inactive[j] or j == exclude:
 						continue
 					if not exact and not shape.touches(at, p, r):
 						continue
@@ -649,7 +670,7 @@ func query_hits(shape: HitShape, at: Vector2, hit_enemies: bool, hit_player: boo
 func lend_targets(core: Object, need_grid: bool) -> void:
 	var grid := need_grid and _ensure_grid()
 	var alive := is_player_alive()
-	core.call(&"set_targets", _snap, _hit_radius, _dead, _gen, _cell_count, _cell_start, _sorted,
+	core.call(&"set_targets", _snap, _hit_radius, _inactive, _gen, _cell_count, _cell_start, _sorted,
 			_origin, _grid_w, _grid_h, INV_CELL, _max_hit_radius, grid, alive, _player_pos,
 			_player.hit_radius if alive else 0.0, HitShape._unit_circle)
 
@@ -668,7 +689,7 @@ func pick(origin: Vector2, mode: WeaponData.TargetMode, count: int) -> PackedVec
 	var scores := PackedFloat64Array()
 	var p_arr := pos
 	for t in _reg:
-		if _dead[t]:
+		if _inactive[t]:
 			continue
 		var p: Vector2 = p_arr[t]
 		var score := origin.distance_squared_to(p) * sign_mult
@@ -690,7 +711,7 @@ func pick(origin: Vector2, mode: WeaponData.TargetMode, count: int) -> PackedVec
 func _pick_random(count: int) -> PackedVector2Array:
 	var alive := []
 	for t in _reg:
-		if not _dead[t]:
+		if not _inactive[t]:
 			alive.append(t)
 	alive.shuffle()
 	if alive.size() > count:
@@ -749,7 +770,7 @@ func _ensure_grid() -> bool:
 ## забирает их себе: get() отдаёт ссылку на буфер ядра, без копирования.
 func _core_step(delta: float) -> void:
 	_core.call(&"step", _reg, pos, _snap, _sep_vel, _radius, _mass, _response, _max_push,
-			_contact_r2, _contact_damage, _dead, _player.global_position, _player.body_radius, _player.mass)
+			_contact_r2, _contact_damage, _inactive, _player.global_position, _player.body_radius, _player.mass)
 	_snap = _core.get(&"snap")
 	_sep_vel = _core.get(&"sep_vel")
 	_take_grid()
@@ -824,6 +845,26 @@ func _build_grid(count: int) -> void:
 		fill[c] += 1
 
 
+# QA-001: тот же целочисленный выбор и те же константы, что в HordeCore.
+# Нулевое расстояние не даёт делить на d; направление пары антисимметрично.
+const COINCIDENT_DIRECTIONS: Array[Vector2] = [
+	Vector2(1, 0), Vector2(0.7071067811865476, 0.7071067811865476),
+	Vector2(0, 1), Vector2(-0.7071067811865476, 0.7071067811865476),
+	Vector2(-1, 0), Vector2(-0.7071067811865476, -0.7071067811865476),
+	Vector2(0, -1), Vector2(0.7071067811865476, -0.7071067811865476),
+]
+
+
+static func _coincident_direction(t: int, j: int) -> Vector2:
+	if j < 0:
+		return COINCIDENT_DIRECTIONS[t & 7]
+	var lo := mini(t, j)
+	var hi := maxi(t, j)
+	var bucket := ((lo * 73856093) ^ (hi * 19349663)) & 7
+	var direction := COINCIDENT_DIRECTIONS[bucket]
+	return direction if t < j else -direction
+
+
 ## Формула прежняя (было в EnemyBehaviorData._get_separation): каждый перекрытый сосед
 ## толкает на глубину перекрытия, доля толчка — масса соседа к сумме масс; плюс толчок
 ## от игрока; итог × separation_response, не больше предела. Пишет только свою строку.
@@ -834,6 +875,7 @@ func _push_apart(count: int) -> void:
 	var mass := _mass
 	var response := _response
 	var max_push := _max_push
+	var inactive := _inactive
 	var cell_of := _cell_of
 	var cnt := _cell_count
 	var start := _cell_start
@@ -847,6 +889,9 @@ func _push_apart(count: int) -> void:
 	var overlap_count := 0
 	for i in count:
 		var t: int = reg[i]
+		if inactive[t]:
+			out[t] = Vector2.ZERO
+			continue
 		var p: Vector2 = snap[t]
 		var ri: float = radius[t]
 		var mi: float = mass[t]
@@ -862,22 +907,28 @@ func _push_apart(count: int) -> void:
 				var s: int = start[cc]
 				for k in range(s, s + cnt[cc]):
 					var j: int = sorted[k]
-					if j == t:
+					if j == t or inactive[j]:
 						continue
 					var offset: Vector2 = p - snap[j]
 					var reach: float = ri + radius[j]
 					var d2 := offset.length_squared()
-					if d2 < reach * reach and d2 > 0.0:
-						var d := sqrt(d2)
+					if d2 < reach * reach:
 						var mj: float = mass[j]
-						push += offset * ((reach - d) / d * mj / (mi + mj))
+						if d2 == 0.0:
+							push += _coincident_direction(t, j) * (reach * mj / (mi + mj))
+						else:
+							var d := sqrt(d2)
+							push += offset * ((reach - d) / d * mj / (mi + mj))
 						overlap_count += 1
 		var to_me := p - player_pos
 		var reach_p := ri + player_radius
 		var dp2 := to_me.length_squared()
-		if dp2 < reach_p * reach_p and dp2 > 0.0:
-			var dp := sqrt(dp2)
-			push += to_me * ((reach_p - dp) / dp * player_mass / (mi + player_mass))
+		if dp2 < reach_p * reach_p:
+			if dp2 == 0.0:
+				push += _coincident_direction(t, PLAYER) * (reach_p * player_mass / (mi + player_mass))
+			else:
+				var dp := sqrt(dp2)
+				push += to_me * ((reach_p - dp) / dp * player_mass / (mi + player_mass))
 		out[t] = (push * response[t]).limit_length(max_push[t])
 	overlaps = overlap_count
 
@@ -889,16 +940,15 @@ func _touch_player(count: int, delta: float) -> void:
 	var snap := _snap
 	var touch_r2 := _contact_r2
 	var damage := _contact_damage
-	var dead := _dead
+	var inactive := _inactive
 	var player_pos := _player.global_position
 	var total := 0.0
 	var touching := 0
 	for i in count:
 		var t: int = reg[i]
+		if inactive[t]:
+			continue
 		if player_pos.distance_squared_to(snap[t]) < touch_r2[t]:
-			# Убитый в этом шаге ждёт уборки, но уже не бьёт.
-			if dead[t]:
-				continue
 			total += damage[t]
 			touching += 1
 	touching_player = touching
@@ -1097,6 +1147,7 @@ func _grow() -> void:
 	_gen.resize(size)
 	_dead.resize(size)
 	_removed.resize(size)
+	_inactive.resize(size)
 	_health.resize(size)
 	_snap.resize(size)
 	_sep_vel.resize(size)
@@ -1118,6 +1169,7 @@ func _grow() -> void:
 	for t in range(size - 1, old - 1, -1):
 		_reg_at[t] = -1
 		_removed[t] = 1
+		_inactive[t] = 1
 		_free_rows.append(t)
 
 
