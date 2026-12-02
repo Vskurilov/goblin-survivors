@@ -41,6 +41,7 @@ This index is the navigation point for shared project resources. GitHub remains 
 | RES-003 | Coordination rules and logs | [coordination/](https://github.com/Vskurilov/goblin-survivors/tree/main/coordination) | Current committed documents |
 | RES-004 | QA instructions and reports | [qa/](https://github.com/Vskurilov/goblin-survivors/tree/main/qa) | Current committed documents |
 | RES-005 | C8.1a/b test evidence | Google Drive QA folders / GitHub QA reports | Register each artifact with SHA-256 when received |
+| RES-006 | Continuity protocol, role STATE templates and acceptance tests | [CONTINUITY_PROTOCOL.md](CONTINUITY_PROTOCOL.md) / [CONTINUITY_ACCEPTANCE_TEST.md](CONTINUITY_ACCEPTANCE_TEST.md) | Approved 02.12.2026; active STATE files are maintained by each role in its delegated path |
 
 ## Operating rules
 
@@ -68,3 +69,13 @@ Scope: this workflow standardizes discovery and access; it does not grant Google
 ## Access validation
 
 On 2026-12-02, read-only Google Drive metadata access to RES-001 was reported independently from both QA and developer role chats. Both reports identify the same file ID, MIME type, size and SHA-256; QA additionally confirms the parent chain `Historical` → `01_ARCHIVES` → `Beardnhorde`, while the developer report confirms the file's parent is Historical. This confirms Google Drive connector access from these two role chats under the connected account. Drive reports `shared=false` (developer also reports `drive_id=null` and `source_visibility_status=not_shared`), so access by other Google accounts is not established. These checks were metadata-only: the archive was not downloaded or modified, and the SHA-256 was read from Drive metadata rather than recomputed from the bytes in these sessions. This does not independently prove availability through ChatGPT Project Sources or in role chats not yet tested.
+
+
+## Approved role continuity workflow (02.12.2026)
+
+Use `CONTINUITY_PROTOCOL.md` as the mandatory BOOTSTRAP/CHECKPOINT procedure and `CONTINUITY_ACCEPTANCE_TEST.md` for first-run validation in each role chat. The approved STATE paths are:
+- Coordinator: `coordination/COORDINATOR_STATE.md`
+- Developer: `plans/DEVELOPER_STATE.md` (developer's write permission is limited to this one file)
+- QA: `qa/QA_STATE.md`
+
+The role owner creates and updates their own STATE. Do not write another role's STATE. STATE files are navigation snapshots, not replacements for the task registry, decision log, technical handoff or QA report.
