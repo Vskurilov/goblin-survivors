@@ -1,16 +1,16 @@
 # DEVELOPER_STATE — рабочее состояние разработчика
 
-**Дата CHECKPOINT:** 2026-12-03T00:30:13+03:00 (runner kit подготовлен после согласования руководителя)
+**Дата CHECKPOINT:** 2026-12-03 (анализ первого Windows Release запуска и подготовка Runner Kit v2)
 **Роль / владелец:** программист и соавтор / разработчик  
 **Разрешённый путь записи:** `plans/DEVELOPER_STATE.md` — только этот файл  
-**Административный HEAD до STATE-коммита:** `c3da9c493ca63256597945f42fcb9f712a30d7cc`
+**Административный HEAD до STATE-коммита:** `104f97d9898f8ed13c32f46bfbd2d59886309919`
 **Игровой SHA main:** `bbe494e7ba127b560aba87d233551e53f1ab78de`  
 **База исторического кандидата:** `e832a45983b37111b5a9b1c45a5c92f6fbca97cd`  
 **SHA-256 патча:** `5077bc7280fc6c253ab3c8bd944a72f75b6fef17cf9c7f5a8f8374b7f602661e`  
-**Предыдущий STATE commit:** `c3da9c493ca63256597945f42fcb9f712a30d7cc`; blob до записи: `38adfd89b95314d06ecbcb95f00d65615054497f`
+**Предыдущий STATE commit:** `104f97d9898f8ed13c32f46bfbd2d59886309919`; blob до записи: `2fe818413427b4f1c0c3ea9f51087776cba08023`
 **Commit этого CHECKPOINT:** сообщается координатору после публикации, diff и readback; самоссылочный SHA в файл не включается.
 
-> CHECKPOINT после согласования метода QA-RELEASE-001 и подготовки runner kit. Игровой код/DLL не менялись; runtime/export NOT RUN; независимый QA verdict не выдавался. ADM-011 CLOSED; ADM-012 опубликована координатором.
+> CHECKPOINT после первого Windows запуска QA-RELEASE-001. Release DLL фактически загружена: ровно одна Release DLL, Debug DLL отсутствует, путь внутри export, SHA-256 совпадает. Lifecycle не стартовал из-за пустого run/main_scene в runner v1; исправлен также StrictMode-флаг. Runner Kit v2 подготовлен, runtime retest NOT RUN. Игровой код/DLL не изменялись; QA-RELEASE-001 OPEN, независимого verdict нет. ADM-011 CLOSED; ADM-012 опубликована координатором.
 
 ## 1. Текущая позиция
 
@@ -21,7 +21,7 @@
 
 ## 2. Активная задача
 
-**QA-RELEASE-001 — в работе; изолированный runner kit подготовлен после согласования руководителем 03.12.2026.** Метод: настоящий Windows x86_64 Release export на чистом клоне игрового SHA `bbe494e7ba127b560aba87d233551e53f1ab78de`, неизменённый `bin/horde_core.gdextension`, исходные Debug/Release DLL и игровой код. Подготовлен `QA-RELEASE-001-Runner-Kit.zip` (4 606 252 bytes, SHA-256 `d963e4d6a81b1ee2343b4e5385d1f97b0e9dbcb6718c35451b211a7d5fff764e`), 15 файлов: PowerShell runner, два test-only MainLoop launcher, исходная trace probe и шесть исторических B/C Debug baselines S3/S4. Runner включает Debug control, Release lifecycle positive/negative sensitivity, шесть Release trace, полный strict parity и проверку фактически загруженного DLL path/hash через `Get-Process -Module` (Process Monitor fallback). Пакет подготовлен статически; PowerShell/Godot/GDScript runtime не запускались. QA-RELEASE-001 runtime/export NOT RUN; независимого verdict нет.
+**QA-RELEASE-001 — в работе; первый Windows запуск выполнен, Release DLL load proof подтверждён, lifecycle заблокирован дефектом тестового harness.** Метод: настоящий Windows x86_64 Release export на чистом клоне игрового SHA `bbe494e7ba127b560aba87d233551e53f1ab78de`, неизменённые игровые исходники, `.gdextension` и DLL. Runner Kit v1 дал фактическое доказательство загрузки ровно одной Release DLL из каталога export, без Debug DLL, SHA-256 совпал с опубликованным `038884...b478d2`. Lifecycle не стартовал: `run/main_scene=""` вызвал `Can't run project: no main scene defined`. В `finally` также выявлена неинициализированная `$script:ExternalLoadProofRequired` под StrictMode. Подготовлен Runner Kit v2 (16 файлов, ZIP 4 607 734 bytes, SHA-256 `1e9eb857fa6f589a10fbeb953afc7deefae239ed2505383252dd5c081dfce35f`): добавлена минимальная `qa_release/empty.tscn`, корректная ссылка `run/main_scene`, инициализация StrictMode-флага; manifest, README, PREPARATION-NOTES и SHA256SUMS обновлены. v2 статически проверен на ZIP CRC и все manifest hashes, но PowerShell/Godot runtime retest NOT RUN. Первый диагностический архив: 178 415 bytes, SHA-256 `552b658cb2ccb76c647bfb38aec234384dddf2f3d69c4ae6929fdf72c18dd12e`. Независимый QA verdict не выдан.
 
 | ID | Статус |
 |---|---|
@@ -71,11 +71,11 @@
 | Артефакт | SHA / версия | Статус и расположение |
 |---|---|---|
 | C8.1a published | `bbe494e7ba127b560aba87d233551e53f1ab78de` | [GitHub](https://github.com/Vskurilov/goblin-survivors/commit/bbe494e7ba127b560aba87d233551e53f1ab78de) — принят |
-| QA-RELEASE-001 Runner Kit | ZIP 4 606 252 bytes; SHA-256 `d963e4d6a81b1ee2343b4e5385d1f97b0e9dbcb6718c35451b211a7d5fff764e`; runner PS1 SHA-256 `4a3208c3ee2643cba7fac5116ceca508adb8c9301f2022f13d90b854e4661971`; probe SHA-256 `df40c3a4b4df3c7863b21a0e2373251b2c5c1d901a5f656d2f1bd92e9240af12` | Подготовлен статически, 15 файлов, не исполнен; передан руководителю в чате; не GitHub/Drive |
+| QA-RELEASE-001 Runner Kit v1/v2 | v1 ZIP 4 606 252 bytes, SHA-256 `d963e4d6a81b1ee2343b4e5385d1f97b0e9dbcb6718c35451b211a7d5fff764e`; v2 ZIP 4 607 734 bytes, SHA-256 `1e9eb857fa6f589a10fbeb953afc7deefae239ed2505383252dd5c081dfce35f`; v2 includes `qa_release/empty.tscn` and StrictMode flag initialization | v1 first Windows run proves Release DLL load but lifecycle blocked by invalid empty main scene; v2 static integrity checks PASS, runtime retest NOT RUN; delivered in chat, not GitHub/Drive |
 | C8.1a-lifecycle-separation.patch | SHA-256 `5077bc7280fc6c253ab3c8bd944a72f75b6fef17cf9c7f5a8f8374b7f602661e` | Исторически прочитан и хеширован разработчиком из Library; не отдельный файл GitHub; [Patches](https://drive.google.com/drive/folders/1cu80UXUyC4CmGuwsKHzR3Weihtmiqcfx) — папка, не ссылка на файл |
 | C8.1a-handoff.md | v2, 02.12.2026, 24 753 bytes | Исторически прочитан из Library; не отдельный файл GitHub; [Handoffs](https://drive.google.com/drive/folders/1vH3jaedfSMX-PEI-yc-ecx2y0nC2KV6d) — папка, не ссылка на файл |
 | Debug DLL | SHA-256 `983341df72370d9982f4071a0a59c26147fc5c8e5a4a057982ec4ee71169e45e` | 435 200 bytes; Git blob `4dd52e3fcd57a09eb513d83686cbb7737b810174`; подтверждено прежним QA |
-| Release DLL | SHA-256 `038884967a6c975d0195cc2ca51292a14d0c79e1411300aef9cb0acf39b478d2` | 401 920 bytes; Git blob `b4a1fa88a4b4e19f35a062ed99338b22111ec1af`; runtime/export NOT RUN |
+| Release DLL | SHA-256 `038884967a6c975d0195cc2ca51292a14d0c79e1411300aef9cb0acf39b478d2` | 401 920 bytes; Git blob `b4a1fa88a4b4e19f35a062ed99338b22111ec1af`; first Release process loaded exact export path/hash; lifecycle not reached |
 | C8.1a-kit.zip | 70 084 bytes по Library metadata | Raw bytes ранее не удалось materialize |
 | S1–S4, candidate CSV | Полные имена и SHA-256 в [QA-C8.1a-FINAL §5](../qa/reports/C8.1/QA-C8.1a-FINAL.md) | Исторические доказательства локального кандидата; не открывались повторно |
 | Baseline CSV, scene diffs | [QA-C8.1AB-002](../qa/reports/C8.1/QA-C8.1AB-002.md), [CSV folder](https://drive.google.com/drive/folders/1S4troO6WCvaVlFqJ-JPUxQcsGUzvvtO2) | Raw baseline и точные scene hashes/diffs не подтверждены финальным QA |
@@ -85,7 +85,7 @@
 
 ## 6. Проверки и измерения
 
-**В этой сессии:** GitHub HEAD/compare и BOOTSTRAP по TASKS v2.0; чтение lifecycle test, .gdextension, MainLoop/export settings, исходных trace runners и S3/S4; извлечение и SHA-проверка исходной trace probe и шести исторических Debug baseline traces; подготовка Runner Kit, его ZIP и файловых хешей — выполнены. Статическая проверка структуры PowerShell script выполнена. PowerShell parser/runtime, Godot import/export, Debug smoke, Release runtime, Get-Process module proof, lifecycle, traces и сравнения на Release — NOT RUN. DLL bytes повторно не хешировались в этом окружении. Новый QA verdict не выдавался.
+**В этой сессии:** получен и изучен `release-lifecycle-positive-diagnostic.zip` (178 415 bytes; SHA-256 `552b658cb2ccb76c647bfb38aec234384dddf2f3d69c4ae6929fdf72c18dd12e`). Подтверждено по process JSON: PID 19992, ровно одна Release DLL, Debug DLL отсутствует, путь внутри export, loaded SHA-256 совпадает с опубликованным; сам DLL файл повторно захеширован из архива (401 920 bytes, SHA совпадает). Debug control lifecycle и Release export прошли в пользовательской среде. Lifecycle не стартовал из-за `run/main_scene=""`; PowerShell report дополнительно падал на неинициализированной `$script:ExternalLoadProofRequired`. Runner Kit v2 подготовлен и проверен на ZIP CRC и все manifest file hashes. PowerShell parser/runtime, Godot v2 export/runtime, lifecycle positive/negative, Release traces и parity comparisons после исправления — NOT RUN. Независимый QA verdict не выдавался.
 
 **Исторические результаты независимого QA (не новые тесты):** [001](../qa/reports/C8.1/QA-C8.1AB-001.md), [002](../qa/reports/C8.1/QA-C8.1AB-002.md), [FINAL](../qa/reports/C8.1/QA-C8.1a-FINAL.md). QA-C8.1AB-002 — PASS WITH RISKS только для e832a45 + patch. Финальный QA — отдельный PASS WITH RISKS по bbe494e: статическая сверка состава/объёма и DLL, предыдущие функциональные материалы, решение руководителя. Не переносить факт запуска локального кандидата на чистый bbe494e.
 
@@ -106,7 +106,7 @@
 | ID | Статус / факт | Следующее действие и владелец |
 |---|---|---|
 | DEBT-QA-003 | OPEN, принятый исторический техдолг; strict parity NOT PASS | Отдельный handoff и согласование, подтверждённый parity результат; разработчик + QA; не отключать assertions |
-| QA-RELEASE-001 | В работе; метод согласован 03.12.2026, runner kit подготовлен; runtime/export NOT RUN | Руководитель запускает локальный runner на Windows/Godot 4.6.3; QA независимо проверяет evidence и выпускает verdict |
+| QA-RELEASE-001 | OPEN; first Windows run: Release DLL load proof PASS; lifecycle BLOCKED by runner v1 main-scene configuration; Runner Kit v2 prepared, runtime retest NOT RUN | Руководитель повторяет запуск v2 в свежей рабочей папке; QA независимо проверяет evidence и выпускает verdict |
 | QA-NATIVE-001 | OPEN; C++ mutation/rebuild NOT RUN | Разработчик + QA: изолированная C++ мутация, пересборка, целевой FAIL и restored PASS |
 | PERF-C8.1a | OPEN; separation +16,9% при 3000 | Руководитель + разработчик, QA проверяет: RAMP 2000/3000, идентичные сцены, baseline raw CSV, scene diff/hash, mean/P99/max/separation |
 | QA-LIFECYCLE-001 | OPEN; полное покрытие отсутствует | Разработчик + QA: per-target gem/drop и callback/reentrancy assertions по согласованному handoff |
@@ -119,15 +119,17 @@
 ## 8. Зависимости и передача
 
 - Координатор: канонический статус QA-RELEASE-001/DOC-001, регистрация итоговых milestone archives; ADM-011 CLOSED, ADM-012 документально CLOSED; не изменяет STATE разработчика.
-- Руководитель: согласовал метод QA-RELEASE-001; следующий шаг — локально выполнить runner kit на Windows x86_64 с Godot 4.6.3 Editor и совпадающими export templates, передать QA evidence ZIP. Интеграция игрового кода и окончательная приёмка остаются за руководителем.
+- Руководитель: согласовал метод QA-RELEASE-001; первый запуск подтвердил загрузку опубликованной Release DLL, но lifecycle остановился на пустой main scene в runner v1. Следующий шаг — распаковать Runner Kit v2 в отдельную папку, запустить его с Godot 4.6.3 Editor и совпадающими export templates в новом WorkRoot, сохранить v1 evidence и передать новый evidence ZIP QA. Интеграция игрового кода и окончательная приёмка остаются за руководителем.
 - QA: независимо проверить Release module proof, lifecycle, шесть trace, strict parity и отсутствие новых регрессий; выпустить отдельный QA-RELEASE-001 report. Strict parity не ослаблять.
-- Разработчик: подготовил Runner Kit и передал его руководителю в чате; сопровождает runner при необходимости. Не начинает C8.1b, C8.2, DEBT-QA-003 или игровые исправления в рамках QA-RELEASE-001. Новых игровых артефактов нет.
+- Разработчик: подготовил Runner Kit v2, исправив только test harness (валидная пустая сцена и StrictMode-флаг); передал руководителю в чате. Исправления не затрагивают игру. Сопровождает повторный запуск. Не начинает C8.1b, C8.2, DEBT-QA-003 или игровые исправления в рамках QA-RELEASE-001. Новых игровых артефактов нет.
 
 ## 9. Точный следующий шаг
 
-**Действие:** руководитель распаковывает QA-RELEASE-001-Runner-Kit.zip и запускает Run-QA-RELEASE-001.ps1 в 64-bit PowerShell 5.1+ на Windows x86_64 с Godot 4.6.3 Editor executable и установленными Windows Desktop export templates той же версии. Пример команды находится в README-RU.md. Runner клонирует чистый bbe494e, проверяет Release DLL SHA/size, выполняет Debug control, экспортирует два настоящих Release EXE через application/run/main_loop_type, проверяет загруженный DLL path/hash через Get-Process -Module, выполняет lifecycle positive/negative sensitivity и шесть Release trace (Mixed/Pack/Mortal × Native/GDScript). Сравнение полных B/C traces строгое; исторические QA-003 baselines включены. Если module enumeration недоступен, запустить с -AllowProcMonFallback и собрать PML/CSV; без этого доказательства Release load остаётся BLOCKED.
+**Действие:** руководитель распаковывает исправленный `QA-RELEASE-001-Runner-Kit-v2.zip` в новую отдельную папку и запускает Run-QA-RELEASE-001.ps1 в 64-bit PowerShell 5.1+ на Windows x86_64 с Godot 4.6.3 Editor executable и установленными Windows Desktop export templates той же версии. Пример команды находится в README-RU.md. Runner v2 клонирует чистый bbe494e, проверяет Release DLL SHA/size, выполняет Debug control, задаёт валидную минимальную `qa_release/empty.tscn` как main_scene и экспортирует два настоящих Release EXE с test-only `application/run/main_loop_type`, проверяет загруженный DLL path/hash через Get-Process -Module, выполняет lifecycle positive/negative sensitivity и шесть Release trace (Mixed/Pack/Mortal × Native/GDScript). Сравнение полных B/C traces строгое; исторические QA-003 baselines включены. Если module enumeration недоступен, запустить с -AllowProcMonFallback и собрать PML/CSV; без этого доказательства Release load остаётся BLOCKED.
 
-**Предусловие:** Godot 4.6.3 Editor и совместимые export templates; Git; 64-bit PowerShell; свободное место и доступ к GitHub. Все временные скрипты, настройки и preset создаются только внутри отдельного clone; project.godot восстанавливается побайтно. Runner не меняет GitHub, игровые исходники или опубликованные DLL.
+**Предусловие:** Godot 4.6.3 Editor и совместимые export templates; Git; 64-bit PowerShell; свободное место и доступ к GitHub. Первый запуск v1 оставлен в `C:\Users\Виталий\BNH-QA-RELEASE-001-20261203-004356` и не должен удаляться; v2 создаст новый WorkRoot по умолчанию. Все временные скрипты, настройки и preset создаются только внутри отдельного clone; project.godot восстанавливается побайтно. Runner не меняет GitHub, игровые исходники или опубликованные DLL.
+
+**Первый запуск:** подтверждён Release module load proof; lifecycle NOT RUN из-за отсутствующей main scene. Исправление в v2 ещё не исполнено.
 
 **Ожидаемые артефакты:** QA-RELEASE-001-evidence.zip, report.json, metadata.json, comparisons.json, полные stdout/stderr/Godot logs, шесть Release traces, module proof/PML, исходные и экспортные DLL hashes, project variants, git status/diff. Передать полный архив QA и координатору.
 
@@ -140,12 +142,12 @@
 ## 11. Milestone archive checkpoint
 
 - **Milestone ID / дата:** QA-RELEASE-001 / 2026-12-03; задача остаётся OPEN, Release runtime NOT RUN.
-- **Статус роли:** READY — runner package создан и передан руководителю в чате; это не archive PASS и не завершённый milestone.
+- **Статус роли:** IN PROGRESS — v1 запущен; Release DLL load proof PASS, lifecycle заблокирован дефектом harness; v2 подготовлен и передан, повторный runtime ожидается. Это не archive PASS и не завершённый milestone.
 - **Package ID / manifest link:** не назначен; оформить в Drive manifest при milestone archive checkpoint.
 - **Drive folder / file IDs:** загрузки нет. Целевой путь по RESOURCE_INDEX: 03_DEVELOPMENT/Handoffs; новые папки и sharing не менялись.
-- **Файлы:** QA-RELEASE-001-Runner-Kit.zip, 4 606 252 bytes, SHA-256 d963e4d6a81b1ee2343b4e5385d1f97b0e9dbcb6718c35451b211a7d5fff764e; связь — game SHA bbe494e.
-- **Проверка bytes:** локальный ZIP создан и повторно прочитан; SHA-256 подтверждён в активном контейнере. Uploaded bytes не проверялись, так как Drive upload отложен до завершения QA-RELEASE-001.
-- **Исключения/блокеры:** PowerShell/Godot/GDScript не запускались; package statically prepared only. При закрытии milestone developer archives the runner package and unique technical evidence to approved Drive folder, prepares role manifest and sends it to coordinator. Coordinator registration PENDING.
+- **Файлы:** Runner Kit v1 — 4 606 252 bytes, SHA-256 `d963e4d6a81b1ee2343b4e5385d1f97b0e9dbcb6718c35451b211a7d5fff764e`; v2 — 4 607 734 bytes, SHA-256 `1e9eb857fa6f589a10fbeb953afc7deefae239ed2505383252dd5c081dfce35f`; diagnostic ZIP — 178 415 bytes, SHA-256 `552b658cb2ccb76c647bfb38aec234384dddf2f3d69c4ae6929fdf72c18dd12e`; связь — game SHA bbe494e.
+- **Проверка bytes:** v1/v2 ZIP созданы и повторно прочитаны; v2 CRC и все manifest SHA/size проверены. Diagnostic ZIP прочитан, Release DLL из него повторно хеширована. Uploaded Drive bytes не проверялись; Drive upload отложен до завершения QA-RELEASE-001.
+- **Исключения/блокеры:** v1 запускался на Windows/Godot и доказал загрузку DLL, но lifecycle заблокирован пустой main scene. v2 после исправления ещё не запускался; PowerShell/Godot/GDScript runtime v2 NOT RUN. При закрытии milestone developer archives the runner package and unique technical evidence to approved Drive folder, prepares role manifest and sends it to coordinator. Coordinator registration PENDING.
 
 ## 12. Источники, проверенные при checkpoint
 
