@@ -151,7 +151,7 @@
 
 | Источник (на HEAD до записи) | Blob SHA / назначение |
 |---|---|
-| [TASKS v1.9](../coordination/TASKS.md) | `338c2eaf4932432417f0272c6b16f0370e3c0a54` — QA-RELEASE-001, ADM-011 CLOSED |
+| [TASKS v2.0](../coordination/TASKS.md) | `a12985f3fa560a847f25ea04bc8ceb352aa9dcc5` — canonical registry; ADM-011 CLOSED, ADM-012 documentarily CLOSED, QA-RELEASE-001 OPEN |
 | [DEV_LOG](../coordination/DEV_LOG.md) | `b496c90d05e8f4388e695aed58629b0d6c5af704` — DEC-011/ADM-012 and prior decisions |
 | [COORDINATOR_STATE](../coordination/COORDINATOR_STATE.md) | `c2f8b231794c4a26532c5320a5ba6a995f0f9e78` — coordinator snapshot; older HEAD than current main |
 | [QA-C8.1a-FINAL](../qa/reports/C8.1/QA-C8.1a-FINAL.md) | `8f9bb0e3d4405c05f039b8246e136da09f617bb7` — финальный verdict, состав, доказательства и NOT RUN |
@@ -159,6 +159,10 @@
 | [DEVELOPER_STATE_TEMPLATE](../coordination/templates/DEVELOPER_STATE_TEMPLATE.md) | `9359038bec6a38075f5232643db75b6434423cba` — approved STATE and archive fields |
 | [ROLES](../coordination/ROLES.md) / [PROJECT_RULES](../coordination/PROJECT_RULES.md) | `603e2065bf0ba6840f4cb444e64de2cfe8953eb1` / `fb9ddd03103a5ceb79f3ec5b7f4bae8968ccbf41` — полномочия |
 | [RESOURCE_INDEX](../coordination/RESOURCE_INDEX.md) | `3815ac530b2ce514ed8f4f14f50856ac6cfff0f1` — Drive folder locations and archive workflow |
-| [MILESTONE_ARCHIVE_PROTOCOL](../coordination/MILESTONE_ARCHIVE_PROTOCOL.md) | `4250c4a7ba0160333816e6f9ceb10c955f3d2570` — role-owned archive after milestone completion |\n| [horde_core.gdextension](../bin/horde_core.gdextension) | `3cafcaca13ebd28d04409b55cc4f1c471786d004` — unchanged release/debug selection |\n| [lifecycle_parity_test.gd](../scripts/debug/lifecycle_parity_test.gd) | `9fac4dca4103c860c1bdf95a3e5ebc82d2192c9a` — exact test inherited by Release launcher |\n| [project.godot](../project.godot) | `d8fd8d9164d579398d0777c2d61a688266d166a3` — original settings, test copy only |\n| [Предыдущий DEVELOPER_STATE](https://github.com/Vskurilov/goblin-survivors/blob/a38ea3f6ddf29fcd383a2a9e42e6fa3996f4f77b/plans/DEVELOPER_STATE.md) | `abbfaee9fd3dfcdfa5d016857da878ef50656f09` — previous QA-RELEASE-001 preparation checkpoint |
+| [MILESTONE_ARCHIVE_PROTOCOL](../coordination/MILESTONE_ARCHIVE_PROTOCOL.md) | `4250c4a7ba0160333816e6f9ceb10c955f3d2570` — role-owned archive after milestone completion |
+| [horde_core.gdextension](../bin/horde_core.gdextension) | `3cafcaca13ebd28d04409b55cc4f1c471786d004` — unchanged release/debug selection |
+| [lifecycle_parity_test.gd](../scripts/debug/lifecycle_parity_test.gd) | `9fac4dca4103c860c1bdf95a3e5ebc82d2192c9a` — exact test inherited by Release launcher |
+| [project.godot](../project.godot) | `d8fd8d9164d579398d0777c2d61a688266d166a3` — original settings, test copy only |
+| [Предыдущий DEVELOPER_STATE](https://github.com/Vskurilov/goblin-survivors/blob/a38ea3f6ddf29fcd383a2a9e42e6fa3996f4f77b/plans/DEVELOPER_STATE.md) | `abbfaee9fd3dfcdfa5d016857da878ef50656f09` — previous QA-RELEASE-001 preparation checkpoint |
 
 **Не перепроверено в этом CHECKPOINT:** PowerShell parser/runtime, Godot/GDScript import, export templates, Debug/Release runtime, loaded module proof, Release smoke/lifecycle/traces, new QA verdict, uploaded Drive bytes. Сырые baseline CSV/scene diffs и C8.1b handoff не открывались. Runner package не загружен в Drive; архивирование отложено до завершения milestone. Следующий BOOTSTRAP сверяет HEAD и игровой SHA отдельно.
