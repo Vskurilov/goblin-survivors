@@ -28,15 +28,15 @@
 | REG-001 | Smoke, Godot headless fixed-fps 60 | Импорт, активный native backend, позитивный тест | 2/2 проверки PASS; Godot 4.6.3, `C8.1a PASS` | PASS | S1 |
 | REG-002 | Воспроизведение старых дефектов A/B: native=0/1 | Старый код показывает нулевой push и доступную удалённую цель; кандидат устраняет оба дефекта | Старые ошибки воспроизведены в обоих backend; кандидат в обоих backend показывает ненулевой push и недоступную удалённую цель | PASS | S2 |
 | REG-003 | Совпадение тел и игрока; 10 тел | Конечные противоположные векторы, 90 направленных перекрытий, движение стопки | Пары и стопка расходятся; 90 перекрытий; удалённая строка не участвует в separation/contact | PASS | S2 |
-| REG-004 | Lifecycle: remove, hurt, effect, query, pick, generation, reuse | remove идемпотентен; revision +1; нет урона/тиков/сигнала смерти после despawn; очистка при retire | Тест проверяет маску, счётчик живых, revision, query/pick, контакт, отсутствие burn tick, одно событие смерти, retire и повторное использование строки | PASS (покрытая часть) | S2 |
+| REG-004 | Lifecycle: remove, hurt, effect, query, pick, generation, reuse | remove идемпотентен; revision +1; нет урона/тиков/сигнала смерти после despawn; очистка при retire | Тест проверяет маску, счётчик живых, revision, query/pick, контакт, отсутствие burn tick, одно событие смерти, retire и повторное использование строки | PASS | S2 |
 | REG-005 | Четыре намеренные поломки и восстановление | Каждый мутант даёт целевой exit 1; восстановленный код даёт exit 0 | break-coincident, break-contact-mask, break-revision, break-retire-clear обнаружены; все четыре restored-проверки PASS | PASS | S2 |
 | REG-006 | A/B/C/D traces: mixed / pack / mortal | A/B и D/C совпадают; cross-backend расхождение объяснимо и не новое | A/B совпали во всех трёх сценариях; D/C совпали во всех трёх. B/C не совпали; такое же расхождение есть A/D на старом коде | PASS WITH RISKS (долг) | S2–S4 |
-| REG-007 | RAMP C++ 100–3000 врагов | Нет существенного ухудшения; фиксировать mean/P99/max | Candidate raw CSV прочитан; среднее −3,8…+2,1%. Separation +8,1…+16,9%. Baseline P99/max raw QA недоступен | PARTIAL | P1 |
-| REG-008 | PROJECTILES 0/100/1000 synthetic arrows | Нагрузка действительно создаётся; нет попаданий по трупам, dead shots и orphan nodes | 13 000 попыток/выстрелов при 1000 arrows; 0 arrows в конце; corpse_hits=0, dead_shots=0, orphans=0 | PASS | P2 |
-| REG-009 | MASS_DEATH 100/500, native on/off и повторы | Один учтённый kill/death; нет XP loss/orphans; повторяемые пики | Два повторных native-on прогона согласуются; аномалия первого прогона не воспроизвелась. Native-off существенно медленнее, fallback функционирует | PASS WITH RISKS | P3–P6 |
+| REG-007 | RAMP C++ 100–3000 врагов | Нет существенного ухудшения; фиксировать mean/P99/max | Candidate raw CSV прочитан; среднее −3,8…+2,1%. Separation +8,1…+16,9%. Baseline P99/max raw QA недоступен | PASS WITH RISKS | CSV-01 |
+| REG-008 | PROJECTILES 0/100/1000 synthetic arrows | Нагрузка действительно создаётся; нет попаданий по трупам, dead shots и orphan nodes | 13 000 попыток/выстрелов при 1000 arrows; 0 arrows в конце; corpse_hits=0, dead_shots=0, orphans=0 | PASS | CSV-02 |
+| REG-009 | MASS_DEATH 100/500, native on/off и повторы | Один учтённый kill/death; нет XP loss/orphans; повторяемые пики | Два повторных native-on прогона согласуются; аномалия первого прогона не воспроизвелась. Native-off существенно медленнее, fallback функционирует | PASS WITH RISKS | CSV-03–CSV-06 |
 | REG-010 | Чувствительность непосредственно C++ | Изолированная C++ мутация, пересборка и ожидаемый отказ теста | C++ намеренно не ломали и не пересобирали. Native положительно исполнялся, проверялись активность backend и точная parity вектора с GDScript | NOT RUN (ограничение) | S2, handoff |
-| REG-011 | Profiling on/off, старые DLL, Release DLL | Проверка обоих профилировочных режимов, совместимости старой DLL и Release | Все переданные CSV с profiling=true; старая DLL отдельно не запускалась; Release DLL не собрана | NOT RUN | P1–P6, handoff |
-| REG-012 | Гем на смерть / ноль гемов на despawn, callbacks/reentrancy | Один gem на настоящую смерть при наличии gem resource; ноль при despawn; нет повторных эффектов от callbacks | Кодовый путь и один died signal проверены; stress подтверждает deaths= kills и xp_lost=0. Точного per-target gem assertion и полного callback/reentrancy набора нет | PARTIAL | patch, S2, P3–P6 |
+| REG-011 | Profiling on/off, старые DLL, Release DLL | Проверка обоих профилировочных режимов, совместимости старой DLL и Release | Все переданные CSV с profiling=true; старая DLL отдельно не запускалась; Release DLL не собрана | NOT RUN | CSV-01–CSV-06, handoff |
+| REG-012 | Гем на смерть / ноль гемов на despawn, callbacks/reentrancy | Один gem на настоящую смерть при наличии gem resource; ноль при despawn; нет повторных эффектов от callbacks | Кодовый путь и один died signal проверены; stress подтверждает deaths= kills и xp_lost=0. Точного per-target gem assertion и полного callback/reentrancy набора нет | NOT RUN | patch, S2, CSV-03–CSV-06 |
 
 ### A/B/C/D: содержание трасс
 
@@ -45,7 +45,7 @@
 - Pack: 1200 шагов, 7676 выстрелов, 476 выстрелов врагов, 1741 попадание, 1400 смертей. Первое B/C расхождение — шаг 601.
 - Mortal: 355 шагов, 358 выстрелов, 37 выстрелов врагов, 42 попадания, 1 смерть; смерть игрока на шаге 235. Первое B/C расхождение — шаг 75.
 - В mixed на шаге 72 native events: `[1,22,-2,2,13,3,3,13,0,3,9,0]`; fallback: `[1,22,-2,3,9,0,2,13,3,3,13,0]`. Далее отличаются номера освобождаемых/переиспользуемых строк. В raw trace это видно как различие порядка retire/hit и внутренних shot-row IDs.
-- Хеш состояния Horde/body `bh` в сравниваемых extra-записях совпадает; расходятся `ev` и внутреннее `shstate`. Это подтверждает локализацию известного расхождения в событиях/жизненном цикле строк Shots, но не доказывает полную идентичность всех внутренних состояний.
+- Поле `bh` в сравниваемых extra-записях совпадает; расходятся `ev` и внутреннее `shstate`. Это подтверждает локализацию известного расхождения в событиях/жизненном цикле строк Shots, но не доказывает полную идентичность всех внутренних состояний.
 - Старый A/D уже расходится; новый B/C повторяет то же семейство различий. При этом A/B и D/C идентичны: C8.1a не добавил новую межверсионную регрессию внутри backend.
 - Сравнение посрочное, без сортировки событий и без допусков. Строгая B/C проверка не выключена и не объявлена пройденной.
 
@@ -130,10 +130,10 @@
 
 | Артефакт | SHA-256 | Содержание |
 |---|---|---|
-| `results-20261202-182129-152313-smoke.zip` | `7cdc8672d082f44920a99bb7a1bd85dd5fbac439f00afcf2b07fa5beb69d34d2` | 7 entries; 2/2 smoke checks |
-| `results-20261202-182412-326015-audit.zip` | `825cbe9a36fa826134f83c354f161f6150e01e646cebe0ff115b84e4e505d355` | 58 entries; 20 checks, 19 pass; единственный fail — B/C mixed trace |
-| `results-20261202-182830-934220-parity-diagnostic.zip` | `9aae896a61b4181211a7e5c973e9227df087a5bfe7cf06c79997a85fe3ab0584` | 23 entries; 6 запусков, диагностика mixed |
-| `results-20261202-183421-314576-parity-remaining.zip` | `92cf153ae6bf5eba042b3988b83efbbeeebbd7f5ea9bbb070f3fdd5f7fe7a618` | 39 entries; 10 проверок запуска, pack и mortal |
+| S1 — `results-20261202-182129-152313-smoke.zip` | `7cdc8672d082f44920a99bb7a1bd85dd5fbac439f00afcf2b07fa5beb69d34d2` | 7 entries; 2/2 smoke checks |
+| S2 — `results-20261202-182412-326015-audit.zip` | `825cbe9a36fa826134f83c354f161f6150e01e646cebe0ff115b84e4e505d355` | 58 entries; 20 checks, 19 pass; единственный fail — B/C mixed trace |
+| S3 — `results-20261202-182830-934220-parity-diagnostic.zip` | `9aae896a61b4181211a7e5c973e9227df087a5bfe7cf06c79997a85fe3ab0584` | 23 entries; 6 запусков, диагностика mixed |
+| S4 — `results-20261202-183421-314576-parity-remaining.zip` | `92cf153ae6bf5eba042b3988b83efbbeeebbd7f5ea9bbb070f3fdd5f7fe7a618` | 39 entries; 10 проверок запуска, pack и mortal |
 
 CRC ZIP проверены; повторно приложенные копии с суффиксами (2)/(3) имеют те же SHA-256. В каждом report.json указаны base SHA e832a45, patch SHA, Debug DLL SHA и Godot version. Headless traces — correctness, не performance benchmark.
 
@@ -141,12 +141,12 @@ CRC ZIP проверены; повторно приложенные копии �
 
 | Файл | SHA-256 |
 |---|---|
-| `ramp_2026-12-02_18-43-33.csv` | `9202fd1d95256b659dbe464496f94706bf4c2fa0a9c6d6d8437ead8b9c278574` |
-| `projectiles_2026-12-02_18-48-19.csv` | `18963543714308e4041754249c34e30a8bfe7f48af5024841caf25711e56c47b` |
-| `death_2026-12-02_18-50-49.csv` | `14f455dd11f663abf67101222502b0c9c14bf037587114023a0e769e0dfff369` |
-| `death_2026-12-02_18-51-22.csv` | `5012a4546cf24360443dcdbbb41254811f10c9e16b985965c8da247c5786143b` |
-| `death_2026-12-02_18-57-14.csv` | `9514a8b48e059551d3b4b8a8375d4b405a9323caa6248fb07c5c02fabd6977c3` |
-| `death_2026-12-02_18-57-48.csv` | `a32df18db7c8d8f8212ccab6feced734df0fe50176107c5f5cad9a697a6b24fd` |
+| CSV-01 — `ramp_2026-12-02_18-43-33.csv` | `9202fd1d95256b659dbe464496f94706bf4c2fa0a9c6d6d8437ead8b9c278574` |
+| CSV-02 — `projectiles_2026-12-02_18-48-19.csv` | `18963543714308e4041754249c34e30a8bfe7f48af5024841caf25711e56c47b` |
+| CSV-03 — `death_2026-12-02_18-50-49.csv` | `14f455dd11f663abf67101222502b0c9c14bf037587114023a0e769e0dfff369` |
+| CSV-04 — `death_2026-12-02_18-51-22.csv` | `5012a4546cf24360443dcdbbb41254811f10c9e16b985965c8da247c5786143b` |
+| CSV-05 — `death_2026-12-02_18-57-14.csv` | `9514a8b48e059551d3b4b8a8375d4b405a9323caa6248fb07c5c02fabd6977c3` |
+| CSV-06 — `death_2026-12-02_18-57-48.csv` | `a32df18db7c8d8f8212ccab6feced734df0fe50176107c5f5cad9a697a6b24fd` |
 
 ### Исходники и локальный patch
 
