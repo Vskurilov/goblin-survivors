@@ -40,9 +40,9 @@
 ## 3. Последняя завершённая контрольная точка
 
 - [Игровой коммит C8.1a](https://github.com/Vskurilov/goblin-survivors/commit/bbe494e7ba127b560aba87d233551e53f1ab78de), родитель `5fbc6f1d800a3d097665b421dc4107f904838bcd`. Приёмка DEC-010 зарегистрирована [36afa5d](https://github.com/Vskurilov/goblin-survivors/commit/36afa5d220358313aa236f0921d35bbf069f5e87); финальный QA опубликован [a32db89](https://github.com/Vskurilov/goblin-survivors/commit/a32db8975df3b181dc5d59d36eb39c84db33a200); TASKS v1.7 и DEV_LOG синхронизированы [d0743a6](https://github.com/Vskurilov/goblin-survivors/commit/d0743a608f2a603d67c00031b6ee6beef3007192).
-- [Compare game → main](https://github.com/Vskurilov/goblin-survivors/compare/bbe494e7ba127b560aba87d233551e53f1ab78de...520489f0b72778bfd168f2822725267738bede42): 62 ahead / 0 behind, 16 административных/QA путей; игровой diff после C8.1a пуст. TASKS v1.9 и координаторский STATE подтверждают QA-RELEASE-001.
+- [Compare game → main](https://github.com/Vskurilov/goblin-survivors/compare/bbe494e7ba127b560aba87d233551e53f1ab78de...9524013d02bd5ce319623c797b9a584e1d958a9c): 67 ahead / 0 behind, 19 административных/QA путей; игровой diff после C8.1a пуст. TASKS v2.0 и координаторский STATE подтверждают QA-RELEASE-001.
 - ADM-010 закрыта: CT-01—CT-08 всех трёх ролей пройдены в предыдущих сессиях; [закрывающий коммит](https://github.com/Vskurilov/goblin-survivors/commit/cf855cc4e0279bce879a257e65d5dc53f66e77b9). В этой сессии CT не запускались.
-- В текущем BOOTSTRAP прочитаны TASKS v1.9, DEV_LOG, COORDINATOR_STATE, RESOURCE_INDEX, DEVELOPER_STATE, FINAL, правила/протокол и игровой код на bbe494e. Устаревший статус ADM-011 в прежнем STATE заменён каноническим CLOSED. Анализ .gdextension, lifecycle test, Horde/ Shots native guards, C++ bindings, stress CLI, export template restrictions Godot 4.6 выполнен статически.
+- В текущем BOOTSTRAP прочитаны TASKS v2.0, DEV_LOG, COORDINATOR_STATE, RESOURCE_INDEX, DEVELOPER_STATE, FINAL, правила/протокол и игровой код на bbe494e. Устаревший статус ADM-011 в прежнем STATE заменён каноническим CLOSED. Анализ .gdextension, lifecycle test, Horde/ Shots native guards, C++ bindings, stress CLI, export template restrictions Godot 4.6 выполнен статически.
 
 Состав игрового коммита (по финальному QA, не изменения этого CHECKPOINT):
 - bin/libhorde_core.windows.template_debug.x86_64.dll
