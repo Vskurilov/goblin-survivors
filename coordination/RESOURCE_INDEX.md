@@ -1,0 +1,57 @@
+# Beardnhorde — Resource Index
+
+Updated: 2026-12-02. Owner: Project Coordinator.
+
+This index is the navigation point for shared project resources. GitHub remains the source of truth for current code and engineering documentation. Google Drive stores large artifacts and backups. ChatGPT Project provides shared working context; chat-local attachments are not assumed to be available across chats.
+
+## Canonical stores
+
+| Store | Purpose | Entry point |
+|---|---|---|
+| GitHub | Code, coordination, QA reports, patches that are committed | https://github.com/Vskurilov/goblin-survivors |
+| Google Drive | Historical ZIPs, large QA artifacts, logs, traces, builds and backups | [Beardnhorde Drive](https://drive.google.com/drive/folders/1JpnUg3d332bwSVJeX0Bc5a016KB1pbOO) |
+| ChatGPT Project | Shared instructions and project sources | Beardnhorde project Sources |
+
+## Google Drive structure
+
+- [00_CURRENT](https://drive.google.com/drive/folders/1hDnv28qofcJKOVzH4vb8k-VOYvxdbyOq) — current status and builds.
+- [01_ARCHIVES](https://drive.google.com/drive/folders/1BaOe-CjkF3uvu__Fxon8GJ99ej3KGsog) — historical archives and releases.
+  - [Historical](https://drive.google.com/drive/folders/1XvkBa4XswmdnVLcYq550kOqK5tIcc2vq)
+  - [Releases](https://drive.google.com/drive/folders/1u6uPW55y06IFoawHuXugETMVcbPzBew8)
+- [02_QA](https://drive.google.com/drive/folders/1dp7_1X-TpykjF9f2PAHd7HxV4C89XLcL) — QA evidence.
+  - [CSV](https://drive.google.com/drive/folders/1S4troO6WCvaVlFqJ-JPUxQcsGUzvvtO2)
+  - [Logs](https://drive.google.com/drive/folders/1LV3I7DYBwD-ktftUqiT8FzkPR-zXYrA6)
+  - [Traces](https://drive.google.com/drive/folders/1Vc4wbqPwmrsaWd8WkbuLLbV9FnIGi_Vw)
+  - [Videos](https://drive.google.com/drive/folders/18pnQ2jV2Z7f67-YdApCHvlQPH48TXMv_)
+  - [Reports](https://drive.google.com/drive/folders/1O0ZF0awHObIgt4Xv9ROQ8CWHg4bv6O5R)
+- [03_DEVELOPMENT](https://drive.google.com/drive/folders/1D-gxbLw0mjD9RqjQcPPVplscAM2H32dJ) — patches, DLLs and handoffs.
+  - [Patches](https://drive.google.com/drive/folders/1cu80UXUyC4CmGuwsKHzR3Weihtmiqcfx)
+  - [DLL](https://drive.google.com/drive/folders/1ZlsJcDb7JgU4O4wcdam5u4KPO0EPWz6H)
+  - [Handoffs](https://drive.google.com/drive/folders/1vH3jaedfSMX-PEI-yc-ecx2y0nC2KV6d)
+- [04_BACKUPS](https://drive.google.com/drive/folders/1lr6k035ne0HnrYfJFYuTyNQpVYb7lg5M) — full and incremental backups.
+  - [Full](https://drive.google.com/drive/folders/1F8qRk4Yn4HWt5Axm8iHg_X-WzJuDEqGT)
+  - [Incremental](https://drive.google.com/drive/folders/1gtnq6sp-c_OwwjAJotSOxLSGEiK-WwHY)
+
+## Registered resources
+
+| ID | Resource | Location | Integrity / state |
+|---|---|---|---|
+| RES-001 | Historical project archive, 25.10.2026 | [ZIP in Drive](https://drive.google.com/file/d/1Ti6WXBs8owaL-mYvWN7fS3FtFDO_IG3Z/view?usp=drivesdk) | 63,921,425 bytes; SHA-256: `249514daa530126996166124c6461343031e8adebd00173b502a72006852828e`; Drive SHA-256 verified identical |
+| RES-002 | Current source code | GitHub main | Repository: Vskurilov/goblin-survivors |
+| RES-003 | Coordination rules and logs | [coordination/](https://github.com/Vskurilov/goblin-survivors/tree/main/coordination) | Current committed documents |
+| RES-004 | QA instructions and reports | [qa/](https://github.com/Vskurilov/goblin-survivors/tree/main/qa) | Current committed documents |
+| RES-005 | C8.1a/b test evidence | Google Drive QA folders / GitHub QA reports | Register each artifact with SHA-256 when received |
+
+## Operating rules
+
+1. Register new large artifacts here with a stable Drive URL, owner, date, and SHA-256 where available.
+2. Keep code and committed engineering documentation in GitHub; do not treat Drive copies as authoritative code.
+3. Store large CSV, logs, traces, video and ZIP artifacts in Drive; reports should link to them rather than embed large binaries.
+4. Do not assume chat-local attachments are shared between chats. Prefer GitHub/Drive links and project-level sources.
+5. The Drive root is currently private to the connected Google account; sharing with other humans or accounts requires an explicit permissions decision.
+6. Never place secrets, personal data or confidential artifacts in the public GitHub repository.
+7. For every backup, record creation date, source commit, archive checksum, size, and restore test status in BACKUP_LOG.md.
+
+## Access validation
+
+Drive connection is authenticated. The folder hierarchy and RES-001 were created/read back successfully on 2026-12-02. Cross-chat access through ChatGPT Project Sources still requires a separate test in each role chat; Drive authentication alone does not prove that every chat/role connector session can read these files.
