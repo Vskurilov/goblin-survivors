@@ -36,7 +36,7 @@ This index is the navigation point for shared project resources. GitHub remains 
 
 | ID | Resource | Location | Integrity / state |
 |---|---|---|---|
-| RES-001 | Historical project archive, 25.10.2026 | [ZIP in Drive](https://drive.google.com/file/d/1Ti6WXBs8owaL-mYvWN7fS3FtFDO_IG3Z/view?usp=drivesdk) | 63,921,425 bytes; SHA-256: `249514daa530126996166124c6461343031e8adebd00173b502a72006852828e`; read-only Drive metadata rechecked 02.12.2026; folder path confirmed; size/hash match |
+| RES-001 | Historical project archive, 25.10.2026 | [ZIP in Drive](https://drive.google.com/file/d/1Ti6WXBs8owaL-mYvWN7fS3FtFDO_IG3Z/view?usp=drivesdk) | 63,921,425 bytes; SHA-256: `249514daa530126996166124c6461343031e8adebd00173b502a72006852828e`; read-only Drive metadata rechecked 02.12.2026 from QA and developer role chats; folder path, size and hash match |
 | RES-002 | Current source code | GitHub main | Repository: Vskurilov/goblin-survivors |
 | RES-003 | Coordination rules and logs | [coordination/](https://github.com/Vskurilov/goblin-survivors/tree/main/coordination) | Current committed documents |
 | RES-004 | QA instructions and reports | [qa/](https://github.com/Vskurilov/goblin-survivors/tree/main/qa) | Current committed documents |
@@ -54,4 +54,4 @@ This index is the navigation point for shared project resources. GitHub remains 
 
 ## Access validation
 
-Drive connection is authenticated. The folder hierarchy and RES-001 were created/read back successfully on 2026-12-02. In a separate read-only metadata check from this role session, the archive and each parent folder were accessible; Google Drive returned the registered size and SHA-256 unchanged. The file reports `shared=false`, so this confirms access for the connected account/session, not access for other Google accounts. Cross-chat access through ChatGPT Project Sources still requires a separate test in each role chat; Drive authentication alone does not prove that every chat/role connector session can read these files.
+On 2026-12-02, read-only Google Drive metadata access to RES-001 was reported independently from both QA and developer role chats. Both reports identify the same file ID, MIME type, size and SHA-256; QA additionally confirms the parent chain `Historical` → `01_ARCHIVES` → `Beardnhorde`, while the developer report confirms the file's parent is Historical. This confirms Google Drive connector access from these two role chats under the connected account. Drive reports `shared=false` (developer also reports `drive_id=null` and `source_visibility_status=not_shared`), so access by other Google accounts is not established. These checks were metadata-only: the archive was not downloaded or modified, and the SHA-256 was read from Drive metadata rather than recomputed from the bytes in these sessions. This does not independently prove availability through ChatGPT Project Sources or in role chats not yet tested.
