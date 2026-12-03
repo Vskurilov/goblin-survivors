@@ -347,3 +347,36 @@ TASKS v1.8 закрывает ADM-011. Координатор обновляет
 **ADM-012 — CLOSED (документация опубликована).** Первая фактическая загрузка по новому протоколу не выполнялась и будет проверена на следующем крупном milestone. В рамках текущего изменения Google Drive не менялся: существующие папки использованы как канонические destinations; новые папки и файлы не создавались. RES-001 не перемещался и не дублировался. Игровой код не менялся; по состоянию перед коммитом a38ea3f6ddf29fcd383a2a9e42e6fa3996f4f77b, compare с игровым SHA bbe494e7ba127b560aba87d233551e53f1ab78de — 63 ahead / 0 behind, 16 административных/QA путей, игровых файлов в diff нет.
 
 **Не выполнено в рамках ADM-012:** upload новых файлов, создание Drive subfolders, download/re-hash новых Drive объектов, изменение permissions/sharing/retention, полный project backup или restore test. Это документальное внедрение, не проверка фактического upload pipeline.
+
+
+## 03.12.2026 — QA-RELEASE-001: приёмка руководителем и регистрация ARC-QA-RELEASE-001-QA-001
+
+### Приёмка milestone
+
+Руководитель одобрил приёмку QA-RELEASE-001 по итоговому независимому заключению QA [QA-RELEASE-001-002.md](../qa/reports/RELEASE/QA-RELEASE-001-002.md). Окончательное решение: **ACCEPTED — PASS WITH RISKS**. Проверенный игровой SHA: bbe494e7ba127b560aba87d233551e53f1ab78de. В TASKS.md задача QA-RELEASE-001 переведена в CLOSED / ACCEPTED. Приёмка и архивирование учитываются раздельно.
+
+### Координаторский readback архива
+
+Manifest [ARC-QA-RELEASE-001-QA-001](https://docs.google.com/document/d/1q2Nq562PmSPF5Huj0w-M1ALaibpD7osq/edit) прочитан независимо через подключённый Google Drive. Проверены File IDs, названия, MIME, размеры, SHA-256, parent folders, ZIP CRC и содержимое пакетов. Точный административный HEAD в manifest — d2fa98505a82de2dc237b9f7f11a7ef4c3a68db2; на момент readback текущий main HEAD — b10086303c38948839e60c43e92b043874946d4b (прямой потомок указанного HEAD). Игровой SHA совпадает с QA report и source-manifest внутри Evidence ZIP.
+
+| Объект | File ID | Parent | MIME / bytes | SHA-256 |
+|---|---|---|---|---|
+| Evidence ZIP | 1dZkQXa6C5VcxtOJO6FExwsyL-7AskoOv | 02_QA/Traces/QA-RELEASE-001 | application/zip / 16,884,311 | d5ce29a1c9ce33d32a24fa6e48dceddcc26c45ce8155648d39e433bd5a13e844 |
+| Runner Kit v4 | 15axVmUp2KhcApCLjPOGIiAmTVatECwAQ | 02_QA/Reports/QA-RELEASE-001 | application/zip / 4,619,575 | 8f51edc6cd38c856f09506dbfcc68c5d8e0ab5b2d28911be6c295452897395ec |
+| Manifest | 1q2Nq562PmSPF5Huj0w-M1ALaibpD7osq | 02_QA/Reports/QA-RELEASE-001 | text/markdown / 7,763 | ded2b8674e68f7d40e9d3e9c1318edd6b1742bcf064ce560cd642f6b378e22b3 (Drive metadata) |
+
+Evidence ZIP: 94 entries and CRC PASS; nested recovered-source ZIP: 61 entries and CRC PASS. Runner Kit: 18 entries and CRC PASS. However, its SHA256SUMS.txt contains 17 rows: 16 checksums match, 1 does not match manifest.json (expected ee2b0ac481c583c6a870172e478b8873674f0ee02332a44e5d6abd2d7c0f00a9, actual 1497292f27f9e976091d3ac1f97cbdf664f0289899a1d677e1be04b2f31a951c). This contradicts the manifest and QA report claim of 18/18 internal checksums PASS.
+
+Exact-name Drive searches and destination folder listings did not identify duplicates. Parent chain Traces/Reports → 02_QA was confirmed. Sharing, ownership and retention were not changed. The files were created/uploaded by QA; coordinator did not modify them or substitute for their owner.
+
+**Archive validation result: PARTIAL, not ARCHIVE PASS.** QA role status = READY; coordinator validation = PARTIAL. QA must provide a corrected Runner Kit/checksum list or a new version; coordinator will repeat readback after handoff. The ARC package is not a project backup; BACKUP_LOG.md and BK-* were not changed.
+
+### Остаточные технические задачи
+
+- QA-003 / DEBT-QA-003 — OPEN, accepted technical debt; strict cross-backend parity remains FAIL.
+- QA-NATIVE-001 — OPEN; C++ mutation/rebuild not performed.
+- QA-LIFECYCLE-001 — OPEN; per-target gem/drop and callback/reentrancy coverage incomplete.
+- PERF-C8.1a — OPEN; RAMP 2000/3000 remains a separate task.
+- C8.1b has not been evaluated or accepted.
+
+Координатор изменяет только coordination/; QA_STATE.md, DEVELOPER_STATE.md, QA report, game code and development plans were not changed.

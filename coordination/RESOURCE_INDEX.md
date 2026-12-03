@@ -1,6 +1,6 @@
 # Beardnhorde — Resource Index
 
-Updated: 2026-12-02. Version: 1.1. Owner: Project Coordinator.
+Updated: 2026-12-03. Version: 1.2. Owner: Project Coordinator.
 
 This index is the navigation point for shared project resources. GitHub remains the source of truth for current code and engineering documentation. Google Drive stores large artifacts and backups. ChatGPT Project provides shared working context; chat-local attachments are not assumed to be available across chats.
 
@@ -43,6 +43,7 @@ This index is the navigation point for shared project resources. GitHub remains 
 | RES-005 | C8.1a/b test evidence | Google Drive QA folders / GitHub QA reports | Register each artifact with SHA-256 when received |
 | RES-006 | Continuity protocol, role STATE templates and acceptance tests | [CONTINUITY_PROTOCOL.md](CONTINUITY_PROTOCOL.md) / [CONTINUITY_ACCEPTANCE_TEST.md](CONTINUITY_ACCEPTANCE_TEST.md) | Approved 02.12.2026; active STATE files are maintained by each role in its delegated path |
 | RES-007 | Milestone archive protocol and manifest template | [MILESTONE_ARCHIVE_PROTOCOL.md](MILESTONE_ARCHIVE_PROTOCOL.md) / [manifest template](templates/MILESTONE_ARCHIVE_MANIFEST_TEMPLATE.md) | DEC-011 approved 02.12.2026; role-owned uploads, integrity checks and coordinator registration; first operational use pending |
+| ARC-QA-RELEASE-001-QA-001 | QA-RELEASE-001 QA evidence package (Evidence ZIP, Runner Kit v4, manifest) | [Manifest](https://docs.google.com/document/d/1q2Nq562PmSPF5Huj0w-M1ALaibpD7osq/edit); [Evidence ZIP](https://drive.google.com/file/d/1dZkQXa6C5VcxtOJO6FExwsyL-7AskoOv/view); [Runner Kit v4](https://drive.google.com/file/d/15axVmUp2KhcApCLjPOGIiAmTVatECwAQ/view); 02_QA/Traces/QA-RELEASE-001 + 02_QA/Reports/QA-RELEASE-001 | **PARTIAL** — Drive file IDs/parents/MIME/size/SHA-256 verified; Evidence ZIP CRC PASS (94 entries); Runner Kit ZIP CRC PASS (18 entries); internal SHA256SUMS 16/17, manifest.json mismatch; no duplicate found. Game SHA bbe494e; manifest admin HEAD d2fa985. |
 
 ## Operating rules
 
@@ -118,3 +119,24 @@ Use existing category folders and create a milestone subfolder only if needed. T
 - ARCHIVE PENDING: role submitted a package, but coordinator readback/registration is not complete.
 
 Milestone acceptance and archive status are independent. An accepted milestone may remain ARCHIVE PENDING, but it is not called fully archived until coordinator verification. A milestone archive is not a full project backup.
+
+
+## Registered milestone package — ARC-QA-RELEASE-001-QA-001
+
+- **Milestone / owner:** QA-RELEASE-001 — C8.1a published Release DLL validation; QA / independent QA engineer.
+- **Source checkpoint:** game SHA bbe494e7ba127b560aba87d233551e53f1ab78de; manifest administrative HEAD d2fa98505a82de2dc237b9f7f11a7ef4c3a68db2. At coordinator readback, main was b10086303c38948839e60c43e92b043874946d4b, a child of the manifest HEAD.
+- **Manifest:** [ARC-QA-RELEASE-001-QA-001__MANIFEST.md](https://docs.google.com/document/d/1q2Nq562PmSPF5Huj0w-M1ALaibpD7osq/edit), file ID 1q2Nq562PmSPF5Huj0w-M1ALaibpD7osq, MIME text/markdown, 7,763 bytes, SHA-256 metadata ded2b8674e68f7d40e9d3e9c1318edd6b1742bcf064ce560cd642f6b378e22b3, parent Reports/QA-RELEASE-001 (1XzZvkMKcLwd9L-l0Jd-AxPLSxLrSfFjt).
+
+| Artifact | Drive file ID / location | MIME / size | Independently computed SHA-256 |
+|---|---|---:|---|
+| [Evidence ZIP](https://drive.google.com/file/d/1dZkQXa6C5VcxtOJO6FExwsyL-7AskoOv/view) | 1dZkQXa6C5VcxtOJO6FExwsyL-7AskoOv — Traces/QA-RELEASE-001 (1D9YVuqqx4KjZCv_ZD1JtrHvTF83y7nlf) | application/zip / 16,884,311 B | d5ce29a1c9ce33d32a24fa6e48dceddcc26c45ce8155648d39e433bd5a13e844 |
+| [Runner Kit v4 ZIP](https://drive.google.com/file/d/15axVmUp2KhcApCLjPOGIiAmTVatECwAQ/view) | 15axVmUp2KhcApCLjPOGIiAmTVatECwAQ — Reports/QA-RELEASE-001 (1XzZvkMKcLwd9L-l0Jd-AxPLSxLrSfFjt) | application/zip / 4,619,575 B | 8f51edc6cd38c856f09506dbfcc68c5d8e0ab5b2d28911be6c295452897395ec |
+
+Parent chain verified: Evidence → Traces (1Vc4wbqPwmrsaWd8WkbuLLbV9FnIGi_Vw) → 02_QA (1dp7_1X-TpykjF9f2PAHd7HxV4C89XLcL); Runner Kit and manifest → Reports (1O0ZF0awHObIgt4Xv9ROQ8CWHg4bv6O5R) → 02_QA. Both exact-name Drive searches returned no duplicate; destination folder listings contain only the expected package objects. No sharing/ownership/retention changes.
+
+### Integrity readback
+
+- Evidence ZIP: 94 entries; ZIP CRC PASS; six primary Release traces and six Debug baselines; nested recovered-source ZIP has 61 entries and CRC PASS. source-manifest.json and report.json both identify game SHA bbe494e7ba127b560aba87d233551e53f1ab78de and Release DLL SHA-256 038884967a6c975d0195cc2ca51292a14d0c79e1411300aef9cb0acf39b478d2.
+- Runner Kit v4: 18 entries; ZIP CRC PASS. Internal SHA256SUMS.txt has 17 checksum rows, not 18; 16/17 match. manifest.json row expects ee2b0ac481c583c6a870172e478b8873674f0ee02332a44e5d6abd2d7c0f00a9, but downloaded bytes hash to 1497292f27f9e976091d3ac1f97cbdf664f0289899a1d677e1be04b2f31a951c. This contradicts the manifest/QA report claim of 18/18 internal checksum PASS and blocks ARCHIVE PASS.
+
+**Archive status: PARTIAL.** QA role status remains READY; coordinator validation is PARTIAL (independent readback completed with one integrity-list mismatch). Next action: QA supplies a corrected Runner Kit/checksum list and updated manifest or an explicitly corrected package; coordinator repeats readback. Coordinator does not edit or upload QA-owned artifacts. This ARC package is not a full/incremental project backup; no BK-* entry is due in BACKUP_LOG.md.
