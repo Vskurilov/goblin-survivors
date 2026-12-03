@@ -132,10 +132,10 @@ Draft-02.4 — локальный кандидат, не означает зав
 
 ## 9. Точный следующий шаг
 
-**Первое действие руководителя:** распаковать новый C8.1b-Developer-Draft-02-4a-TYPEFIX.zip в отдельную папку E:\godot\C8.1b-Developer-Draft-02-4b-INTERACTIVE-FIX. Не распаковывать поверх старой ревизии. Затем выполнить в PowerShell:
+**Первое действие руководителя:** распаковать новый C8.1b-Developer-Draft-02-4b-INTERACTIVE-FIX.zip в отдельную папку E:\godot\C8.1b-Developer-Draft-02-4b-INTERACTIVE-FIX. Не распаковывать поверх старой ревизии. Затем выполнить в PowerShell:
 
 ```powershell
-cd E:\godot\C8.1b-Developer-Draft-02-4a-TYPEFIX
+cd E:\godot\C8.1b-Developer-Draft-02-4b-INTERACTIVE-FIX
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\Run-C8.1b-Draft.ps1 `
   -Repository 'C:\Users\Виталий\Documents\goblin-survivors-main-(2)' `
