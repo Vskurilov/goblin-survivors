@@ -1,6 +1,6 @@
 # Beardnhorde — Resource Index
 
-Updated: 2026-12-03. Version: 1.2. Owner: Project Coordinator.
+Updated: 2026-12-03. Version: 1.3. Owner: Project Coordinator.
 
 This index is the navigation point for shared project resources. GitHub remains the source of truth for current code and engineering documentation. Google Drive stores large artifacts and backups. ChatGPT Project provides shared working context; chat-local attachments are not assumed to be available across chats.
 
@@ -42,8 +42,8 @@ This index is the navigation point for shared project resources. GitHub remains 
 | RES-004 | QA instructions and reports | [qa/](https://github.com/Vskurilov/goblin-survivors/tree/main/qa) | Current committed documents |
 | RES-005 | C8.1a/b test evidence | Google Drive QA folders / GitHub QA reports | Register each artifact with SHA-256 when received |
 | RES-006 | Continuity protocol, role STATE templates and acceptance tests | [CONTINUITY_PROTOCOL.md](CONTINUITY_PROTOCOL.md) / [CONTINUITY_ACCEPTANCE_TEST.md](CONTINUITY_ACCEPTANCE_TEST.md) | Approved 02.12.2026; active STATE files are maintained by each role in its delegated path |
-| RES-007 | Milestone archive protocol and manifest template | [MILESTONE_ARCHIVE_PROTOCOL.md](MILESTONE_ARCHIVE_PROTOCOL.md) / [manifest template](templates/MILESTONE_ARCHIVE_MANIFEST_TEMPLATE.md) | DEC-011 approved 02.12.2026; role-owned uploads, integrity checks and coordinator registration; first operational use pending |
-| ARC-QA-RELEASE-001-QA-001 | QA-RELEASE-001 QA evidence package (Evidence ZIP, Runner Kit v4, manifest) | [Manifest](https://docs.google.com/document/d/1q2Nq562PmSPF5Huj0w-M1ALaibpD7osq/edit); [Evidence ZIP](https://drive.google.com/file/d/1dZkQXa6C5VcxtOJO6FExwsyL-7AskoOv/view); [Runner Kit v4](https://drive.google.com/file/d/15axVmUp2KhcApCLjPOGIiAmTVatECwAQ/view); 02_QA/Traces/QA-RELEASE-001 + 02_QA/Reports/QA-RELEASE-001 | **PARTIAL** — Drive file IDs/parents/MIME/size/SHA-256 verified; Evidence ZIP CRC PASS (94 entries); Runner Kit ZIP CRC PASS (18 entries); internal SHA256SUMS 16/17, manifest.json mismatch; no duplicate found. Game SHA bbe494e; manifest admin HEAD d2fa985. |
+| RES-007 | Milestone archive protocol and manifest template | [MILESTONE_ARCHIVE_PROTOCOL.md](MILESTONE_ARCHIVE_PROTOCOL.md) / [manifest template](templates/MILESTONE_ARCHIVE_MANIFEST_TEMPLATE.md) | DEC-011 approved 02.12.2026; first operational use completed 03.12.2026 under ARC-QA-RELEASE-001-QA-001 — ARCHIVE PASS |
+| ARC-QA-RELEASE-001-QA-001 | QA-RELEASE-001 evidence package (Evidence ZIP, historical Runner Kit v4, corrected ARCHIVE-FIX-01, manifest revisions 01/02) | [Manifest rev02](https://docs.google.com/document/d/1EsT-O1sKuC-pbUFBg0_huu3zcPTU-LHK/edit); [Evidence ZIP](https://drive.google.com/file/d/1dZkQXa6C5VcxtOJO6FExwsyL-7AskoOv/view); [historical Runner Kit v4](https://drive.google.com/file/d/15axVmUp2KhcApCLjPOGIiAmTVatECwAQ/view); [corrected Runner Kit ARCHIVE-FIX-01](https://drive.google.com/file/d/1q7UHnBhxRptNLidJe6Fkh8DTwulkWPI5/view); 02_QA/Traces/QA-RELEASE-001 + 02_QA/Reports/QA-RELEASE-001 + 03_DEVELOPMENT/Handoffs | **ARCHIVE PASS** — coordinator readback and registration complete; ZIP CRC 20/20, SHA256SUMS 19/19, root manifest 18/18, baseline manifest 6/6, Runner source hashes 5/5. Game SHA bbe494e; no game-code changes. |
 
 ## Operating rules
 
@@ -123,20 +123,35 @@ Milestone acceptance and archive status are independent. An accepted milestone m
 
 ## Registered milestone package — ARC-QA-RELEASE-001-QA-001
 
-- **Milestone / owner:** QA-RELEASE-001 — C8.1a published Release DLL validation; QA / independent QA engineer.
-- **Source checkpoint:** game SHA bbe494e7ba127b560aba87d233551e53f1ab78de; manifest administrative HEAD d2fa98505a82de2dc237b9f7f11a7ef4c3a68db2. At coordinator readback, main was b10086303c38948839e60c43e92b043874946d4b, a child of the manifest HEAD.
-- **Manifest:** [ARC-QA-RELEASE-001-QA-001__MANIFEST.md](https://docs.google.com/document/d/1q2Nq562PmSPF5Huj0w-M1ALaibpD7osq/edit), file ID 1q2Nq562PmSPF5Huj0w-M1ALaibpD7osq, MIME text/markdown, 7,763 bytes, SHA-256 metadata ded2b8674e68f7d40e9d3e9c1318edd6b1742bcf064ce560cd642f6b378e22b3, parent Reports/QA-RELEASE-001 (1XzZvkMKcLwd9L-l0Jd-AxPLSxLrSfFjt).
+**Current archive status: ARCHIVE PASS.** QA role status = READY; coordinator validation = PASS. This coordinator readback and registration supersede the initial PARTIAL checkpoint recorded in the historical log.
 
-| Artifact | Drive file ID / location | MIME / size | Independently computed SHA-256 |
-|---|---|---:|---|
-| [Evidence ZIP](https://drive.google.com/file/d/1dZkQXa6C5VcxtOJO6FExwsyL-7AskoOv/view) | 1dZkQXa6C5VcxtOJO6FExwsyL-7AskoOv — Traces/QA-RELEASE-001 (1D9YVuqqx4KjZCv_ZD1JtrHvTF83y7nlf) | application/zip / 16,884,311 B | d5ce29a1c9ce33d32a24fa6e48dceddcc26c45ce8155648d39e433bd5a13e844 |
-| [Runner Kit v4 ZIP](https://drive.google.com/file/d/15axVmUp2KhcApCLjPOGIiAmTVatECwAQ/view) | 15axVmUp2KhcApCLjPOGIiAmTVatECwAQ — Reports/QA-RELEASE-001 (1XzZvkMKcLwd9L-l0Jd-AxPLSxLrSfFjt) | application/zip / 4,619,575 B | 8f51edc6cd38c856f09506dbfcc68c5d8e0ab5b2d28911be6c295452897395ec |
+- **Source checkpoint:** game SHA `bbe494e7ba127b560aba87d233551e53f1ab78de`; administrative HEAD recorded in manifest revision 02: `0bd81e8a1957a9f35eae4a1d4dc7276d0f59c174`; GitHub main HEAD before coordinator registration: `011d8d02beb4b9aee37268b792383b0b3393777b`. Compare from the game SHA: 78 ahead / 0 behind, 22 changed paths limited to `coordination/`, `plans/DEVELOPER_STATE.md` and `qa/`; no game source files changed. Compare from the manifest administrative HEAD to the coordinator readback HEAD: 2 commits, limited to QA state/index/report documentation.
+- **Current manifest — revision 02:** [ARC-QA-RELEASE-001-QA-001__MANIFEST-REV-02.md](https://docs.google.com/document/d/1EsT-O1sKuC-pbUFBg0_huu3zcPTU-LHK/edit), Drive ID `1EsT-O1sKuC-pbUFBg0_huu3zcPTU-LHK`, MIME `text/markdown`, 8,706 bytes, SHA-256 `f7a8b3d6743817c88fd08865b15f51310fe02f9f21f0912a2561300f3ee20d35`, parent `02_QA/Reports/QA-RELEASE-001` (`1XzZvkMKcLwd9L-l0Jd-AxPLSxLrSfFjt`). Raw bytes independently downloaded and hashed; Drive metadata, size and SHA agree.
+- **Historical manifest — revision 01:** [original manifest](https://docs.google.com/document/d/1q2Nq562PmSPF5Huj0w-M1ALaibpD7osq/edit), Drive ID `1q2Nq562PmSPF5Huj0w-M1ALaibpD7osq`, 7,763 bytes, SHA-256 `ded2b8674e68f7d40e9d3e9c1318edd6b1742bcf064ce560cd642f6b378e22b3`; still present and unchanged.
+- **Evidence ZIP:** [Drive file](https://drive.google.com/file/d/1dZkQXa6C5VcxtOJO6FExwsyL-7AskoOv/view), ID `1dZkQXa6C5VcxtOJO6FExwsyL-7AskoOv`, `application/zip`, 16,884,311 bytes, SHA-256 `d5ce29a1c9ce33d32a24fa6e48dceddcc26c45ce8155648d39e433bd5a13e844`; parent `02_QA/Traces/QA-RELEASE-001`. Metadata remains consistent with the earlier independent byte-level readback.
+- **Historical Runner Kit v4:** [original Drive file](https://drive.google.com/file/d/15axVmUp2KhcApCLjPOGIiAmTVatECwAQ/view), ID `15axVmUp2KhcApCLjPOGIiAmTVatECwAQ`, `application/zip`, 4,619,575 bytes, SHA-256 `8f51edc6cd38c856f09506dbfcc68c5d8e0ab5b2d28911be6c295452897395ec`; retained unchanged in `02_QA/Reports/QA-RELEASE-001`.
+- **Current corrected Runner Kit v4 — ARCHIVE-FIX-01:** [developer-owned Drive file](https://drive.google.com/file/d/1q7UHnBhxRptNLidJe6Fkh8DTwulkWPI5/view), ID `1q7UHnBhxRptNLidJe6Fkh8DTwulkWPI5`, `application/zip`, 4,622,844 bytes, SHA-256 `319488a43fdfe6549e4a6c570365e0e6270d660401004cbcd47369291c8f482f`; parent `03_DEVELOPMENT/Handoffs` (`1vH3jaedfSMX-PEI-yc-ecx2y0nC2KV6d)). Raw downloaded bytes independently hashed; Drive metadata and manifest revision 02 agree.
 
-Parent chain verified: Evidence → Traces (1Vc4wbqPwmrsaWd8WkbuLLbV9FnIGi_Vw) → 02_QA (1dp7_1X-TpykjF9f2PAHd7HxV4C89XLcL); Runner Kit and manifest → Reports (1O0ZF0awHObIgt4Xv9ROQ8CWHg4bv6O5R) → 02_QA. Both exact-name Drive searches returned no duplicate; destination folder listings contain only the expected package objects. No sharing/ownership/retention changes.
+| Artifact | Drive file ID | Canonical parent | MIME / size | SHA-256 |
+|---|---|---|---|---|
+| Evidence ZIP | `1dZkQXa6C5VcxtOJO6FExwsyL-7AskoOv` | `02_QA/Traces/QA-RELEASE-001` | `application/zip` / 16,884,311 B | `d5ce29a1c9ce33d32a24fa6e48dceddcc26c45ce8155648d39e433bd5a13e844` |
+| Original Runner Kit v4 (historical) | `15axVmUp2KhcApCLjPOGIiAmTVatECwAQ` | `02_QA/Reports/QA-RELEASE-001` | `application/zip` / 4,619,575 B | `8f51edc6cd38c856f09506dbfcc68c5d8e0ab5b2d28911be6c295452897395ec` |
+| Corrected Runner Kit v4 ARCHIVE-FIX-01 | `1q7UHnBhxRptNLidJe6Fkh8DTwulkWPI5` | `03_DEVELOPMENT/Handoffs` | `application/zip` / 4,622,844 B | `319488a43fdfe6549e4a6c570365e0e6270d660401004cbcd47369291c8f482f` |
+| Manifest revision 02 | `1EsT-O1sKuC-pbUFBg0_huu3zcPTU-LHK` | `02_QA/Reports/QA-RELEASE-001` | `text/markdown` / 8,706 B | `f7a8b3d6743817c88fd08865b15f51310fe02f9f21f0912a2561300f3ee20d35` |
 
-### Integrity readback
+### Independent integrity readback
 
-- Evidence ZIP: 94 entries; ZIP CRC PASS; six primary Release traces and six Debug baselines; nested recovered-source ZIP has 61 entries and CRC PASS. source-manifest.json and report.json both identify game SHA bbe494e7ba127b560aba87d233551e53f1ab78de and Release DLL SHA-256 038884967a6c975d0195cc2ca51292a14d0c79e1411300aef9cb0acf39b478d2.
-- Runner Kit v4: 18 entries; ZIP CRC PASS. Internal SHA256SUMS.txt has 17 checksum rows, not 18; 16/17 match. manifest.json row expects ee2b0ac481c583c6a870172e478b8873674f0ee02332a44e5d6abd2d7c0f00a9, but downloaded bytes hash to 1497292f27f9e976091d3ac1f97cbdf664f0289899a1d677e1be04b2f31a951c. This contradicts the manifest/QA report claim of 18/18 internal checksum PASS and blocks ARCHIVE PASS.
+- Corrected ZIP: 20 entries; ZIP CRC PASS; downloaded byte count and SHA-256 match Drive metadata.
+- `SHA256SUMS.txt`: 19/19 PASS, with all entries resolved by full package-root-relative path.
+- Root `manifest.json`: 18/18 file size and SHA-256 entries PASS.
+- Historical `baseline/manifest.json`: 6/6 file size and SHA-256 entries PASS.
+- `RUNNER-SOURCE-HASHES.txt`: 5/5 source/configuration files match the original Runner Kit v4 byte-for-byte.
+- Original Runner Kit v4 independently re-read: 18 entries, ZIP CRC PASS, SHA256SUMS 17/17 PASS, root manifest 16/16 PASS, baseline manifest 6/6 PASS.
+- Cross-version comparison: 16 common files unchanged; only root `manifest.json` and `SHA256SUMS.txt` changed; two documentation files added; no original files removed. Historical Debug traces and all Runner source/configuration files are unchanged.
+- The former mismatch was a path-selection error: root `manifest.json` and `baseline/manifest.json` share a basename but are distinct files with different valid hashes. Full relative paths pass in both versions. QA-RELEASE-001-003 also corrects the earlier erroneous 18/18 statement for the original archive to 17/17 actual checksum records.
+- Handoffs folder listing contains the single expected ARCHIVE-FIX-01 object. No duplicate copy was uploaded. Original Runner Kit v4 and manifest revision 01 remain unchanged.
+- No Drive sharing, ownership, retention, move or deletion changes were made.
 
-**Archive status: PARTIAL.** QA role status remains READY; coordinator validation is PARTIAL (independent readback completed with one integrity-list mismatch). Next action: QA supplies a corrected Runner Kit/checksum list and updated manifest or an explicitly corrected package; coordinator repeats readback. Coordinator does not edit or upload QA-owned artifacts. This ARC package is not a full/incremental project backup; no BK-* entry is due in BACKUP_LOG.md.
+**Registration decision:** ARC-QA-RELEASE-001-QA-001 = **ARCHIVE PASS**. QA role status = READY; coordinator validation = PASS. Technical milestone acceptance remains **QA-RELEASE-001 — ACCEPTED / PASS WITH RISKS** on game SHA `bbe494e7ba127b560aba87d233551e53f1ab78de`; archive completion does not broaden that acceptance or close separate QA/performance debts.
+
+This ARC package is not a full/incremental project backup. `BACKUP_LOG.md` and BK-* were not changed.

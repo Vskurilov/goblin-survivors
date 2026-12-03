@@ -380,3 +380,34 @@ Exact-name Drive searches and destination folder listings did not identify dupli
 - C8.1b has not been evaluated or accepted.
 
 Координатор изменяет только coordination/; QA_STATE.md, DEVELOPER_STATE.md, QA report, game code and development plans were not changed.
+
+
+## 03.12.2026 — coordinator readback ARCHIVE-FIX-01; ARC-QA-RELEASE-001-QA-001 ARCHIVE PASS
+
+### Independent Drive readback
+
+The coordinator independently fetched the corrected developer-owned Runner Kit v4 archive and the updated QA manifest revision 02 from the canonical Google Drive objects.
+
+| Artifact | Drive file ID | Parent | MIME / size | SHA-256 |
+|---|---|---|---|---|
+| Corrected Runner Kit v4 ARCHIVE-FIX-01 | 1q7UHnBhxRptNLidJe6Fkh8DTwulkWPI5 | 03_DEVELOPMENT/Handoffs (folder 1vH3jaedfSMX-PEI-yc-ecx2y0nC2KV6d) | application/zip / 4,622,844 bytes | 319488a43fdfe6549e4a6c570365e0e6270d660401004cbcd47369291c8f482f |
+| Manifest revision 02 | 1EsT-O1sKuC-pbUFBg0_huu3zcPTU-LHK | 02_QA/Reports/QA-RELEASE-001 (folder 1XzZvkMKcLwd9L-l0Jd-AxPLSxLrSfFjt) | text/markdown / 8,706 bytes | f7a8b3d6743817c88fd08865b15f51310fe02f9f21f0912a2561300f3ee20d35 |
+
+Drive metadata readback confirmed IDs, MIME, sizes, SHA-256 and parent IDs. The corrected ZIP and manifest revision 02 were both downloaded as raw bytes and independently hashed; both computed SHA-256 values match Drive metadata and the values recorded by QA. The Handoffs folder listing contains the expected ARCHIVE-FIX-01 object.
+
+### Archive integrity and historical comparison
+
+- Corrected Runner Kit v4: 20 ZIP entries; CRC PASS; SHA256SUMS 19/19 PASS; root manifest 18/18 PASS; historical baseline manifest 6/6 PASS; Runner source/configuration hashes 5/5 PASS.
+- Original Runner Kit v4 (Drive ID 15axVmUp2KhcApCLjPOGIiAmTVatECwAQ) remains unchanged: 4,619,575 bytes, SHA-256 8f51edc6cd38c856f09506dbfcc68c5d8e0ab5b2d28911be6c295452897395ec; 18 entries, CRC PASS, SHA256SUMS 17/17, root manifest 16/16, baseline manifest 6/6.
+- Byte-level comparison: 16 common files are identical; only root manifest.json and SHA256SUMS.txt changed; two archive documentation files were added; no original files were removed. All five Runner source/configuration files and all historical Debug traces remain unchanged.
+- The earlier mismatch was caused by confusing two distinct files with the same basename: root manifest.json and baseline/manifest.json. Verification by full package-relative paths passes. QA report QA-RELEASE-001-003 corrects the earlier original-archive checksum count to 17/17.
+- Manifest revision 02 identifies the corrected archive by its exact Drive ID, size, SHA-256 and location. Its own raw bytes are 8,706 bytes and hash to f7a8b3d6743817c88fd08865b15f51310fe02f9f21f0912a2561300f3ee20d35, matching Drive metadata.
+- Manifest revision 01 (Drive ID 1q2Nq562PmSPF5Huj0w-M1ALaibpD7osq; 7,763 bytes; SHA-256 ded2b8674e68f7d40e9d3e9c1318edd6b1742bcf064ce560cd642f6b378e22b3) and original Runner Kit v4 remain preserved and unchanged.
+- Evidence ZIP metadata remains consistent with its earlier independent byte-level readback: 16,884,311 bytes, SHA-256 d5ce29a1c9ce33d32a24fa6e48dceddcc26c45ce8155648d39e433bd5a13e844.
+- No Drive sharing, ownership, retention, move or deletion changes were made. No duplicate archive copy was uploaded.
+
+### Registration decision
+
+**ARC-QA-RELEASE-001-QA-001: ARCHIVE PASS.** QA role status = READY; coordinator validation = PASS. The package is registered in RESOURCE_INDEX.md and reflected in TASKS.md and COORDINATOR_STATE.md.
+
+The original technical acceptance remains **QA-RELEASE-001 — ACCEPTED / PASS WITH RISKS** on game SHA bbe494e7ba127b560aba87d233551e53f1ab78de. This archive-only readback does not change the technical verdict, close QA-003 / QA-NATIVE-001 / QA-LIFECYCLE-001 / PERF-C8.1a, or evaluate C8.1b. No game code, test, DLL, plan, QA report, QA_STATE, DEVELOPER_STATE or BACKUP_LOG was modified. This milestone archive is not a full/incremental project backup.

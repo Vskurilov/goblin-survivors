@@ -1,10 +1,10 @@
 # COORDINATOR_STATE — рабочее состояние координатора
 
-**Дата checkpoint:** 2026-12-03T19:31:00+03:00 (после независимого readback и перед административной публикацией).  
+**Дата checkpoint:** 2026-12-03 (после независимого readback ARCHIVE-FIX-01; GitHub main HEAD до регистрации: `011d8d02beb4b9aee37268b792383b0b3393777b`).  
 **Роль / владелец:** координатор.  
-**Последний проверенный административный HEAD до этой регистрации:** `b10086303c38948839e60c43e92b043874946d4b`.  
+**Последний проверенный административный HEAD до этой регистрации:** `011d8d02beb4b9aee37268b792383b0b3393777b`.  
 **Последний подтверждённый игровой SHA:** `bbe494e7ba127b560aba87d233551e53f1ab78de`.  
-**Blob STATE до обновления:** `c2f8b231794c4a26532c5320a5ba6a995f0f9e78`.  
+**Blob STATE до обновления:** `7b718a97956f81035dc169d9005ff1afbaa134af`.  
 **Разрешённый путь этого CHECKPOINT:** `coordination/COORDINATOR_STATE.md`.
 
 > Навигационный снимок. GitHub main — источник фактического состояния; TASKS.md — канонический реестр; DEV_LOG.md — журнал решений. Исторические checkpoints, CT-01—CT-08 и предыдущие подробные записи доступны в [предыдущем STATE](https://github.com/Vskurilov/goblin-survivors/blob/dc54c57d1d9ae81b8c3f9b21f064302ed41a94d1/coordination/COORDINATOR_STATE.md). SHA текущего STATE-коммита сообщается после публикации и readback.
@@ -12,10 +12,10 @@
 ## 1. Текущая позиция
 
 - **QA-RELEASE-001: CLOSED / ACCEPTED 03.12.2026 — PASS WITH RISKS.** Руководитель одобрил итоговое независимое заключение [QA-RELEASE-001-002](../qa/reports/RELEASE/QA-RELEASE-001-002.md) по игровому SHA bbe494e7ba127b560aba87d233551e53f1ab78de. QA report фиксирует границы доказательств и Runner v4 reporting defect; приёмка не распространяется на отдельные технические долги.
-- **Архив QA-RELEASE-001: PARTIAL.** Пакет ARC-QA-RELEASE-001-QA-001 зарегистрирован; QA role status = READY, coordinator validation = PARTIAL. Drive IDs, parents, MIME, размеры и внешние SHA-256 подтверждены; внутренний SHA256SUMS.txt Runner Kit v4 содержит одну несовпадающую запись для manifest.json. ARCHIVE PASS не установлен.
+- **Архив QA-RELEASE-001: ARCHIVE PASS.** Пакет ARC-QA-RELEASE-001-QA-001 зарегистрирован; QA role status = READY, coordinator validation = PASS. Исправленный Runner Kit ARCHIVE-FIX-01 и manifest revision 02 независимо получены, проверены по raw bytes и metadata, их SHA-256 совпадают; внутренние проверки ZIP и manifest PASS. Исторические Runner Kit v4 и manifest revision 01 сохранены без изменений.
 - **C8.1a принят руководителем 02.12.2026** с QA verdict PASS WITH RISKS на bbe494e7ba127b560aba87d233551e53f1ab78de (DEC-010). [QA-C8.1a-FINAL](../qa/reports/C8.1/QA-C8.1a-FINAL.md) опубликован QA-коммитом [a32db89](https://github.com/Vskurilov/goblin-survivors/commit/a32db8975df3b181dc5d59d36eb39c84db33a200). QA-C8.1AB-002 относится только к историческому локальному кандидату на базе e832a45 + patch.
 - QA-001/002 закрыты; QA-003 остаётся открытым принятым техническим долгом, strict parity активна и красная. QA-NATIVE-001, QA-LIFECYCLE-001 и PERF-C8.1a остаются отдельными открытыми задачами. C8.1b не оценён, не принят; DEV-C8.2 отложен.
-- [Compare game → HEAD](https://github.com/Vskurilov/goblin-survivors/compare/bbe494e7ba127b560aba87d233551e53f1ab78de...b10086303c38948839e60c43e92b043874946d4b): 75 коммитов вперёд, 0 назад; 21 изменённый путь в coordination/, plans/DEVELOPER_STATE.md и qa/; игровых файлов в результирующем diff нет.
+- [Compare game → HEAD](https://github.com/Vskurilov/goblin-survivors/compare/bbe494e7ba127b560aba87d233551e53f1ab78de...011d8d02beb4b9aee37268b792383b0b3393777b): 78 коммитов вперёд, 0 назад; 22 изменённых пути только в coordination/, plans/DEVELOPER_STATE.md и qa/; игровых файлов в результирующем diff нет.
 - ADM-010 закрыта; CT-01—CT-08 всех ролей пройдены в предыдущих сессиях, см. [cf855cc](https://github.com/Vskurilov/goblin-survivors/commit/cf855cc4e0279bce879a257e65d5dc53f66e77b9). ADM-006 закрыта; ADM-011 CLOSED / PASS; ADM-012 CLOSED, первая фактическая archive validation выполнена и отслеживается отдельной ARC-задачей.
 
 
@@ -24,11 +24,11 @@
 | ID | Статус по TASKS v2.1 | Ответственный / условие |
 |---|---|---|
 | ADM-011 | CLOSED / PASS | Координатор; оба ролевых commit/diff/readback проверены, итог в DEV_LOG |
-| ADM-012 | CLOSED — регламент опубликован; первая эксплуатационная проверка выполнена 03.12.2026, пакет ARC-QA-RELEASE-001-QA-001 имеет PARTIAL | Координатор + разработчик + QA; корректировка Runner Kit и повторный readback tracked separately |
+| ADM-012 | CLOSED — регламент опубликован; первое фактическое применение DEC-011 завершено 03.12.2026 с ARCHIVE PASS | Координатор + разработчик + QA; последующие архивные пакеты проверяются отдельно |
 | DEV-C8.1a / DEV-C8.1a-PUB | CLOSED | Принятый функциональный объём C8.1a, 10 файлов, DLL идентифицированы QA |
 | QA-C8.1a-FINAL / QA-DOC-C8.1a-FINAL | CLOSED | Отчёт и индекс опубликованы QA |
 | QA-RELEASE-001 | **CLOSED / ACCEPTED — PASS WITH RISKS** | Руководитель одобрил [QA-RELEASE-001-002](../qa/reports/RELEASE/QA-RELEASE-001-002.md) по игровому SHA bbe494e7ba127b560aba87d233551e53f1ab78de; техническая приёмка отделена от ARC status |
-| ARC-QA-RELEASE-001-QA-001 | **PARTIAL — QA READY; coordinator validation PARTIAL; ARCHIVE PASS not granted** | QA исправляет/переиздаёт Runner Kit checksum list; координатор повторяет readback. См. RESOURCE_INDEX.md и DEV_LOG.md |
+| ARC-QA-RELEASE-001-QA-001 | **PASS — QA READY; coordinator validation PASS; ARCHIVE PASS** | Исправленный Runner Kit ARCHIVE-FIX-01 и manifest revision 02 независимо прочитаны, проверены и зарегистрированы. См. RESOURCE_INDEX.md, TASKS.md и DEV_LOG.md |
 | QA-NATIVE-001 | OPEN; C++ mutation/rebuild NOT RUN | Разработчик + QA; изолированная мутация, пересборка, ожидаемый FAIL и restored PASS |
 | PERF-C8.1a | OPEN; separation +16,9% (+0,255 мс) при 3000 | Руководитель + разработчик, QA проверяет; RAMP 2000/3000, идентичные сцены, raw baseline CSV, хеши/diff сцен, mean/P99/max/separation |
 | QA-LIFECYCLE-001 | OPEN; покрытие неполное | Разработчик + QA; per-target gem/drop: один на настоящую смерть при наличии ресурса, ноль на despawn; callback/reentrancy assertions |
@@ -95,29 +95,36 @@
 
 | Источник | Blob SHA / ссылка | Назначение |
 |---|---|---|
-| TASKS.md | 7a35c6bdac9f7b987c7d1fb8411e0b5610409593 | v2.1; QA-RELEASE-001 CLOSED / ACCEPTED; ARC package PARTIAL |
-| DEV_LOG.md | 9791e407cf462b5f507dca93dd6e4f5dac3366df | Приёмка QA-RELEASE-001 и независимый archive readback 03.12.2026 |
-| RESOURCE_INDEX.md | be4e90e46e6ec58e20e2bc96b2e00be89c834a45 | ARC-QA-RELEASE-001-QA-001, ссылки, IDs, SHA и PARTIAL status |
-| COORDINATOR_STATE до этого обновления | c2f8b231794c4a26532c5320a5ba6a995f0f9e78 | Предыдущий checkpoint координатора |
+| Источник | Blob SHA / ссылка | Назначение |
+|---|---|---|
+| TASKS.md | 558aaf28b69e8dca2f8de59733a450d839be99a0 | v2.2; QA-RELEASE-001 CLOSED / ACCEPTED; ARC package ARCHIVE PASS |
+| DEV_LOG.md | 34ba1ee0709271afadca42be86033ac652756177 | Координаторский readback ARCHIVE-FIX-01 и регистрация ARCHIVE PASS |
+| RESOURCE_INDEX.md | 50bbd4196c42f87b206ee3a72d9af927487f0e72 | Текущие ссылки, IDs, SHA и ARCHIVE PASS для ARC-QA-RELEASE-001-QA-001 |
+| COORDINATOR_STATE до этого обновления | 7b718a97956f81035dc169d9005ff1afbaa134af | Предыдущий checkpoint координатора |
 | QA-RELEASE-001-002 | [итоговый QA-отчёт](../qa/reports/RELEASE/QA-RELEASE-001-002.md) | Независимый verdict PASS WITH RISKS и границы доказательств |
-| QA archive manifest | [ARC-QA-RELEASE-001-QA-001](https://docs.google.com/document/d/1q2Nq562PmSPF5Huj0w-M1ALaibpD7osq/edit) | Drive manifest, SHA-256 metadata ded2b8674e68f7d40e9d3e9c1318edd6b1742bcf064ce560cd642f6b378e22b3 |
-| Game commit | [bbe494e](https://github.com/Vskurilov/goblin-survivors/commit/bbe494e7ba127b560aba87d233551e53f1ab78de) | Проверенный игровой SHA |
-| Manifest administrative HEAD | [d2fa985](https://github.com/Vskurilov/goblin-survivors/commit/d2fa98505a82de2dc237b9f7f11a7ef4c3a68db2) | HEAD, записанный QA в manifest |
-| Coordinator readback HEAD | [b100863](https://github.com/Vskurilov/goblin-survivors/commit/b10086303c38948839e60c43e92b043874946d4b) | Текущий main до этого административного коммита; parent d2fa985 |
-| MILESTONE_ARCHIVE_PROTOCOL | 4250c4a7ba0160333816e6f9ceb10c955f3d2570 | DEC-011, правила readback и статусов |
-| BACKUP_LOG | 43ab4a658c1c89f54e65d320f0f4d6954a7c0210 | Отдельный реестр BK-*; в рамках ARC не менялся |
+| QA-RELEASE-001-003 | [archive readback correction](../qa/reports/RELEASE/QA-RELEASE-001-003.md) | QA verdict PASS по исправленному Runner Kit и коррекция исходного checksum readback |
+| QA archive manifest revision 02 | [ARC-QA-RELEASE-001-QA-001](https://docs.google.com/document/d/1EsT-O1sKuC-pbUFBg0_huu3zcPTU-LHK/edit) | Drive ID 1EsT-O1sKuC-pbUFBg0_huu3zcPTU-LHK; 8,706 bytes; SHA-256 f7a8b3d6743817c88fd08865b15f51310fe02f9f21f0912a2561300f3ee20d35 |
+| Historical manifest revision 01 | [original manifest](https://docs.google.com/document/d/1q2Nq562PmSPF5Huj0w-M1ALaibpD7osq/edit) | Retained unchanged; SHA-256 metadata ded2b8674e68f7d40e9d3e9c1318edd6b1742bcf064ce560cd642f6b378e22b3 |
+| Game commit | [bbe494e](https://github.com/Vskurilov/goblin-survivors/commit/bbe494e7ba127b560aba87d2335## 9. Milestone archive — DEC-011 / ARC-QA-RELEASE-001-QA-001
 
+**Текущий статус:** **ARCHIVE PASS**. QA role status = READY; coordinator validation = PASS. Независимый readback ARCHIVE-FIX-01 и manifest revision 02 завершён 03.12.2026; пакет зарегистрирован в RESOURCE_INDEX.md.
 
-## 9. Milestone archive — DEC-011 / ARC-QA-RELEASE-001-QA-001
+### Current readback — ARCHIVE-FIX-01
 
-**Статус первого фактического DEC-011 checkpoint:** readback выполнен 03.12.2026; пакет зарегистрирован в RESOURCE_INDEX.md; итог **PARTIAL**. QA role status = READY; coordinator validation = PARTIAL. **ARCHIVE PASS не установлен** из-за внутренней checksum mismatch Runner Kit v4.
+- **Manifest revision 02:** [Drive document](https://docs.google.com/document/d/1EsT-O1sKuC-pbUFBg0_huu3zcPTU-LHK/edit), ID 1EsT-O1sKuC-pbUFBg0_huu3zcPTU-LHK, 8,706 bytes, text/markdown, SHA-256 f7a8b3d6743817c88fd08865b15f51310fe02f9f21f0912a2561300f3ee20d35; raw bytes independently hashed; parent Reports/QA-RELEASE-001.
+- **Corrected Runner Kit v4 ARCHIVE-FIX-01:** [Drive file](https://drive.google.com/file/d/1q7UHnBhxRptNLidJe6Fkh8DTwulkWPI5/view), ID 1q7UHnBhxRptNLidJe6Fkh8DTwulkWPI5, 4,622,844 bytes, application/zip, SHA-256 319488a43fdfe6549e4a6c570365e0e6270d660401004cbcd47369291c8f482f; raw bytes independently hashed; parent 03_DEVELOPMENT/Handoffs.
+- **Evidence ZIP:** [Drive file](https://drive.google.com/file/d/1dZkQXa6C5VcxtOJO6FExwsyL-7AskoOv/view), ID 1dZkQXa6C5VcxtOJO6FExwsyL-7AskoOv, 16,884,311 bytes, SHA-256 d5ce29a1c9ce33d32a24fa6e48dceddcc26c45ce8155648d39e433bd5a13e844; metadata matches the earlier independent byte-level readback; parent 02_QA/Traces/QA-RELEASE-001.
+- **Original Runner Kit v4:** [historical Drive file](https://drive.google.com/file/d/15axVmUp2KhcApCLjPOGIiAmTVatECwAQ/view), ID 15axVmUp2KhcApCLjPOGIiAmTVatECwAQ, 4,619,575 bytes, SHA-256 8f51edc6cd38c856f09506dbfcc68c5d8e0ab5b2d28911be6c295452897395ec; preserved unchanged.
+- **Manifest revision 01:** [historical manifest](https://docs.google.com/document/d/1q2Nq562PmSPF5Huj0w-M1ALaibpD7osq/edit), ID 1q2Nq562PmSPF5Huj0w-M1ALaibpD7osq, 7,763 bytes, SHA-256 metadata ded2b8674e68f7d40e9d3e9c1318edd6b1742bcf064ce560cd642f6b378e22b3; preserved unchanged.
 
-- Manifest: [ARC-QA-RELEASE-001-QA-001](https://docs.google.com/document/d/1q2Nq562PmSPF5Huj0w-M1ALaibpD7osq/edit), Drive file ID 1q2Nq562PmSPF5Huj0w-M1ALaibpD7osq, 7,763 bytes, MIME text/markdown, SHA-256 metadata ded2b8674e68f7d40e9d3e9c1318edd6b1742bcf064ce560cd642f6b378e22b3, parent Reports/QA-RELEASE-001.
-- Evidence ZIP: [Drive file](https://drive.google.com/file/d/1dZkQXa6C5VcxtOJO6FExwsyL-7AskoOv/view), ID 1dZkQXa6C5VcxtOJO6FExwsyL-7AskoOv, 16,884,311 bytes, application/zip, SHA-256 d5ce29a1c9ce33d32a24fa6e48dceddcc26c45ce8155648d39e433bd5a13e844; parent Traces/QA-RELEASE-001. ZIP 94 entries, CRC PASS; nested recovered-source archive 61 entries, CRC PASS.
-- Runner Kit v4: [Drive file](https://drive.google.com/file/d/15axVmUp2KhcApCLjPOGIiAmTVatECwAQ/view), ID 15axVmUp2KhcApCLjPOGIiAmTVatECwAQ, 4,619,575 bytes, application/zip, SHA-256 8f51edc6cd38c856f09506dbfcc68c5d8e0ab5b2d28911be6c295452897395ec; parent Reports/QA-RELEASE-001. ZIP 18 entries, CRC PASS.
-- Folder chain подтверждён: Traces (1Vc4wbqPwmrsaWd8WkbuLLbV9FnIGi_Vw) и Reports (1O0ZF0awHObIgt4Xv9ROQ8CWHg4bv6O5R) расположены непосредственно под 02_QA (1dp7_1X-TpykjF9f2PAHd7HxV4C89XLcL); package subfolders находятся в соответствующих категориях. Exact-name Drive search не выявил дубликатов; listings показывают только ожидаемые объекты.
-- Runner Kit internal SHA256SUMS.txt: 17 checksum rows; 16 PASS, 1 mismatch. Для manifest.json expected ee2b0ac481c583c6a870172e478b8873674f0ee02332a44e5d6abd2d7c0f00a9, actual 1497292f27f9e976091d3ac1f97cbdf664f0289899a1d677e1be04b2f31a951c. Manifest и QA report утверждают 18/18 internal checksum PASS; coordinator readback это не подтвердил.
-- QA должна передать исправленный checksum list/Runner Kit или новую корректную версию; координатор повторит readback и только затем изменит статус. Координатор не загружает и не редактирует QA-owned файлы.
-- Milestone acceptance отдельно: QA-RELEASE-001 **ACCEPTED — PASS WITH RISKS** по игровому SHA bbe494e7ba127b560aba87d233551e53f1ab78de; см. [QA-RELEASE-001-002](../qa/reports/RELEASE/QA-RELEASE-001-002.md).
-- Оставшиеся задачи: QA-003 / DEBT-QA-003 OPEN; QA-NATIVE-001 OPEN; QA-LIFECYCLE-001 OPEN; PERF-C8.1a OPEN. C8.1b не оценён и не принят.
-- Sharing/ownership/retention не менялись. ARC package не является project backup; BACKUP_LOG.md и BK-* не изменялись.
+Integrity checks on the corrected archive: ZIP CRC 20/20 PASS; SHA256SUMS 19/19 PASS; root manifest 18/18 PASS; baseline manifest 6/6 PASS; Runner source/configuration 5/5 PASS. Original archive: ZIP CRC PASS; SHA256SUMS 17/17 PASS; root manifest 16/16 PASS; baseline manifest 6/6 PASS. Cross-version byte comparison: 16 common files unchanged, two manifest/checksum files changed, two documentation files added, no removals; all five Runner source/configuration files and historical Debug traces are unchanged.
+
+The former mismatch came from confusing root manifest.json and baseline/manifest.json by basename. Both files are distinct and valid; full relative-path verification passes. QA report [QA-RELEASE-001-003](../qa/reports/RELEASE/QA-RELEASE-001-003.md) records the correction. Handoffs folder listing contains the expected ARCHIVE-FIX-01 file; no duplicate copy was uploaded. No Drive sharing/ownership/retention changes were made.
+
+### Historical first checkpoint — PARTIAL, superseded
+
+The initial coordinator readback recorded PARTIAL against the original Runner Kit v4 after a basename/path mismatch. The follow-up path-qualified audit confirmed the original archive was also intact (17/17 SHA256SUMS, root manifest 16/16, baseline 6/6); the original Runner Kit and manifest revision 01 remain unchanged. The corrected ARCHIVE-FIX-01 is the current registered Runner Kit.
+
+### Separate technical acceptance and open work
+
+QA-RELEASE-001 remains **ACCEPTED — PASS WITH RISKS** on game SHA bbe494e7ba127b560aba87d233551e53f1ab78de; archive completion does not change the technical verdict. QA-003 / DEBT-QA-003, QA-NATIVE-001, QA-LIFECYCLE-001 and PERF-C8.1a remain OPEN; C8.1b remains unevaluated. No gameplay or Release rerun was performed or required for this archive-only correction. ARC is not a project backup; BACKUP_LOG.md and BK-* were not changed.
