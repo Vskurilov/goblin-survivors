@@ -20,6 +20,7 @@ QA создаёт `reports/<slice>/QA-<slice>-<NNN>.md` или `reports/audits/Q
 | QA-C8.1AB | [QA-C8.1AB-001](reports/C8.1/QA-C8.1AB-001.md), 02.12.2026; код `e832a45`, локальный кандидат C8.1a | FAIL: a — строгая parity; b — BLOCKED |
 | QA-C8.1AB | [QA-C8.1AB-002](reports/C8.1/QA-C8.1AB-002.md), 02.12.2026; база кода `e832a45`, локальный кандидат C8.1a | PASS WITH RISKS: функциональный срез a; Release/публикация pending; b не оценён |
 | QA-DOC-C8.1a-FINAL | [QA-C8.1a-FINAL](reports/C8.1/QA-C8.1a-FINAL.md), 02.12.2026; опубликованный код `bbe494e7ba127b560aba87d233551e53f1ab78de` | PASS WITH RISKS: C8.1a принят и закрыт руководителем; остаточные задачи Release/runtime, C++ mutation, performance и lifecycle ведутся отдельно; C8.1b не оценён |
+| QA-RELEASE-001 | [QA-RELEASE-001-001 — Mixed Native Release](reports/RELEASE/QA-RELEASE-001-001.md), 03.12.2026; игровой SHA `bbe494e7ba127b560aba87d233551e53f1ab78de` | PASS WITH RISKS: только Mixed Native Release trace; остальные пять Release traces и строгие comparisons не выполнены; общая задача OPEN |
 
 Исторические отчёты 001/002 сохранены. Финальный аудит опубликованного C8.1a — [QA-C8.1a-FINAL](reports/C8.1/QA-C8.1a-FINAL.md), verdict PASS WITH RISKS; руководитель принял и закрыл C8.1a 02.12.2026. C8.1b не оценён.
 

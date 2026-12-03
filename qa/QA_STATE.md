@@ -1,24 +1,25 @@
 # QA_STATE — рабочее состояние QA
 
-**Статус:** CHECKPOINT ARC-C8.1A-QA-001 — архивирование QA-доказательств C8.1a; роль QA PARTIAL, coordinator validation PENDING.  
-**Дата checkpoint:** 2026-12-03T00:10:00+03:00  
+**Статус:** CHECKPOINT QA-RELEASE-001-001 — scoped verdict Mixed Native Release; общая QA-RELEASE-001 остаётся OPEN.  
+**Дата checkpoint:** 2026-12-03T18:22:00+03:00  
 **Роль:** независимый QA  
 **Владелец:** QA-инженер  
-**Последний проверенный административный HEAD до STATE-коммита:** `4866d00c186ad2f1f37ca43b3acd2c98ff5a602b`  
-**Последний QA-проверенный и текущий игровой SHA:** `bbe494e7ba127b560aba87d233551e53f1ab78de`  
-**Blob QA_STATE до обновления:** `00fc485ca7c033b1fb14ca7c041625f3195fdf9a`
+**Последний проверенный административный HEAD до STATE-коммита:** 4be960a22efc533b36ed9d9c3c326b3b253116da  
+**Последний QA-проверенный и текущий игровой SHA:** bbe494e7ba127b560aba87d233551e53f1ab78de  
+**Blob QA_STATE до обновления:** 3d5b173ec3aa60e69e2de5fe3ea680eb36085337
 
 > Навигационный снимок, не новый QA-отчёт и не новый verdict. SHA этого STATE-коммита и результат readback передаются координатору после публикации.
 
 ## 1. Текущая позиция
 
-- **Активная QA-задача:** QA-RELEASE-001 — подготовка процедуры; runtime NOT RUN. Руководитель согласовал проверку Release export в отдельной копии точного SHA bbe494e; разработчик готовит процедуру, руководитель выполняет локальные действия, QA независимо проверяет результат. Игровой код и DLL main не изменяются.
-- **Последняя завершённая игровая контрольная точка:** C8.1a принят руководителем 02.12.2026 с **PASS WITH RISKS** на bbe494e7ba127b560aba87d233551e53f1ab78de (DEC-010). QA-001/002 закрыты; QA-003 остаётся отдельным принятым техническим долгом.
-- **Последний опубликованный QA-отчёт:** [QA-C8.1a-FINAL](reports/C8.1/QA-C8.1a-FINAL.md), опубликован вместе с QA index коммитом [a32db897](https://github.com/Vskurilov/goblin-survivors/commit/a32db8975df3b181dc5d59d36eb39c84db33a200). C8.1b не оценён и не принят.
-- **Архив C8.1a:** пакет ARC-C8.1A-QA-001, статус QA **PARTIAL**; 10 уникальных raw evidence файлов, 12,135,478 bytes; manifest [в Google Drive](https://docs.google.com/document/d/1DmCXNSeO4373RtLHdDSSSUSulVuFAzRG/edit?usp=drivesdk&ouid=115819884184443148935&rtpof=true&sd=true). SHA-256 исходных и скачанных обратно байтов совпали для всех 10 файлов. Coordinator readback/registration ожидается; детали и блокеры — §10.
-- **Git:** compare игрового SHA → проверенный HEAD [4866d00](https://github.com/Vskurilov/goblin-survivors/compare/bbe494e7ba127b560aba87d233551e53f1ab78de...4866d00c186ad2f1f37ca43b3acd2c98ff5a602b): 66 коммитов вперёд, 0 назад; 19 изменённых путей только coordination/, plans/DEVELOPER_STATE.md, qa/QA_STATE.md, qa/README.md и QA reports. Игровых файлов в результирующем diff нет.
-- **ADM-012 / DEC-011:** документы архивации опубликованы и изучены. Первое фактическое QA-архивирование выполнено этим checkpoint; пакет пока PARTIAL, не fully archived. Координатору требуется собственная проверка и регистрация.
-- **ADM-010:** CLOSED; CT-01—CT-08 всех трёх ролей пройдены в предыдущих сессиях, включая round-trip и negative permission tests; повтор не требуется.
+- **Активная QA-задача:** QA-RELEASE-001 — OPEN. Отдельный сценарий Mixed Native Release проверен; scoped verdict **PASS WITH RISKS** в [QA-RELEASE-001-001](reports/RELEASE/QA-RELEASE-001-001.md). Остальные пять Release traces и строгие Release Native/GDScript comparisons не выполнены.
+- **Последняя завершённая игровая контрольная точка:** C8.1a принят руководителем 02.12.2026 с **PASS WITH RISKS** на игровом SHA bbe494e7ba127b560aba87d233551e53f1ab78de (DEC-010). QA-001/002 закрыты; QA-003 остаётся отдельным принятым техническим долгом.
+- **Последний опубликованный QA-отчёт:** [QA-RELEASE-001-001 — Mixed Native Release trace](reports/RELEASE/QA-RELEASE-001-001.md), 03.12.2026; scoped verdict PASS WITH RISKS. Общая QA-RELEASE-001 остаётся OPEN.
+- **Release DLL:** опубликованный файл на bbe494e независимо получен из GitHub и захеширован; 401 920 bytes, SHA-256 038884967a6c975d0195cc2ca51292a14d0c79e1411300aef9cb0acf39b478d2. Переданный process proof подтверждает загрузку одного Release-модуля и отсутствие Debug-модуля.
+- **Mixed Native Release trace:** 3 600 последовательных шагов; trace SHA-256 30dbabd95e0d903c6cc99c6f12dc153fd7f776090852855a7c53f5ce0965d43a; байты полностью совпали с историческим Mixed Native Debug baseline.
+- **Runner v3:** его report.json ошибочно отметил trace как отсутствующий; это false negative обнаружения артефакта, согласующийся с mojibake Unicode user-profile path. Исходный path resolver не приложен, точная реализация ошибки не аудирована.
+- **Git:** compare игрового SHA → проверенный HEAD 4be960a22efc533b36ed9d9c3c326b3b253116da: 73 коммита вперёд, 0 назад; 19 изменённых путей только coordination/, plans/DEVELOPER_STATE.md и qa/. Игровых файлов в результирующем diff нет.
+- **Архив C8.1a:** ARC-C8.1A-QA-001 остаётся PARTIAL; coordinator validation PENDING. Новый QA-RELEASE-001 evidence ZIP пока не архивирован в 02_QA, поскольку проверен только один сценарий, а milestone остаётся открытым.
 
 ## 2. Область последней проверки
 
@@ -84,19 +85,21 @@
 
 ## 7. Точный следующий шаг QA
 
-**Действие:** передать координатору manifest пакета ARC-C8.1A-QA-001 и полный список Drive file IDs/URLs из manifest для независимого readback, сверки metadata/SHA и регистрации в RESOURCE_INDEX/TASKS/DEV_LOG. До coordinator validation архивный статус QA остаётся PARTIAL, не PASS.
+**Действие:** продолжить QA-RELEASE-001 на том же игровом SHA. Получить пять оставшихся Release traces: Mixed GDScript, Dense Pack Native/GDScript, Mortal Native/GDScript; получить полные strict comparison outputs. Для следующих прогонов обеспечить Unicode-safe или ASCII-safe trace output path и сохранить фактический output path/hash в process report.
 
-**Проверяемый SHA:** игровой bbe494e7ba127b560aba87d233551e53f1ab78de; административный HEAD до этого STATE-коммита 4866d00c186ad2f1f37ca43b3acd2c98ff5a602b. Исторические тестовые ZIP/CSV имеют базу e832a45983b37111b5a9b1c45a5c92f6fbca97cd + patch SHA-256 5077bc7280fc6c253ab3c8bd944a72f75b6fef17cf9c7f5a8f8374b7f602661e; не приписывать им новый runtime прогон на bbe494e.
+**Проверяемый SHA:** игровой bbe494e7ba127b560aba87d233551e53f1ab78de; административный HEAD до этого STATE-коммита 4be960a22efc533b36ed9d9c3c326b3b253116da. Release DLL SHA-256 038884967a6c975d0195cc2ca51292a14d0c79e1411300aef9cb0acf39b478d2.
 
-**Входные материалы:** manifest ARC-C8.1A-QA-001; 10 архивированных файлов; отсутствующие baseline CSV, C8.1a-kit.zip и parity runner scripts перечислены в manifest с Library IDs и точным raw-byte materialization error.
+**Входные материалы:** опубликованный Release DLL, Runner Kit/evidence, пять недостающих Release traces, module proof, полные stdout/stderr/Godot logs и strict comparison outputs. Известную QA-003 divergence не фильтровать и не объявлять PASS.
 
-**Ожидаемый артефакт:** coordinator readback/registration и отдельный archive status в реестре. Для закрытия неполноты QA требуется восстановить raw baseline CSV и исходные bytes воспроизводимого kit/scripts либо получить документированное решение руководителя принять ограничение PARTIAL.
+**Ожидаемый артефакт:** новый независимый QA report для оставшихся сценариев и отдельное итоговое заключение по QA-RELEASE-001. До этого общий статус задачи остаётся OPEN.
 
-**Следующая QA-проверка:** QA-RELEASE-001 — после доступного Windows/Godot Release runtime и согласованного запуска; отдельный QA-отчёт с точным SHA, окружением, логами и NOT RUN/результатами. Архивирование не заменяет и не меняет этот приоритет.
+**Отдельные открытые проверки:** QA-NATIVE-001 (C++ mutation/rebuild), QA-LIFECYCLE-001 (per-target gem/drop и callbacks/reentrancy), PERF-C8.1a (повтор RAMP 2000/3000) не входят в этот scoped verdict.
+
+**Архивирование:** полный уникальный набор QA-RELEASE-001 будет архивирован в 02_QA с manifest после завершения согласованного milestone. Текущий evidence ZIP и его SHA зафиксированы в отчёте; этот частичный сценарий не объявляется полностью архивированным.
 
 ## 8. Границы полномочий
 
-- В этом checkpoint разрешено изменить только `qa/QA_STATE.md`. QA-отчёты, TASKS, DEV_LOG, coordination/, plans/, игровой код, STATE других ролей и настройки репозитория не изменять.
+- В этом checkpoint разрешено изменить только `qa/reports/RELEASE/QA-RELEASE-001-001.md`, `qa/README.md` и `qa/QA_STATE.md`. QA не изменяет TASKS, DEV_LOG, coordination/, plans/, игровой код, STATE других ролей и настройки репозитория.
 - QA рекомендует verdict; только руководитель окончательно принимает срез. Предыдущие заключения не переписывать; новая проверка — новый отчёт.
 - Не выдавать чтение отчётов, статическую проверку и чужие тесты за собственный запуск. Не ослаблять parity assertions.
 - ADM-010 закрыта; её исторические CT-доказательства хранятся в Git и DEV_LOG. Не повторять CT без отдельной задачи.
@@ -120,6 +123,9 @@
 | RESOURCE_INDEX.md | Канонические 02_QA folders и RES-005 | `3815ac530b2ce514ed8f4f14f50856ac6cfff0f1` |
 | TASKS.md / DEV_LOG.md | Текущие задачи и решения DEC-011/ADM-012 | `a12985f3fa560a847f25ea04bc8ceb352aa9dcc5`; `b496c90d05e8f4388e695aed58629b0d6c5af704` |
 | QA_STATE до обновления | Исторические статусы и ADM-011 checkpoint | `00fc485ca7c033b1fb14ca7c041625f3195fdf9a` |
+| DEVELOPER_STATE.md at checked HEAD | QA-RELEASE-001 procedure, expected Release DLL SHA and remaining scenarios | `e389e01d91c5115346bb353bcf237d33295623b8` |
+| QA_RULES.md / REPORT_TEMPLATE.md | Scoped verdict and publication requirements | `20db90f6d8b74fcb95c45a60728186b1cd6818d2`; `f3f9b54fede69e334ca48a77bef2f2da5e350f3a` |
+| QA-RELEASE-001 evidence ZIP | 6,037,371 bytes; SHA-256 `9a18892b0b97a5cf9c11db3ea0139fc01e04954cdbf798c631782733c2db0372`; ZIP CRC PASS | Conversation upload, evidence reviewed for this scoped verdict |
 | [Git compare](https://github.com/Vskurilov/goblin-survivors/compare/bbe494e7ba127b560aba87d233551e53f1ab78de...dc54c57d1d9ae81b8c3f9b21f064302ed41a94d1) | 56 ahead / 0 behind, 16 административных путей | `dc54c57d1d9ae81b8c3f9b21f064302ed41a94d1` |
 
 **Не переоткрыты:** оригинальные handoff/patch, DLL bytes, ZIP, raw CSV, traces и сцены; Drive не проверялся. Повторных игровых тестов и измерений нет. Доказательства прежних QA сохранены в опубликованном FINAL и историческом STATE, а не дублированы целиком здесь.
@@ -139,4 +145,23 @@
 - **Missing evidence / reason for PARTIAL:** six baseline CSVs are Library metadata only and raw-byte materialization failed with the exact error: “This Project file does not have an authorized raw-byte materialization path.” C8.1a-kit.zip and run_parity_diagnostic.py / run_parity_remaining.py have the same limitation. Their Library IDs, names and sizes are in the manifest; no SHA was invented and none were uploaded. No standalone videos/screenshots were present in the accessible QA evidence set.
 - **Evidence boundary:** archived test files are from the local candidate based on e832a45983b37111b5a9b1c45a5c92f6fbca97cd plus patch SHA 5077bc7280fc6c253ab3c8bd944a72f75b6fef17cf9c7f5a8f8374b7f602661e; milestone acceptance remains on published bbe494e7ba127b560aba87d233551e53f1ab78de. Archive checkpoint did not run Godot, rebuild native code, repeat measurements or change QA verdict.
 - **Coordinator action:** read back manifest and files, register package in RESOURCE_INDEX and record PARTIAL in TASKS/DEV_LOG. QA cannot mark coordinator validation PASS. Package is not fully archived until this validation and the missing evidence is resolved or the limitation is explicitly accepted by the leader.
+
+## 11. QA-RELEASE-001 — scoped checkpoint: Mixed Native Release
+
+**Отчёт:** [QA-RELEASE-001-001](reports/RELEASE/QA-RELEASE-001-001.md).  
+**Scoped verdict:** **PASS WITH RISKS** — только Mixed Native Release trace.  
+**Общая задача:** QA-RELEASE-001 **OPEN**.  
+**Игровой SHA:** bbe494e7ba127b560aba87d233551e53f1ab78de.  
+**Административный HEAD до checkpoint:** 4be960a22efc533b36ed9d9c3c326b3b253116da.
+
+- Опубликованная Release DLL получена из GitHub на точном bbe494e; её independently computed SHA-256 совпал с DLL внутри ZIP и loaded_sha256 process proof. Загружен ровно один Release module, Debug module отсутствует.
+- Runtime flags: release=true, debug=false, editor=false; HordeCore/ ShotsCore instantiation PASS; lifecycle_version=1; Native Horde и Native Shots активны.
+- Процесс Mixed Native завершился exit 0 без timeout. Main.tscn loaded, шесть обязательных узлов найдены. Итог: 3 600 шагов, 8 150 fires, 1 808 enemy_fires, 4 222 hits, 164 deaths, 6 kinds.
+- Trace: 2 271 789 bytes; SHA-256 30dbabd95e0d903c6cc99c6f12dc153fd7f776090852855a7c53f5ce0965d43a; 3 600 последовательных step rows и 3 600 extra rows. Raw events/shots arrays сохранены для первых 160 шагов по схеме probe; dump=0 отключает подробный enemy dump.
+- Исторический Mixed Native Debug baseline имеет тот же размер и SHA; прямое сравнение байтов вернуло equality=true. Baseline provenance: S3 / B-new-native.trace.txt, историческая база e832a45 + patch, не новый Debug run на bbe494e.
+- Runner v3 report.json оставлен неизменённым и сообщает BLOCKED_OR_FAILED/trace_records=0. Это false negative: captured stdout содержит mojibake path, Godot log — корректный Unicode path; trace восстановлен, валиден и совпадает с baseline. Исходный Runner v3 resolver не приложен, поэтому точная реализация кодировочного дефекта не воспроизведена.
+- Проверка выполнена как независимый анализ evidence ZIP; QA не запускала Windows/Godot повторно. ZIP: 6 037 371 bytes, SHA-256 9a18892b0b97a5cf9c11db3ea0139fc01e04954cdbf798c631782733c2db0372, CRC PASS.
+- **NOT RUN:** Mixed GDScript Release; Dense Pack Native/GDScript Release; Mortal Native/GDScript Release; строгие Release Native/GDScript comparisons. Эти проверки не закрыты данным отчётом.
+- QA-003 остаётся принятым историческим техническим долгом; строгая cross-backend parity не ослаблялась и этим сценарием не подтверждается.
+- QA-RELEASE-001 evidence ZIP пока не архивирован в Drive / 02_QA; архивирование полного набора остаётся pending до завершения остальных сценариев.
 
