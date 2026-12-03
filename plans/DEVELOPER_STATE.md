@@ -5,9 +5,8 @@
 **Разрешённый путь записи:** `plans/DEVELOPER_STATE.md` — только этот файл  
 **Административный HEAD до STATE-коммита:** `3665992fe811fc7cafee1133f214ee0ec1e32210`  
 **Игровой SHA / base C8.1b:** `bbe494e7ba127b560aba87d233551e53f1ab78de`  
-**C8.1b candidate SHA:** N/A — local Draft-02.4a TYPEFIX, not a commit. **Patch SHA-256:** `50bf0a6e0c48716b1f3ee5646efa6c30e6a1b1b686a2da39a9106048061046e3`  
+**C8.1b candidate SHA:** N/A — локальный Draft-02.4a TYPEFIX, not a commit. **Patch SHA-256:** `50bf0a6e0c48716b1f3ee5646efa6c30e6a1b1b686a2da39a9106048061046e3`  
 **Candidate blob scripts/debug/stress_test.gd:** `47014fd59263ef763c310bf367f5edf9cd635b6b`. **File SHA-256:** `7ab04d65364331abd949463868b17584616d5145b38ad893de4172ae0fea181f`. **Corrected probe SHA-256:** `cafbf28aed8f7582f029ebc6fcf7bc49b39ec558f62b0cf844c8d141d6b01595`  
-**Candidate blob `scripts/debug/stress_test.gd`:** `47014fd59263ef763c310bf367f5edf9cd635b6b`. **File SHA-256:** `7ab04d65364331abd949463868b17584616d5145b38ad893de4172ae0fea181f`.  
 **Предыдущий STATE:** [снимок до CHECKPOINT](https://github.com/Vskurilov/goblin-survivors/blob/3665992fe811fc7cafee1133f214ee0ec1e32210/plans/DEVELOPER_STATE.md), blob `4c24b3c7cd959ed0fb23b06caf3b545bd698f78b`. SHA нового STATE-коммита сообщается после readback.
 
 > CHECKPOINT: руководитель передал Windows evidence первого extended запуска Draft-02.4. Base/candidate import и parse PASS; все 29 обычных extended stress process завершились ожидаемо; отрицательные setup cases дали ожидаемые exit 2; restored baseline PASS. Runner завершился BLOCKED_OR_FAILED на Interactive Native probe: Godot 4.6.3 не смог вывести типы трёх локальных переменных. Interactive GDScript не достигнут; performance/endurance/full/Release/QA не запускались. Evidence ZIP 175,101 B, SHA-256 f00eff4d384f970afb05a330497d390eb2ed9dff3f7049f78352fc4b91804fb5, CRC PASS, SHA256SUMS 154/154. Подготовлена корректирующая локальная ревизия Draft-02.4a TYPEFIX: три явных int type hints/casts, дополнительный regression guard, 33/33 offline tests; ZIP 4,739,347 B, SHA-256 fbf37b7458c2317475c4b45a81946c0cb3f667af91e6bcb928c1abeb1facc38b, 28 entries, CRC PASS, SHA256SUMS 27/27, manifest 26/26. Godot runtime исправленной ревизии NOT RUN. Игровой patch не менялся, интеграции нет. Не QA READY. QA-003 остаётся строгим FAIL. PERF-PRE-GAMEPLAY-001 сохраняется; C8.2 автоматически не запускать.
@@ -61,16 +60,16 @@ Draft-02.4 — локальный кандидат, не означает зав
 | Draft-02.4 Windows evidence | 175,101 B; SHA-256 `f00eff4d384f970afb05a330497d390eb2ed9dff3f7049f78352fc4b91804fb5`; 155 entries, CRC PASS, SHA256SUMS 154/154 | evidence от руководителя, runtime result BLOCKED_OR_FAILED |
 | Draft-02.4a TYPEFIX ZIP | 4,739,347 B; SHA-256 `fbf37b7458c2317475c4b45a81946c0cb3f667af91e6bcb928c1abeb1facc38b`; 28 entries, CRC PASS, SHA256SUMS 27/27, manifest 26/26 | [локальный комплект в чате](sandbox:/mnt/data/C8.1b-Developer-Draft-02-4a-TYPEFIX.zip), Drive upload отсутствует |
 | Handoff / changelog | `HANDOFF-DRAFT-02-4A-RU.md`, `DRAFT-02-4A-CHANGELOG-RU.md` | внутри 02.4a ZIP |
-| Handoff | `HANDOFF-DRAFT-02-4-RU.md` | внутри ZIP |
+| Previous Draft-02.4 handoff | `HANDOFF-DRAFT-02-4-RU.md` | историческая ревизия внутри старого ZIP |
 | Debug DLL | SHA-256 `983341df72370d9982f4071a0a59c26147fc5c8e5a4a057982ec4ee71169e45e` | C8.1a FINAL / ранее QA-проверена |
 | Release DLL | SHA-256 `038884967a6c975d0195cc2ca51292a14d0c79e1411300aef9cb0acf39b478d2` | QA-RELEASE-001-002 / ранее QA-проверена |
 | RES-001 | 63,921,425 B; SHA-256 `249514daa530126996166124c6461343031e8adebd00173b502a72006852828e` | [Drive](https://drive.google.com/file/d/1Ti6WXBs8owaL-mYvWN7fS3FtFDO_IG3Z/view), исторический |
 | C8.1a handoff v2 | 24,753 B; SHA-256 `e98a5508b0387120e1101fcf83a5b83e7c24aeffd008549baeabbaf2440e5fdc` | локально прочитан/хеширован |
 | QA-RELEASE-001 evidence | SHA-256 `d5ce29a1c9ce33d32a24fa8e6dceddcc26c45ce8155648d39e433bd5a13e844` | [Drive](https://drive.google.com/file/d/1dZkQXa6C5VcxtOJO6FExwsyL-7AskoOv/view) |
 | Runner Kit v4 ARCHIVE-FIX-01 | 4,622,844 B; SHA-256 `319488a43fdfe6549e4a6c570365e0e6270d660401004cbcd47369291c8f482f` | [Drive](https://drive.google.com/file/d/1q7UHnBhxRptNLidJe6Fkh8DTwulkWPI5/view), ARCHIVE PASS |
-| DRAFT-01 / RUNNER-FIX-01 / SETUP-FIX-02 / DRAFT-02.1 | исторические локальные ревизии и evidence | сохраняются; DRAFT-02.4 заменяет их как текущий кандидат, старые файлы не удалять/не перезаписывать |
+| DRAFT-01 / RUNNER-FIX-01 / SETUP-FIX-02 / DRAFT-02.1 | исторические локальные ревизии и evidence | сохраняются; Draft-02.4a TYPEFIX заменяет 02.4 как текущую ревизию Runner Kit, старые файлы не удалять/не перезаписывать |
 
-**Состав Draft-02.4a:** PowerShell Runner; Python run_ab/validators/analyzer/selftests; Interactive runtime probe с явной типизацией; historical parity probe и шесть baseline traces. Changes since 02.4 affect only Runner Kit, not the game patch. Полный patch содержит единственный diff path `scripts/debug/stress_test.gd`. `Main.tscn`, `stress_test.tscn`, `project.godot`, `horde.gd`, `shots.gd`, C++ source, Debug/Release DLL, resources, historical probes/baselines не являются patch targets.
+**Состав Draft-02.4a:** PowerShell Runner; Python run_ab/validators/analyzer/selftests; Interactive runtime probe с явной типизацией; historical parity probe и шесть baseline traces. Изменения относительно 02.4 затрагивают только Runner Kit, не игровой patch. Полный patch содержит единственный diff path `scripts/debug/stress_test.gd`. `Main.tscn`, `stress_test.tscn`, `project.godot`, `horde.gd`, `shots.gd`, C++ source, Debug/Release DLL, resources, historical probes/baselines не являются patch targets.
 
 ## 6. Проверки и измерения
 
