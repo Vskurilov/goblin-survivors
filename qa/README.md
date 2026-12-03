@@ -26,3 +26,4 @@ QA создаёт `reports/<slice>/QA-<slice>-<NNN>.md` или `reports/audits/Q
 Исторические отчёты 001/002 сохранены. Финальный аудит опубликованного C8.1a — [QA-C8.1a-FINAL](reports/C8.1/QA-C8.1a-FINAL.md), verdict PASS WITH RISKS; руководитель принял и закрыл C8.1a 02.12.2026. C8.1b не оценён.
 
 Репозиторий публичный. Публиковать только разрешённые к раскрытию сведения; крупные/закрытые артефакты хранить отдельно, в отчёте — безопасный идентификатор, хеш и условия доступа без секретов.
+| QA-RELEASE-001 | [QA-RELEASE-001-003 — независимый readback исправленного Runner Kit v4](reports/RELEASE/QA-RELEASE-001-003.md), 03.12.2026; игровой SHA `bbe494e7ba127b560aba87d233551e53f1ab78de` | PASS (archive-only): ARCHIVE-FIX-01 ZIP CRC 20 entries; SHA256SUMS 19/19; root manifest 18/18; baseline 6/6; Runner sources 5/5 unchanged. Original archive path-qualified SHA256SUMS 17/17; previous 18/18 QA statement corrected. QA role READY; coordinator validation pending |
