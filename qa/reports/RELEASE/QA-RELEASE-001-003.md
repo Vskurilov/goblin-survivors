@@ -77,7 +77,8 @@ Size: `16,884,311` bytes
 SHA-256: `d5ce29a1c9ce33d32a24fa6e48dceddcc26c45ce8155648d39e433bd5a13e844`.
 
 **Updated QA archive manifest revision 02**  
-Will be stored in `02_QA/Reports/QA-RELEASE-001`; coordinator validation remains pending.
+[Google Drive](https://docs.google.com/document/d/1EsT-O1sKuC-pbUFBg0_huu3zcPTU-LHK/edit)  
+File ID: `1EsT-O1sKuC-pbUFBg0_huu3zcPTU-LHK`; size `8,706` bytes; SHA-256 `f7a8b3d6743817c88fd08865b15f51310fe02f9f21f0912a2561300f3ee20d35`; parent `02_QA/Reports/QA-RELEASE-001`. Coordinator validation remains pending.
 
 Limitations: no Windows/Godot/Runner runtime was launched; no C++ build or game source was changed; no new trace or performance evidence was generated. QA-003, QA-NATIVE-001, QA-LIFECYCLE-001 and PERF-C8.1a remain separate tasks.
 
