@@ -411,3 +411,21 @@ Drive metadata readback confirmed IDs, MIME, sizes, SHA-256 and parent IDs. The 
 **ARC-QA-RELEASE-001-QA-001: ARCHIVE PASS.** QA role status = READY; coordinator validation = PASS. The package is registered in RESOURCE_INDEX.md and reflected in TASKS.md and COORDINATOR_STATE.md.
 
 The original technical acceptance remains **QA-RELEASE-001 — ACCEPTED / PASS WITH RISKS** on game SHA bbe494e7ba127b560aba87d233551e53f1ab78de. This archive-only readback does not change the technical verdict, close QA-003 / QA-NATIVE-001 / QA-LIFECYCLE-001 / PERF-C8.1a, or evaluate C8.1b. No game code, test, DLL, plan, QA report, QA_STATE, DEVELOPER_STATE or BACKUP_LOG was modified. This milestone archive is not a full/incremental project backup.
+
+
+## 03.12.2026 — DEC-012: разрешён старт подготовительной фазы DEV-C8.1b
+
+**Решение руководителя:** после закрытия QA-RELEASE-001 (ACCEPTED — PASS WITH RISKS) и ARC-QA-RELEASE-001-QA-001 (ARCHIVE PASS) разрешено приступить к следующему этапу — подготовке отдельного среза C8.1b. Следующий участник — программист.
+
+**Проверенная точка передачи:** GitHub main перед этим административным коммитом `86212820b21ece24e44d6c57bce9604beffc6b7f`; последний подтверждённый игровой SHA `bbe494e7ba127b560aba87d233551e53f1ab78de`. Сравнение game SHA → base HEAD: 79 ahead / 0 behind; 22 пути только в coordination/, plans/DEVELOPER_STATE.md и qa/, игровых изменений нет.
+
+**Фактическое состояние источников:**
+- TASKS.md задаёт направление завершить C8.1a и C8.1b до перехода к геймплею; DEV-C8.1b не оценён/не принят и требует отдельного handoff, candidate/patch, tests, diff, отдельного QA verdict и приёмки руководителем.
+- Текущий `plans/DEVELOPER_STATE.md` устарел относительно main: он ссылается на административный HEAD `104f97d9898f8ed13c32f46bfbd2d59886309919`, описывает QA-RELEASE-001 как открытую и Runner Kit v2 как ожидающий runtime retest. Канонические TASKS/COORDINATOR_STATE уже фиксируют QA-RELEASE-001 CLOSED / ACCEPTED и ARC ARCHIVE PASS. Координатор не исправляет developer STATE за его владельца; разработчик должен выполнить BOOTSTRAP и обновить только собственный STATE.
+- В текущем GitHub `plans/` зарегистрирован только DEVELOPER_STATE.md; RESOURCE_INDEX не содержит отдельного handoff C8.1b. Drive keyword search по `C8.1b` не вернул совпадений; это не доказывает отсутствия локального/исторического источника, поэтому разработчик обязан проверить доступные Handoffs/Library/историю и указать, что фактически просмотрено.
+
+**Граница разрешения:** DEC-012 разрешает BOOTSTRAP, поиск первоисточника, анализ и подготовку handoff proposal. Это **не** утверждение архитектуры/объёма и **не** разрешение менять игровой код. До отдельного одобрения руководителем точного scope, invariants, touched files/functions, acceptance criteria и test plan не создавать игровой patch, не менять DLL/scenes/settings и не интегрировать изменения. Если authoritative C8.1b scope не найден — BLOCKED, задать один конкретный вопрос; не реконструировать догадками.
+
+**Ожидаемый результат разработчика:** актуальный developer checkpoint только в `plans/DEVELOPER_STATE.md`; handoff proposal с целью, scope/non-scope, invariants, архитектурными вариантами, файлами/функциями, тестами и intentional mutations, PASS/FAIL criteria, risks, rollback, evidence/artifacts; точный следующий запрос к руководителю. После одобрения — отдельный кандидат/patch и evidence; далее независимый QA на точном SHA, затем приёмка руководителем.
+
+QA-C8.1b-FINAL остаётся ожидающей handoff/кандидата; C8.2 отложен; QA-003, QA-NATIVE-001, QA-LIFECYCLE-001 и PERF-C8.1a остаются отдельными открытыми задачами. Никакой игровой код этим решением не менялся.
