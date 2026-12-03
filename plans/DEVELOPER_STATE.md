@@ -1,15 +1,15 @@
 # DEVELOPER_STATE — рабочее состояние разработчика
 
-**Дата CHECKPOINT:** 2026-12-04 (Draft-02.4 Windows extended evidence reviewed; Draft-02.4a TYPEFIX prepared; runtime retest pending)  
+**Дата CHECKPOINT:** 2026-12-04 (Draft-02.4a Windows extended evidence reviewed; Draft-02.4b Interactive window/profile fix prepared; runtime retest pending)  
 **Роль / владелец:** программист и соавтор / разработчик  
 **Разрешённый путь записи:** `plans/DEVELOPER_STATE.md` — только этот файл  
-**Административный HEAD до STATE-коммита:** `3665992fe811fc7cafee1133f214ee0ec1e32210`  
+**Административный HEAD до STATE-коммита:** `447add72d2f97cbf933a2e6d307419b959a63583`  
 **Игровой SHA / base C8.1b:** `bbe494e7ba127b560aba87d233551e53f1ab78de`  
-**C8.1b candidate SHA:** N/A — локальный Draft-02.4a TYPEFIX, not a commit. **Patch SHA-256:** `50bf0a6e0c48716b1f3ee5646efa6c30e6a1b1b686a2da39a9106048061046e3`  
-**Candidate blob scripts/debug/stress_test.gd:** `47014fd59263ef763c310bf367f5edf9cd635b6b`. **File SHA-256:** `7ab04d65364331abd949463868b17584616d5145b38ad893de4172ae0fea181f`. **Corrected probe SHA-256:** `cafbf28aed8f7582f029ebc6fcf7bc49b39ec558f62b0cf844c8d141d6b01595`  
-**Предыдущий STATE:** [снимок до CHECKPOINT](https://github.com/Vskurilov/goblin-survivors/blob/3665992fe811fc7cafee1133f214ee0ec1e32210/plans/DEVELOPER_STATE.md), blob `4c24b3c7cd959ed0fb23b06caf3b545bd698f78b`. SHA нового STATE-коммита сообщается после readback.
+**C8.1b candidate SHA:** N/A — локальный Draft-02.4b, not a commit. **Patch SHA-256:** `6d71868e36334e57d8569a1019e762f7f64a54192891bcc466e40e62d44181ed`  
+**Candidate blob scripts/debug/stress_test.gd:** `624504ecebfc5637a8576c881a08a51df8d4c9cc`. **File SHA-256:** `1af4a4b46d6db03db1c14564bc3e65b5bfea80dade3821035994b7a2e3dda772`. **Interactive probe SHA-256:** `48fa7ab97b9c7302ea325184f81ca303339e1f0cf135a2e1459245945d9d4bf4`  
+**Предыдущий STATE:** [снимок до CHECKPOINT](https://github.com/Vskurilov/goblin-survivors/blob/447add72d2f97cbf933a2e6d307419b959a63583/plans/DEVELOPER_STATE.md), blob `35cfc98f42721e22138c17a3ccf57fa425227c46`. SHA нового STATE-коммита сообщается после readback.
 
-> CHECKPOINT: руководитель передал Windows evidence первого extended запуска Draft-02.4. Base/candidate import и parse PASS; все 29 обычных extended stress process завершились ожидаемо; отрицательные setup cases дали ожидаемые exit 2; restored baseline PASS. Runner завершился BLOCKED_OR_FAILED на Interactive Native probe: Godot 4.6.3 не смог вывести типы трёх локальных переменных. Interactive GDScript не достигнут; performance/endurance/full/Release/QA не запускались. Evidence ZIP 175,101 B, SHA-256 f00eff4d384f970afb05a330497d390eb2ed9dff3f7049f78352fc4b91804fb5, CRC PASS, SHA256SUMS 154/154. Подготовлена корректирующая локальная ревизия Draft-02.4a TYPEFIX: три явных int type hints/casts, дополнительный regression guard, 33/33 offline tests; ZIP 4,739,347 B, SHA-256 fbf37b7458c2317475c4b45a81946c0cb3f667af91e6bcb928c1abeb1facc38b, 28 entries, CRC PASS, SHA256SUMS 27/27, manifest 26/26. Godot runtime исправленной ревизии NOT RUN. Игровой patch не менялся, интеграции нет. Не QA READY. QA-003 остаётся строгим FAIL. PERF-PRE-GAMEPLAY-001 сохраняется; C8.2 автоматически не запускать.
+> CHECKPOINT: руководитель передал Windows evidence Draft-02.4a C8.1b-draft02-evidence(1).zip (183,973 B; SHA-256 c232c90873d10f1652328d080a362fd37b6c17c40e85b27719310bef3561e98a). ZIP CRC PASS; SHA256SUMS 156/156, mismatch 0. Godot 4.6.3 Steam Editor Debug, Windows 11 build 22631, i5-9400F, RTX 4060. 25 positive extended stress/profile runs PASS; 4 negative inputs EXPECTED_FAIL_CLEAN; reference byte-exact PASS. Historical Mixed profile observed all six unique EnemyData resources in RAMP, PROJECTILES, MASS_DEATH, LOW_FPS and restored smoke; coverage is end-of-window + direct stress spawns, not full ordinary Spawner history. LONG_FIGHT extended smoke was 0.5 min, not endurance. Interactive Native failed exit 1; GDScript Interactive was not reached. Probe used fixed 300-frame waits, too short for the 0.5-second sample window at headless throughput; requests coalesced and only one CSV row/two apply revisions were observed. A real candidate bug also surfaced: exported profiling_enabled changed before the safe boundary, while _account_frame read it immediately and indexed an unallocated Span profile buffer (Out of bounds get index '8', stress_test.gd:1060). Runner status BLOCKED_OR_FAILED; performance/endurance/full/Release/independent QA NOT RUN. Draft-02.4b prepared locally: Span-scoped profiling snapshot and active-state commit at sample boundaries, sample-shape guard, wall-clock deadlines for probe apply/arrows/rejection/stop, fail-fast on unapplied revisions. Offline Python tests 35/35 PASS; py_compile and runner --help PASS; exact-base patch apply/reverse PASS; patch scope only scripts/debug/stress_test.gd. Draft-02.4b ZIP 4,826,792 B, SHA-256 4bc43a9e9f32f07c318c20e94f1e33bf73b7f3d7a51937aa221114b65bb4ccb7, 41 entries, CRC PASS, SHA256SUMS 40/40, manifest 39/39. Windows/Godot runtime for 02.4b NOT RUN. No game integration/commit; C++, DLL, Main.tscn and production gameplay unchanged. QA-003 remains strict FAIL; PERF-PRE-GAMEPLAY-001 remains required; C8.2 not started.
 ## 1. Текущая позиция
 
 - C8.1a: ACCEPTED — PASS WITH RISKS, DEC-010, `bbe494e7ba127b560aba87d233551e53f1ab78de`. QA-001/002 закрыты.
@@ -32,7 +32,7 @@ Draft-02.4 — локальный кандидат, не означает зав
 
 ## 3. Последняя завершённая контрольная точка
 
-Административный HEAD до текущего STATE — `a79bf8549d40d350b98570e87b555fbf5b80fec1`; игровой SHA остаётся `bbe494e7ba127b560aba87d233551e53f1ab78de`. Ветка main после C8.1a содержит административные записи; игровой код в этом checkpoint не публиковался.
+Административный HEAD до текущего STATE — `447add72d2f97cbf933a2e6d307419b959a63583`; игровой SHA остаётся `bbe494e7ba127b560aba87d233551e53f1ab78de`. Ветка main после C8.1a содержит административные записи; игровой код в этом checkpoint не публиковался.
 
 Предыдущее Windows evidence SETUP-FIX-02 подтверждало Godot 4.6.3 Editor Debug: import/parse, lifecycle positive/negative/restored, 12 trace runs, RAMP smoke и extended stress smoke на малой нагрузке. Same-backend PASS; strict cross-backend FAIL на известном QA-003; 12 трасс совпали с шестью историческими baseline. Это историческое доказательство Draft-02.1/SETUP-FIX-02, не runtime доказательство нового Draft-02.4.
 
@@ -58,7 +58,10 @@ Draft-02.4 — локальный кандидат, не означает зав
 | Candidate stress_test.gd | 74,802 B; SHA-256 `7ab04d65364331abd949463868b17584616d5145b38ad893de4172ae0fea181f` | ZIP/reference/stress_test.gd |
 | Draft-02.4 ZIP | 4,660,180 B; SHA-256 `d73ed5a8ec521cf806a66acdcfd621f7575e06459570cb4ea86abc5122de30c5`; 27 entries, CRC PASS, SHA256SUMS 26/26, manifest 25/25 | [локальный комплект в чате](sandbox:/mnt/data/C8.1b-Developer-Draft-02-4.zip), Drive upload отсутствует |
 | Draft-02.4 Windows evidence | 175,101 B; SHA-256 `f00eff4d384f970afb05a330497d390eb2ed9dff3f7049f78352fc4b91804fb5`; 155 entries, CRC PASS, SHA256SUMS 154/154 | evidence от руководителя, runtime result BLOCKED_OR_FAILED |
-| Draft-02.4a TYPEFIX ZIP | 4,739,347 B; SHA-256 `fbf37b7458c2317475c4b45a81946c0cb3f667af91e6bcb928c1abeb1facc38b`; 28 entries, CRC PASS, SHA256SUMS 27/27, manifest 26/26 | [локальный комплект в чате](sandbox:/mnt/data/C8.1b-Developer-Draft-02-4a-TYPEFIX.zip), Drive upload отсутствует |
+| Draft-02.4b INTERACTIVE-FIX ZIP | 4,826,792 B; SHA-256 `4bc43a9e9f32f07c318c20e94f1e33bf73b7f3d7a51937aa221114b65bb4ccb7`; 41 entries, CRC PASS, SHA256SUMS 40/40, manifest 39/39 | [локальный комплект в чате](sandbox:/mnt/data/C8.1b-Developer-Draft-02-4b-INTERACTIVE-FIX.zip), Drive upload отсутствует |
+| Draft-02.4b patch | SHA-256 `6d71868e36334e57d8569a1019e762f7f64a54192891bcc466e40e62d44181ed`; candidate blob `624504ecebfc5637a8576c881a08a51df8d4c9cc`; source SHA-256 `1af4a4b46d6db03db1c14564bc3e65b5bfea80dade3821035994b7a2e3dda772` | exact base bbe494e; only scripts/debug/stress_test.gd |
+| Draft-02.4b Interactive probe | SHA-256 `48fa7ab97b9c7302ea325184f81ca303339e1f0cf135a2e1459245945d9d4bf4` | wall-clock deadlines and fail-fast; runtime NOT RUN |
+| Draft-02.4a TYPEFIX ZIP | 4,739,347 B; SHA-256 `fbf37b7458c2317475c4b45a81946c0cb3f667af91e6bcb928c1abeb1facc38b`; 28 entries, CRC PASS, SHA256SUMS 27/27, manifest 26/26 | [локальный комплект в чате](sandbox:/mnt/data/C8.1b-Developer-Draft-02-4b-INTERACTIVE-FIX.zip), Drive upload отсутствует |
 | Handoff / changelog | `HANDOFF-DRAFT-02-4A-RU.md`, `DRAFT-02-4A-CHANGELOG-RU.md` | внутри 02.4a ZIP |
 | Previous Draft-02.4 handoff | `HANDOFF-DRAFT-02-4-RU.md` | историческая ревизия внутри старого ZIP |
 | Debug DLL | SHA-256 `983341df72370d9982f4071a0a59c26147fc5c8e5a4a057982ec4ee71169e45e` | C8.1a FINAL / ранее QA-проверена |
@@ -67,7 +70,7 @@ Draft-02.4 — локальный кандидат, не означает зав
 | C8.1a handoff v2 | 24,753 B; SHA-256 `e98a5508b0387120e1101fcf83a5b83e7c24aeffd008549baeabbaf2440e5fdc` | локально прочитан/хеширован |
 | QA-RELEASE-001 evidence | SHA-256 `d5ce29a1c9ce33d32a24fa8e6dceddcc26c45ce8155648d39e433bd5a13e844` | [Drive](https://drive.google.com/file/d/1dZkQXa6C5VcxtOJO6FExwsyL-7AskoOv/view) |
 | Runner Kit v4 ARCHIVE-FIX-01 | 4,622,844 B; SHA-256 `319488a43fdfe6549e4a6c570365e0e6270d660401004cbcd47369291c8f482f` | [Drive](https://drive.google.com/file/d/1q7UHnBhxRptNLidJe6Fkh8DTwulkWPI5/view), ARCHIVE PASS |
-| DRAFT-01 / RUNNER-FIX-01 / SETUP-FIX-02 / DRAFT-02.1 | исторические локальные ревизии и evidence | сохраняются; Draft-02.4a TYPEFIX заменяет 02.4 как текущую ревизию Runner Kit, старые файлы не удалять/не перезаписывать |
+| DRAFT-01 / RUNNER-FIX-01 / SETUP-FIX-02 / DRAFT-02.1 / Draft-02.4 / 02.4a | исторические локальные ревизии и evidence | сохраняются; Draft-02.4b — текущий локальный Runner Kit candidate, старые файлы не удалять/не перезаписывать |
 
 **Состав Draft-02.4a:** PowerShell Runner; Python run_ab/validators/analyzer/selftests; Interactive runtime probe с явной типизацией; historical parity probe и шесть baseline traces. Изменения относительно 02.4 затрагивают только Runner Kit, не игровой patch. Полный patch содержит единственный diff path `scripts/debug/stress_test.gd`. `Main.tscn`, `stress_test.tscn`, `project.godot`, `horde.gd`, `shots.gd`, C++ source, Debug/Release DLL, resources, historical probes/baselines не являются patch targets.
 
@@ -94,7 +97,9 @@ Draft-02.4 — локальный кандидат, не означает зав
 - Game patch SHA, base/candidate game SHA и единственный patch target не изменены.
 - Это статические/offline проверки, не Godot runtime.
 
-**Не выполнено для Draft-02.4a:** Windows PowerShell, Godot import/parse/runtime (Interactive Native/GDScript), повторный extended smoke, performance overhead, LONG_FIGHT endurance, full trace regression, Release runtime, independent QA. Не объявлять новый пакет PASS до этих проверок.
+**Draft-02.4b offline checks (Linux, Python 3.13):** selftest 12/12; extended 6/6; analysis 6/6; Interactive 11/11; всего 35/35. py_compile, run_ab.py --help, exact-base apply/reverse и единственный patch target PASS. Это статические/offline проверки.
+
+**Не выполнено для Draft-02.4b:** Windows PowerShell, Godot import/parse/runtime, Interactive Native/GDScript, repeat extended, performance overhead, LONG_FIGHT endurance, full trace regression, Release runtime, independent QA. Не объявлять новый пакет PASS до этих проверок.
 
 **Режимы Runner:**
 - extended: extended stress + Interactive Native/GDScript runtime; ожидаемый статус PASS_EXTENDED_INTERACTIVE_SMOKE_ONLY.
@@ -109,7 +114,7 @@ Draft-02.4 — локальный кандидат, не означает зав
 
 | ID | Статус / факт | Следующее действие |
 |---|---|---|
-| DEV-C8.1b | P1; Draft-02.4 extended blocked on Interactive probe parse; Draft-02.4a TYPEFIX prepared, runtime retest pending, NOT QA READY | Windows extended retest → performance/endurance/full → QA handoff |
+| DEV-C8.1b | P1; Draft-02.4a runtime BLOCKED on Interactive timing/profile-window bug; Draft-02.4b prepared, 35/35 offline checks PASS, runtime NOT RUN, NOT QA READY | Windows extended on exact 02.4b package; only after PASS consider performance/endurance/full → QA handoff |
 | QA-C8.1b-FINAL | Ожидает точного кандидата и evidence | Независимый аудит по точному SHA |
 | DEBT-QA-003 | OPEN, accepted debt, strict FAIL | Отдельное решение, не исправлять скрытно |
 | QA-NATIVE-001 | OPEN, C++ mutation/rebuild NOT RUN | Отдельная задача |
@@ -127,7 +132,7 @@ Draft-02.4 — локальный кандидат, не означает зав
 
 ## 9. Точный следующий шаг
 
-**Первое действие руководителя:** распаковать новый C8.1b-Developer-Draft-02-4a-TYPEFIX.zip в отдельную папку E:\godot\C8.1b-Developer-Draft-02-4a-TYPEFIX. Не распаковывать поверх старой ревизии. Затем выполнить в PowerShell:
+**Первое действие руководителя:** распаковать новый C8.1b-Developer-Draft-02-4a-TYPEFIX.zip в отдельную папку E:\godot\C8.1b-Developer-Draft-02-4b-INTERACTIVE-FIX. Не распаковывать поверх старой ревизии. Затем выполнить в PowerShell:
 
 ```powershell
 cd E:\godot\C8.1b-Developer-Draft-02-4a-TYPEFIX
@@ -138,7 +143,7 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
   -Mode extended
 ```
 
-Ожидаемая папка: E:\godot\QA-Results\C8.1b\<timestamp>; архив: C8.1b-draft02-evidence.zip. Передать его разработчику. Сначала проверить, что в report runner_revision = DRAFT-02.4a-INTERACTIVE-TYPEFIX, оба Interactive backend завершились PASS, есть оба CSV/sidecar, и итоговый статус — PASS_EXTENDED_INTERACTIVE_SMOKE_ONLY. Если extended PASS, выполнять отдельно performance, endurance (5 минут default) и full; не запускать длинные режимы до исправленного Interactive smoke. full/all могут вернуть exit 1 из-за неизменённого strict QA-003 — проверить report и остальные матрицы, не отключать assertions. При ошибке сохранить evidence и не повторять без анализа.
+Ожидаемая папка: E:\godot\QA-Results\C8.1b\<timestamp>; архив: C8.1b-draft02-evidence.zip. Передать его разработчику. Сначала проверить, что в report runner_revision = DRAFT-02.4b-INTERACTIVE-WINDOW-PROFILE-FIX, оба Interactive backend завершились PASS, есть оба CSV/sidecar, и итоговый статус — PASS_EXTENDED_INTERACTIVE_SMOKE_ONLY. Если extended PASS, выполнять отдельно performance, endurance (5 минут default) и full; не запускать длинные режимы до исправленного Interactive smoke. full/all могут вернуть exit 1 из-за неизменённого strict QA-003 — проверить report и остальные матрицы, не отключать assertions. При ошибке сохранить evidence и не повторять без анализа.
 
 До runtime и независимого QA не интегрировать патч в main. После принятия C8.1b и bugfix — PERF-PRE-GAMEPLAY-001, затем отдельное решение по оптимизациям.
 
@@ -150,10 +155,10 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 
 Предыдущий milestone QA-RELEASE-001: `ARC-QA-RELEASE-001-QA-001` = ARCHIVE PASS по RESOURCE_INDEX / DEV_LOG / QA-RELEASE-001-003. Developer Runner Kit v4 ARCHIVE-FIX-01, Drive ID `1q7UHnBhxRptNLidJe6Fkh8DTwulkWPI5`, Handoffs, 4,622,844 B, SHA-256 `319488a43fdfe6549e4a6c570365e0e6270d660401004cbcd47369291c8f482f`; независимый readback PASS. Original v4 `15axVmUp2KhcApCLjPOGIiAmTVatECwAQ` сохранён; manifest rev02 [Drive](https://drive.google.com/file/d/1EsT-O1sKuC-pbUFBg0_huu3zcPTU-LHK/view). Новых загрузок/перезаписей, изменений sharing/ownership/retention нет.
 
-DEV-C8.1b milestone ещё не завершён; Draft-02.4 kit/Windows evidence и Draft-02.4a TYPEFIX ZIP/patch/handoff, а также будущие runtime evidence должны быть сохранены по DEC-011 после завершения/принятия milestone в `03_DEVELOPMENT/Handoffs` согласно протоколу. Текущий ZIP находится в чате, не Drive. Archive status: **PENDING**. Не загружать/перезаписывать файлы и не менять sharing без соответствующего шага и проверки координатора.
+DEV-C8.1b milestone ещё не завершён; Draft-02.4 kit/Windows evidence и Draft-02.4a evidence and Draft-02.4b ZIP/patch/handoff, а также будущие runtime evidence должны быть сохранены по DEC-011 после завершения/принятия milestone в `03_DEVELOPMENT/Handoffs` согласно протоколу. Текущий ZIP находится в чате, не Drive. Archive status: **PENDING**. Не загружать/перезаписывать файлы и не менять sharing без соответствующего шага и проверки координатора.
 
 ## 12. Источники проверены
 
-На административном HEAD `a79bf8549d40d350b98570e87b555fbf5b80fec1`: [PROJECT_RULES](../coordination/PROJECT_RULES.md), [ROLES](../coordination/ROLES.md), [CONTINUITY_PROTOCOL](../coordination/CONTINUITY_PROTOCOL.md), [TASKS v2.4](../coordination/TASKS.md), [DEV_LOG](../coordination/DEV_LOG.md), [COORDINATOR_STATE](../coordination/COORDINATOR_STATE.md), [RESOURCE_INDEX](../coordination/RESOURCE_INDEX.md), [QA-C8.1a-FINAL](../qa/reports/C8.1/QA-C8.1a-FINAL.md), [QA-C8.1AB-001](../qa/reports/C8.1/QA-C8.1AB-001.md), [QA-C8.1AB-002](../qa/reports/C8.1/QA-C8.1AB-002.md), [QA-RELEASE-001-002](../qa/reports/RELEASE/QA-RELEASE-001-002.md), [QA-RELEASE-001-003](../qa/reports/RELEASE/QA-RELEASE-001-003.md), STATE template. Точный code base `bbe494e`, stress_test.gd / stress_test.tscn / Main.tscn; RES-001 и C8.1a handoff — §5. Draft-02.4 source/patch/handoff проверены локально.
+На административном HEAD `447add72d2f97cbf933a2e6d307419b959a63583`: [PROJECT_RULES](../coordination/PROJECT_RULES.md), [ROLES](../coordination/ROLES.md), [CONTINUITY_PROTOCOL](../coordination/CONTINUITY_PROTOCOL.md), [TASKS v2.4](../coordination/TASKS.md), [DEV_LOG](../coordination/DEV_LOG.md), [COORDINATOR_STATE](../coordination/COORDINATOR_STATE.md), [RESOURCE_INDEX](../coordination/RESOURCE_INDEX.md), [QA-C8.1a-FINAL](../qa/reports/C8.1/QA-C8.1a-FINAL.md), [QA-C8.1AB-001](../qa/reports/C8.1/QA-C8.1AB-001.md), [QA-C8.1AB-002](../qa/reports/C8.1/QA-C8.1AB-002.md), [QA-RELEASE-001-002](../qa/reports/RELEASE/QA-RELEASE-001-002.md), [QA-RELEASE-001-003](../qa/reports/RELEASE/QA-RELEASE-001-003.md), STATE template. Точный code base `bbe494e`, stress_test.gd / stress_test.tscn / Main.tscn; RES-001 и C8.1a handoff — §5. Draft-02.4a evidence inspected; Draft-02.4b source/patch/handoff generated and offline-verified. Windows runtime and QA remain pending.
 
 **Недоступно/не подтверждено:** Windows runtime Draft-02.4, PowerShell execution, Release runtime, независимый QA C8.1b, final handoff/accepted game SHA, performance results, LONG_FIGHT evidence и archive pass для DEV-C8.1b. Не объявлять весь проект проверенным или архивную приёмку новым тестом. Следующий BOOTSTRAP сверяет administrative HEAD и game SHA отдельно.
