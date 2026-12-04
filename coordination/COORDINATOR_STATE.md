@@ -354,3 +354,33 @@ Historical platform incident text/screenshot/time remains NOT CAPTURED; this is 
 Developer must recover and upload original Endurance and Full ZIP bytes to 03_DEVELOPMENT/Handoffs, verify size/SHA-256/ZIP CRC/internal SHA256SUMS/Drive readback, and update only plans/DEVELOPER_STATE.md with canonical links. Developer must also perform read-only git status on the original Windows checkout and confirm the previously known dirty paths remain preserved; no reset/clean/revert. If originals or checkout are unavailable, remain PARTIAL/BLOCKED and request them from the project leader. Coordinator then rechecks the owner commit/diff, Drive links, hashes and authority boundaries before reconsidering closure.
 
 No gameplay tests, builds, runtime tests, uploads, duplicate creation, permission changes or game-code edits were performed by coordinator in this checkpoint.
+
+## 19. ADM-013 scope correction — administrative continuity only (04.12.2026)
+
+**Причина:** руководитель указал, что ADM-013 проверяет административные нововведения и что координатор ошибочно связал её закрытие с технической приёмкой C8.1b. Признаю ошибку; формулировки предыдущего §18 и синхронизированных записей исправляются этим разделом.
+
+### 19.1. Правильная граница задач
+
+- **ADM-013 / DEC-014 / CT-09:** административная проверка Context Guard, CHECKPOINT NOW, EMERGENCY HANDOFF, сохранения owner-owned artifacts, публикации собственного STATE и clean-chat round-trip координатора, разработчика и QA.
+- **DEV-C8.1b:** отдельная инженерная задача. Её Full FAIL_STRICT, DEBT-QA-003, Release runtime, independent QA, integration и manager acceptance **не являются критериями ADM-013**. Для закрытия ADM-013 не требуется C8.1b technical PASS.
+- Endurance/Full ZIP упоминаются только как developer-owned уникальные файлы, на которых проверяется требование CT-09 о сохранении артефактов и доступности контекста в новом чате. Их archive/readback — административная проверка сохранности файлов, а не оценка содержимого. Файл с FAIL_STRICT допустим как корректно сохранённое доказательство.
+
+### 19.2. Ролевой статус CT-09
+
+| Роль | Текущий результат | Значение для ADM-013 |
+|---|---|---|
+| Coordinator | PASS | Ролевой checkpoint/round-trip выполнен; owner STATE/diff проверены |
+| QA | PASS WITH RISKS | Ролевой checkpoint/round-trip выполнен; исторический incident detail остаётся residual risk |
+| Developer | Clean-chat round-trip PASS WITH RISKS; overall STATE §17.5 пока PARTIAL | Требуется только owner update после сохранения собственных оригинальных файлов и проверки checkpoint/handoff; не требуется исправлять C8.1b |
+
+Исторические platform incident text/screenshot/time остаются NOT CAPTURED. Не реконструировать догадками; считать остаточным риском, если текущий handoff честно перечисляет недоступные сведения и recovery procedure.
+
+### 19.3. Следующий и единственный оставшийся gate
+
+Разработчик сохраняет оригинальные Endurance/Full ZIP в 03_DEVELOPMENT/Handoffs без repack/rewrite, сверяет byte size, SHA-256, ZIP CRC, internal SHA256SUMS и Drive raw readback, затем публикует owner STATE-only update в plans/DEVELOPER_STATE.md. Если ZIP содержит FAIL_STRICT, сохранить его неизменённым; это не мешает ADM-013.
+
+Координатор проверяет Drive IDs/links/metadata/readback, новый developer STATE commit/diff/readback и отсутствие нарушения write boundaries. Последние известные dirty paths (scenes/Main.tscn, scenes/debug/stress_test.tscn, C8.1-profiling.patch) остаются защищёнными; не выполнять reset/clean/revert. Fresh local git status --short — полезная проверка только если исходный checkout доступен, но не отдельный C8.1b gate.
+
+После успешной административной readback-проверки координатор закрывает ADM-013, не дожидаясь технического завершения C8.1b. C8.1b / QA-C8.1b остаются отдельными строками TASKS.
+
+No game code, technical QA verdict, C8.1b engineering state, Drive permissions, ownership or retention were changed.
