@@ -1,6 +1,6 @@
 # Beard ’n’ Horde — журнал разработки и решений
 
-Версия 1.7 | 04.12.2026 | Ответственный: координатор. Журнал добавляется по событиям, а не переписывается задним числом.
+Версия 1.8 | 04.12.2026 | Ответственный: координатор. Журнал добавляется по событиям, а не переписывается задним числом.
 
 ## Источники и достоверность
 
@@ -692,3 +692,42 @@ Drive metadata confirms application/zip, exact size, SHA-256 checksum and parent
 **ADM-013 interpretation:** these are developer-owned artifacts used to validate CT-09 preservation and cross-chat recoverability. Their technical content is not being re-evaluated. Full remains the developer-reported FAIL_STRICT result for the separate C8.1b engineering workstream; this does not block ADM-013.
 
 **Remaining action:** developer publishes a STATE-only update in plans/DEVELOPER_STATE.md reflecting the two canonical Drive IDs/links and verified readback, and updates the administrative CT-09 status. Coordinator then verifies that owner commit/diff/readback and closes ADM-013 if the administrative criteria remain satisfied. No C8.1b engineering gate is awaited.
+## 04.12.2026 — ADM-013 / CT-09 closed after final developer owner checkpoint
+
+**Scope:** administrative continuity validation only (DEC-014 / CT-09). No C8.1b technical acceptance, Release, independent game QA, integration or performance verdict was required.
+
+### Final owner STATE verification
+
+Current main HEAD at start of closeout: 6a3379d288f5b2ab9985bfcaa8050cddc6df0542; game/base SHA remains bbe494e7ba127b560aba87d233551e53f1ab78de.
+
+Developer commit [6a3379d](https://github.com/Vskurilov/goblin-survivors/commit/6a3379d288f5b2ab9985bfcaa8050cddc6df0542) was checked through GitHub commit metadata and file readback:
+- parent: 1ccbb802b9415c396a44aca1f6e30d0f2c420943;
+- exactly one changed path: plans/DEVELOPER_STATE.md;
+- diff: 84 additions / 23 deletions;
+- current main STATE blob equals the blob at the owner commit: 810643994beb54c6d41a605dd58afc967f7436e6;
+- §21.1 verdict: Developer CT-09 PASS WITH RISKS; §21.2 lists all six canonical archive items and §21.3 discloses residual risks.
+No developer/QA/game file was changed by the coordinator.
+
+### Three role outcomes
+
+| Role | Owner STATE / commit | CT-09 result |
+|---|---|---|
+| Coordinator | [fd98a584](https://github.com/Vskurilov/goblin-survivors/commit/fd98a58471cf6f0201ff987197cab6ecd3bf5165), only coordination/COORDINATOR_STATE.md; readback blob 6642c18b36de4d1dbd8d2ce1c83bf6875adf0067 | PASS |
+| QA | [cd54ae3](https://github.com/Vskurilov/goblin-survivors/commit/cd54ae34142119474d2a7b9aa61bcd39b563731d), only qa/QA_STATE.md; readback blob d4d4233fbc6db9546a23d09c0dea373aeb5961ba | PASS WITH RISKS |
+| Developer | [6a3379d](https://github.com/Vskurilov/goblin-survivors/commit/6a3379d288f5b2ab9985bfcaa8050cddc6df0542), only plans/DEVELOPER_STATE.md; readback blob 810643994beb54c6d41a605dd58afc967f7436e6 | PASS WITH RISKS |
+
+All three role-specific checkpoint/clean-chat round-trip results are present in their owner STATE files. QA and developer historical incident/working-copy limitations remain explicit residual risks; they were not filled by inference. Coordinator role result and scope boundary are recorded in COORDINATOR_STATE.md.
+
+### Developer archive verification
+
+The six-item Draft-02.4c CT-09 preservation set is registered in RES-009 under 03_DEVELOPMENT/Handoffs: Candidate ZIP, Developer handoff, Extended, Performance, Endurance and Full. Endurance and Full raw Drive objects were independently downloaded and checked against the source hashes; exact size/SHA-256, ZIP CRC (62 / 251 entries), internal SHA256SUMS (61/61 / 250/250) and parent folder are PASS. No duplicate or repackaging was performed.
+
+A later Draft-02.4d Full run 20261204-194837-110 remains CHAT-LOCAL / NOT ARCHIVED as a separate C8.1b technical evidence item. It is not part of the six-item CT-09 set and is not an ADM-013 blocker; it must be preserved before its own technical QA handoff.
+
+### Final verdict
+
+**ADM-013 CLOSED 04.12.2026 — PASS WITH RISKS.**
+
+Non-blocking residual risks: exact historical platform incident details remain NOT CAPTURED; current Windows working-copy status was not freshly inspected, and the last-known dirty paths are recorded as last-known rather than asserted current. Context-meter/background-alert internals remain unavailable. These limitations are disclosed in the owner STATE files and do not invalidate the completed administrative round-trip and archive-preservation checks under the agreed ADM-013 scope.
+
+TASKS, RESOURCE_INDEX and PROJECT_ENTRYPOINT were synchronized. DEV-C8.1b / QA-C8.1b remain separate technical workstreams. No game code, QA verdict, Drive permissions, ownership or retention were changed.
