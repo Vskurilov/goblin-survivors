@@ -1,6 +1,6 @@
 # Beard ’n’ Horde — журнал разработки и решений
 
-Версия 1.5 | 04.12.2026 | Ответственный: координатор. Журнал добавляется по событиям, а не переписывается задним числом.
+Версия 1.6 | 04.12.2026 | Ответственный: координатор. Журнал добавляется по событиям, а не переписывается задним числом.
 
 ## Источники и достоверность
 
@@ -657,3 +657,23 @@ The missing historical platform-incident text/screenshot/time remains NOT CAPTUR
 5. After the owner update, coordinator repeats link/metadata/SHA/STATE commit/diff/authority readback. Only then reconsider ADM-013 closure.
 
 No gameplay tests, builds, runtime tests, Drive uploads, duplicate creation, permission changes or game-code changes were performed by coordinator in this checkpoint.
+
+## 04.12.2026 — ADM-013 scope correction after project-leader clarification
+
+The prior closeout note and TASKS/RESOURCE_INDEX/ENTRYPOINT updates over-coupled ADM-013 to the technical acceptance of DEV-C8.1b. This was incorrect and is superseded by this correction.
+
+**ADM-013 is exclusively the administrative validation of DEC-014 / CT-09:** Context Guard, planned checkpointing, emergency handoff, role-owned artifact preservation, owner STATE publication and clean-chat round-trip for coordinator, developer and QA.
+
+**DEV-C8.1b is a separate engineering workstream.** Its Full FAIL_STRICT, DEBT-QA-003, Release runtime, independent QA, integration and manager acceptance are not ADM-013 acceptance criteria. No C8.1b technical PASS is required to close ADM-013.
+
+The Endurance and Full ZIPs are mentioned only because they are developer-owned unique artifacts used to test the CT-09 requirement that a role's work products remain available through canonical storage and can be recovered in a new chat. They must be preserved unchanged and read back; their contents may legitimately contain PASS, smoke-only or FAIL results. Archive verification is not engineering acceptance.
+
+Current role snapshot at correction:
+- Coordinator: PASS.
+- QA: PASS WITH RISKS.
+- Developer clean-chat round-trip: PASS WITH RISKS; current DEVELOPER_STATE §17.5 still records overall PARTIAL because its developer-owned artifact archive/checkpoint has not yet been updated to reflect the imminent uploads. Developer owns the next STATE update.
+- Historical incident text/screenshot/time remains NOT CAPTURED; this is a residual documentation risk, not a requirement to reconstruct an incident.
+
+Next action: developer uploads original Endurance and Full ZIPs to 03_DEVELOPMENT/Handoffs without repackaging, verifies exact size/SHA-256/CRC/internal sums and Drive readback, and updates only plans/DEVELOPER_STATE.md. Coordinator verifies the owner commit/diff/readback and artifact links/hashes, then closes ADM-013 if the administrative CT-09 criteria are satisfied. A fresh Windows git status is not a separate engineering gate; preserve and report the last known dirty paths, and do not reset/clean/revert them.
+
+This correction supersedes the earlier wording that described C8.1b technical gates as conditions for ADM-013 closure. No game code, QA verdict, C8.1b engineering status or Drive sharing/ownership was changed by this correction.
