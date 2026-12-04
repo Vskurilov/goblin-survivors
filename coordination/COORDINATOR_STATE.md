@@ -1,10 +1,10 @@
 # COORDINATOR_STATE — рабочее состояние координатора
 
-**Дата checkpoint:** 2026-12-04T19:10:00+03:00 (ADM-013 / ADM-014 / DEV-C8.1b status sync; main HEAD at checkpoint start: a24c1c340f78a13b0d4e293eedcccbe9cda7ae17).  
+**Дата checkpoint:** 2026-12-04T19:31:00+03:00 (ADM-013 closeout verification; main HEAD at checkpoint start: cabbed7b71b1c174ba817be68ce4473d85bba2cd).  
 **Роль / владелец:** координатор.  
-**Последний проверенный административный HEAD до checkpoint:** a24c1c340f78a13b0d4e293eedcccbe9cda7ae17.  
+**Последний проверенный административный HEAD до checkpoint:** cabbed7b71b1c174ba817be68ce4473d85bba2cd.  
 **Последний подтверждённый игровой SHA:** bbe494e7ba127b560aba87d233551e53f1ab78de.  
-**Предыдущий blob STATE:** b5145d18e005166f36cfe2119f3e47cc274c1aa6.  
+**Предыдущий blob STATE:** 5296bf386fa54d91f79ef0d0aaab9ad8ddc36747.  
 **Разрешённый путь:** coordination/COORDINATOR_STATE.md — единственный STATE, который обновляет координатор.
 
 > Навигационный снимок. GitHub main — источник фактического состояния; TASKS.md — канонический реестр; DEV_LOG.md — журнал решений. Исторический STATE до DEC-014 доступен в [родительском коммите](https://github.com/Vskurilov/goblin-survivors/blob/3e08f06c48220d24ad9bcfa1ee64dc9ec03b4e6d/coordination/COORDINATOR_STATE.md).
@@ -310,3 +310,47 @@ QA-RELEASE-001 remains **ACCEPTED — PASS WITH RISKS** on game SHA bbe494e7ba12
 - No Godot/gameplay tests, builds, native rebuilds, performance measurements, Drive uploads, duplicate uploads or permission changes were performed by coordinator.
 - Overall ADM-013 remains OPEN / PARTIAL until Developer publishes owner STATE-only CT-09 checkpoint and coordinator verifies exact commit/diff/readback, links, SHA and authority boundaries. QA-role checkpoint is already PASS WITH RISKS.
 - Project Files mirror attached in this Project is v1.0; canonical GitHub entrypoint has been updated to v1.2. New v1.2 mirror is supplied to the leader for manual replacement; Project Files does not auto-sync.
+
+## 18. ADM-013 closeout review — developer owner checkpoint readback (04.12.2026)
+
+**Дата/время:** 2026-12-04T19:31:00+03:00.  
+**Main HEAD на начало проверки:** cabbed7b71b1c174ba817be68ce4473d85bba2cd.  
+**Game/base SHA:** bbe494e7ba127b560aba87d233551e53f1ab78de.  
+**Предыдущий COORDINATOR_STATE blob:** 5296bf386fa54d91f79ef0d0aaab9ad8ddc36747.  
+**Write boundary:** только coordination/; developer/QA STATE и игровой код не изменяются.
+
+### 18.1. GitHub commit / diff readback
+
+| Роль | Commit | Parent | Проверенный diff |
+|---|---|---|---|
+| Coordinator | [ed08cb8a5e1940321f8a6b9d4e48b9ffc05ad1b3](https://github.com/Vskurilov/goblin-survivors/commit/ed08cb8a5e1940321f8a6b9d4e48b9ffc05ad1b3) | adb4ea6d40c55462fa045c341137464ff7b7b146 | Только coordination/COORDINATOR_STATE.md |
+| QA | [cd54ae34142119474d2a7b9aa61bcd39b563731d](https://github.com/Vskurilov/goblin-survivors/commit/cd54ae34142119474d2a7b9aa61bcd39b563731d) | 9a578e24cb33b8dcf19d6c161bccd5b4acc0815f | Только qa/QA_STATE.md |
+| Developer | [cabbed7b71b1c174ba817be68ce4473d85bba2cd](https://github.com/Vskurilov/goblin-survivors/commit/cabbed7b71b1c174ba817be68ce4473d85bba2cd) | ed08cb8a5e1940321f8a6b9d4e48b9ffc05ad1b3 | Только plans/DEVELOPER_STATE.md |
+
+Fresh game SHA → main compare at checkpoint start: 124 ahead / 0 behind; changed paths only administrative/role-state paths in coordination/, plans/ and qa/. No gameplay files, scenes, resources or DLLs in the diff.
+
+### 18.2. CT-09 role verdicts
+
+- **Coordinator: PASS.** Clean-chat bootstrap recovery, CHECKPOINT NOW and procedural EMERGENCY HANDOFF are recorded in §§16–17; owner STATE commit/diff checked.
+- **QA: PASS WITH RISKS.** QA_STATE §16 confirms clean-chat round-trip PASS, CHECKPOINT NOW PASS and procedural EMERGENCY HANDOFF PASS. Commit cd54ae3 changes only qa/QA_STATE.md. Historical incident details remain NOT CAPTURED; QA treats this as a non-blocking risk.
+- **Developer: PARTIAL.** DEVELOPER_STATE §17.2 records clean-chat round-trip PASS WITH RISKS; §17.5 explicitly records CHECKPOINT NOW PARTIAL, EMERGENCY HANDOFF PARTIAL and overall PARTIAL / NOT READY TO CLOSE ADM-013. Commit cabbed7 changes only plans/DEVELOPER_STATE.md.
+
+### 18.3. Developer evidence availability
+
+- Handoffs folder ID 1vH3jaedfSMX-PEI-yc-ecx2y0nC2KV6d was listed. Candidate ZIP, handoff, Extended evidence and Performance evidence are present; Endurance and Full ZIPs are absent.
+- Drive searches by Endurance run ID 20261204-180723-772 and Full run ID 20261204-190205-762 returned no matches. They remain CHAT-LOCAL / NOT ARCHIVED; no Drive IDs or canonical URLs are claimed.
+- Endurance: 463,772 B; SHA-256 46cc1628cb7b3549a6fe8e86ed0ef7bcb4128a9a968fe8a5b61d2cf8f3a9cab7; PASS_ENDURANCE_SMOKE_ONLY.
+- Full: 9,525,239 B; SHA-256 988dd62041ee5981805e7fae1416cfaae752cc9578af03b8d90dc45c537484da; FAIL_STRICT. Same-backend Base/Candidate PASS; strict Native/GDScript cross-backend parity FAIL due DEBT-QA-003. Full Long metadata 5.0 min conflicts with argv/CSV 0.5 min.
+- Developer also reports that the original Windows working copy is not accessible in the checkpoint; local git status and dirty tree were NOT INSPECTED. Last known dirty paths remain protected but current preservation has not been re-confirmed.
+
+### 18.4. Closeout decision
+
+**ADM-013 = OPEN / PARTIAL. Closeout BLOCKED.** CT-09 requires each role's own checkpoint/round-trip and coordinator verification of links, SHA, STATE commit/diff and authority boundaries. It explicitly assigns PARTIAL/BLOCKED when upload is unavailable or evidence remains chat-local; publication of documents alone is insufficient. The Developer owner STATE commit is now present and its scope is valid, but the developer's overall verdict remains PARTIAL because Endurance/Full evidence is not in canonical storage and the local working tree has not been re-inspected. Coordinator cannot upload another role's files or override that verdict.
+
+Historical platform incident text/screenshot/time remains NOT CAPTURED; this is a documented residual risk, not a confirmed cause. Exact context meter and guaranteed background warning remain unavailable.
+
+### 18.5. Next owner action
+
+Developer must recover and upload original Endurance and Full ZIP bytes to 03_DEVELOPMENT/Handoffs, verify size/SHA-256/ZIP CRC/internal SHA256SUMS/Drive readback, and update only plans/DEVELOPER_STATE.md with canonical links. Developer must also perform read-only git status on the original Windows checkout and confirm the previously known dirty paths remain preserved; no reset/clean/revert. If originals or checkout are unavailable, remain PARTIAL/BLOCKED and request them from the project leader. Coordinator then rechecks the owner commit/diff, Drive links, hashes and authority boundaries before reconsidering closure.
+
+No gameplay tests, builds, runtime tests, uploads, duplicate creation, permission changes or game-code edits were performed by coordinator in this checkpoint.
