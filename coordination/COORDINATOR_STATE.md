@@ -384,3 +384,18 @@ No gameplay tests, builds, runtime tests, uploads, duplicate creation, permissio
 После успешной административной readback-проверки координатор закрывает ADM-013, не дожидаясь технического завершения C8.1b. C8.1b / QA-C8.1b остаются отдельными строками TASKS.
 
 No game code, technical QA verdict, C8.1b engineering state, Drive permissions, ownership or retention were changed.
+
+### 19.4. Developer-owned artifact archive — coordinator raw readback (04.12.2026)
+
+Both developer-owned ZIPs have now appeared in the canonical 03_DEVELOPMENT/Handoffs folder (ID 1vH3jaedfSMX-PEI-yc-ecx2y0nC2KV6d). Coordinator downloaded the actual Drive objects and verified their bytes:
+
+| Artifact | Drive ID | Size | SHA-256 | ZIP CRC | Internal SHA256SUMS |
+|---|---|---:|---|---|---|
+| Endurance run 20261204-180723-772 | 1juELPBhgUnMPh6bI_FKwCgwVxGfPvKHz | 463,772 B | 46cc1628cb7b3549a6fe8e86ed0ef7bcb4128a9a968fe8a5b61d2cf8f3a9cab7 | PASS (62 entries) | 61/61 PASS |
+| Full run 20261204-190205-762 | 1DgD8jnL1wpXuED6z2W6lnU99ZRadwK53 | 9,525,239 B | 988dd62041ee5981805e7fae1416cfaae752cc9578af03b8d90dc45c537484da | PASS (251 entries) | 250/250 PASS |
+
+Drive metadata confirms application/zip, exact size/SHA-256 and parent folder for both. Downloaded raw Drive bytes match the source SHA-256 exactly. No duplicate or repackaged archive was created.
+
+These checks satisfy the CT-09 developer artifact-preservation/readback requirement. The content of the Full ZIP remains the separate C8.1b engineering result FAIL_STRICT; that result is not an ADM-013 gate.
+
+**Only remaining action:** developer must publish an owner STATE-only update in plans/DEVELOPER_STATE.md with the two canonical Drive IDs/links, exact size/SHA-256, CRC/internal sums/readback, and a corrected administrative CT-09 status. Coordinator then verifies that commit/diff/readback and closes ADM-013 if no new administrative discrepancy appears. No C8.1b technical QA, Release, integration or performance gate is awaited.
