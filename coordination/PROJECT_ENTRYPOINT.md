@@ -161,7 +161,7 @@ GitHub main — канонический источник. Копия в ChatGPT
 
 ## 13. Текущая контрольная точка проекта
 
-**Снимок обновлён 04.12.2026 после закрытия ADM-013. Проверенный administrative main HEAD: 6a3379d288f5b2ab9985bfcaa8050cddc6df0542; game/base SHA: bbe494e7ba127b560aba87d233551e53f1ab78de. Перед работой всё равно перепроверь живые источники.**
+**Снимок обновлён 04.12.2026 после закрытия ADM-013. Проверенный Developer owner checkpoint commit: 6a3379d288f5b2ab9985bfcaa8050cddc6df0542; game/base SHA: bbe494e7ba127b560aba87d233551e53f1ab78de. Последующие coordination closeout commits находятся в main; перед работой всегда перепроверь живой administrative HEAD.**
 
 - **Последний подтверждённый игровой SHA:** bbe494e7ba127b560aba87d233551e53f1ab78de. Административный main HEAD всегда получай заново.
 - **C8.1a:** принят руководителем 02.12.2026 с QA verdict PASS WITH RISKS.
