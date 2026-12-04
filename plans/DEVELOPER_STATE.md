@@ -1,9 +1,9 @@
 # DEVELOPER_STATE — рабочее состояние разработчика
 
-**Дата checkpoint:** 2026-12-04T18:35:00+03:00 (после Endurance run `20261204-180723-772`)  
+**Дата checkpoint:** 2026-12-04 (CT-09 / ADM-013 archive follow-up after Drive readback of Extended + Performance)  
 **Роль:** разработчик и соавтор  
 **Владелец:** разработчик  
-**Последний проверенный main HEAD до STATE-коммита:** `bc551876eedf36a5476ab702e964e8273efd87b3`  
+**Последний проверенный main HEAD до STATE-коммита:** `3d5de28d40ca1c76ec155d15074ef4d1b3b90a1e`  
 **Базовый SHA игрового кода C8.1b:** `bbe494e7ba127b560aba87d233551e53f1ab78de`  
 **Кандидат:** Draft-02.4c, не интегрирован. Candidate blob `scripts/debug/stress_test.gd`: `3d15f182ad03b9b3763fa3f517bbceff67519a43`. Source SHA-256: `eeac51f742771eacba35c36b35b6506e2160b4a911d8e46feb8d3354405e8048`. Patch SHA-256: `39043cedcb666f3186059ec4095b4fc41cb5a6e367826aeb36bb2c8a9cbbfbfb`.
 
@@ -12,7 +12,7 @@
 ## 1. Текущая позиция
 
 - **Активный срез:** DEV-C8.1b / P1, согласованный вариант B по DEC-013.
-- **Стадия:** Draft-02.4c прошёл Extended Interactive smoke, Performance measurement (`MEASURED_NOT_A_PERFORMANCE_VERDICT`) и Endurance smoke (`PASS_ENDURANCE_SMOKE_ONLY`). Full и независимый QA pending. Не QA READY, не интегрирован, не принят.
+- **Стадия:** Draft-02.4c прошёл Extended Interactive smoke, Performance measurement (`MEASURED_NOT_A_PERFORMANCE_VERDICT`) и Endurance smoke (`PASS_ENDURANCE_SMOKE_ONLY`). Extended и Performance evidence теперь архивированы и проверены в 03_DEVELOPMENT/Handoffs; Endurance evidence остаётся CHAT-LOCAL / NOT ARCHIVED. Full и независимый QA pending. Не QA READY, не интегрирован, не принят.
 - **Scope:** debug stress infrastructure + внешний воспроизводимый A/B harness; Historical / Current / Custom без фиксированного лимита типов; Inspector/CLI; Interactive/Benchmark; функциональные проверки, строгие сравнения, CSV/traces и sensitivity controls.
 - **Non-scope:** production gameplay, Main.tscn, игровые ресурсы/формулы/контракты, C++, Debug/Release DLL, QA assertions. GDScript fallback сохраняется.
 - **Следующий gate:** отдельный Full suite → точный handoff → независимый QA. Performance остаётся measurement без автоматического PASS/FAIL; Endurance — smoke-only. Каждый прогон — отдельный timestamped WorkRoot и evidence ZIP.
@@ -44,7 +44,7 @@
 - `same_backend`, `strict_cross_backend`, `known_baseline_exact`: NOT_RUN in this suite.
 - Source inventory base/candidate: exactly one differing tracked path, `scripts/debug/stress_test.gd`; candidate hash matches the reference. No C++, DLL, Main.tscn, stress_test.tscn, resources or production gameplay changes.
 - Runner created disposable base/candidate Git archive copies. At preflight the supplied checkout already had `M scenes/Main.tscn`, `M scenes/debug/stress_test.tscn`, and untracked `C8.1-profiling.patch`; these were recorded, not overwritten or reset. Candidate patch did not target these paths.
-- Raw evidence is currently the received chat attachment; not uploaded by developer into QA-owned 02_QA. Independent QA and its archive/manifest are still pending.
+- Extended/Performance raw evidence is preserved in developer-owned 03_DEVELOPMENT/Handoffs with verified Drive readback; QA-owned 02_QA archive/manifest and independent QA remain separate QA responsibilities. Endurance evidence remains a separate CHAT-LOCAL artifact.
 
 ### Draft-02.4c Windows Performance — MEASURED_NOT_A_PERFORMANCE_VERDICT
 
@@ -113,16 +113,16 @@
 
 | Артефакт | Полный SHA / версия | Статус | Ссылка / расположение |
 |---|---|---|---|
-| Git main | `bc551876eedf36a5476ab702e964e8273efd87b3` | Проверен до текущего STATE-коммита | [main commit](https://github.com/Vskurilov/goblin-survivors/commit/bc551876eedf36a5476ab702e964e8273efd87b3) |
-| Game base | `bbe494e7ba127b560aba87d233551e53f1ab78de` | База кандидата; 115 ahead / 0 behind на HEAD bc551876; compare показывает только coordination/, plans/ и qa/, без игровых файлов | [game commit](https://github.com/Vskurilov/goblin-survivors/commit/bbe494e7ba127b560aba87d233551e53f1ab78de) |
+| Git main | `3d5de28d40ca1c76ec155d15074ef4d1b3b90a1e` | Проверен непосредственно перед CT-09 archive-follow-up STATE-коммитом | [main commit](https://github.com/Vskurilov/goblin-survivors/commit/3d5de28d40ca1c76ec155d15074ef4d1b3b90a1e) |
+| Game base | `bbe494e7ba127b560aba87d233551e53f1ab78de` | База кандидата; 116 ahead / 0 behind на HEAD 3d5de28; compare показывает только coordination/, plans/ и qa/, без игровых файлов | [game commit](https://github.com/Vskurilov/goblin-survivors/commit/bbe494e7ba127b560aba87d233551e53f1ab78de) |
 | Base stress blob | `bb498b066460372f720a61d1509d71d62459d6b9` | Проверен | Git base |
 | Candidate stress blob | `3d15f182ad03b9b3763fa3f517bbceff67519a43` | Локальный Draft-02.4c | В ZIP |
 | Candidate source | 75,449 B; SHA-256 `eeac51f742771eacba35c36b35b6506e2160b4a911d8e46feb8d3354405e8048` | Byte-exact | `reference/stress_test.gd` |
 | Patch | 46,465 B; SHA-256 `39043cedcb666f3186059ec4095b4fc41cb5a6e367826aeb36bb2c8a9cbbfbfb` | Apply/reverse PASS; не интегрирован | В Draft-02.4c ZIP |
 | Candidate ZIP | 4,685,096 B; SHA-256 `b1320bea9ce1039f2c37abfdc902e307b9744f9729822302a6ce765cf9279937` | Integrity PASS | [Drive Handoffs](https://drive.google.com/file/d/1tIQInTzSwnDQDgHh3nrB6vWg_OVJn3-Q/view) |
 | Handoff | SHA-256 `f67a3b108c55d02af9ce39c2493398fd017a3f2c3c1ad078210fff183634dcfd` | Сохранён | [Drive Handoff](https://docs.google.com/document/d/1vLlGVluvIsylQnl0HoouK8guN3vAm4ln/edit) |
-| Extended evidence | 198,700 B; SHA-256 `992625084928a3e07b14e8a685c5c34b68f067e41e159cd0532f9cda1ac1269b` | Ранее в STATE/исходной сессии заявлены ZIP CRC PASS и SHA256SUMS 166/166 PASS; текущая сессия не имеет оригинальных bytes, Drive upload/readback отсутствует | CHAT-LOCAL / NOT ARCHIVED; Run 20261204-133751-065; Drive ID N/A |
-| Performance evidence | 234,209 B; SHA-256 `6fe067790d17f6b212954ea747965c281a85df2c1fb549d2014c806581e2a503` | Ранее в STATE/исходной сессии заявлены ZIP CRC PASS и SHA256SUMS 137/137 PASS; текущая сессия не имеет оригинальных bytes, Drive upload/readback отсутствует | CHAT-LOCAL / NOT ARCHIVED; Run 20261204-140328-230; Drive ID N/A |
+| Extended evidence | 198,700 B; SHA-256 `992625084928a3e07b14e8a685c5c34b68f067e41e159cd0532f9cda1ac1269b` | Uploaded bytes read back from Drive; SHA-256 exact match; ZIP CRC PASS; SHA256SUMS 166/166 PASS | [Drive ID `1mmD9HcQ6TUOk_PugnzMrMOv3-iL72EA9`](https://drive.google.com/file/d/1mmD9HcQ6TUOk_PugnzMrMOv3-iL72EA9/view); Run 20261204-133751-065 |
+| Performance evidence | 234,209 B; SHA-256 `6fe067790d17f6b212954ea747965c281a85df2c1fb549d2014c806581e2a503` | Uploaded bytes read back from Drive; SHA-256 exact match; ZIP CRC PASS; SHA256SUMS 137/137 PASS | [Drive ID `1fIEaal6dkJSLAYTL_wQ3u2SzbeCjP8sq`](https://drive.google.com/file/d/1fIEaal6dkJSLAYTL_wQ3u2SzbeCjP8sq/view); Run 20261204-140328-230 |
 | Endurance evidence | 463,772 B; SHA-256 `46cc1628cb7b3549a6fe8c86ed0ef7bcb4128a9a968fe8a5b61d2cf8f3a9cab7` | ZIP CRC PASS; SHA256SUMS 61/61 PASS; `PASS_ENDURANCE_SMOKE_ONLY`; 4/4 endurance processes exit 0 | CHAT-LOCAL / NOT ARCHIVED; Run 20261204-180723-772; Drive ID N/A |
 | Debug / Release DLL | N/A new build | Не пересобирались и не изменялись | C8.1b non-scope |
 
@@ -161,7 +161,7 @@
 - **От координатора:** TASKS v2.9 / RESOURCE_INDEX v1.7 / DEV_LOG v1.3 на main HEAD `bc551876eedf36a5476ab702e964e8273efd87b3` ещё не отражают Endurance evidence: TASKS DEV-C8.1b по-прежнему говорит Endurance и Full NOT RUN. Обновить coordination/ в своей зоне; разработчик не редактирует coordination/.
 - **От QA:** после Full и формирования точного handoff выполнить независимый аудит; не считать Extended/Endurance smoke полным QA.
 - **От координатора:** обновить TASKS/DEV_LOG/RESOURCE_INDEX в своей зоне после получения developer checkpoint; developer не редактирует coordination/.
-- **Передано:** Draft-02.4c ZIP и handoff сохранены в 03_DEVELOPMENT/Handoffs; Extended, Performance и Endurance runtime ZIP остаются CHAT-LOCAL / NOT ARCHIVED. Endurance bytes получены и проверены в текущем чате; Drive upload/readback не выполнялся.
+- **Передано:** Draft-02.4c ZIP, handoff, Extended evidence и Performance evidence сохранены в 03_DEVELOPMENT/Handoffs; Extended/Performance прошли Drive readback. Endurance evidence остаётся CHAT-LOCAL / NOT ARCHIVED; его анализ/архивация — отдельное действие владельца.
 - **Блокер:** Full и независимый QA требуют Windows/Godot ПК руководителя и точных evidence.
 
 ## 9. Точный следующий шаг
@@ -195,13 +195,13 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 ## 11. Milestone archive checkpoint
 
 - **Milestone:** DEV-C8.1b не завершён; formal ARC status не присваивается этому промежуточному runtime.
-- **Archive status CT-09:** PARTIAL / BLOCKED. Это административное архивирование runtime evidence, не формальный ARC milestone; DEV-C8.1b остаётся IN PROGRESS.
+- **Archive status CT-09 Extended/Performance:** PASS — оба требуемых runtime ZIP сохранены в 03_DEVELOPMENT/Handoffs и прошли Drive readback + byte-level integrity verification. Общий Developer CT-09 остаётся PARTIAL / BLOCKED из-за clean-chat round-trip и недоступности текущего git status. Это административное архивирование, не формальный ARC milestone; DEV-C8.1b остаётся IN PROGRESS.
 - **Endurance evidence:** original attachment `C8.1b-draft02-evidence(5).zip`, 463,772 B, SHA-256 `46cc1628cb7b3549a6fe8c86ed0ef7bcb4128a9a968fe8a5b61d2cf8f3a9cab7`; ZIP CRC PASS; SHA256SUMS 61/61 PASS; Run `20261204-180723-772`; Drive ID absent, CHAT-LOCAL / NOT ARCHIVED. No Drive upload/readback performed.
-- **Performance evidence:** original bytes не доступны текущей сессии; ранее сообщённые CRC PASS и SHA256SUMS 137/137 не пере-проверены; Drive ID отсутствует, статус CHAT-LOCAL / NOT ARCHIVED.
+- **Performance evidence:** 234,209 B; SHA-256 `6fe067790d17f6b212954ea747965c281a85df2c1fb549d2014c806581e2a503`; Run `20261204-140328-230`; ZIP CRC PASS; SHA256SUMS 137/137 PASS; Drive ID `1fIEaal6dkJSLAYTL_wQ3u2SzbeCjP8sq`; raw readback verified.
 - **Developer artifacts already preserved:** Candidate ZIP Drive ID `1tIQInTzSwnDQDgHh3nrB6vWg_OVJn3-Q` (4,685,096 B; SHA-256 `b1320bea9ce1039f2c37abfdc902e307b9744f9729822302a6ce765cf9279937`) and handoff Drive ID `1vLlGVluvIsylQnl0HoouK8guN3vAm4ln` (4,719 B; SHA-256 `f67a3b108c55d02af9ce39c2493398fd017a3f2c3c1ad078210fff183634dcfd`). Оба находятся в 03_DEVELOPMENT/Handoffs; повторная загрузка не выполнялась. Drive metadata подтверждает IDs, parent, MIME, size и SHA-256.
-- **Extended runtime evidence:** 198,700 B; SHA-256 `992625084928a3e07b14e8a685c5c34b68f067e41e159cd0532f9cda1ac1269b`; Run `20261204-133751-065`; historical integrity report: CRC PASS, SHA256SUMS 166/166 PASS. Exact bytes недоступны текущей сессии; Drive ID/URL отсутствуют; CHAT-LOCAL / NOT ARCHIVED.
-- **Drive duplicate check:** Handoffs folder listing содержит Candidate ZIP, handoff и нерелевантный QA-RELEASE-001 kit; оба runtime evidence ZIP отсутствуют. Поиск по filenames, Run IDs и SHA-256 не нашёл их. Дубликаты не создавались.
-- **Coordinator registration:** Candidate/handoff остаются зарегистрированы как RES-009. Runtime evidence не зарегистрированы; координатор не загружает developer-owned files.
+- **Extended runtime evidence:** 198,700 B; SHA-256 `992625084928a3e07b14e8a685c5c34b68f067e41e159cd0532f9cda1ac1269b`; Run `20261204-133751-065`; ZIP CRC PASS; SHA256SUMS 166/166 PASS; Drive ID `1mmD9HcQ6TUOk_PugnzMrMOv3-iL72EA9`; raw readback verified.
+- **Drive duplicate check:** до загрузки Handoffs folder listing содержал Candidate ZIP, handoff и QA-RELEASE-001 kit, без двух runtime evidence ZIP; поиски по именам не нашли их. После загрузки listing содержит каждый новый Extended/Performance ZIP ровно один раз. Дубликаты не создавались.
+- **Coordinator registration:** Candidate/handoff остаются зарегистрированы как RES-009. Extended/Performance evidence сохранены developer role в 03_DEVELOPMENT/Handoffs; Endurance evidence остаётся отдельным CHAT-LOCAL artifact. Координатор не загружает developer-owned files.
 - Не дублировать GitHub документы; не менять Drive sharing/ownership/retention.
 
 ## 12. Источники, проверенные при checkpoint
@@ -211,11 +211,11 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 | PROJECT_RULES / ROLES | PROJECT_RULES v1.7, ROLES v1.6; developer write path only plans/DEVELOPER_STATE.md | [PROJECT_RULES](../coordination/PROJECT_RULES.md), blob `a67bcb4b4ad89cf996cbd990aab55c9ba087f9d9`; [ROLES](../coordination/ROLES.md), blob `92b44f20ef92d153aaa306bbc987d258fc38224b` |
 | CONTINUITY / CT-09 | CONTINUITY v1.3, CT-09 v1.2, MILESTONE_ARCHIVE_PROTOCOL v1.1; approved Developer STATE template | [CONTINUITY](../coordination/CONTINUITY_PROTOCOL.md), blob `5fd1dde00f6e72dbd9a1e64d322831457cde0d16`; [CT-09](../coordination/CONTINUITY_ACCEPTANCE_TEST.md), blob `c38faae21b6d7ff09e5a2f7d822a7a1f52e4fb2c`; [archive protocol](../coordination/MILESTONE_ARCHIVE_PROTOCOL.md), blob `3bc41dcceaf73dd6602278721d4aa98d71c4a50a`; [template](../coordination/templates/DEVELOPER_STATE_TEMPLATE.md), blob `9359038bec6a38075f5232643db75b6434423cba` |
 | TASKS / DEV_LOG / RESOURCE_INDEX | TASKS v2.9, DEV_LOG v1.3, RESOURCE_INDEX v1.7; ADM-013 remains OPEN; QA owner CT-09 update is now published but registry has not yet been synchronized | [TASKS](../coordination/TASKS.md), blob `29d1fe78b7280924fe1aecc25099fcc1c5636728`; [DEV_LOG](../coordination/DEV_LOG.md), blob `b50549c5763246548000a3a98b2b8a3cd5313045`; [RESOURCE_INDEX](../coordination/RESOURCE_INDEX.md), blob `0be4939fb1028cb5296c88e173f742aaad58be68` |
-| Git main / entrypoint | Current admin HEAD before this STATE commit `cd54ae34142119474d2a7b9aa61bcd39b563731d`; [PROJECT_ENTRYPOINT v1.1](../coordination/PROJECT_ENTRYPOINT.md), blob `32d665783d76cc9fc64e0d1f9a5cbc66713742a3` | [HEAD commit](https://github.com/Vskurilov/goblin-survivors/commit/cd54ae34142119474d2a7b9aa61bcd39b563731d) |
-| Git compare | Game SHA → HEAD: 114 ahead / 0 behind; compare paths are coordination/, plans/DEVELOPER_STATE.md and qa/ only; no gameplay paths | [Compare](https://github.com/Vskurilov/goblin-survivors/compare/bbe494e7ba127b560aba87d233551e53f1ab78de...cd54ae34142119474d2a7b9aa61bcd39b563731d) |
+| Git main / entrypoint | Current admin HEAD before this STATE commit `3d5de28d40ca1c76ec155d15074ef4d1b3b90a1e`; [PROJECT_ENTRYPOINT v1.1](../coordination/PROJECT_ENTRYPOINT.md), blob `32d665783d76cc9fc64e0d1f9a5cbc66713742a3` | [HEAD commit](https://github.com/Vskurilov/goblin-survivors/commit/3d5de28d40ca1c76ec155d15074ef4d1b3b90a1e) |
+| Git compare | Game SHA → HEAD: 116 ahead / 0 behind; compare paths are coordination/, plans/DEVELOPER_STATE.md and qa/ only; no gameplay paths | [Compare](https://github.com/Vskurilov/goblin-survivors/compare/bbe494e7ba127b560aba87d233551e53f1ab78de...3d5de28d40ca1c76ec155d15074ef4d1b3b90a1e) |
 | Candidate / handoff | Draft-02.4c archive, patch and handoff; runtime evidence exact hash | [Candidate ZIP](https://drive.google.com/file/d/1tIQInTzSwnDQDgHh3nrB6vWg_OVJn3-Q/view); [handoff](https://docs.google.com/document/d/1vLlGVluvIsylQnl0HoouK8guN3vAm4ln/edit); runtime evidence SHA in §3 |
 
-**Непроверенные:** Full, Release runtime, independent QA, full strict parity and QA acceptance. Performance измерен, но не имеет performance verdict; Endurance получил только `PASS_ENDURANCE_SMOKE_ONLY`; Extended/Performance/Endurance raw ZIPs не архивированы в Drive. No claim is made for unrun gates.
+**Непроверенные:** Full, Release runtime, independent QA, full strict parity and QA acceptance. Performance измерен, но не имеет performance verdict; Endurance получил только `PASS_ENDURANCE_SMOKE_ONLY`. Extended и Performance ZIP архивированы и прошли Drive readback; Endurance ZIP остаётся CHAT-LOCAL / NOT ARCHIVED. No claim is made for unrun gates.
 
 
 ## 13. CT-09 / ADM-013 (DEC-014) — Developer CHECKPOINT NOW / EMERGENCY HANDOFF
@@ -327,4 +327,66 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 - Важное ограничение Endurance: четыре профиля удерживали примерно 250–269 врагов при настроенном cap 1000. Следовательно, результат не подтверждает endurance при 1000 врагах. Для Current pool проверен только Goblin; Historical pool показал шесть configured types. Не расширять смысл PASS beyond smoke criteria.
 - Следующее действие: Full suite на точном Draft-02.4c отдельным запуском (`-Mode full`); сохранить все PASS/FAIL/NOT RUN, не ослаблять strict parity. Затем подготовить handoff и передать точный candidate/evidence независимому QA.
 - Archive status: Endurance raw ZIP проверен локально, но не загружен/readback в Drive. Extended и Performance ZIP также остаются CHAT-LOCAL / NOT ARCHIVED. Никаких Drive IDs не заявлять; не создавать дубликаты.
+
+
+
+## 15. CT-09 / ADM-013 — Extended + Performance archive completion follow-up
+
+**Дата:** 2026-12-04.  
+**Предыдущий административный HEAD:** 3d5de28d40ca1c76ec155d15074ef4d1b3b90a1e.  
+**Игровая база:** bbe494e7ba127b560aba87d233551e53f1ab78de.  
+**Назначение:** закрыть две недостающие операции архивирования из CT-09; не запускать новые игровые тесты, не менять игровой код и не расширять scope. §14 Endurance checkpoint сохранён; этот follow-up supersedes прежние статусы CHAT-LOCAL / NOT ARCHIVED для Extended и Performance.
+
+### 15.1. Extended и Performance — сохранение оригинальных байтов
+
+Папка назначения: [03_DEVELOPMENT/Handoffs](https://drive.google.com/drive/folders/1vH3jaedfSMX-PEI-yc-ecx2y0nC2KV6d), folder ID 1vH3jaedfSMX-PEI-yc-ecx2y0nC2KV6d.
+
+| Evidence | Исходное вложение этого чата | Каноническое имя в Drive | Размер | SHA-256 | Drive ID / ссылка |
+|---|---|---|---:|---|---|
+| Extended, Run 20261204-133751-065 | C8.1b-draft02-evidence(8).zip | C8.1b-draft02-evidence(3).zip | 198,700 B | 992625084928a3e07b14e8a685c5c34b68f067e41e159cd0532f9cda1ac1269b | 1mmD9HcQ6TUOk_PugnzMrMOv3-iL72EA9 — [Drive](https://drive.google.com/file/d/1mmD9HcQ6TUOk_PugnzMrMOv3-iL72EA9/view) |
+| Performance, Run 20261204-140328-230 | C8.1b-draft02-evidence(7).zip | C8.1b-draft02-evidence(4).zip | 234,209 B | 6fe067790d17f6b212954ea747965c281a85df2c1fb549d2014c806581e2a503 | 1fIEaal6dkJSLAYTL_wQ3u2SzbeCjP8sq — [Drive](https://drive.google.com/file/d/1fIEaal6dkJSLAYTL_wQ3u2SzbeCjP8sq/view) |
+
+- Оба ZIP загружены в Google Drive без пересоздания и изменения содержимого; Drive filenames приведены к каноническим именам, соответствующим исходному Developer STATE. SHA-256 оригиналов и загруженных объектов совпадает.
+- До загрузки проверены Handoffs folder listing и поиск по исходным именам; идентичных файлов не было. После загрузки folder listing показывает каждый новый объект ровно один раз. Дубликаты не создавались.
+- Drive metadata после перемещения подтверждает точные Drive IDs, MIME application/zip, размер, SHA-256 и parent ID папки Handoffs.
+- Оба загруженных объекта скачаны обратно из Drive в текущую рабочую сессию. Независимая повторная проверка скачанных байтов:
+  - Extended: размер 198,700 B; SHA-256 exact match; ZIP CRC PASS; SHA256SUMS.txt 166/166 PASS; missing 0; mismatch 0.
+  - Performance: размер 234,209 B; SHA-256 exact match; ZIP CRC PASS; SHA256SUMS.txt 137/137 PASS; missing 0; mismatch 0.
+- Archive requirement CT-09 для двух указанных runtime ZIP: PASS. Это не меняет QA verdict и не создаёт performance acceptance verdict.
+
+### 15.2. Отдельное Endurance evidence и границы текущего follow-up
+
+- В этом чате дополнительно получен файл C8.1b-draft02-evidence(6).zip. Его размер 463,772 B и SHA-256 46cc1628cb7b3549a6fe8c86ed0ef7bcb4128a9a968fe8a5b61d2cf8f3a9cab7 совпадают с ранее зарегистрированным в §14 Endurance archive (там указано имя evidence(5)); следовательно, это byte-identical повторная передача, а не новый run и не новая версия.
+- ZIP CRC PASS; SHA256SUMS.txt 61/61 PASS. Run ID остаётся 20261204-180723-772, report status PASS_ENDURANCE_SMOKE_ONLY. Этот файл не загружался повторно в Drive и не создавался дубликат Endurance archive.
+- Техническая интерпретация Endurance ограничена §14: четыре профиля не достигли configured cap 1000 (peak boundary 252–269); это smoke-only, не performance verdict, не Full и не QA acceptance.
+
+### 15.3. CHECKPOINT NOW / EMERGENCY HANDOFF — после Drive readback
+
+- Runtime archive subtask Extended + Performance: PASS — оба оригинальных ZIP находятся в Handoffs, exact Drive readback и все byte-level checks PASS.
+- Endurance archive: CHAT-LOCAL / NOT ARCHIVED; существующий локальный ZIP целостен, но не относится к двум архивным операциям этого follow-up.
+- CHECKPOINT NOW: PARTIAL — Git HEAD/game SHA и все известные артефакты/ограничения отражены; текущая рабочая копия Windows checkout в сессии не смонтирована, поэтому git status --short повторно выполнить нельзя.
+- Dirty-tree protection остаётся в силе; последние известные изменения: M scenes/Main.tscn, M scenes/debug/stress_test.tscn, ?? C8.1-profiling.patch. Не сбрасывать, не очищать и не считать дерево чистым.
+- Developer clean-chat round-trip: BLOCKED / NOT RUN — независимый QA round-trip не подменяет Developer round-trip; нет проверяемой записи отдельного пустого Developer-чата и его BOOTSTRAP REPORT. В текущем интерфейсе создание нового чата и чтение его системных метаданных недоступно.
+- EMERGENCY HANDOFF: PARTIAL — handoff и актуальное состояние опубликованы; точные сведения о предыдущем платформенном инциденте (notification text, screenshot, chat ID/URL, exact time, console/HAR) по-прежнему NOT CAPTURED.
+- Context Guard: точный остаток контекста, скрытый порог, гарантированное предупреждение и фоновый мониторинг не доступны; checkpoint advised остаётся эвристикой, а не гарантированным событием.
+- Main HEAD перед этим follow-up commit: 3d5de28d40ca1c76ec155d15074ef4d1b3b90a1e. Game SHA: bbe494e7ba127b560aba87d233551e53f1ab78de. До follow-up commit compare: 116 ahead / 0 behind; изменённые пути только coordination/, plans/ и qa/, без игровых исходников.
+- DEV-C8.1b остаётся IN PROGRESS; Draft-02.4c не интегрирован. Performance остаётся MEASURED_NOT_A_PERFORMANCE_VERDICT; Endurance остаётся PASS_ENDURANCE_SMOKE_ONLY с указанными ограничениями. Full, Release runtime, full strict parity и окончательная приёмка не объявляются выполненными.
+
+### 15.4. CT-09 checklist follow-up и точный следующий шаг
+
+| Проверка | Обновлённый результат |
+|---|---|
+| Runtime evidence archive Extended | PASS — Drive ID 1mmD9HcQ6TUOk_PugnzMrMOv3-iL72EA9; readback/hash/CRC/SHA256SUMS PASS |
+| Runtime evidence archive Performance | PASS — Drive ID 1fIEaal6dkJSLAYTL_wQ3u2SzbeCjP8sq; readback/hash/CRC/SHA256SUMS PASS |
+| Endurance archive | CHAT-LOCAL / NOT ARCHIVED; file integrity PASS; no Drive ID |
+| Developer clean-chat round-trip | BLOCKED / NOT RUN |
+| Current local git status | NOT ACCESSIBLE; last known dirty paths preserved in STATE |
+| CHECKPOINT NOW | PARTIAL |
+| EMERGENCY HANDOFF | PARTIAL |
+| Developer CT-09 verdict | BLOCKED / PARTIAL — two requested runtime archives are complete, but clean-chat round-trip and full continuity evidence remain incomplete |
+
+1. Руководителю открыть отдельный пустой Developer-чат и выполнить точный round-trip prompt из coordination/CONTINUITY_ACCEPTANCE_TEST.md §5. Новый чат самостоятельно читает актуальный main и Developer STATE, восстанавливает DEV-C8.1b, base/candidate SHA, scope, архивированные артефакты, dirty-tree ограничения, открытые риски и следующий шаг.
+2. После независимого BOOTSTRAP REPORT разработчик фиксирует только результат round-trip в plans/DEVELOPER_STATE.md отдельным STATE-only commit.
+3. Координатор проверяет Drive IDs/links/hash, developer commit/diff/readback и синхронизирует свою зону.
+4. Технический gate остаётся Full на точном Draft-02.4c только после решения владельца задачи; в этом административном follow-up Full не запускался.
 
