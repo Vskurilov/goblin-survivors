@@ -476,3 +476,41 @@ QA-C8.1b-FINAL остаётся ожидающей handoff/кандидата; C
 DEC-014 дополняет DEC-011: немедленное промежуточное сохранение не создаёт ARC на каждый файл; milestone manifest/readback остаются по обычным триггерам. Полные/инкрементальные backups — отдельные BK-*.
 
 **ADM-013 OPEN:** документация опубликована; практическая проверка трёх ролей и CT-09 pending. В этой сессии не выполнялись Drive upload/readback, Windows/Godot runtime, игровые тесты, сборки и новые performance measurements. Текущий Draft-02.4b остаётся помечен в Developer STATE как chat-local; координатор не загружает его вместо разработчика.
+
+
+## 04.12.2026 — ADM-013 follow-up: повторная ошибка переписки и developer preservation
+
+### Факты и пределы диагностики
+
+- В истории предыдущего чата разработчика около 08:29+03:00 руководитель сообщил, что переписка неожиданно завершилась из-за «ошибки размера переписки»; вложения и незаписанные изменения не были перенесены полностью.
+- В запросе координатору около 08:52+03:00 руководитель сообщил о повторении той же ошибки. Дословный системный текст, скриншот и URL/ID второго инцидента не представлены.
+- Точная техническая причина не подтверждена. Наиболее вероятна ошибка достижения максимальной длины отдельной переписки ChatGPT; это не смешивается с ошибками Godot/PowerShell/Runner и не доказывает platform outage.
+- Официальные источники OpenAI: [Context window / maximum conversation length](https://help.openai.com/en/articles/20001639-why-does-chatgpt-say-context-window-full-or-chat-memory-full) — длинные обмены занимают контекст, фиксированного числа сообщений нет, при максимальной длине предлагается branch/new chat, автосводка может пропустить детали; [Troubleshooting ChatGPT Error Messages](https://help.openai.com/en/articles/7996703-troubleshooting-chatgpt-error-messages) — для длинных чатов предлагается новый чат, а если свежий чат выдаёт ошибку после короткого сообщения, проверить Status/private window и при устойчивом сбое собрать HAR/console errors и обратиться в Support.
+- В этой проверке не зафиксировано, что новый пустой чат выдавал ту же ошибку после одного короткого сообщения; OpenAI Status отдельно не проверялся. Классификация — **LIKELY CONVERSATION-LENGTH LIMIT / NOT CONFIRMED**.
+
+### Проверка уже внесённых изменений и эксплуатационного статуса
+
+- DEC-014 был опубликован коммитом a65a7ef7adab319d724f9303e2e2613a89fee336; исходные документы содержали эвристические предупреждения, CHECKPOINT NOW, EMERGENCY HANDOFF, owner-based preservation и запрет заявлять точный остаток context window.
+- Эксплуатационная проверка трёх ролей и CT-09 не была завершена. QA_STATE остаётся checkpoint от 03.12.2026; QA role validation и round-trip остаются PENDING.
+- После начала координаторской проверки разработчик самостоятельно опубликовал checkpoint [56c9e89](https://github.com/Vskurilov/goblin-survivors/commit/56c9e89a4bd8aa55f172071463f261478ae4360b), изменивший только plans/DEVELOPER_STATE.md. Новый STATE датирован 2026-12-04T09:00:31+03:00, фиксирует Draft-02.4c, offline 39/39 PASS, точный следующий шаг Windows/Godot Extended и DEC-014 interim preservation.
+- Developer сохранил собственные файлы в 03_DEVELOPMENT/Handoffs:
+  - ZIP ID 1tIQInTzSwnDQDgHh3nrB6vWg_OVJn3-Q, 4,685,096 bytes, SHA-256 b1320bea9ce1039f2c37abfdc902e307b9744f9729822302a6ce765cf9279937; owner reports raw-byte readback, ZIP CRC PASS, SHA256SUMS 36/36.
+  - Handoff ID 1vLlGVluvIsylQnl0HoouK8guN3vAm4ln, 4,719 bytes, SHA-256 f67a3b108c55d02af9ce39c2493398fd017a3f2c3c1ad078210fff183634dcfd; owner reports raw-byte readback.
+  - Patch SHA-256 39043cedcb666f3186059ec4095b4fc41cb5a6e367826aeb36bb2c8a9cbbfbfb находится внутри ZIP; отдельная загрузка patch не выполнялась.
+- Coordinator read-only metadata readback подтвердил оба File ID, имена, MIME, размер, SHA-256 и parent 03_DEVELOPMENT/Handoffs. Owner raw-byte readback не выдаётся за независимый повторный download/hash координатора. Drive metadata reports shared=false; доступ другими Google-аккаунтами не подтверждён.
+- Пакет зарегистрирован как RES-009 в RESOURCE_INDEX. Это interim preservation по DEC-014, не формальный ARC milestone; formal ARC status остаётся PENDING до обычного milestone trigger.
+- Проверенный административный HEAD до coordinator follow-up: 56c9e89a4bd8aa55f172071463f261478ae4360b; игровой SHA bbe494e7ba127b560aba87d233551e53f1ab78de; compare — 95 ahead / 0 behind, 23 изменённых пути только в coordination/, plans/DEVELOPER_STATE.md и qa/, игровые файлы не изменены.
+
+### Операционное уточнение
+
+Обнаруженный пробел — DEC-014 описывал эвристическое предупреждение и аварийный handoff, но не задавал достаточно явную плановую сегментацию чатов и пошаговое восстановление, когда старый чат уже перестал принимать сообщения. В рамках полномочий координатора уточнены только coordination/-документы:
+
+- CONTINUITY_PROTOCOL.md v1.3: один чат — одна роль и один связный work package; checkpoint до объёмной операции и после каждого законченного логического блока; новый чат перед следующей крупной фазой; не ждать предупреждения и не вводить фиксированный счётчик сообщений.
+- Добавлен §13 с recovery path: не отправлять handoff в уже заблокированный чат; использовать Branch in new chat от последнего завершённого ответа или новый чат; учитывать, что ветка не включает сообщения после выбранного ответа; BOOTSTRAP делать по GitHub/Drive/собственному STATE, а не только по автосводке.
+- CONTINUITY_ACCEPTANCE_TEST.md v1.2: CT-09 проверяет восстановление в чистом чате без искусственного переполнения старого; EMERGENCY HANDOFF проверяется, пока исходный чат ещё принимает сообщения.
+- EMERGENCY_HANDOFF_TEMPLATE.md: добавлены поля для дословной ошибки, времени, модели, браузера/ОС, URL/ID чата и результата короткого теста нового чата; добавлен готовый bootstrap prompt.
+- PROJECT_RULES.md v1.6 rule 28, ROLES.md v1.5, RESOURCE_INDEX.md v1.5 и TASKS.md v2.6 синхронизированы.
+
+### Статус и границы
+
+**ADM-013 остаётся OPEN.** Координаторская проверка источников, metadata readback developer artifacts и протокольное уточнение выполнены; это PARTIAL, не общий PASS. Developer preservation = PASS, но его CT-09 round-trip ещё не проверен. QA checkpoint, preservation (если есть уникальные новые QA artifacts) и CT-09 остаются PENDING. Координатор не менял plans/DEVELOPER_STATE.md, qa/QA_STATE.md, игровой код, DLL, сцены, QA verdict, Drive sharing/ownership/retention и не загружал чужие артефакты. Windows/Godot Extended Draft-02.4c, игровые тесты и независимый QA не выполнялись.

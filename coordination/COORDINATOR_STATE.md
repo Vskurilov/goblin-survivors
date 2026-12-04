@@ -1,10 +1,10 @@
 # COORDINATOR_STATE — рабочее состояние координатора
 
-**Дата checkpoint:** 2026-12-04 (DEC-014 / ADM-013; GitHub main HEAD до checkpoint: 3e08f06c48220d24ad9bcfa1ee64dc9ec03b4e6d).  
+**Дата checkpoint:** 2026-12-04 (follow-up ADM-013 после повторного сообщения об ошибке размера переписки; время сообщения руководителя: 08:52+03:00; GitHub main HEAD до checkpoint: 56c9e89a4bd8aa55f172071463f261478ae4360b).  
 **Роль / владелец:** координатор.  
-**Последний проверенный административный HEAD до checkpoint:** 3e08f06c48220d24ad9bcfa1ee64dc9ec03b4e6d.  
+**Последний проверенный административный HEAD до checkpoint:** 56c9e89a4bd8aa55f172071463f261478ae4360b.  
 **Последний подтверждённый игровой SHA:** bbe494e7ba127b560aba87d233551e53f1ab78de.  
-**Предыдущий blob STATE:** e814f1846d93ffb71d91def9e8a7c4335a2b1b55.  
+**Предыдущий blob STATE:** ed0c81777d523ecc8cae44448c652bac2fb01651.  
 **Разрешённый путь:** coordination/COORDINATOR_STATE.md — единственный STATE, который обновляет координатор.
 
 > Навигационный снимок. GitHub main — источник фактического состояния; TASKS.md — канонический реестр; DEV_LOG.md — журнал решений. Исторический STATE до DEC-014 доступен в [родительском коммите](https://github.com/Vskurilov/goblin-survivors/blob/3e08f06c48220d24ad9bcfa1ee64dc9ec03b4e6d/coordination/COORDINATOR_STATE.md).
@@ -165,3 +165,19 @@ QA-RELEASE-001 remains **ACCEPTED — PASS WITH RISKS** on game SHA bbe494e7ba12
 - DEC-014 документы опубликованы этим checkpoint. ADM-013 OPEN до подтверждения всех трёх ролей и CT-09.
 - Координатор пишет только coordination/, проверяет и регистрирует, но не загружает чужие артефакты и не редактирует чужие STATE. Developer STATE и QA STATE обновляют только их владельцы.
 - Ассистент не имеет точного context meter и не может отправлять фоновое предупреждение. CHECKPOINT ADVISED — эвристика в активном ответе. Команды: CHECKPOINT NOW и EMERGENCY HANDOFF.
+
+
+## 12. Follow-up ADM-013 — повторное сообщение об ошибке размера переписки (04.12.2026)
+
+Этот раздел supersedes §11 как текущий coordinator checkpoint. Исторические сведения о DEC-014 и C8.1b в предыдущих разделах сохраняются.
+
+- **Инциденты:** первый раз руководитель описал внезапное завершение предыдущего чата как «ошибку размера переписки» около 08:29+03:00; повтор сообщил в этом чате около 08:52+03:00. Дословный системный текст, screenshot и URL/ID повторного сбоя не сохранены. Вероятная причина — предел длины одной переписки ChatGPT; диагноз не подтверждён.
+- **OpenAI guidance reviewed:** [Context window / maximum conversation length](https://help.openai.com/en/articles/20001639-why-does-chatgpt-say-context-window-full-or-chat-memory-full) и [Troubleshooting ChatGPT Error Messages](https://help.openai.com/en/articles/7996703-troubleshooting-chatgpt-error-messages). Нет фиксированного числа сообщений; для длинного чата — branch/new chat; если свежий чат падает после короткого сообщения — Status/private window, затем HAR/console и Support при устойчивом сбое.
+- **Main before this checkpoint:** 56c9e89a4bd8aa55f172071463f261478ae4360b; **game SHA:** bbe494e7ba127b560aba87d233551e53f1ab78de; compare 95 ahead / 0 behind, 23 paths only in coordination/, plans/DEVELOPER_STATE.md and qa/, no game files changed.
+- **DEC-014 already existed:** CONTINUITY v1.2, CT-09, EMERGENCY_HANDOFF_TEMPLATE and rule 28 were published. The gap was operational: no explicit session segmentation and no step-by-step recovery when a maximum-length chat no longer accepts messages.
+- **Developer checkpoint:** commit 56c9e89 changes only plans/DEVELOPER_STATE.md; timestamp 2026-12-04T09:00:31+03:00; Draft-02.4c offline 39/39 PASS; Windows/Godot Extended NOT RUN. Developer preserved own ZIP and handoff in 03_DEVELOPMENT/Handoffs; owner raw-byte readback reported PASS; coordinator metadata readback confirms IDs, MIME, size, SHA-256 and parent. RES-009 registered. Formal ARC remains PENDING; Drive reports shared=false.
+- **Coordinator actions:** protocol §13 and CT-09 v1.2 added; emergency template captures verbatim platform error and includes a copy/paste bootstrap; rule 28 and ROLES/RESOURCE_INDEX/TASKS updated. All writes remain inside coordination/.
+- **Role validation:** ADM-013 remains OPEN. Coordinator source review/metadata readback/checkpoint = PARTIAL; developer preservation PASS but developer CT-09 round-trip PENDING; QA_STATE remains checkpoint from 03.12 and QA validation PENDING. Coordinator does not edit either role STATE.
+- **Next:** developer/lead complete the exact Windows/Godot Extended step for Draft-02.4c as recorded in Developer STATE; developer then performs a clean-chat CT-09 round-trip. QA performs BOOTSTRAP, preserves its own unique evidence if any, updates only qa/QA_STATE.md and performs its CT-09 round-trip. Coordinator verifies the resulting links, IDs/SHA, STATE commit/diff and authority boundaries.
+
+**Overall:** coordinator work completed PARTIAL; developer artifact preservation verified; ADM-013 not closed; no system-wide PASS claim.
