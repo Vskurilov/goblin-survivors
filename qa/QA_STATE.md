@@ -1,13 +1,14 @@
 # QA_STATE — рабочее состояние QA
 
 **Статус:** CT-09 QA-role checkpoint — **PARTIAL**. CHECKPOINT NOW и EMERGENCY HANDOFF зафиксированы; clean-chat round-trip **BLOCKED / NOT RUN** (для него требуется отдельный новый чат, который текущий интерфейс этого QA-сеанса не может создать). ADM-013 остаётся **OPEN**. Прежние игровые QA verdict не менялись.  
-**Дата checkpoint:** 2026-12-04T13:35:00+03:00  
+**Дата checkpoint:** 2026-12-04T13:55:00+03:00  
 **Роль:** независимый QA  
 **Владелец:** QA-инженер  
-**Последний проверенный административный HEAD до STATE-коммита:** 10fca361d2eec031c0659524fbb5dc469335b183  
+**Последний проверенный административный HEAD до STATE-коммита:** 1efc94a1fa2ccb56fc7025fb9e8dd97c87fbed58  
 **Последний QA-проверенный и текущий игровой SHA:** bbe494e7ba127b560aba87d233551e53f1ab78de  
 **Blob QA_STATE до первоначального CT-09 checkpoint:** 41f7425db5d86a6efbfc87c6e1842418cec2ffbe  
-**Blob QA_STATE до актуализации concurrent main HEAD:** c9ce6c34eb30081e02d6676a5ac1aeb033f3c67c
+**Blob QA_STATE до актуализации concurrent main HEAD:** c9ce6c34eb30081e02d6676a5ac1aeb033f3c67c  
+**Blob QA_STATE до финального сверочного checkpoint:** 7ac6f3085e8527357872d97ec1dcfd8a2c89ca2c
 
 > Навигационный снимок, не новый QA-отчёт и не новый verdict. SHA этого STATE-коммита и результат readback передаются координатору после публикации.
 
@@ -23,8 +24,8 @@
 - **Runner v4 runtime-замечания:** R-01 CRLF summary count, R-02 first-difference classifier и R-03 runtime-status documentation остаются отдельными замечаниями к Runner. ARCHIVE-FIX-01 исправляет только архивную документацию/контрольные суммы, а не поведение Runner.
 - **Архивная коррекция:** первоначальный Runner Kit v4 на самом деле проходит path-qualified SHA256SUMS 17/17; root manifest 16/16; baseline manifest 6/6. Предыдущая запись QA о 18/18 была ошибочной. Два файла manifest.json имеют разные полные пути и разные корректные SHA. Исправление зафиксировано в QA-RELEASE-001-003.
 - **Исправленный Runner Kit ARCHIVE-FIX-01:** 20 entries, ZIP CRC PASS, SHA256SUMS 19/19, root manifest 18/18, baseline manifest 6/6, Runner source hashes 5/5 совпадают с оригиналом. Размер 4 622 844 bytes; SHA-256 319488a43fdfe6549e4a6c570365e0e6270d660401004cbcd47369291c8f482f.
-- **Git:** compare игрового SHA → проверенный HEAD 10fca361d2eec031c0659524fbb5dc469335b183: 100 коммитов вперёд / 0 назад; 23 изменённых пути только coordination/, plans/DEVELOPER_STATE.md и qa/. Игровых файлов в diff нет.
-- **Архив QA-RELEASE-001:** пакет ARC-QA-RELEASE-001-QA-001 имеет текущий статус **ARCHIVE PASS** по актуальным RESOURCE_INDEX.md и TASKS.md; Drive metadata/readback повторно сверены в CT-09. Evidence ZIP, исторический Runner Kit v4 и manifest revisions 01/02 находятся в 02_QA. Исправленный ARCHIVE-FIX-01 остаётся developer-owned в 03_DEVELOPMENT/Handoffs и не копировался в QA. Исторический отчёт §13 сохраняет прежний checkpoint, не текущий archive status.
+- **Git:** compare игрового SHA → проверенный HEAD 1efc94a1fa2ccb56fc7025fb9e8dd97c87fbed58: 101 коммит вперёд / 0 назад; 23 изменённых пути только coordination/, plans/DEVELOPER_STATE.md и qa/. Игровых файлов в diff нет.
+- **Архив QA-RELEASE-001:** пакет ARC-QA-RELEASE-001-QA-001 имеет текущий статус **ARCHIVE PASS** по RESOURCE_INDEX.md, TASKS.md, DEV_LOG.md и COORDINATOR_STATE.md; координатор завершил независимый raw-byte/metadata readback 04.12.2026. Evidence ZIP, исторический Runner Kit v4 и manifest revisions 01/02 находятся в 02_QA. Исправленный ARCHIVE-FIX-01 остаётся developer-owned в 03_DEVELOPMENT/Handoffs и не копировался в QA. QA-README синхронизирован с финальным статусом; manifest rev02 сохраняет корректный исторический статус PENDING на момент его подготовки.
 - **Архив C8.1a:** ARC-C8.1A-QA-001 остаётся PARTIAL; это отдельный пакет и не меняет QA-RELEASE-001 acceptance.
 
 ## 2. Область последней проверки
@@ -322,3 +323,15 @@
 ```
 
 **Условие завершения CT-09 QA-role:** новая чистая сессия без пересказа правильно восстанавливает роль, HEAD/game SHA, активную задачу, историю checkpoint, Drive-артефакты, ограничения и следующий шаг. До такой проверки статус остаётся PARTIAL.
+
+## 15. Финальная сверка источников и закрытие QA-RELEASE-001 чата (04.12.2026)
+
+**Scope:** проверка полноты и актуальности записей именно по QA-RELEASE-001 и ARC-QA-RELEASE-001-QA-001; не закрытие ADM-013 и не новый игровой QA verdict.
+
+- Актуальный GitHub main до этого checkpoint: `1efc94a1fa2ccb56fc7025fb9e8dd97c87fbed58`; compare от игрового SHA `bbe494e7ba127b560aba87d233551e53f1ab78de`: 101 ahead / 0 behind, 23 изменённых пути только в coordination/, plans/DEVELOPER_STATE.md и qa/; игровых файлов в diff нет.
+- QA technical report QA-RELEASE-001-002 и archive-only report QA-RELEASE-001-003 доступны в GitHub; qa/README.md индексирует оба отчёта. В этой сверке README обновлён, чтобы отражать последующее решение координатора ARCHIVE PASS, а не историческое PENDING из момента публикации отчёта.
+- QA_STATE.md отражает текущий игровой SHA, QA verdict и ARC ARCHIVE PASS. ADM-013 / CT-09 QA-role validation остаётся PARTIAL / OPEN, clean-chat round-trip BLOCKED / NOT RUN; этот статус не блокирует закрытие завершённого QA-RELEASE-001 workstream и не должен объявляться PASS.
+- Google Drive canonical objects: Evidence ZIP ID `1dZkQXa6C5VcxtOJO6FExwsyL-7AskoOv`; historical Runner Kit v4 ID `15axVmUp2KhcApCLjPOGIiAmTVatECwAQ`; corrected ARCHIVE-FIX-01 ID `1q7UHnBhxRptNLidJe6Fkh8DTwulkWPI5`; manifest revision 02 ID `1EsT-O1sKuC-pbUFBg0_huu3zcPTU-LHK`. Metadata, size, SHA-256 and parent IDs согласованы с RESOURCE_INDEX и coordinator readback. Manifest rev02 намеренно остаётся снимком QA READY / coordinator PENDING на момент подготовки; окончательный статус coordinator validation PASS зафиксирован в текущих GitHub coordination sources.
+- Финальный административный статус: QA-RELEASE-001 = CLOSED / ACCEPTED — PASS WITH RISKS; ARC-QA-RELEASE-001-QA-001 = ARCHIVE PASS. Чат может быть закрыт для данного workstream; новые действия по QA-RELEASE-001 не ожидаются.
+- Не закрыты и не входят в этот chat-close decision: QA-003 / DEBT-QA-003, QA-NATIVE-001, QA-LIFECYCLE-001, PERF-C8.1a, C8.1b, ADM-013 / CT-09, а также отдельный ARC-C8.1A-QA-001 со статусом PARTIAL.
+
