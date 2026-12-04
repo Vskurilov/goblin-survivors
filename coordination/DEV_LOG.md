@@ -1,6 +1,6 @@
 # Beard ’n’ Horde — журнал разработки и решений
 
-Версия 1.3 | 04.12.2026 | Ответственный: координатор. Журнал добавляется по событиям, а не переписывается задним числом.
+Версия 1.4 | 04.12.2026 | Ответственный: координатор. Журнал добавляется по событиям, а не переписывается задним числом.
 
 ## Источники и достоверность
 
@@ -583,3 +583,34 @@ DEC-014 дополняет DEC-011: немедленное промежуточ�
 - **Status:** CHECKPOINT NOW PASS; EMERGENCY HANDOFF procedural PASS. Historical incident capture remains PARTIAL / NOT CAPTURED. No gameplay tests, builds or changes to game files were made.
 - **Post-publication verification PASS:** commits `c7ee02474b065d5ebccf88e92a63e098e1b4ffd5` (TASKS), `f2fcbe341d13dbafbc9099aa0615548cb6d4b806` (RESOURCE_INDEX), `27070aa19f9c9029922813ced7fc1471d684a01a` (PROJECT_ENTRYPOINT), `00ad42eaeda706eb0cc7e2bf61e30c5b48f94a8b` (DEV_LOG) and `38bec490a42bd49915941fafb29c1f289b13c592` (COORDINATOR_STATE) were each verified to change exactly their single intended coordination path. After this batch main was `38bec490a42bd49915941fafb29c1f289b13c592`; game → main compare 111 ahead / 0 behind, with no game paths in the diff.
 
+
+
+## 04.12.2026 — ADM-013 / ADM-014 / DEV-C8.1b: developer clean-chat report and source synchronization
+
+### GitHub and role-source verification
+
+- Получен от руководителя полный Developer BOOTSTRAP REPORT из отдельного чата. Ссылка на shared chat не открылась в текущем инструментальном контексте; проверка выполнена по вставленному полному отчёту и каноническим GitHub/Drive источникам.
+- Актуальный GitHub main на начало checkpoint: `a24c1c340f78a13b0d4e293eedcccbe9cda7ae17`; игровой/base SHA C8.1b: `bbe494e7ba127b560aba87d233551e53f1ab78de`. Compare: 117 ahead / 0 behind; diff содержит только coordination/, plans/DEVELOPER_STATE.md и qa/, игровых файлов нет.
+- HEAD commit `a24c1c340f78a13b0d4e293eedcccbe9cda7ae17` имеет parent `3d5de28d40ca1c76ec155d15074ef4d1b3b90a1e` и изменяет только `plans/DEVELOPER_STATE.md`. Developer STATE blob на main: `5c0e562977838cc0146d4f01761e3144658ab04d`; его recorded pre-commit HEAD и game SHA согласуются с commit graph.
+- Developer report подтверждает роль, узкий write path, DEV-C8.1b / P1, Draft-02.4c, candidate SHA-256 `b1320bea9ce1039f2c37abfdc902e307b9744f9729822302a6ce765cf9279937`, результаты тестов, ограничения и следующий gate. По содержанию он согласуется с текущим DEVELOPER_STATE; report не заменяет owner STATE checkpoint.
+- В Developer STATE заголовок checkpoint содержит только дату, без времени и timezone, хотя CONTINUITY_PROTOCOL §6 требует ISO 8601 с timezone. Попросить владельца включить точное время в следующий owner checkpoint.
+
+### C8.1b status and evidence
+
+- Extended Interactive run `20261204-133751-065`: PASS, 27 PASS + 4 EXPECTED_FAIL_CLEAN + 1 PASS_BYTE_EXACT; Native/GDScript Interactive PASS. Evidence 198,700 B, SHA-256 `992625084928a3e07b14e8a685c5c34b68f067e41e159cd0532f9cda1ac1269b`, Drive ID `1mmD9HcQ6TUOk_PugnzMrMOv3-iL72EA9`.
+- Performance run `20261204-140328-230`: 12/12 processes, 36 completed windows; `MEASURED_NOT_A_PERFORMANCE_VERDICT`. Evidence 234,209 B, SHA-256 `6fe067790d17f6b212954ea747965c281a85df2c1fb549d2014c806581e2a503`, Drive ID `1fIEaal6dkJSLAYTL_wQ3u2SzbeCjP8sq`. No performance acceptance verdict is inferred.
+- Endurance run `20261204-180723-772`: `PASS_ENDURANCE_SMOKE_ONLY`; four profiles, configured cap 1000 not reached, maximum observed boundary 269. Evidence 463,772 B, SHA-256 `46cc1628cb7b3549a6fe8e86ed0ef7bcb4128a9a968fe8a5b61d2cf8f3a9cab7`; remains CHAT-LOCAL / NOT ARCHIVED.
+- Read-only Drive metadata independently confirmed Extended and Performance IDs, canonical names, application/zip MIME, exact byte sizes, SHA-256 and parent folder `03_DEVELOPMENT/Handoffs`. Developer STATE reports exact raw readback, ZIP CRC and internal SHA256SUMS results; coordinator did not re-download or re-hash these two runtime ZIPs in this checkpoint. Candidate ZIP and handoff metadata also match RES-009.
+- Full, Release runtime, full strict Native/GDScript parity, independent QA for C8.1b, integration and manager acceptance remain NOT RUN / NOT DONE. Next technical gate is Full on exact candidate only after explicit manager authorization; then exact handoff and independent QA.
+
+### CT-09 / ADM-013 status
+
+- Developer clean-chat BOOTSTRAP report is received and source-consistent; this is positive evidence of context recovery. However the current DEVELOPER_STATE §15.4 still records Developer clean-chat round-trip BLOCKED / NOT RUN, CHECKPOINT NOW PARTIAL and EMERGENCY HANDOFF PARTIAL. The developer must publish the post-round-trip owner checkpoint in `plans/DEVELOPER_STATE.md` and confirm STATE-only diff/readback. Coordinator must not edit that file.
+- Current QA_STATE blob `d4d4233fbc6db9546a23d09c0dea373aeb5961ba` has top-level and §16 status PASS WITH RISKS; clean-chat round-trip PASS; CHECKPOINT NOW PASS; procedural EMERGENCY HANDOFF PASS. Its §14.5 preserves the earlier historical PARTIAL/BLOCKED result. The TASKS/RESOURCE_INDEX statements saying QA_STATE still needs owner update were stale and have been corrected.
+- Coordinator role checkpoint remains PASS; overall ADM-013 remains OPEN / PARTIAL until Developer owner STATE commit/readback and final coordinator verification of all roles, links, SHA, diff and authority boundaries.
+- No Godot/gameplay tests, builds, native rebuilds, runtime measurements, Drive uploads or permission changes were performed by coordinator. No local Windows checkout was available; last known dirty paths remain preserved and must not be reset/cleaned.
+
+### Coordination records synchronized
+
+- TASKS v3.0, RESOURCE_INDEX v1.8, PROJECT_ENTRYPOINT v1.2, DEV_LOG v1.4 and COORDINATOR_STATE were updated only within `coordination/`; each file update is a separate administrative commit and is subject to post-publication single-path diff/readback verification.
+- Project Files entrypoint mirror previously attached as v1.0 is stale. A new v1.2 mirror is prepared for the leader to replace manually; Project Files does not auto-sync from GitHub.
