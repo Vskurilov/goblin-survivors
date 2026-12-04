@@ -1,9 +1,9 @@
 # DEVELOPER_STATE — рабочее состояние разработчика
 
-**Дата checkpoint:** 2026-12-04 (Draft-02.4d Full runtime evidence)  
+**Дата checkpoint:** 2026-12-04T20:05:50+03:00 (Developer CT-09 / ADM-013 owner closeout)  
 **Роль:** разработчик и соавтор  
 **Владелец:** разработчик  
-**Последний проверенный main HEAD до STATE-коммита:** `fd98a58471cf6f0201ff987197cab6ecd3bf5165`  
+**Последний проверенный main HEAD до STATE-коммита:** `1ccbb802b9415c396a44aca1f6e30d0f2c420943`  
 **Базовый SHA игрового кода C8.1b:** `bbe494e7ba127b560aba87d233551e53f1ab78de`  
 **Игровой кандидат:** Draft-02.4c, не интегрирован; Runner kit обновлён до Draft-02.4d. Candidate blob `scripts/debug/stress_test.gd`: `3d15f182ad03b9b3763fa3f517bbceff67519a43`. Source SHA-256: `eeac51f742771eacba35c36b35b6506e2160b4a911d8e46feb8d3354405e8048`. Game patch SHA-256 (без изменений): `39043cedcb666f3186059ec4095b4fc41cb5a6e367826aeb36bb2c8a9cbbfbfb`.
 
@@ -553,30 +553,32 @@ Mapping:
 
 Full run details, environment, trace matrix, expected failures and discrepancy remain in §16. Performance/Endurance limits remain in §§13–15. No tests or builds were run in this checkpoint.
 
-### 17.5. CT-09 / CHECKPOINT NOW / EMERGENCY HANDOFF result
+### 17.5. CT-09 / CHECKPOINT NOW / EMERGENCY HANDOFF result — updated 2026-12-04T20:05:50+03:00
 
 | Check | Result | Reason |
 |---|---|---|
-| Developer clean-chat round-trip | **PASS WITH RISKS** | Separate-chat report received and source-checked; share URL itself not independently opened; later Full result was refreshed from current STATE |
-| CHECKPOINT NOW | **PARTIAL** | Current STATE, HEAD/base SHA and all evidence archives are published/read back; the Windows working tree's current `git status` and full diff remain unverified |
-| EMERGENCY HANDOFF | **PARTIAL** | Bootstrap and next-step prompt are prepared; exact original platform incident evidence remains NOT CAPTURED / UNKNOWN where applicable, and current local-tree state is unavailable |
-| Developer CT-09 overall | **PARTIAL / NOT READY TO CLOSE ADM-013** | Evidence archive blocker is resolved; local working-tree verification remains open; historical incident details remain an explicit unknown, not reconstructed |
+| Developer clean-chat round-trip | **PASS WITH RISKS** | A separate clean chat produced the full BOOTSTRAP REPORT supplied in this conversation. It recovered the Developer role and sole write path, DEV-C8.1b, base/candidate identity, DEC-013 scope, known results, artifacts, protected local changes, risks and next step. The shared transcript URL itself was not independently opened; later Full and Draft-02.4d changes were refreshed from current GitHub STATE. |
+| CHECKPOINT NOW | **PASS WITH RISKS** | Owner STATE is published/read back; administrative HEAD and game/base SHA are distinct; the six-item CT-09 preservation inventory is available by canonical Drive IDs. Coordinator independently downloaded the Endurance and Full Drive objects and verified raw bytes, ZIP CRC and internal sums. Last-known dirty paths are recorded and protected; the current Windows checkout was not re-inspected and remains a residual risk. |
+| EMERGENCY HANDOFF | **PASS WITH RISKS** | Procedural handoff/bootstrap, artifact inventory, known limitations and next action are recorded; no item in the six-item CT-09 preservation inventory remains chat-local. Historical platform-incident details are NOT CAPTURED / UNKNOWN and remain a residual documentation risk. |
+| Developer CT-09 overall | **PASS WITH RISKS** | Required clean-chat recovery, owner STATE publication and canonical preservation/readback of the six-item CT-09 inventory are complete. Residual risks: unverified current Windows working-copy state and incomplete historical incident evidence. These are disclosed, not reconstructed, and do not block ADM-013 under the coordinator's current scope clarification. |
 
-Platform incident fields: exact system notification text, screenshot, original incident chat ID/URL, exact incident time/timezone, browser console/HAR and Support case are **NOT CAPTURED**. The supplied shared-chat URL identifies the BOOTSTRAP REPORT, not necessarily the original incident chat. Whether the original incident chat accepted messages or offered Branch in new chat is **UNKNOWN**. This current checkpoint chat accepted the user's message; that does not establish the state of the earlier incident chat. The exact context meter, hidden threshold, guaranteed warning and background monitoring are unavailable; warnings remain heuristic only.
+Platform incident fields: exact system notification text, screenshot, original incident chat ID/URL, exact incident time/timezone, browser console/HAR and Support case are **NOT CAPTURED**. The supplied shared-chat URL identifies the BOOTSTRAP REPORT, not necessarily the original incident chat. Whether the original incident chat accepted messages or offered Branch in new chat is **UNKNOWN**. This current checkpoint chat accepted the user's message; that does not establish the state of the earlier incident chat. The exact context meter, hidden threshold, guaranteed warning and background monitoring are unavailable; warnings remain heuristic only. These are explicitly retained as residual risks, not presented as verified incident facts.
 
-No reset/clean/revert was performed. In the 19:25 checkpoint no Drive upload was performed; this follow-up subsequently uploaded the two exact user-provided ZIPs, without duplicate creation or permission changes. No gameplay edit, build or runtime test was performed. Current local dirty-tree preservation still awaits user-side status verification.
+No reset/clean/revert was performed in this administrative follow-up. The current Windows working copy was not accessible for a fresh `git status --short` / full diff check; last-known dirty paths remain `M scenes/Main.tscn`, `M scenes/debug/stress_test.tscn`, `?? C8.1-profiling.patch`. They are recorded as last-known, not claimed as freshly verified. No gameplay edit, build or runtime test was performed for CT-09. Coordinator clarification in `COORDINATOR_STATE.md` §19 states that a fresh Windows status is useful if available but is not a separate ADM-013 gate.
 
-### 17.6. Next action
+### 17.6. Next action — updated 2026-12-04T20:05:50+03:00
 
-**Executor:** developer, with the project leader supplying the original raw evidence if it is not recoverable from the originating Windows session.
+**CT-09 / ADM-013:** the developer-owned action is complete. **Next executor: coordinator.** Verify this owner STATE commit, its single-file diff and readback, the canonical artifact links/hashes, and the three role verdicts; then close ADM-013 if no new discrepancy is found. No further developer upload or Windows checkout inspection is required as a separate ADM-013 gate.
 
-1. Obtain a fresh local Windows `git rev-parse HEAD`, `git status --short`, `git diff --stat` and inspect the complete diff/untracked files. Confirm the last-known dirty paths remain preserved; do not reset/clean/revert.
-2. With local state confirmed, refresh the exact Draft-02.4c handoff for independent QA, including candidate ZIP/patch, all four runtime evidence runs, `FAIL_STRICT`, DEBT-QA-003 and the Full Long metadata discrepancy. Do not describe QA as passed.
-3. Hand the package to independent QA. Release runtime, independent QA, integration and manager acceptance remain separate NOT RUN / NOT DONE gates.
+**Separate engineering workstream DEV-C8.1b:** follow §20.5. The next technical gate is a separate Endurance runtime on Runner Draft-02.4d, followed by contract/CSV/peak/cap analysis and an exact handoff for independent QA. The Draft-02.4d Full runtime is already recorded in §20 and remains FAIL_STRICT due to DEBT-QA-003. This technical work is not part of ADM-013 and no tests were run in this administrative checkpoint.
 
-**Coordination-source mismatch (outside developer write authority):** current TASKS v3.0 / PROJECT_ENTRYPOINT v1.2 still say Full NOT RUN and describe Full as the next gate, while this STATE §16 records the completed `FAIL_STRICT` run. RESOURCE_INDEX RES-009 registers Candidate/Extended/Performance but not Endurance/Full; DEV_LOG must also be checked for the Full result. Developer does not edit coordination/. Coordinator should reconcile these sources after this STATE commit.
+**Residual local-state risk:** the current Windows working copy remains unverified. Last-known dirty paths are `M scenes/Main.tscn`, `M scenes/debug/stress_test.tscn`, `?? C8.1-profiling.patch`; do not reset/clean/revert. This is disclosed rather than inferred to be clean.
 
-### 17.7. Bootstrap for the next Developer chat
+**Coordination-source reconciliation (outside developer write authority):** current `RESOURCE_INDEX.md` RES-009 and `COORDINATOR_STATE.md` §19.4 register and verify the six-item CT-09 archive set. `TASKS.md` and `PROJECT_ENTRYPOINT.md` still contain stale CHAT-LOCAL / NOT ARCHIVED wording for the Draft-02.4c Endurance/Full files. Coordinator owns that synchronization; developer does not edit `coordination/`.
+
+### 17.7. Historical bootstrap for the next Developer chat
+
+**Superseded by the Draft-02.4d-aware bootstrap in §20.6.** Retained here as the snapshot written at the earlier Draft-02.4c checkpoint.
 
 > Ты — разработчик Beard ’n’ Horde. Это новый чат; не полагайся на историю предыдущей переписки или автоматически созданное summary.
 >
@@ -623,14 +625,15 @@ Both exact source ZIPs were uploaded to the already-existing folder `03_DEVELOPM
 - [Endurance evidence ZIP](https://drive.google.com/file/d/1juELPBhgUnMPh6bI_FKwCgwVxGfPvKHz/view)
 - Drive reports `application/zip`, the expected Handoffs parent ID, and SHA-256 values exactly equal to the source files. This is metadata checksum readback; the archive bytes were locally validated before upload. No repackage or modification was performed.
 
-### 18.3. Updated status and remaining developer-side input
+### 18.3. Updated status and remaining developer-side input — superseded by §21
 
-- **Evidence preservation:** PASS. The two previously CHAT-LOCAL archives are now canonical Drive resources and are available to the next QA chat.
-- **CHECKPOINT NOW:** still PARTIAL until the current Windows working copy's `git status --short`, local HEAD and full diff/untracked-file state are confirmed. The last-known dirty paths remain `scenes/Main.tscn`, `scenes/debug/stress_test.tscn`, `C8.1-profiling.patch`; they have not been touched by this session.
-- **EMERGENCY HANDOFF:** procedural handoff and evidence preservation are complete; original platform-incident details remain NOT CAPTURED / UNKNOWN where applicable. Do not invent notification text, time, screenshot or old-chat behavior.
-- **C8.1b result is unchanged:** Full remains `FAIL_STRICT`; Endurance remains smoke-only; candidate is not QA READY, not integrated and not accepted. Independent QA, Release runtime, integration and manager acceptance remain NOT RUN / NOT DONE.
-- **Next required user-side datum:** run the local Git status/HEAD/diff check in the Windows repository and provide its output. No additional evidence ZIP is required for the current Developer checkpoint.
-- Developer still does not edit `coordination/` or `qa/`; the coordinator must reconcile TASKS, RESOURCE_INDEX and DEV_LOG with these newly archived evidence IDs and the Full `FAIL_STRICT` result.
+- **Evidence preservation:** PASS. Both original Draft-02.4c Endurance and Full ZIPs are canonical Drive resources. The coordinator subsequently downloaded the actual Drive objects and independently verified raw bytes, SHA-256, ZIP CRC and internal SHA256SUMS; see `COORDINATOR_STATE.md` §19.4.
+- **CHECKPOINT NOW:** **PASS WITH RISKS.** Owner STATE and archive inventory are published; current Windows working-copy HEAD/status/full diff were not re-inspected. Last-known dirty paths remain explicitly recorded and protected; this is a residual risk, not an ADM-013 blocker under the coordinator's scope clarification.
+- **EMERGENCY HANDOFF:** **PASS WITH RISKS.** Procedural handoff and evidence preservation are complete. Original platform-incident details remain NOT CAPTURED / UNKNOWN where applicable; do not invent notification text, time, screenshot or old-chat behavior.
+- **C8.1b remains separate:** Draft-02.4c Full is `FAIL_STRICT`; Draft-02.4c Endurance is `PASS_ENDURANCE_SMOKE_ONLY`; Draft-02.4d Full runtime is recorded in §20 and is also `FAIL_STRICT` on the known strict cross-backend parity issue. Draft-02.4d Endurance, Release runtime, independent QA, integration and manager acceptance remain NOT RUN / NOT DONE.
+- **New technical evidence distinction:** Draft-02.4d Full evidence in §20.5 is a later technical-run artifact and remains CHAT-LOCAL / NOT ARCHIVED; no Drive ID is claimed. It must be preserved before the subsequent technical QA handoff, but it is separate from the six-item Draft-02.4c archive set used for this ADM-013 closeout.
+- **Developer-side CT-09 action:** complete. No additional ZIP or Windows command output is required for ADM-013. Next action is coordinator verification of the new owner STATE-only commit and closeout.
+- Developer still does not edit `coordination/` or `qa/`; coordinator owns reconciliation of stale TASKS / PROJECT_ENTRYPOINT archive wording with RES-009 and the latest raw Drive readback.
 
 ## 19. Draft-02.4d — Runner suite-contract correction (04.12.2026)
 
@@ -752,3 +755,61 @@ Both exact source ZIPs were uploaded to the already-existing folder `03_DEVELOPM
 
 > Продолжай DEV-C8.1b / P1. Сначала прочитай актуальные PROJECT_ENTRYPOINT, PROJECT_RULES, ROLES, CONTINUITY_PROTOCOL, TASKS, DEV_LOG и DEVELOPER_STATE; проверь свежий main HEAD и game base. Runner kit Draft-02.4d (DRAFT-02.4d-RUNNER-CONTRACT-FIX) прошёл Windows Full runtime contract: 30 sec / 3×10 sec / cap24 совпадают в metadata, report, argv и CSV. Full evidence Run ID 20261204-194837-110, SHA-256 b6c05798f1e410e0f837c89b3863d38f93fc81e571defa3af0f541739946feca, пока CHAT-LOCAL / NOT ARCHIVED. Full overall FAIL_STRICT по известному DEBT-QA-003; same-backend PASS, cross-backend FAIL; не ослаблять assertions. Offline 51/51 PASS. Следующий шаг — отдельный Endurance на Draft-02.4d. Не интегрировать игровой patch, не менять coordination/ или qa/, не считать Full PASS. Единственный write path — plans/DEVELOPER_STATE.md.
 
+
+
+## 21. Developer CT-09 / ADM-013 owner closeout checkpoint
+
+**Дата/время:** 2026-12-04T20:05:50+03:00.  
+**Роль / владелец:** разработчик / разработчик.  
+**Repository / branch:** `Vskurilov/goblin-survivors` / `main`.  
+**Administrative main HEAD immediately before this STATE-only commit:** `1ccbb802b9415c396a44aca1f6e30d0f2c420943`.  
+**Game/base SHA:** `bbe494e7ba127b560aba87d233551e53f1ab78de`.  
+**Previous Developer STATE blob:** `09cfb10e492888aed0f749a511be5fe0b63e5238`.  
+**Write scope:** only `plans/DEVELOPER_STATE.md`; no gameplay, coordination, QA, other plan files, Drive permissions or technical acceptance state changed.
+
+### 21.1. CT-09 owner verdict
+
+**Developer CT-09: PASS WITH RISKS.** This supersedes the earlier `PARTIAL / NOT READY TO CLOSE ADM-013` wording in the original §17.5 snapshot.
+
+- **Clean-chat round-trip: PASS WITH RISKS.** A separate clean Developer chat produced the BOOTSTRAP REPORT supplied in this conversation. It recovered the Developer role and sole write path, DEV-C8.1b, base/candidate identity, DEC-013 scope, known results, artifacts, protected local changes, limitations and next action. The shared transcript URL itself was not independently opened in the connector session; the complete report text was supplied and its material claims were compared with current GitHub/Drive sources. Later Draft-02.4c Full and Draft-02.4d runner/runtime updates were re-read from current GitHub STATE, not inferred from the older report.
+- **CHECKPOINT NOW: PASS WITH RISKS.** The current STATE, administrative HEAD/game SHA, artifact inventory, test status, residual risks and next executor are recorded. The current Windows checkout was not available for a fresh `git status --short` / full diff; last-known dirty paths are listed and no reset/clean/revert was performed. This remains a disclosed residual risk, not a separate ADM-013 blocker under the coordinator's current scope correction.
+- **EMERGENCY HANDOFF: PASS WITH RISKS.** The procedural handoff, canonical evidence references, bootstrap for a new Developer chat and explicit unknowns are recorded. Historical incident evidence remains incomplete as listed below; no platform notification or old-chat behavior is reconstructed.
+
+### 21.2. Canonical six-item CT-09 developer archive set
+
+The six items below are registered under `03_DEVELOPMENT/Handoffs` / RESOURCE_INDEX RES-009:
+
+| Artifact | Drive ID | Size | SHA-256 |
+|---|---|---:|---|
+| Candidate Draft-02.4c ZIP | `1tIQInTzSwnDQDgHh3nrB6vWg_OVJn3-Q` | 4,685,096 B | `b1320bea9ce1039f2c37abfdc902e307b9744f9729822302a6ce765cf9279937` |
+| Developer handoff | `1vLlGVluvIsylQnl0HoouK8guN3vAm4ln` | 4,719 B | `f67a3b108c55d02af9ce39c2493398fd017a3f2c3c1ad078210fff183634dcfd` |
+| Extended run `20261204-133751-065` | `1mmD9HcQ6TUOk_PugnzMrMOv3-iL72EA9` | 198,700 B | `992625084928a3e07b14e8a685c5c34b68f067e41e159cd0532f9cda1ac1269b` |
+| Performance run `20261204-140328-230` | `1fIEaal6dkJSLAYTL_wQ3u2SzbeCjP8sq` | 234,209 B | `6fe067790d17f6b212954ea747965c281a85df2c1fb549d2014c806581e2a503` |
+| Endurance run `20261204-180723-772` | `1juELPBhgUnMPh6bI_FKwCgwVxGfPvKHz` | 463,772 B | `46cc1628cb7b3549a6fe8e86ed0ef7bcb4128a9a968fe8a5b61d2cf8f3a9cab7` |
+| Full run `20261204-190205-762` | `1DgD8jnL1wpXuED6z2W6lnU99ZRadwK53` | 9,525,239 B | `988dd62041ee5981805e7fae1416cfaae752cc9578af03b8d90dc45c537484da` |
+
+- Endurance and Full: coordinator independently downloaded raw Drive objects and verified exact source SHA-256, ZIP CRC (62 / 251 entries) and internal SHA256SUMS (61/61 / 250/250); Drive metadata confirms `application/zip`, exact byte size/SHA-256 and Handoffs parent. Links and detailed checks are in §18.2 and `COORDINATOR_STATE.md` §19.4.
+- Candidate, handoff, Extended and Performance remain as previously verified in §§3, 15, 17.3 and RESOURCE_INDEX RES-009. No duplicate uploads or repackaging were performed in this closeout.
+- Draft-02.4d Full run `20261204-194837-110` is a later technical evidence item recorded in §20. Its original ZIP remains CHAT-LOCAL / NOT ARCHIVED in this session; it is explicitly excluded from the six-item Draft-02.4c CT-09 preservation set and must be archived before the later Draft-02.4d technical QA handoff. No Drive ID is claimed for it.
+- Evidence preservation is an administrative continuity check only. It does not convert either Draft-02.4c or Draft-02.4d Full `FAIL_STRICT` result into PASS or accept C8.1b.
+
+### 21.3. Residual risks and non-blocking unknowns
+
+- **Windows working copy:** current checkout is not accessible in this session; no fresh local HEAD/status/full diff was obtained. Last-known dirty paths remain `M scenes/Main.tscn`, `M scenes/debug/stress_test.tscn`, `?? C8.1-profiling.patch`. Their present existence/content is not claimed as freshly verified. Do not reset/clean/revert.
+- **Historical platform incident:** exact notification text, screenshot, original incident chat ID/URL, timestamp/timezone, model/browser/OS details, HAR/console and Support case remain NOT CAPTURED; whether the original chat accepted messages or exposed Branch in new chat remains UNKNOWN.
+- **Context Guard limitation:** exact remaining context, hidden threshold, guaranteed pre-limit warning and background monitoring are unavailable. Warnings are heuristic and only appear in active responses.
+- These items remain explicitly disclosed residual risks. The coordinator's current ADM-013 scope correction treats historical incident details and fresh Windows status as non-blocking when unavailable and accurately recorded.
+
+### 21.4. Technical workstream remains separate
+
+- DEV-C8.1b remains IN PROGRESS. Draft-02.4c Full is `FAIL_STRICT`; Draft-02.4c Endurance is `PASS_ENDURANCE_SMOKE_ONLY`; Performance is `MEASURED_NOT_A_PERFORMANCE_VERDICT`. Draft-02.4d Full runtime is also `FAIL_STRICT` due to known DEBT-QA-003.
+- Draft-02.4d is a runner-only suite-contract correction. Its Full Long smoke contract is runtime-confirmed in §20; Draft-02.4d Endurance, Performance, Release runtime and independent QA remain NOT RUN. Do not weaken strict parity assertions.
+- Integration and manager acceptance remain NOT DONE. No test, build, integration or game-code change was performed for this CT-09 administrative closeout.
+
+### 21.5. Next action
+
+**Executor:** coordinator.  
+**Action:** verify this STATE-only commit, full diff/readback, canonical links and hashes, current main/game SHA and the three role CT-09 results; then close ADM-013 if no new administrative discrepancy is found.  
+**Precondition:** this commit is visible on GitHub main and the only changed path is `plans/DEVELOPER_STATE.md`.  
+**Developer action remaining for ADM-013:** none unless the coordinator identifies a concrete discrepancy.  
+**Separate technical next step:** preserve the new Draft-02.4d Full raw ZIP, then run separate Draft-02.4d Endurance and prepare the exact technical handoff for independent QA.
