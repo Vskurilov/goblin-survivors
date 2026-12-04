@@ -1,28 +1,29 @@
 # DEVELOPER_STATE — рабочее состояние разработчика
 
-**Дата checkpoint:** 2026-12-04 (Draft-02.4d Endurance evidence review; WorkRoot `20261204-200714-787`)  
+**Дата checkpoint:** 2026-12-04 (Draft-02.4e High-Density Endurance candidate prepared)  
 **Роль:** разработчик и соавтор  
 **Владелец:** разработчик  
-**Последний проверенный main HEAD до STATE-коммита:** `6a3379d288f5b2ab9985bfcaa8050cddc6df0542`  
+**Последний проверенный main HEAD до STATE-коммита:** `5d9742ddbb524b4c9684669dd0442392023e6d71`  
 **Базовый SHA игрового кода C8.1b:** `bbe494e7ba127b560aba87d233551e53f1ab78de`  
-**Игровой кандидат:** Draft-02.4c, не интегрирован; Runner kit обновлён до Draft-02.4d. Candidate blob `scripts/debug/stress_test.gd`: `3d15f182ad03b9b3763fa3f517bbceff67519a43`. Source SHA-256: `eeac51f742771eacba35c36b35b6506e2160b4a911d8e46feb8d3354405e8048`. Game patch SHA-256 (без изменений): `39043cedcb666f3186059ec4095b4fc41cb5a6e367826aeb36bb2c8a9cbbfbfb`.
+**Игровой кандидат:** Draft-02.4e, не интегрирован; Runner `DRAFT-02.4e-HIGH-DENSITY-ENDURANCE`. Candidate blob `scripts/debug/stress_test.gd`: `ad5e90f99f0b12c32ca0416bacce043ce51e05c1`. Source SHA-256: `1330729aff564ca68a8a21e6662ca1ea14d9f34fa09d66a66deb6ed0f8ce7f72`. Game patch SHA-256: `67dcb4b0a759ddf4c5c47a485ccb38b3e62a14a8489bd6485e41ee054d8198f0`. Единственный patch target — `scripts/debug/stress_test.gd`.
 
 > Это краткий технический снимок. Предыдущий checkpoint до runtime сохранён в Git history: [STATE commit 56c9e89](https://github.com/Vskurilov/goblin-survivors/commit/56c9e89a4bd8aa55f172071463f261478ae4360b). Исторические ревизии Draft-02.4a/b/c не перезаписываются.
 
 ## 1. Текущая позиция
 
 - **Активный срез:** DEV-C8.1b / P1, согласованный вариант B по DEC-013.
-- **Стадия:** Runner Draft-02.4d прошёл Windows/Godot Full и Endurance runtime. Full Long smoke contract подтверждён: 30 sec / 3×10 sec / cap 24; Full overall остаётся `FAIL_STRICT` по известному DEBT-QA-003 (same-backend PASS, strict Native/GDScript parity FAIL). Endurance contract подтверждён: 4 профиля × 300 sec / 30×10 sec, `PASS_ENDURANCE_SMOKE_ONLY`; фактические пики 256–264 (25.6–26.4% cap 1000), поскольку cap — верхняя граница, `minimum_alive_target=null`. Historical Native наблюдал 5/6 типов в sampled snapshots, Historical GDScript 6/6; полная детерминированная pool coverage не доказана. Offline suite 51/51 PASS. Performance runtime на 2.4d, Release runtime и независимый QA — NOT RUN. Кандидат не QA READY, не интегрирован, не принят.
+- **Стадия:** Draft-02.4e подготовлен; offline regression `58/58 PASS`, Python compile/Runner `--help`/patch apply-reverse PASS. Добавлен отдельный High-Density Endurance gate: ровно 1000 живых врагов на каждом physics tick, 10 sec stabilization + 5 min measurement, 30 окон/profile, 4 профиля (Historical Native/GDScript, Current Native/GDScript); Spawner timer остановлен, автоматическое восполнение запрещено. Windows PowerShell/Godot runtime для 2.4e — `NOT RUN`; GDScript parser/runtime, Performance 2.4e, Release runtime и independent QA — `NOT RUN`. Предыдущий Draft-02.4d Full остаётся `FAIL_STRICT` по DEBT-QA-003; Draft-02.4d natural Endurance остаётся `PASS_ENDURANCE_SMOKE_ONLY` при peak 256–264, не 1000. Кандидат 2.4e не QA READY, не интегрирован, не принят.
 - **Scope:** debug stress infrastructure + внешний воспроизводимый A/B harness; Historical / Current / Custom без фиксированного лимита типов; Inspector/CLI; Interactive/Benchmark; функциональные проверки, строгие сравнения, CSV/traces и sensitivity controls.
 - **Non-scope:** production gameplay, Main.tscn, игровые ресурсы/формулы/контракты, C++, Debug/Release DLL, QA assertions. GDScript fallback сохраняется.
-- **Следующий gate:** решить с руководителем, требуется ли отдельный high-density endurance target и детерминированная проверка покрытия всех Historical/Custom типов. Текущий контракт намеренно не задаёт minimum population/type coverage; не добавлять произвольный порог и не менять production mechanics. Затем решить, нужен ли отдельный Performance runtime на 2.4d (2.4c measurement относится к тому же неизменённому game source, но не подтверждает 2.4d Performance-mode runtime), и передать точный handoff независимому QA. Full остаётся `FAIL_STRICT`; Performance остаётся measurement без автоматического PASS/FAIL. Runner correction и smoke PASS не означают приёмку C8.1b.
+- **Следующий gate:** руководитель запускает на Draft-02.4e Extended → Full → `endurance` (естественный Endurance + обязательный High-Density Endurance-1000) отдельными WorkRoot. Для изолированного повторения нового gate доступен `endurance-density`. Проверить exact target на каждом tick, 30 complete rows/profile, 18,000 samples/profile, sidecars и logs. После runtime — handoff всех новых evidence независимому QA. Full FAIL_STRICT по DEBT-QA-003 не маскировать. Performance 2.4e и Release runtime остаются отдельными NOT RUN gates.
 
 ## 2. Активная задача
 
-- **ID:** DEV-C8.1b из [TASKS.md](../coordination/TASKS.md); реестр ещё не обновлён координатором после последнего runtime.
-- **Цель/критерии:** выполнить вариант B; сохранить строгую функциональную проверку и reproducibility; пройти Native/GDScript runtime; получить отдельные performance/endurance/full evidence (все получены; Full завершился FAIL_STRICT из-за известного cross-backend parity mismatch); передать точный кандидат и результаты независимому QA.
-- **Согласование:** руководитель, 03.12.2026, DEC-013, вариант B.
-- **Зависимости:** performance/endurance/full запускаются на Windows/Godot ПК руководителя; после них — независимый QA на точных SHA кандидата/evidence; интеграция только руководителем.
+- **ID:** DEV-C8.1b из [TASKS.md](../coordination/TASKS.md); TASKS v3.5 и RESOURCE_INDEX RES-009 ещё не зарегистрировали новый Draft-02.4e candidate/runtime. Координатор синхронизирует coordination/.
+- **Цель/критерии:** согласованный вариант B; debug stress infrastructure + внешний воспроизводимый A/B harness; сохранить строгую функциональную проверку, Native/GDScript и GDScript fallback; получить Extended/Full/Performance/Endurance evidence; обязательный High-Density Endurance-1000; передать точный кандидат/evidence независимому QA.
+- **Согласование:** руководитель, 03.12.2026, DEC-013, вариант B; обязательный 1000-alive endurance дополнительно подтверждён руководителем в текущем чате.
+- **Текущий кандидат:** Draft-02.4e; game base `bbe494e7ba127b560aba87d233551e53f1ab78de`; only patch target `scripts/debug/stress_test.gd`.
+- **Зависимости:** Windows/Godot runtime на ПК руководителя; после evidence — независимый QA на точных SHA кандидата/evidence; интеграция исключительно руководителем.
 
 ## 3. Последняя завершённая контрольная точка
 
@@ -166,30 +167,54 @@
 
 ## 9. Точный следующий шаг
 
-**Действие:** выполнить Full на Runner Draft-02.4d; затем Endurance отдельным запуском. Каждый прогон сохранять в отдельный WorkRoot/evidence ZIP. Не использовать старую папку 02.4c.
+**Действие:** проверить Draft-02.4e на Windows/Godot. Использовать новую папку; не запускать старые 2.4c/2.4d kits. Передавать отдельные evidence ZIP и SHA-256.
 
-Full:
+Сначала Extended:
 
-```powershell
-cd E:\godot\C8.1b-Developer-Draft-02-4d-RUNNER-CONTRACT-FIX
+\`\`\`powershell
+cd E:\\godot\\C8.1b-Developer-Draft-02-4e-HIGH-DENSITY-ENDURANCE
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\Run-C8.1b-Draft.ps1 `
-  -Repository 'C:\Users\Виталий\Documents\goblin-survivors-main-(2)' `
-  -GodotExe 'E:\SteamLibrary\steamapps\common\Godot Engine\godot.windows.opt.tools.64.exe' `
+$env:PYTHONDONTWRITEBYTECODE = "1"
+.\\Run-C8.1b-Draft.ps1 \` 
+  -Repository 'C:\\Users\\Виталий\\Documents\\goblin-survivors-main-(2)' \`
+  -GodotExe 'E:\\SteamLibrary\\steamapps\\common\\Godot Engine\\godot.windows.opt.tools.64.exe' \`
+  -Mode extended
+\`\`\`
+
+Затем Full отдельно:
+
+\`\`\`powershell
+.\\Run-C8.1b-Draft.ps1 \`
+  -Repository 'C:\\Users\\Виталий\\Documents\\goblin-survivors-main-(2)' \`
+  -GodotExe 'E:\\SteamLibrary\\steamapps\\common\\Godot Engine\\godot.windows.opt.tools.64.exe' \`
   -Mode full
-```
+\`\`\`
 
-Endurance (отдельно, после анализа Full):
+Затем обязательный Endurance bundle (естественный спавн + High-Density 1000):
 
-```powershell
-.\Run-C8.1b-Draft.ps1 `
-  -Repository 'C:\Users\Виталий\Documents\goblin-survivors-main-(2)' `
-  -GodotExe 'E:\SteamLibrary\steamapps\common\Godot Engine\godot.windows.opt.tools.64.exe' `
-  -Mode endurance `
-  -LongFightMinutes 5
-```
+\`\`\`powershell
+.\\Run-C8.1b-Draft.ps1 \`
+  -Repository 'C:\\Users\\Виталий\\Documents\\goblin-survivors-main-(2)' \`
+  -GodotExe 'E:\\SteamLibrary\\steamapps\\common\\Godot Engine\\godot.windows.opt.tools.64.exe' \`
+  -Mode endurance \`
+  -LongFightMinutes 5 \`
+  -TimeoutSeconds 3600
+\`\`\`
 
-Проверить: Full `suite_contract.full_long_fight_smoke` = 0.5 min / 30 sec / 3 rows / max_alive_cap 24; `suite_contract.endurance.applicable=false`; Full CSV names `long-smoke-*`. Endurance = 5 min / 300 sec / 30 rows per profile / max_alive_cap 1000, с фактическим peak и cap utilization. `max_alive_cap` — верхняя граница, не population target. Строгий parity FAIL не считать успешным тестом.
+Изолированный запуск только нового gate:
+
+\`\`\`powershell
+.\\Run-C8.1b-Draft.ps1 \`
+  -Repository 'C:\\Users\\Виталий\\Documents\\goblin-survivors-main-(2)' \`
+  -GodotExe 'E:\\SteamLibrary\\steamapps\\common\\Godot Engine\\godot.windows.opt.tools.64.exe' \`
+  -Mode endurance-density \`
+  -LongFightMinutes 5 \`
+  -TimeoutSeconds 3600
+\`\`\`
+
+High-Density PASS требует на каждом профиле: 5 min / 30 полных окон / 600 tick samples per row / 18,000 samples per profile / alive_target=alive_min=alive_max=alive_avg=1000 / 0 violations / 100% hold / exact round-robin type distribution / Spawner timer stopped. Любой провал сохранить; не повторять до анализа.
+
+Full может завершиться FAIL_STRICT из-за известного DEBT-QA-003; это не ошибка Runner и не PASS. Не запускать all до анализа отдельных прогонов.
 
 ## 10. Границы полномочий и предупреждения
 
@@ -892,3 +917,60 @@ Exact global statistics from raw physics tick-frame sidecars; milliseconds:
 ### 22.6. Bootstrap for the next Developer chat
 
 > Продолжай DEV-C8.1b / P1. Сначала прочитай актуальные PROJECT_ENTRYPOINT, PROJECT_RULES, ROLES, CONTINUITY_PROTOCOL, TASKS, DEV_LOG и DEVELOPER_STATE; проверь свежий main HEAD и game base. Игровой кандидат остаётся Draft-02.4c на base `bbe494e7ba127b560aba87d233551e53f1ab78de`; Runner kit — Draft-02.4d (`DRAFT-02.4d-RUNNER-CONTRACT-FIX`), Drive ID `1tfSi0YxKG6ydAbBYGo0m1MmArjC3ylOI`, SHA-256 `ebd40a251384afd0e80d950c17a7643593f1b0ceec72594b5f49ad0d99170b2a`. Draft-02.4d Full runtime contract PASS but overall `FAIL_STRICT` by DEBT-QA-003; Full evidence Run ID `20261204-194837-110`, SHA-256 `b6c05798f1e410e0f837c89b3863d38f93fc81e571defa3af0f541739946feca`. Draft-02.4d Endurance runtime `PASS_ENDURANCE_SMOKE_ONLY`: Run ID `20261204-200714-787`, SHA-256 `3496761dd0b0786e27de9cab4750dd3fe7d93805f45d7b8a8a41f0aac35a50a7`; four profiles 300 sec / 30 rows each, actual peaks 256–264 only (cap 1000 is upper bound; no minimum target); Historical Native sampled 5/6 types, GDScript 6/6. Do not call this 1000-alive endurance or full deterministic type coverage. Offline 51/51 PASS. Performance on 2.4d, Release, independent QA and integration NOT RUN. Full remains `FAIL_STRICT`; do not weaken DEBT-QA-003. Only write path `plans/DEVELOPER_STATE.md`; do not edit coordination/ or qa/ and do not integrate the patch.
+
+
+
+## 23. Draft-02.4e — mandatory High-Density Endurance-1000 candidate (04.12.2026)
+
+### 23.1. Identity / provenance
+
+- **Runner revision:** `DRAFT-02.4e-HIGH-DENSITY-ENDURANCE`.
+- **Archive:** `C8.1b-Developer-Draft-02-4e-HIGH-DENSITY-ENDURANCE.zip`, 4,709,978 bytes; SHA-256 `8d23829bebfa1b540e965ac08394ea69f1d4daedea21ce5afb07308bd0768f3d`.
+- **Google Drive:** ID `1cXaNY4bpFriA3BYrvoe8xQugsK8704eo`; [Drive archive](https://drive.google.com/file/d/1cXaNY4bpFriA3BYrvoe8xQugsK8704eo/view). Drive metadata confirms `application/zip`, exact size 4,709,978 bytes, exact SHA-256 and parent `03_DEVELOPMENT/Handoffs` ID `1vH3jaedfSMX-PEI-yc-ecx2y0nC2KV6d`. Raw byte download/readback was not performed in this turn; ZIP CRC and internal checksums were verified locally before upload.
+- ZIP: 46 entries; CRC PASS; `manifest.json` lists 44 payload files; `SHA256SUMS.txt` contains 45 entries including manifest — all PASS.
+- **Game base:** `bbe494e7ba127b560aba87d233551e53f1ab78de`; base blob `scripts/debug/stress_test.gd` `bb498b066460372f720a61d1509d71d62459d6b9`.
+- **Candidate blob:** `ad5e90f99f0b12c32ca0416bacce043ce51e05c1`; source SHA-256 `1330729aff564ca68a8a21e6662ca1ea14d9f34fa09d66a66deb6ed0f8ce7f72`.
+- **Patch SHA-256:** `67dcb4b0a759ddf4c5c47a485ccb38b3e62a14a8489bd6485e41ee054d8198f0`; 51,681 bytes; only target `scripts/debug/stress_test.gd`.
+- Patch apply, reverse apply and byte-exact reconstruction: PASS. No game repository or Windows working copy was modified.
+- Current administrative main HEAD before this STATE update: `5d9742ddbb524b4c9684669dd0442392023e6d71`; compare with game base: 160 ahead / 0 behind. Changed paths since game base are coordination/, plans/ and qa/ only; no game source paths.
+
+### 23.2. Approved requirement and implementation
+
+- User explicitly confirmed a separate mandatory endurance test that must actually hold 1000 live enemies, not merely configure cap 1000.
+- New exported/CLI setting: `long_fight_target_alive` / `target_alive`; bounded by existing debug fixture safety maximum 5000; nonzero target is valid only for Long Fight benchmark and must equal `long_fight_cap`.
+- High-Density fixture requires empty initial Horde, directly creates exactly 1000 immortal test enemies using existing debug `_set_crowd` round-robin pool path, and confirms prefill count.
+- **Spawner timer stays stopped** for the high-density warmup and measurement. This prevents a natural spawn from replacing a lost direct-spawned enemy and hiding the loss.
+- 10 game seconds stabilization; then 5 measured game minutes/profile, 30 rows × 10 game seconds.
+- Samples `Horde.alive_count()` after every physics tick inside each measured window. Any value other than exactly 1000 sets abort and emits `C8.1b HIGH_DENSITY_TARGET_FAIL`; the fixture does not replenish.
+- CSV adds `alive_target`, `alive_min`, `alive_max`, `alive_avg`, `alive_samples`, `alive_target_violations`, `alive_target_hold_pct`.
+- Runner validates 60 TPS, 600 samples/row, 18,000 samples/profile, exact min/max/average 1000, zero violations, 100% hold, 30 complete rows and exact round-robin `direct_spawned_by_type_json` / `alive_by_type_json`.
+- Profiles: Historical Native, Historical GDScript, Current Native, Current GDScript. Historical round-robin spans all six configured types; Current pool contains Goblin. Custom weighted remains covered by existing functional/Full scenarios; it is not included in this four-profile high-density Endurance gate.
+- Mode `endurance` now executes natural Endurance plus separate `high_density_endurance`; `endurance-density` runs only the new gate; `all` includes both.
+
+### 23.3. Offline verification
+
+- selftest: 12/12 PASS.
+- extended validator tests: 8/8 PASS.
+- analysis tests: 6/6 PASS.
+- interactive source tests: 16/16 PASS.
+- Runner contract tests: 16/16 PASS.
+- **Total: 58/58 PASS.**
+- Python compile: PASS; Runner `--help`: PASS; `verify_kit`: 45/45 checks PASS; patch apply/reverse: PASS.
+- GDScript parser, Windows PowerShell, Godot 4.6.3 runtime: **NOT RUN** (no Godot runtime in preparation environment).
+- Draft-02.4e Extended, Full, Endurance, Endurance-Density, Performance, Release, independent QA: **NOT RUN**.
+
+### 23.4. Acceptance limits / open issues
+
+- This fixture proves sustained active-entity processing at 1000 if Windows/Godot runtime later confirms it. It is not a natural-spawner test, not a performance verdict, not Release proof and not a 60-FPS guarantee.
+- Per-tick sampling adds diagnostic instrumentation; use this gate for population/stability proof, not as the authoritative performance benchmark.
+- Natural Endurance remains separate; its 1000 cap is still only an upper bound.
+- Full Draft-02.4d remains `FAIL_STRICT` due to known `DEBT-QA-003`; strict assertions remain enabled. Do not normalize trace differences or reorder production events.
+- Existing debts remain open: DEBT-QA-003, QA-NATIVE-001, QA-LIFECYCLE-001, PERF-C8.1a. `PERF-PRE-GAMEPLAY-001` remains mandatory; C8.2 remains deferred.
+- Candidate is not QA READY, not integrated and not accepted. Integration is owner-only.
+
+### 23.5. Coordination / archive synchronization
+
+- Current coordination TASKS v3.5 still describes the earlier Draft-02.4c/2.4d status; current RESOURCE_INDEX RES-009 still lists the earlier 2.4c artifacts; DEV_LOG records the ADM-013 closeout. These files were read but not modified.
+- Coordinator must register Draft-02.4e archive in RES-009 and reconcile DEV-C8.1b status after reviewing this STATE-only commit. Developer does not edit `coordination/` or `qa/`.
+- **Next executor:** project owner runs Extended → Full → Endurance on Draft-02.4e, sends evidence ZIPs and SHA-256 for analysis. Independent QA follows only after exact candidate and evidence are available.
+
