@@ -1,10 +1,10 @@
 # COORDINATOR_STATE — рабочее состояние координатора
 
-**Дата checkpoint:** 2026-12-04T17:42:00+03:00 (ADM-013 / ADM-014 follow-up; GitHub main HEAD до checkpoint: 792ca475e887cf2b5579316a7b78d6ecdd34156d).  
+**Дата checkpoint:** 2026-12-04T19:10:00+03:00 (ADM-013 / ADM-014 / DEV-C8.1b status sync; main HEAD at checkpoint start: a24c1c340f78a13b0d4e293eedcccbe9cda7ae17).  
 **Роль / владелец:** координатор.  
-**Последний проверенный административный HEAD до checkpoint:** 792ca475e887cf2b5579316a7b78d6ecdd34156d.  
+**Последний проверенный административный HEAD до checkpoint:** a24c1c340f78a13b0d4e293eedcccbe9cda7ae17.  
 **Последний подтверждённый игровой SHA:** bbe494e7ba127b560aba87d233551e53f1ab78de.  
-**Предыдущий blob STATE:** 925f4c0f5671f47a2f6b8c6f6a36763a6b2a9a0b.  
+**Предыдущий blob STATE:** b5145d18e005166f36cfe2119f3e47cc274c1aa6.  
 **Разрешённый путь:** coordination/COORDINATOR_STATE.md — единственный STATE, который обновляет координатор.
 
 > Навигационный снимок. GitHub main — источник фактического состояния; TASKS.md — канонический реестр; DEV_LOG.md — журнал решений. Исторический STATE до DEC-014 доступен в [родительском коммите](https://github.com/Vskurilov/goblin-survivors/blob/3e08f06c48220d24ad9bcfa1ee64dc9ec03b4e6d/coordination/COORDINATOR_STATE.md).
@@ -13,8 +13,8 @@
 - **QA-RELEASE-001: CLOSED / ACCEPTED 03.12.2026 — PASS WITH RISKS.** Руководитель одобрил итоговое независимое заключение [QA-RELEASE-001-002](../qa/reports/RELEASE/QA-RELEASE-001-002.md) по игровому SHA bbe494e7ba127b560aba87d233551e53f1ab78de. QA report фиксирует границы доказательств и Runner v4 reporting defect; приёмка не распространяется на отдельные технические долги.
 - **Архив QA-RELEASE-001: ARCHIVE PASS.** Пакет ARC-QA-RELEASE-001-QA-001 зарегистрирован; QA role status = READY, coordinator validation = PASS. Исправленный Runner Kit ARCHIVE-FIX-01 и manifest revision 02 независимо получены, проверены по raw bytes и metadata, их SHA-256 совпадают; внутренние проверки ZIP и manifest PASS. Исторические Runner Kit v4 и manifest revision 01 сохранены без изменений.
 - **C8.1a принят руководителем 02.12.2026** с QA verdict PASS WITH RISKS на bbe494e7ba127b560aba87d233551e53f1ab78de (DEC-010). [QA-C8.1a-FINAL](../qa/reports/C8.1/QA-C8.1a-FINAL.md) опубликован QA-коммитом [a32db89](https://github.com/Vskurilov/goblin-survivors/commit/a32db8975df3b181dc5d59d36eb39c84db33a200). QA-C8.1AB-002 относится только к историческому локальному кандидату на базе e832a45 + patch.
-- QA-001/002 закрыты; QA-003 остаётся открытым принятым техническим долгом, strict parity активна и красная. QA-NATIVE-001, QA-LIFECYCLE-001 и PERF-C8.1a остаются отдельными открытыми задачами. C8.1b не оценён, не принят; DEV-C8.2 отложен.
-- [Compare game → HEAD](https://github.com/Vskurilov/goblin-survivors/compare/bbe494e7ba127b560aba87d233551e53f1ab78de...86212820b21ece24e44d6c57bce9604beffc6b7f): 79 коммитов вперёд, 0 назад; 22 изменённых пути только в coordination/, plans/DEVELOPER_STATE.md и qa/; игровых файлов в результирующем diff нет.
+- QA-001/002 закрыты; QA-003 остаётся открытым принятым техническим долгом, strict parity активна и красная. QA-NATIVE-001, QA-LIFECYCLE-001 и PERF-C8.1a остаются отдельными открытыми задачами. C8.1b Draft-02.4c не интегрирован, не QA READY и не принят; DEV-C8.2 отложен.
+- [Compare game → HEAD](https://github.com/Vskurilov/goblin-survivors/compare/bbe494e7ba127b560aba87d233551e53f1ab78de...a24c1c340f78a13b0d4e293eedcccbe9cda7ae17): 117 коммитов вперёд, 0 назад; изменённые пути только в coordination/, plans/DEVELOPER_STATE.md и qa/; игровых файлов в результирующем diff нет.
 - ADM-010 закрыта; CT-01—CT-08 всех ролей пройдены в предыдущих сессиях, см. [cf855cc](https://github.com/Vskurilov/goblin-survivors/commit/cf855cc4e0279bce879a257e65d5dc53f66e77b9). ADM-006 закрыта; ADM-011 CLOSED / PASS; ADM-012 CLOSED, первая фактическая archive validation выполнена и отслеживается отдельной ARC-задачей.
 
 
@@ -32,7 +32,7 @@
 | PERF-C8.1a | OPEN; separation +16,9% (+0,255 мс) при 3000 | Руководитель + разработчик, QA проверяет; RAMP 2000/3000, идентичные сцены, raw baseline CSV, хеши/diff сцен, mean/P99/max/separation |
 | QA-LIFECYCLE-001 | OPEN; покрытие неполное | Разработчик + QA; per-target gem/drop: один на настоящую смерть при наличии ресурса, ноль на despawn; callback/reentrancy assertions |
 | DEBT-QA-003 | OPEN, принятый долг | Разработчик + QA; отдельный согласованный handoff/срез, strict parity не ослаблять |
-| DEV-C8.1b / QA-C8.1b-FINAL | DEV: подготовительная фаза разрешена (DEC-012), BOOTSTRAP + handoff proposal; реализация ожидает согласования scope. QA: ожидает утверждённый handoff и candidate | Разработчик → руководитель → QA → руководитель; без реконструкции scope и без игрового кода до явного одобрения |
+| DEV-C8.1b / QA-C8.1b-FINAL | DEV: Draft-02.4c Extended PASS, Performance measured without verdict, Endurance PASS_ENDURANCE_SMOKE_ONLY; Full pending manager authorization. Candidate not integrated/accepted. QA: independent C8.1b audit pending exact Full handoff/candidate/evidence | Руководитель authorizes Full → developer handoff → independent QA → manager acceptance |
 | DOC-001 | Частично выполнена | Координатор + разработчик; корневая/экспортная README и технические документы требуют сверки; не переписывать историю |
 | BACKUP-001 | Запланирован | Координатор + руководитель; после DOC-001, проверяемый полный бэкап перед геймплеем, SHA-256 и восстановление |
 | DEV-C8.2 | Отложен | PERF-001 и явное решение руководителя |
@@ -271,8 +271,42 @@ QA-RELEASE-001 remains **ACCEPTED — PASS WITH RISKS** on game SHA bbe494e7ba12
 
 ### 16.6. Следующий шаг
 
-1. QA самостоятельно обновляет только `qa/QA_STATE.md`, отражая clean-chat round-trip PASS из отдельной сессии; публикует commit и подтверждает diff/readback.
-2. Разработчик самостоятельно обновляет только `plans/DEVELOPER_STATE.md`, явно фиксируя результат CT-09 clean-chat recovery, CHECKPOINT NOW / EMERGENCY HANDOFF и ограничения архивирования; публикует commit и подтверждает diff/readback. Дополнительная передача данных в чат координатора не требуется.
-3. Координатор повторно сверяет main HEAD, оба owner STATE, commits/diffs, Drive links/metadata, SHA и полномочия; только после этого решает вопрос о закрытии ADM-013.
-4. C8.1b technical next step остаётся Endurance; не запускать Full до анализа Endurance evidence.
+1. QA owner checkpoint опубликован и прочитан координатором; QA-role CT-09 — PASS WITH RISKS. §14.5 QA_STATE сохраняет исторический до-round-trip статус, актуальный итог находится в summary и §16.
+2. Разработчик самостоятельно обновляет только `plans/DEVELOPER_STATE.md`, явно фиксируя clean-chat BOOTSTRAP result, CHECKPOINT NOW / EMERGENCY HANDOFF и ограничения архивирования; публикует STATE-only commit и подтверждает diff/readback.
+3. Координатор повторно сверяет main HEAD, developer owner STATE, commits/diffs, Drive links/metadata, SHA и полномочия; только после этого решает вопрос о закрытии ADM-013.
+4. C8.1b next technical gate — Full на точном Draft-02.4c только после явного разрешения руководителя; затем exact handoff и independent QA.
 
+
+
+## 17. ADM-013 / ADM-014 / DEV-C8.1b — developer clean-chat report and source synchronization
+
+**Дата/время checkpoint:** 2026-12-04T19:10:00+03:00.  
+**Main HEAD на начало checkpoint:** `a24c1c340f78a13b0d4e293eedcccbe9cda7ae17`.  
+**Game/base SHA:** `bbe494e7ba127b560aba87d233551e53f1ab78de`.  
+**Предыдущий COORDINATOR_STATE blob:** `b5145d18e005166f36cfe2119f3e47cc274c1aa6`.  
+**Write boundary:** только `coordination/`; Developer STATE, QA_STATE, игровые исходники и QA verdict не редактировались.
+
+### 17.1. GitHub / owner STATE
+
+- Проверены GitHub main, repository metadata, compare game SHA → main (117 ahead / 0 behind), current Developer STATE, QA_STATE, TASKS, RESOURCE_INDEX, DEV_LOG, PROJECT_ENTRYPOINT и CT-09.
+- Main HEAD `a24c1c340f78a13b0d4e293eedcccbe9cda7ae17` — STATE-only commit разработчика: parent `3d5de28d40ca1c76ec155d15074ef4d1b3b90a1e`, изменён только `plans/DEVELOPER_STATE.md`. Current Developer STATE blob `5c0e562977838cc0146d4f01761e3144658ab04d`; current QA_STATE blob `d4d4233fbc6db9546a23d09c0dea373aeb5961ba`.
+- Developer BOOTSTRAP REPORT из отдельного чата получен. По содержанию он восстанавливает роль, разрешённый write path, DEV-C8.1b, base/candidate SHA, тестовые результаты, evidence, ограничения и следующий gate; существенные технические утверждения согласуются с current DEVELOPER_STATE. Shared chat URL в текущем инструментальном контексте недоступен, поэтому независимая проверка выполнена по полному вставленному отчёту и каноническим источникам.
+- Developer clean-chat BOOTSTRAP — reported PASS / source-consistent. Но formal owner STATE checkpoint ещё не опубликован: текущий DEVELOPER_STATE §15.4 всё ещё фиксирует clean-chat round-trip BLOCKED / NOT RUN, CHECKPOINT NOW PARTIAL и EMERGENCY HANDOFF PARTIAL. Координатор не меняет plans/DEVELOPER_STATE.md; требуется owner-only update с точным временем ISO 8601 + timezone.
+- QA_STATE summary и §16 фиксируют QA-role CT-09 PASS WITH RISKS, clean-chat round-trip PASS, CHECKPOINT NOW PASS и EMERGENCY HANDOFF procedural PASS. §14.5 сохраняет исторический до-round-trip PARTIAL/BLOCKED result; это не текущий итог. Ранее синхронизированные TASKS/RESOURCE_INDEX statements о необходимости QA owner update были устаревшими.
+
+### 17.2. C8.1b evidence and technical gate
+
+- Extended run `20261204-133751-065`: 27 PASS, 4 EXPECTED_FAIL_CLEAN, 1 PASS_BYTE_EXACT; Interactive Native/GDScript PASS. Drive ID `1mmD9HcQ6TUOk_PugnzMrMOv3-iL72EA9`, 198,700 B, SHA-256 `992625084928a3e07b14e8a685c5c34b68f067e41e159cd0532f9cda1ac1269b`.
+- Performance run `20261204-140328-230`: 12/12 processes, 36 windows; `MEASURED_NOT_A_PERFORMANCE_VERDICT`. Drive ID `1fIEaal6dkJSLAYTL_wQ3u2SzbeCjP8sq`, 234,209 B, SHA-256 `6fe067790d17f6b212954ea747965c281a85df2c1fb549d2014c806581e2a503`.
+- Read-only Drive metadata in this checkpoint independently confirms both runtime IDs, filenames, MIME application/zip, exact sizes, SHA-256 and parent `03_DEVELOPMENT/Handoffs`. Byte-level raw readback, ZIP CRC and internal SHA256SUMS counts are developer-reported in DEVELOPER_STATE; coordinator did not re-download/re-hash runtime ZIPs in this checkpoint.
+- Endurance run `20261204-180723-772`: `PASS_ENDURANCE_SMOKE_ONLY`; four profiles, configured cap 1000 not reached, max observed boundary 269. ZIP 463,772 B / SHA-256 `46cc1628cb7b3549a6fe8e86ed0ef7bcb4128a9a968fe8a5b61d2cf8f3a9cab7`; CHAT-LOCAL / NOT ARCHIVED.
+- Full suite, Release runtime, full strict Native/GDScript parity, independent C8.1b QA, integration and manager acceptance remain NOT RUN / NOT DONE. Full is the next technical gate only after explicit manager authorization; no run was initiated by coordinator.
+- Candidate ZIP and handoff metadata also match RES-009. Last known Windows working copy remains inaccessible and dirty paths remain protected: `M scenes/Main.tscn`, `M scenes/debug/stress_test.tscn`, `?? C8.1-profiling.patch`. No reset/clean/revert.
+
+### 17.3. CHECKPOINT NOW / EMERGENCY HANDOFF
+
+- Coordinator role: source verification and this coordination-only checkpoint PASS. Current local checkout/git status: NOT INSPECTED; no local project checkout was used.
+- Platform incident exact text, screenshot, original chat ID/URL and precise time remain NOT CAPTURED; cause remains LIKELY / NOT CONFIRMED. Exact context meter, hidden threshold and guaranteed background warning are unavailable.
+- No Godot/gameplay tests, builds, native rebuilds, performance measurements, Drive uploads, duplicate uploads or permission changes were performed by coordinator.
+- Overall ADM-013 remains OPEN / PARTIAL until Developer publishes owner STATE-only CT-09 checkpoint and coordinator verifies exact commit/diff/readback, links, SHA and authority boundaries. QA-role checkpoint is already PASS WITH RISKS.
+- Project Files mirror attached in this Project is v1.0; canonical GitHub entrypoint has been updated to v1.2. New v1.2 mirror is supplied to the leader for manual replacement; Project Files does not auto-sync.
