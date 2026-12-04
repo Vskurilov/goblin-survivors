@@ -403,6 +403,8 @@ These checks satisfy the CT-09 developer artifact-preservation/readback requirem
 **Only remaining action:** developer must publish an owner STATE-only update in plans/DEVELOPER_STATE.md with the two canonical Drive IDs/links, exact size/SHA-256, CRC/internal sums/readback, and a corrected administrative CT-09 status. Coordinator then verifies that commit/diff/readback and closes ADM-013 if no new administrative discrepancy appears. No C8.1b technical QA, Release, integration or performance gate is awaited.
 ## 20. ADM-013 / CT-09 final coordinator closeout — 04.12.2026
 
+**This final section supersedes interim ADM-013 statuses in §§18–19; those sections preserve their contemporaneous history.**
+
 ### 20.1. Developer owner commit verification
 
 Current main HEAD at start of closeout: 6a3379d288f5b2ab9985bfcaa8050cddc6df0542; game/base SHA remains bbe494e7ba127b560aba87d233551e53f1ab78de.
@@ -411,7 +413,7 @@ Verified developer commit [6a3379d](https://github.com/Vskurilov/goblin-survivor
 - parent 1ccbb802b9415c396a44aca1f6e30d0f2c420943;
 - only changed path: plans/DEVELOPER_STATE.md;
 - 84 additions / 23 deletions;
-- commit-time STATE blob and current main readback both 810643994beb54c6d41a605dd58afc967f7436e6;
+- Immediate post-commit readback of owner commit 6a3379d matched blob 810643994beb54c6d41a605dd58afc967f7436e6. A later developer technical STATE-only commit 015e23348e267d9ddbba7c748c5efe0d6cf38529 (parent 6a3379d; only plans/DEVELOPER_STATE.md, 83 additions / 4 deletions) records Draft-02.4d Endurance evidence; its blob e06d05981ac401a91e37af82bf560bf4b10e73e1 matches current main readback. The CT-09 owner verdict in §21.1 remains PASS WITH RISKS;
 - owner verdict in §21.1 is PASS WITH RISKS; six-item archive inventory is in §21.2; residual risks are explicitly listed in §21.3.
 No owner STATE, QA file, gameplay file, or Drive permission was changed by coordinator.
 
@@ -423,13 +425,13 @@ No owner STATE, QA file, gameplay file, or Drive permission was changed by coord
 | QA | [cd54ae3](https://github.com/Vskurilov/goblin-survivors/commit/cd54ae34142119474d2a7b9aa61bcd39b563731d), only qa/QA_STATE.md; blob d4d4233fbc6db9546a23d09c0dea373aeb5961ba | PASS WITH RISKS |
 | Developer | [6a3379d](https://github.com/Vskurilov/goblin-survivors/commit/6a3379d288f5b2ab9985bfcaa8050cddc6df0542), only plans/DEVELOPER_STATE.md; blob 810643994beb54c6d41a605dd58afc967f7436e6 | PASS WITH RISKS |
 
-The three role-specific clean-chat recovery/checkpoint results are present in their own STATE files. QA and Developer limitations are accurately disclosed; no missing incident data or current local Git status has been invented.
+The three role-specific clean-chat recovery/checkpoint results are present in their own STATE files. QA and Developer limitations are accurately disclosed; no missing incident data or current local Git status has been invented. QA_STATE's statement that ADM-013 was still OPEN was accurate at its 18:06 checkpoint and is superseded by this later coordinator closeout; QA-owned STATE was not edited.
 
 ### 20.3. Archive and scope check
 
 The six-item Draft-02.4c developer CT-09 archive set is canonical in RESOURCE_INDEX RES-009: Candidate ZIP, Developer handoff, Extended, Performance, Endurance and Full. Coordinator independently downloaded the Endurance and Full Drive objects and verified exact size/source SHA-256, ZIP CRC (62 / 251 entries), internal SHA256SUMS (61/61 / 250/250), MIME and Handoffs parent. Raw Drive readback matches source hashes. No duplicate or repackaging was performed.
 
-Later Draft-02.4d Full run 20261204-194837-110 remains CHAT-LOCAL / NOT ARCHIVED as separate C8.1b technical evidence, outside the six-item CT-09 set. It must be preserved before its technical QA handoff, but it does not block ADM-013. C8.1b Full FAIL_STRICT / DEBT-QA-003, Release, independent QA, integration and manager acceptance are separate engineering gates.
+Later Draft-02.4d Full run 20261204-194837-110 (SHA-256 b6c05798f1e410e0f837c89b3863d38f93fc81e571defa3af0f541739946feca) and Endurance run 20261204-200714-787 (465,309 B; SHA-256 3496761dd0b0786e27de9cab4750dd3fe7d93805f45d7b8a8a41f0aac35a50a7) remain CHAT-LOCAL / NOT ARCHIVED as separate C8.1b technical evidence, outside the six-item CT-09 set. They must be preserved before their technical QA handoff, but they do not block ADM-013. C8.1b Full FAIL_STRICT / DEBT-QA-003, Release, independent QA, integration and manager acceptance are separate engineering gates.
 
 ### 20.4. Closeout decision
 
