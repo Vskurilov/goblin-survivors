@@ -1206,3 +1206,52 @@ Recomputed from raw tick-frame sidecars; milliseconds:
 - Since prior Developer checkpoint commit `ad827e1a816f6e212fa9a3f66c772197b00bc73f`, main advanced by six coordinator commits, all limited to `coordination/` paths. Developer read those coordination records but did not modify them. Developer write scope remains only `plans/DEVELOPER_STATE.md`.
 - Administrative HEAD before this STATE update: `a06a05d16c13948ebb6f622e325cb9ca1f26259e`. Compare from game base `bbe494e7ba127b560aba87d233551e53f1ab78de`: 171 ahead / 0 behind; changed paths are coordination/, plans/ and qa/ only, with no game source changes. Compare from previous Developer commit: 6 ahead / 0 behind, all five changed paths are coordination/.
 - Candidate remains not QA READY, not integrated and not accepted. Integration is owner-only.
+
+## 26. Draft-02.4g — Long Fight physics-tick accounting (05.12.2026)
+
+### 26.1. Identity and archive
+
+- Runner revision: `DRAFT-02.4g-LONG-FIGHT-TICK-ACCOUNTING`.
+- Main HEAD at preparation: `a06a05d16c13948ebb6f622e325cb9ca1f26259e`.
+- Game base remains `bbe494e7ba127b560aba87d233551e53f1ab78de`.
+- Game candidate source SHA-256 remains `1330729aff564ca68a8a21e6662ca1ea14d9f34fa09d66a66deb6ed0f8ce7f72`.
+- Game patch SHA-256 remains `67dcb4b0a759ddf4c5c47a485ccb38b3e62a14a8489bd6485e41ee054d8198f0`; production patch was not modified.
+- Package: `C8.1b-Developer-Draft-02-4g-LONG-FIGHT-TICK-ACCOUNTING.zip`; 4,727,952 bytes; SHA-256 `694870bff184d02d1731e722cdd1a6227f0f3156944f7ec0df3cd2477cba56bd`.
+- Drive: [Draft-02.4g package](https://drive.google.com/file/d/1WiFUz6ykJiFdS_d4mh8tRW3c1MZWmcQG/view); metadata readback confirms MIME application/zip, size and SHA-256 match. ZIP CRC PASS; manifest inventory 50/50; SHA256SUMS 51/51.
+
+### 26.2. Root cause and correction
+
+- Draft-02.4f per-window validation allowed 600–601 physics ticks for a 10-second row at 60 TPS / two physics steps per frame, but aggregate duration allowed only 0.06 seconds for 30 rows. Five permitted extra ticks equal 0.083333 seconds and triggered a false aggregate failure.
+- Aggregate duration now uses summed `window_ticks` and the sum of each window's explicit minimum/maximum tick allowance.
+- Every row retains strict tick bounds; 602 ticks in one 10-second row fails.
+- High-Density `alive_samples` must equal `window_ticks` per row and across the profile. Summary/report layers validate complete windows and CSV-derived sample/tick consistency.
+- Exact requested duration × TPS determines nominal expected sample count; 5.01 minutes correctly expects 18,036 samples across 31 windows.
+
+### 26.3. Offline verification
+
+- selftest: 12/12 PASS.
+- extended: 9/9 PASS.
+- analysis: 6/6 PASS.
+- interactive: 16/16 PASS.
+- Runner contract: 19/19 PASS.
+- Total: 62/62 PASS.
+- Python AST parse and Runner `--help`: PASS.
+- Patch reverse/apply/reverse reconstruction: PASS; reconstructed base Git blob matches `bb498b066460372f720a61d1509d71d62459d6b9`, forward patch reconstructs the candidate reference byte-exactly.
+- Regression matrix: 600/window PASS; one allowed 601 PASS; 602/window FAIL; missing samples FAIL; incomplete windows FAIL; CSV/report sample mismatch FAIL.
+
+### 26.4. Gates
+
+| Gate | Draft-02.4g status |
+|---|---|
+| Offline regression | 62/62 PASS |
+| Windows PowerShell runtime | NOT RUN |
+| Godot 4.6.3 endurance-density runtime | NOT RUN |
+| Release runtime | NOT RUN |
+| Independent QA | NOT RUN |
+| Integration / acceptance | NOT DONE |
+
+- Draft-02.4e Full remains FAIL_STRICT by DEBT-QA-003; assertions remain enabled.
+- Open debts remain: DEBT-QA-003, QA-NATIVE-001, QA-LIFECYCLE-001, PERF-C8.1a.
+- Next action: owner runs fresh Draft-02.4g `endurance-density` on Windows/Godot, verifies all four profiles, complete windows, per-row tick/sample equality, and report/CSV reconciliation; send new evidence ZIP + SHA-256 for review.
+- Draft-02.4g is a Runner-only correction, not a runtime verdict, not QA READY, not integrated and not accepted. Developer does not edit coordination/ or qa/.
+
