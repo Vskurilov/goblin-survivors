@@ -1,9 +1,9 @@
 # DEVELOPER_STATE — рабочее состояние разработчика
 
-**Дата checkpoint:** 2026-12-04T20:05:50+03:00 (Developer CT-09 / ADM-013 owner closeout)  
+**Дата checkpoint:** 2026-12-04 (Draft-02.4d Endurance evidence review; WorkRoot `20261204-200714-787`)  
 **Роль:** разработчик и соавтор  
 **Владелец:** разработчик  
-**Последний проверенный main HEAD до STATE-коммита:** `1ccbb802b9415c396a44aca1f6e30d0f2c420943`  
+**Последний проверенный main HEAD до STATE-коммита:** `6a3379d288f5b2ab9985bfcaa8050cddc6df0542`  
 **Базовый SHA игрового кода C8.1b:** `bbe494e7ba127b560aba87d233551e53f1ab78de`  
 **Игровой кандидат:** Draft-02.4c, не интегрирован; Runner kit обновлён до Draft-02.4d. Candidate blob `scripts/debug/stress_test.gd`: `3d15f182ad03b9b3763fa3f517bbceff67519a43`. Source SHA-256: `eeac51f742771eacba35c36b35b6506e2160b4a911d8e46feb8d3354405e8048`. Game patch SHA-256 (без изменений): `39043cedcb666f3186059ec4095b4fc41cb5a6e367826aeb36bb2c8a9cbbfbfb`.
 
@@ -12,10 +12,10 @@
 ## 1. Текущая позиция
 
 - **Активный срез:** DEV-C8.1b / P1, согласованный вариант B по DEC-013.
-- **Стадия:** Runner Draft-02.4d прошёл Windows/Godot Full runtime. Suite contract подтверждён: Full Long smoke 30 sec / 3×10 sec / cap 24; metadata/report/argv/CSV согласованы. Четыре long-smoke профиля завершились; Full в целом FAIL_STRICT по известному DEBT-QA-003: same-backend PASS, strict Native/GDScript parity FAIL. Offline suite 51/51 PASS. Endurance на Draft-02.4d, Release runtime и независимый QA — NOT RUN. Новое Full evidence пока CHAT-LOCAL / NOT ARCHIVED. Кандидат не QA READY, не интегрирован, не принят.
+- **Стадия:** Runner Draft-02.4d прошёл Windows/Godot Full и Endurance runtime. Full Long smoke contract подтверждён: 30 sec / 3×10 sec / cap 24; Full overall остаётся `FAIL_STRICT` по известному DEBT-QA-003 (same-backend PASS, strict Native/GDScript parity FAIL). Endurance contract подтверждён: 4 профиля × 300 sec / 30×10 sec, `PASS_ENDURANCE_SMOKE_ONLY`; фактические пики 256–264 (25.6–26.4% cap 1000), поскольку cap — верхняя граница, `minimum_alive_target=null`. Historical Native наблюдал 5/6 типов в sampled snapshots, Historical GDScript 6/6; полная детерминированная pool coverage не доказана. Offline suite 51/51 PASS. Performance runtime на 2.4d, Release runtime и независимый QA — NOT RUN. Кандидат не QA READY, не интегрирован, не принят.
 - **Scope:** debug stress infrastructure + внешний воспроизводимый A/B harness; Historical / Current / Custom без фиксированного лимита типов; Inspector/CLI; Interactive/Benchmark; функциональные проверки, строгие сравнения, CSV/traces и sensitivity controls.
 - **Non-scope:** production gameplay, Main.tscn, игровые ресурсы/формулы/контракты, C++, Debug/Release DLL, QA assertions. GDScript fallback сохраняется.
-- **Следующий gate:** отдельный Endurance runtime на Runner Draft-02.4d; затем проверить его contract, 300 sec / 30 rows per profile, actual peak и cap utilization. Не считать Full Long smoke проверкой всех типов пула или длительной endurance-нагрузкой. После Endurance — собрать точный handoff и передать кандидата/evidence независимому QA. Performance остаётся measurement без автоматического PASS/FAIL. Runner correction и успешный smoke не означают приёмку C8.1b.
+- **Следующий gate:** решить с руководителем, требуется ли отдельный high-density endurance target и детерминированная проверка покрытия всех Historical/Custom типов. Текущий контракт намеренно не задаёт minimum population/type coverage; не добавлять произвольный порог и не менять production mechanics. Затем решить, нужен ли отдельный Performance runtime на 2.4d (2.4c measurement относится к тому же неизменённому game source, но не подтверждает 2.4d Performance-mode runtime), и передать точный handoff независимому QA. Full остаётся `FAIL_STRICT`; Performance остаётся measurement без автоматического PASS/FAIL. Runner correction и smoke PASS не означают приёмку C8.1b.
 
 ## 2. Активная задача
 
@@ -813,3 +813,82 @@ The six items below are registered under `03_DEVELOPMENT/Handoffs` / RESOURCE_IN
 **Precondition:** this commit is visible on GitHub main and the only changed path is `plans/DEVELOPER_STATE.md`.  
 **Developer action remaining for ADM-013:** none unless the coordinator identifies a concrete discrepancy.  
 **Separate technical next step:** preserve the new Draft-02.4d Full raw ZIP, then run separate Draft-02.4d Endurance and prepare the exact technical handoff for independent QA.
+
+
+## 22. Draft-02.4d — Windows Endurance runtime evidence (04.12.2026)
+
+### 22.1. Идентификация и целостность
+
+- **Run / WorkRoot:** `20261204-200714-787` (ID recovered from evidence paths); metadata timestamp `2026-12-04T17:07:15.663301Z` (20:07:15 +03).
+- **Evidence:** user-provided `C8.1b-draft02-evidence(20261204-172927).zip`, 465,309 bytes; SHA-256 `3496761dd0b0786e27de9cab4750dd3fe7d93805f45d7b8a8a41f0aac35a50a7`.
+- ZIP: 64 entries; CRC PASS; `SHA256SUMS.txt`: 63/63 payload files PASS; no unlisted payload entries.
+- Runner revision: `DRAFT-02.4d-RUNNER-CONTRACT-FIX`; suite `endurance`; report status `PASS_ENDURANCE_SMOKE_ONLY`.
+- Game base: `bbe494e7ba127b560aba87d233551e53f1ab78de`. Candidate source SHA-256 `eeac51f742771eacba35c36b35b6506e2160b4a911d8e46feb8d3354405e8048`; reference check `PASS_BYTE_EXACT`.
+- Environment: Windows 11 build 22631; Godot `4.6.3.stable.steam.7d41c59c4`; DEBUG editor executable (no Release proof); Intel Core i5-9400F / 6 cores; NVIDIA RTX 4060; Mobile renderer / D3D12; 1280×720 window, 640×360 view, VSync off; physics TPS 60.
+- Process records: 8 total (base/candidate import+parse: 4; endurance profiles: 4); all exit code 0; no timeouts. 34 log files scanned; no `ERROR`, `SCRIPT ERROR`, parse error or warning found.
+- Offline tests: selftest 12/12, extended 6/6, analysis 6/6, interactive 15/15, runner contract 12/12 — **51/51 PASS**.
+- Source inventory: 255 paths in Base and Candidate; exactly one changed tracked path, `scripts/debug/stress_test.gd`. No C++, DLL, Main.tscn, stress_test.tscn, resource or production gameplay path changed. Supplied checkout dirty state preserved: `M scenes/Main.tscn`, `M scenes/debug/stress_test.tscn`, `?? C8.1-profiling.patch`.
+
+### 22.2. Runner suite-contract verification
+
+- `metadata.json` and `report.json` contain identical `suite_contract` objects: schema v1, suite `endurance`; Full smoke `applicable=false`; Endurance `applicable=true`.
+- Endurance contract: 5.0 min / 300 sec; 10 sec per row; 30 expected rows per profile; cap 1000; `cap_semantics=upper_bound_not_population_target`; `minimum_alive_target=null`.
+- All four Godot argv records carry `minutes=5.0`, `row=10`, `cap=1000`, seed 7 and expected backend/pool. CSV `c81b_config` headers agree.
+- Four CSVs each contain exactly 30 complete rows; all rows `window_complete=1`, `config_changed=0`, each row reports 10.0 game seconds. Total observed game time is exactly 300 sec/profile. Total across profiles is 1,200 sec (20 game minutes).
+- Four tick-frame sidecars contain 71,991 samples total (17,997 Historical Native; 17,998 in each other profile); backend labels and seed 7 are consistent.
+- **Conclusion:** Draft-02.4d Endurance contract is runtime-confirmed. This does not upgrade the suite beyond its explicit `PASS_ENDURANCE_SMOKE_ONLY` meaning.
+
+### 22.3. Actual load and pool coverage limitation
+
+| Profile | Peak sampled alive | Cap utilization | Observed types in sampled snapshots |
+|---|---:|---:|---:|
+| Historical Native | 264 | 26.4% | 5/6; Orc not observed |
+| Historical GDScript | 259 | 25.9% | 6/6 |
+| Current Native | 257 | 25.7% | 1/1 Goblin |
+| Current GDScript | 256 | 25.6% | 1/1 Goblin |
+
+- The configured cap 1000 is explicitly an upper bound, not a population target. No minimum alive target is configured. The run therefore validates five-minute endurance at the observed population range (50–264 sampled alive), **not** a sustained 1000-enemy load.
+- Historical Native sampled `alive_by_type_json` union contains five configured types; Historical GDScript contains all six. The report's `coverage_basis` is end-of-window snapshots plus direct stress spawns, not full ordinary-spawner history. Therefore Orc absence in Native snapshots is a coverage gap, not proof it never spawned. Full deterministic pool-type coverage remains NOT PROVEN.
+- Current pool contains only Goblin by design. This Endurance suite does not include Custom weighted; Custom is covered in other functional smoke scenarios, not in this four-profile endurance contract.
+- No arbitrary minimum population or type-count threshold was retroactively introduced. If the owner requires a 1000-alive stress target or deterministic all-type coverage, define a separate approved harness fixture/contract before implementation; do not alter production gameplay to force it.
+
+### 22.4. Runtime stability and descriptive metrics
+
+Exact global statistics from raw physics tick-frame sidecars; milliseconds:
+
+| Profile | Tick mean | P99 | Max | Tick samples >16.67 ms |
+|---|---:|---:|---:|---:|
+| Historical Native | 1.860 | 4.007 | 32.303 | 1.111% |
+| Historical GDScript | 6.921 | 10.479 | 32.516 | 1.111% |
+| Current Native | 1.676 | 2.495 | 16.948 | 0.006% |
+| Current GDScript | 2.744 | 3.858 | 32.175 | 0.017% |
+
+- No tick samples exceeded 33.33 ms. These are descriptive Debug/editor measurements, not a performance acceptance verdict or Release guarantee.
+- CSV `orphans` remained 0 in all 120 windows. Resource count remained constant per pool: Historical 134, Current 107. Static memory range: Historical 48.203–53.385 MB (Native) / 48.203–53.079 MB (GDScript); Current 48.069–48.361 MB (Native) / 48.051–48.361 MB (GDScript). These counters show no orphan/resource-count accumulation in this run, but do not constitute a dedicated memory-leak proof.
+- Game speed remained approximately 1.0005×; exact per-profile values are in report/analysis JSON. No runtime warnings/errors were found.
+- Endurance report status is smoke-only. `same_backend`, `strict_cross_backend`, and `known_baseline_exact` are NOT_RUN in this suite; no parity conclusion is drawn from Endurance.
+
+### 22.5. Gate status and next action
+
+| Gate | Draft-02.4d result |
+|---|---|
+| Offline | 51/51 PASS |
+| Full contract runtime | PASS — 30 sec / 3×10 sec / cap24; Full overall remains FAIL_STRICT |
+| Endurance contract runtime | PASS — 300 sec / 30×10 sec × 4 profiles |
+| Endurance density 1000 alive | NOT PROVEN; cap is upper bound, observed peak 256–264 |
+| Deterministic all-Historical-type coverage | NOT PROVEN; Native sampled snapshots 5/6 |
+| Performance runtime on 2.4d | NOT RUN |
+| Release runtime | NOT RUN |
+| Independent QA | NOT RUN |
+| Integration / manager acceptance | NOT DONE |
+
+- New Endurance evidence is a received chat attachment, locally verified as above. Google Drive upload/readback and RESOURCE_INDEX registration are NOT RUN / NOT ARCHIVED; no Drive ID is claimed.
+- Current main HEAD before this STATE update: `6a3379d288f5b2ab9985bfcaa8050cddc6df0542`; Game base `bbe494e7ba127b560aba87d233551e53f1ab78de`; compare 143 ahead / 0 behind. Changes since game base are administrative only; no game source paths.
+- Current TASKS v3.3 / DEV_LOG / RESOURCE_INDEX still describe the earlier Draft-02.4c Endurance and Draft-02.4d Full evidence; coordinator must reconcile the new Draft-02.4d Endurance run in coordination scope. Developer does not edit `coordination/`.
+- **Next decision:** owner to decide whether C8.1b requires (a) a minimum live-population target and (b) deterministic Historical/Custom pool-type coverage. The present contract does not include either. Do not silently add thresholds. Performance runtime on 2.4d, if required for Runner-mode verification, is separate from the valid 2.4c measurements of the same unchanged game source.
+- Full remains `FAIL_STRICT` due to known `DEBT-QA-003`; do not weaken strict assertions. Performance remains `MEASURED_NOT_A_PERFORMANCE_VERDICT`. Release runtime and independent QA remain NOT RUN. No candidate integration.
+- Open debts remain open: DEBT-QA-003, QA-NATIVE-001, QA-LIFECYCLE-001, PERF-C8.1a. `PERF-PRE-GAMEPLAY-001` remains mandatory; C8.2 remains deferred.
+
+### 22.6. Bootstrap for the next Developer chat
+
+> Продолжай DEV-C8.1b / P1. Сначала прочитай актуальные PROJECT_ENTRYPOINT, PROJECT_RULES, ROLES, CONTINUITY_PROTOCOL, TASKS, DEV_LOG и DEVELOPER_STATE; проверь свежий main HEAD и game base. Игровой кандидат остаётся Draft-02.4c на base `bbe494e7ba127b560aba87d233551e53f1ab78de`; Runner kit — Draft-02.4d (`DRAFT-02.4d-RUNNER-CONTRACT-FIX`), Drive ID `1tfSi0YxKG6ydAbBYGo0m1MmArjC3ylOI`, SHA-256 `ebd40a251384afd0e80d950c17a7643593f1b0ceec72594b5f49ad0d99170b2a`. Draft-02.4d Full runtime contract PASS but overall `FAIL_STRICT` by DEBT-QA-003; Full evidence Run ID `20261204-194837-110`, SHA-256 `b6c05798f1e410e0f837c89b3863d38f93fc81e571defa3af0f541739946feca`. Draft-02.4d Endurance runtime `PASS_ENDURANCE_SMOKE_ONLY`: Run ID `20261204-200714-787`, SHA-256 `3496761dd0b0786e27de9cab4750dd3fe7d93805f45d7b8a8a41f0aac35a50a7`; four profiles 300 sec / 30 rows each, actual peaks 256–264 only (cap 1000 is upper bound; no minimum target); Historical Native sampled 5/6 types, GDScript 6/6. Do not call this 1000-alive endurance or full deterministic type coverage. Offline 51/51 PASS. Performance on 2.4d, Release, independent QA and integration NOT RUN. Full remains `FAIL_STRICT`; do not weaken DEBT-QA-003. Only write path `plans/DEVELOPER_STATE.md`; do not edit coordination/ or qa/ and do not integrate the patch.
