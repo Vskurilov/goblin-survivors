@@ -1,6 +1,6 @@
 # Beard ’n’ Horde — журнал разработки и решений
 
-Версия 1.2 | 04.12.2026 | Ответственный: координатор. Журнал добавляется по событиям, а не переписывается задним числом.
+Версия 1.3 | 04.12.2026 | Ответственный: координатор. Журнал добавляется по событиям, а не переписывается задним числом.
 
 ## Источники и достоверность
 
@@ -538,3 +538,47 @@ DEC-014 дополняет DEC-011: немедленное промежуточ�
 - TASKS обновлён до v2.8: зафиксированы актуальные версии регламентов, readback QA, статусы round-trip трёх ролей и сохранён ADM-013 OPEN. Coordinator source/readback review PASS, coordinator clean-chat round-trip PENDING.
 - Полномочия соблюдены: изменены только coordination/TASKS.md, coordination/COORDINATOR_STATE.md и coordination/DEV_LOG.md. QA_STATE, DEVELOPER_STATE, игровые файлы и QA verdict не изменялись.
 - Следующий gate: успешный чистый новый чат каждой из трёх ролей. До этого ADM-013 не закрывать.
+
+
+## 04.12.2026 — ADM-013 / ADM-014 follow-up: coordinator recovery, role reports and C8.1b Performance readback
+
+### GitHub and source verification
+
+- Проверен актуальный GitHub main до coordinator checkpoint: `792ca475e887cf2b5579316a7b78d6ecdd34156d`. Игровой SHA: `bbe494e7ba127b560aba87d233551e53f1ab78de`. Compare: 106 ahead / 0 behind; изменённые пути в административных/STATE областях `coordination/`, `plans/DEVELOPER_STATE.md`, `qa/`; игровых файлов нет.
+- Последний commit `792ca475` изменил только `plans/DEVELOPER_STATE.md`; его diff проверен. Developer STATE blob: `5ad8c56b05a70d20f4a4ce92691bce99d1a854e9`. QA_STATE blob: `b572ae119a7ec8d16c2c26814feff8cf5a32fb14`.
+- Актуальные правила: PROJECT_RULES v1.7 / `a67bcb4b4ad89cf996cbd990aab55c9ba087f9d9`; ROLES v1.6 / `92b44f20ef92d153aaa306bbc987d258fc38224b`; CONTINUITY v1.3 / `5fd1dde00f6e72dbd9a1e64d322831457cde0d16`; CT-09 v1.2 / `c38faae21b6d7ff09e5a2f7d822a7a1f52e4fb2c`. До обновления: TASKS v2.8 / `a938110a4d8d7e35bca5c027f9d3bc519bf363bf`; RESOURCE_INDEX v1.6 / `4d162d187dbba34a7e78bbb8b676555ca8e3a878`; DEV_LOG v1.2 / `fa0a23f27489a645e71a56d2953a3402cb7bd15c`; COORDINATOR_STATE blob `925f4c0f5671f47a2f6b8c6f6a36763a6b2a9a0b`; PROJECT_ENTRYPOINT v1.0 / `8e64e236fe9f6cc6a6b234884acc9b6ba2279e9e`.
+
+### C8.1b status corrected from Developer STATE
+
+- Draft-02.4c Extended remains PASS: run `20261204-133751-065`, 27 PASS, 4 EXPECTED_FAIL_CLEAN, 1 PASS_BYTE_EXACT, Interactive Native/GDScript PASS.
+- Performance suite is **COMPLETED — MEASURED_NOT_A_PERFORMANCE_VERDICT**, not NOT RUN: run `20261204-140328-230`; 12/12 Godot processes exit 0; 36 completed measurement windows; RAMP 1000/2000/3000 × Native/GDScript × profiling OFF/ON × 3 repeats. Evidence ZIP: 234,209 B; SHA-256 `6fe067790d17f6b212954ea747965c281a85df2c1fb549d2014c806581e2a503`; Developer STATE reports CRC PASS and SHA256SUMS 137/137 PASS. This is Windows 11 / Godot 4.6.3 Steam DEBUG editor evidence, not Release or a universal performance verdict.
+- Endurance and Full remain NOT RUN. Candidate remains non-integrated, not QA READY, not accepted. Next technical gate remains Endurance → analysis → Full → independent QA. No gameplay, C++, DLL or production scene changes are authorized by this update.
+
+### Drive readback and artifact boundaries
+
+- Candidate ZIP Drive ID `1tIQInTzSwnDQDgHh3nrB6vWg_OVJn3-Q` and handoff ID `1vLlGVluvIsylQnl0HoouK8guN3vAm4ln` were opened from `03_DEVELOPMENT/Handoffs`. Candidate raw bytes were downloaded and independently checked: 4,685,096 B; SHA-256 `b1320bea9ce1039f2c37abfdc902e307b9744f9729822302a6ce765cf9279937`; ZIP CRC PASS; internal SHA256SUMS 36/36 PASS. Patch SHA-256 `39043cedcb666f3186059ec4095b4fc41cb5a6e367826aeb36bb2c8a9cbbfbfb` is inside the archive.
+- Handoff content was read; folder listing reports 4,719 B. Its SHA-256 `f67a3b108c55d02af9ce39c2493398fd017a3f2c3c1ad078210fff183634dcfd` remains owner-reported. Drive metadata reports shared=false; access by other Google accounts is not established.
+- Performance evidence ZIP `C8.1b-draft02-evidence(4).zip`, 234,209 B / SHA-256 `6fe067790d17f6b212954ea747965c281a85df2c1fb549d2014c806581e2a503`, was not found in the Handoffs folder or Drive searches by filename, run ID and hash. Developer STATE describes it as a received chat attachment. It is therefore **CHAT-LOCAL / NOT ARCHIVED**; no Drive ID or canonical URL is claimed.
+- Leader clarification: no separate developer data handoff into the coordinator chat is required; the canonical Developer STATE and supplied bootstrap report are sufficient for this administrative source review. This does not misrepresent the Performance ZIP as archived or independently available.
+
+### CT-09 role status and coordinator checkpoint
+
+- **Coordinator:** the supplied independent recovery report states READ-ONLY BOOTSTRAP COMPLETED and successful recovery without relying on the previous chat. Current session independently rechecked GitHub main, separate game SHA, role STATEs, TASKS, DEV_LOG, RESOURCE_INDEX, entrypoint and Drive resources. CHECKPOINT NOW is executed in this checkpoint; EMERGENCY HANDOFF is recorded in COORDINATOR_STATE §16. Coordinator role result is PASS after commit/diff/readback.
+- **Developer:** supplied BOOTSTRAP REPORT restores the current task, base SHA, candidate, measured Performance status, risks and next step; it is consistent with published Developer STATE. The report does not itself document a formal CT-09 verdict or post-round-trip CHECKPOINT NOW / EMERGENCY HANDOFF in Developer STATE. RES-009 candidate ZIP and handoff are preserved; Performance raw ZIP remains chat-local. Developer CT-09 is not promoted to PASS by the coordinator.
+- **QA:** supplied separate clean-chat QA report states round-trip PASS and records successful restoration of role, current HEAD/game SHA, QA artifacts, authority boundaries and next step. Published QA_STATE blob `b572ae119a7ec8d16c2c26814feff8cf5a32fb14` still records PARTIAL and §14.5 BLOCKED / NOT RUN. Coordinator cannot edit QA_STATE; QA owner must reconcile the result in its only permitted path and publish/read back its own commit. No new raw QA artifacts or gameplay tests were reported.
+- **Overall ADM-013 remains OPEN / PARTIAL.** Coordinator will close only after Developer and QA owners publish their own CT-09 checkpoint results in their own STATE paths and the coordinator verifies exact commit/diff, links, SHA, artifact accessibility and permissions. A separate data handoff from developer into this coordinator chat is not required by the leader; owner STATE updates remain required.
+
+### CHECKPOINT NOW / EMERGENCY HANDOFF record
+
+- **Role / task:** Coordinator / ADM-013 and ADM-014 maintenance.
+- **Date:** 2026-12-04T17:42:00+03:00.
+- **Main HEAD before coordinator checkpoint:** `792ca475e887cf2b5579316a7b78d6ecdd34156d`; **game SHA:** `bbe494e7ba127b560aba87d233551e53f1ab78de`.
+- **Permitted write boundary:** `coordination/` only. No changes to game code, `plans/DEVELOPER_STATE.md`, `qa/QA_STATE.md`, QA reports/verdicts, or Drive sharing/ownership/retention.
+- **Local checkout / git status:** NOT INSPECTED; no local project checkout was used. Do not infer a clean working tree.
+- **Platform incident:** earlier “ошибка размера переписки” is recorded; exact system text, screenshot, original chat URL/ID and precise time are NOT CAPTURED. Conversation-length limit remains LIKELY / NOT CONFIRMED, not a diagnosis.
+- **Context Guard:** exact remaining context, hidden counter and background warning are unavailable. CHECKPOINT ADVISED is heuristic only; no percentage, fixed message limit or guaranteed pre-error warning is claimed.
+- **Recovery instruction:** if a chat no longer accepts messages, do not send handoff into it; use a new empty chat and BOOTSTRAP from GitHub/Drive/own STATE. Branch in new chat carries history only through the selected answer; later messages require separate reconciliation.
+- **Artifacts:** no new unique raw coordinator artifacts were created; coordinator output is committed in GitHub coordination/. Existing RES-009 files were read back as above. No duplicate uploads or permission changes.
+- **Tests/builds:** no Godot/gameplay tests, builds, native rebuilds or performance measurements were run by coordinator.
+- **Status:** CHECKPOINT NOW and EMERGENCY HANDOFF prepared; post-publication commit/diff/readback is the final verification step. Historical incident capture remains PARTIAL / NOT CAPTURED.
+
