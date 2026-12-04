@@ -1,10 +1,10 @@
 # COORDINATOR_STATE — рабочее состояние координатора
 
-**Дата checkpoint:** 2026-12-04T19:31:00+03:00 (ADM-013 closeout verification; main HEAD at checkpoint start: cabbed7b71b1c174ba817be68ce4473d85bba2cd).  
+**Дата checkpoint:** 2026-12-04 (Draft-02.4f High-Density runtime review; main HEAD at review start: ad827e1a816f6e212fa9a3f66c772197b00bc73f).  
 **Роль / владелец:** координатор.  
-**Последний проверенный административный HEAD до checkpoint:** cabbed7b71b1c174ba817be68ce4473d85bba2cd.  
+**Последний проверенный административный HEAD до checkpoint:** ad827e1a816f6e212fa9a3f66c772197b00bc73f.  
 **Последний подтверждённый игровой SHA:** bbe494e7ba127b560aba87d233551e53f1ab78de.  
-**Предыдущий blob STATE:** 5296bf386fa54d91f79ef0d0aaab9ad8ddc36747.  
+**Предыдущий blob STATE:** 95abd4a3843645a8d60d4d6e87ce0b7be8001faf.  
 **Разрешённый путь:** coordination/COORDINATOR_STATE.md — единственный STATE, который обновляет координатор.
 
 > Навигационный снимок. GitHub main — источник фактического состояния; TASKS.md — канонический реестр; DEV_LOG.md — журнал решений. Исторический STATE до DEC-014 доступен в [родительском коммите](https://github.com/Vskurilov/goblin-survivors/blob/3e08f06c48220d24ad9bcfa1ee64dc9ec03b4e6d/coordination/COORDINATOR_STATE.md).
@@ -13,14 +13,14 @@
 - **QA-RELEASE-001: CLOSED / ACCEPTED 03.12.2026 — PASS WITH RISKS.** Руководитель одобрил итоговое независимое заключение [QA-RELEASE-001-002](../qa/reports/RELEASE/QA-RELEASE-001-002.md) по игровому SHA bbe494e7ba127b560aba87d233551e53f1ab78de. QA report фиксирует границы доказательств и Runner v4 reporting defect; приёмка не распространяется на отдельные технические долги.
 - **Архив QA-RELEASE-001: ARCHIVE PASS.** Пакет ARC-QA-RELEASE-001-QA-001 зарегистрирован; QA role status = READY, coordinator validation = PASS. Исправленный Runner Kit ARCHIVE-FIX-01 и manifest revision 02 независимо получены, проверены по raw bytes и metadata, их SHA-256 совпадают; внутренние проверки ZIP и manifest PASS. Исторические Runner Kit v4 и manifest revision 01 сохранены без изменений.
 - **C8.1a принят руководителем 02.12.2026** с QA verdict PASS WITH RISKS на bbe494e7ba127b560aba87d233551e53f1ab78de (DEC-010). [QA-C8.1a-FINAL](../qa/reports/C8.1/QA-C8.1a-FINAL.md) опубликован QA-коммитом [a32db89](https://github.com/Vskurilov/goblin-survivors/commit/a32db8975df3b181dc5d59d36eb39c84db33a200). QA-C8.1AB-002 относится только к историческому локальному кандидату на базе e832a45 + patch.
-- QA-001/002 закрыты; QA-003 остаётся открытым принятым техническим долгом, strict parity активна и красная. QA-NATIVE-001, QA-LIFECYCLE-001 и PERF-C8.1a остаются отдельными открытыми задачами. C8.1b Draft-02.4c не интегрирован, не QA READY и не принят; DEV-C8.2 отложен.
+- QA-001/002 закрыты; QA-003 остаётся открытым принятым техническим долгом, strict parity активна и красная. QA-NATIVE-001, QA-LIFECYCLE-001 и PERF-C8.1a остаются отдельными открытыми задачами. C8.1b Draft-02.4e Full остаётся FAIL_STRICT по DEBT-QA-003; Draft-02.4f Endurance-Density runtime BLOCKED_OR_FAILED из-за несогласованных aggregate duration guards. Кандидат не интегрирован, не QA READY и не принят; DEV-C8.2 отложен.
 - [Compare game → HEAD](https://github.com/Vskurilov/goblin-survivors/compare/bbe494e7ba127b560aba87d233551e53f1ab78de...a24c1c340f78a13b0d4e293eedcccbe9cda7ae17): 117 коммитов вперёд, 0 назад; изменённые пути только в coordination/, plans/DEVELOPER_STATE.md и qa/; игровых файлов в результирующем diff нет.
 - ADM-010 закрыта; CT-01—CT-08 всех ролей пройдены в предыдущих сессиях, см. [cf855cc](https://github.com/Vskurilov/goblin-survivors/commit/cf855cc4e0279bce879a257e65d5dc53f66e77b9). ADM-006 закрыта; ADM-011 CLOSED / PASS; ADM-012 CLOSED, первая фактическая archive validation выполнена и отслеживается отдельной ARC-задачей.
 
 
 ## 2. Задачи и владельцы
 
-| ID | Статус по TASKS v2.3 | Ответственный / условие |
+| ID | Статус по TASKS v3.6 | Ответственный / условие |
 |---|---|---|
 | ADM-011 | CLOSED / PASS | Координатор; оба ролевых commit/diff/readback проверены, итог в DEV_LOG |
 | ADM-012 | CLOSED — регламент опубликован; первое фактическое применение DEC-011 завершено 03.12.2026 с ARCHIVE PASS | Координатор + разработчик + QA; последующие архивные пакеты проверяются отдельно |
@@ -32,7 +32,7 @@
 | PERF-C8.1a | OPEN; separation +16,9% (+0,255 мс) при 3000 | Руководитель + разработчик, QA проверяет; RAMP 2000/3000, идентичные сцены, raw baseline CSV, хеши/diff сцен, mean/P99/max/separation |
 | QA-LIFECYCLE-001 | OPEN; покрытие неполное | Разработчик + QA; per-target gem/drop: один на настоящую смерть при наличии ресурса, ноль на despawn; callback/reentrancy assertions |
 | DEBT-QA-003 | OPEN, принятый долг | Разработчик + QA; отдельный согласованный handoff/срез, strict parity не ослаблять |
-| DEV-C8.1b / QA-C8.1b-FINAL | DEV: Draft-02.4c Extended PASS, Performance measured without verdict, Endurance PASS_ENDURANCE_SMOKE_ONLY; Full pending manager authorization. Candidate not integrated/accepted. QA: independent C8.1b audit pending exact Full handoff/candidate/evidence | Руководитель authorizes Full → developer handoff → independent QA → manager acceptance |
+| DEV-C8.1b / QA-C8.1b-FINAL | DEV: Draft-02.4e Extended PASS; Full FAIL_STRICT by DEBT-QA-003; Natural/High-Density Endurance PASS. Draft-02.4f offline 59/59 PASS; Windows High-Density runtime BLOCKED_OR_FAILED by aggregate duration guard despite exact 1000 alive on every recorded tick. Candidate not integrated/accepted. QA: independent C8.1b audit pending corrected runtime/handoff | Developer fixes validator duration bounds and reruns 2.4f; then exact candidate/evidence handoff → independent QA → manager acceptance |
 | DOC-001 | Частично выполнена | Координатор + разработчик; корневая/экспортная README и технические документы требуют сверки; не переписывать историю |
 | BACKUP-001 | Запланирован | Координатор + руководитель; после DOC-001, проверяемый полный бэкап перед геймплеем, SHA-256 и восстановление |
 | DEV-C8.2 | Отложен | PERF-001 и явное решение руководителя |
@@ -442,3 +442,40 @@ Coordinator PASS; QA PASS WITH RISKS; Developer PASS WITH RISKS. Three role-spec
 Non-blocking residual risks: historical platform incident details remain NOT CAPTURED; current Windows working-copy status was not freshly inspected and last-known dirty paths are recorded as last-known, not asserted current; exact context meter/background alert internals are unavailable. These limitations are explicitly disclosed and do not invalidate ADM-013 under the clarified administrative scope.
 
 TASKS, RESOURCE_INDEX and PROJECT_ENTRYPOINT are synchronized. No game code, QA verdict, Developer/QA STATE, Drive permission, ownership or retention was changed by coordinator.
+
+## 21. Draft-02.4f High-Density runtime review and coordination update — 04.12.2026
+
+### 21.1. Evidence and identity
+
+- Review began at administrative main HEAD ad827e1a816f6e212fa9a3f66c772197b00bc73f; game/base SHA remains bbe494e7ba127b560aba87d233551e53f1ab78de. Developer's Draft-02.4f kit remains separate from the game base.
+- Run ID 20261204-233110-239; metadata timestamp 2026-12-04T20:31:12.744553Z; Windows 11 build 22631; Godot 4.6.3.stable.steam.7d41c59c4; DEBUG editor executable (no Release proof).
+- Runner revision DRAFT-02.4f-HIGH-DENSITY-REPORT-FIX; reference byte-exact PASS; candidate source SHA-256 1330729aff564ca68a8a21e6662ca1ea14d9f34fa09d66a66deb6ed0f8ce7f72; only source-inventory difference scripts/debug/stress_test.gd (255 Base / 255 Candidate).
+- Evidence archive C8.1b-draft02-evidence(20261204-205521).zip: 410,349 bytes; SHA-256 80c3f3bfcc1db481a782ca9e47828350331718fa56fc5caab853f4bf85cbe99f; ZIP 62 entries / CRC PASS; SHA256SUMS 61/61 PASS. Uploaded unchanged to 03_DEVELOPMENT/Handoffs; Drive ID 1k4OpZX7qVqtGfvJ7r1tMTITn_Jcg50R-. Drive metadata confirms application/zip, size and SHA-256; registered as RES-011.
+- Offline 59/59 PASS: selftest 12, extended 8, analysis 6, interactive 16, Runner contract 17. Eight process records exit 0; no timeouts. Godot logs have no ERROR, SCRIPT ERROR, Parse Error or WARNING.
+
+### 21.2. Runtime evidence and actual blocker
+
+- Report status BLOCKED_OR_FAILED; error: long-fight total game duration mismatch.
+- All four Godot stress processes independently emit C8.1b STRESS_RESULT status=PASS rows=30. All four CSVs have 30 complete rows, config_changed=0, exact alive_min=alive_max=alive_avg=1000, zero target violations and 100% hold.
+- Historical Native, Historical GDScript and Current Native pass Runner validation with 18,000 alive samples each.
+- Current GDScript raw CSV: 30/30 complete rows, 18,005 samples, 300.085 game seconds; 25 windows × 600 ticks and 5 × 601 ticks. Every recorded sample is exactly 1000 alive. The raw Godot process exits 0 and emits the PASS marker, but the Runner blocks the profile at aggregate duration validation.
+- Per-window validator allows 600–601 ticks because active_max_steps=2 and upper bound is expected_ticks + max_steps - 1. Aggregate duration guard allows only 0.002 × 30 = 0.06 seconds. Five extra ticks equal 0.08333 seconds; the aggregate guard contradicts the already accepted per-window bound. This is a Runner validation inconsistency, not evidence of population loss.
+- metadata.suite_contract and report.suite_contract declare expected_samples_per_profile=18000. Top-level report.high_density_endurance is absent because validation aborts before the report-summary builder; runtime confirmation of the report-summary fix is therefore incomplete.
+- Descriptive DEBUG frame sidecars only: Historical Native mean/P99/max 5.104/10.771/16.384 ms; Historical GDScript 47.733/54.124/61.102 ms (100% >16.67 ms); Current Native 4.825/5.802/7.858 ms; Current GDScript 23.162/34.110/37.514 ms (82.30% >16.67 ms, 7.56% >33.33 ms). These are not a performance verdict, Release proof or 60-FPS guarantee.
+- Runner preflight recorded last-known dirty paths M scenes/Main.tscn, M scenes/debug/stress_test.tscn, ?? C8.1-profiling.patch. Do not reset, clean or revert them.
+
+### 21.3. Required developer action and gates
+
+- Developer corrects both aggregate duration guards: validate_extended.py and summarize_long_fight in run_ab.py. The allowance must be derived from the per-window bound (rows × (max_steps - 1) / physics_tps, plus a small floating-point tolerance), or equivalent aggregate tick-count validation.
+- Add offline regressions: 600/601 ticks per 10-second row accepted; 602 ticks, missing ticks and incomplete rows rejected. Keep expected_samples_per_profile nominally 18,000; report actual samples separately.
+- Rerun Draft-02.4f endurance-density and confirm metadata contract, report suite contract and top-level report.high_density_endurance all declare expected_samples_per_profile=18000, with four profile summaries and complete 30-row CSVs.
+- Draft-02.4e Extended/Full/Endurance evidence remains separate; Full FAIL_STRICT by DEBT-QA-003 is not suppressed. If QA requires one identical Runner revision across all evidence, repeat Extended and Full on the corrected 2.4f kit.
+- Release runtime, dedicated Performance suite, independent QA, integration and manager acceptance remain NOT RUN / NOT DONE. DEBT-QA-003, QA-NATIVE-001, QA-LIFECYCLE-001 and PERF-C8.1a remain OPEN; PERF-PRE-GAMEPLAY-001 remains mandatory; C8.2 remains deferred. No candidate integration or acceptance.
+
+### 21.4. Coordination records updated
+
+- RESOURCE_INDEX v2.4 registers the archive as RES-011.
+- TASKS v3.6 updates DEV-C8.1b and QA-C8.1b-FINAL gates.
+- DEV_LOG v1.11 records the runtime findings and correction required.
+- PROJECT_ENTRYPOINT v1.8 refreshes the current project snapshot; its ChatGPT Project Files mirror remains static and requires manual replacement by the project lead.
+- Developer and QA STATE files were not edited; their owners retain their write paths.
