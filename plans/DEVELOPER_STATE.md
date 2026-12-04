@@ -3,7 +3,7 @@
 **Дата checkpoint:** 2026-12-05 (Draft-02.4g Runner tick-accounting correction prepared; offline 62/62 PASS; Windows/Godot runtime pending)  
 **Роль:** разработчик и соавтор  
 **Владелец:** разработчик  
-**Последний проверенный main HEAD до STATE-коммита:** `db2166239339b6df3f15e88e7089a2699193910a`  
+**Последний проверенный main HEAD до STATE-коммита:** `3e8b2b9bed4606dba5556287a47f491c632b3d84`  
 **Базовый SHA игрового кода C8.1b:** `bbe494e7ba127b560aba87d233551e53f1ab78de`  
 **Игровой кандидат:** game patch Draft-02.4e/2.4f/2.4g остаётся byte-identical, не интегрирован; текущий внешний Runner kit Draft-02.4g `DRAFT-02.4g-LONG-FIGHT-TICK-ACCOUNTING`. Candidate blob `scripts/debug/stress_test.gd`: `ad5e90f99f0b12c32ca0416bacce043ce51e05c1`. Source SHA-256: `1330729aff564ca68a8a21e6662ca1ea14d9f34fa09d66a66deb6ed0f8ce7f72`. Game patch SHA-256: `67dcb4b0a759ddf4c5c47a485ccb38b3e62a14a8489bd6485e41ee054d8198f0`. Единственный patch target — `scripts/debug/stress_test.gd`.
 
@@ -114,8 +114,8 @@
 
 | Артефакт | Полный SHA / версия | Статус | Ссылка / расположение |
 |---|---|---|---|
-| Git main | `db2166239339b6df3f15e88e7089a2699193910a` | Последний проверенный HEAD перед этим STATE update; 2 commits после административного HEAD `a06a05d`, оба меняли только plans/DEVELOPER_STATE.md | [main commit](https://github.com/Vskurilov/goblin-survivors/commit/db2166239339b6df3f15e88e7089a2699193910a) |
-| Game base | `bbe494e7ba127b560aba87d233551e53f1ab78de` | База кандидата; 173 ahead / 0 behind на HEAD `db216623`; compare paths ограничены coordination/, plans/ и qa/, игровых исходников нет | [game commit](https://github.com/Vskurilov/goblin-survivors/commit/bbe494e7ba127b560aba87d233551e53f1ab78de) |
+| Git main | `3e8b2b9bed4606dba5556287a47f491c632b3d84` | Последний проверенный HEAD перед этим STATE update; один STATE-only commit после `db216623`; административные изменения остаются в coordination/ | [main commit](https://github.com/Vskurilov/goblin-survivors/commit/3e8b2b9bed4606dba5556287a47f491c632b3d84) |
+| Game base | `bbe494e7ba127b560aba87d233551e53f1ab78de` | База кандидата; 174 ahead / 0 behind на HEAD `3e8b2b9`; compare paths ограничены coordination/, plans/ и qa/, игровых исходников нет | [game commit](https://github.com/Vskurilov/goblin-survivors/commit/bbe494e7ba127b560aba87d233551e53f1ab78de) |
 | Base stress blob | `bb498b066460372f720a61d1509d71d62459d6b9` | Проверен | Git base |
 | Candidate stress blob | `ad5e90f99f0b12c32ca0416bacce043ce51e05c1` | Draft-02.4e/2.4f/2.4g; unchanged game candidate | В ZIP |
 | Candidate source | 75,449 B; SHA-256 `1330729aff564ca68a8a21e6662ca1ea14d9f34fa09d66a66deb6ed0f8ce7f72` | Byte-exact для Draft-02.4e/2.4f/2.4g reference | `reference/stress_test.gd` |
