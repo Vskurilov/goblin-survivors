@@ -1,9 +1,9 @@
 # DEVELOPER_STATE — рабочее состояние разработчика
 
-**Дата checkpoint:** 2026-12-04 (Draft-02.4c Full evidence checkpoint)  
+**Дата checkpoint:** 2026-12-04T19:25:36+03:00 (Developer CT-09 round-trip / CHECKPOINT NOW / EMERGENCY HANDOFF)  
 **Роль:** разработчик и соавтор  
 **Владелец:** разработчик  
-**Последний проверенный main HEAD до STATE-коммита:** `a24c1c340f78a13b0d4e293eedcccbe9cda7ae17`  
+**Последний проверенный main HEAD до STATE-коммита:** `ed08cb8a5e1940321f8a6b9d4e48b9ffc05ad1b3`  
 **Базовый SHA игрового кода C8.1b:** `bbe494e7ba127b560aba87d233551e53f1ab78de`  
 **Кандидат:** Draft-02.4c, не интегрирован. Candidate blob `scripts/debug/stress_test.gd`: `3d15f182ad03b9b3763fa3f517bbceff67519a43`. Source SHA-256: `eeac51f742771eacba35c36b35b6506e2160b4a911d8e46feb8d3354405e8048`. Patch SHA-256: `39043cedcb666f3186059ec4095b4fc41cb5a6e367826aeb36bb2c8a9cbbfbfb`.
 
@@ -483,3 +483,101 @@ Mapping:
 - **Next action:** prepare exact candidate + patch + all four runtime evidence archives/links/hashes and explicit FAIL_STRICT/DEBT-QA-003 + metadata discrepancy for independent QA. QA must assess the known strict parity failure independently; no candidate integration or automatic debt closure. If the owner requests a Runner metadata fix, prepare it as a separate harness revision without changing production gameplay or masking strict assertions.
 - Open debts remain open: DEBT-QA-003, QA-NATIVE-001, QA-LIFECYCLE-001, PERF-C8.1a. `PERF-PRE-GAMEPLAY-001` remains mandatory; C8.2 remains deferred.
 
+
+
+## 17. CT-09 / ADM-013 — Developer clean-chat round-trip, CHECKPOINT NOW и EMERGENCY HANDOFF
+
+**Дата/время checkpoint:** 2026-12-04T19:25:36+03:00.  
+**Роль / владелец:** разработчик / разработчик.  
+**Repository / branch:** `Vskurilov/goblin-survivors` / `main`.  
+**Main HEAD перед этим STATE-коммитом:** `ed08cb8a5e1940321f8a6b9d4e48b9ffc05ad1b3`.  
+**Game/base SHA C8.1b:** `bbe494e7ba127b560aba87d233551e53f1ab78de`.  
+**Candidate:** Draft-02.4c; source SHA-256 `eeac51f742771eacba35c36b35b6506e2160b4a911d8e46feb8d3354405e8048`; candidate blob `scripts/debug/stress_test.gd` = `3d15f182ad03b9b3763fa3f517bbceff67519a43`.  
+**Patch SHA-256:** `39043cedcb666f3186059ec4095b4fc41cb5a6e367826aeb36bb2c8a9cbbfbfb`.  
+**Previous Developer STATE blob:** `e5cd13bf0d52a72bcee8a8ebd5007c5b6bdf7c69`.  
+**Previous Developer STATE commit:** [`c3eab67809d3fa6e23aead8a4aed4ab377d8c42e`](https://github.com/Vskurilov/goblin-survivors/commit/c3eab67809d3fa6e23aead8a4aed4ab377d8c42e), parent `a24c1c340f78a13b0d4e293eedcccbe9cda7ae17`; verified commit changes only `plans/DEVELOPER_STATE.md`.  
+**Write boundary:** this checkpoint changes only `plans/DEVELOPER_STATE.md`; no gameplay source, other plans, coordination, QA or Drive permissions are changed.
+
+### 17.1. Git and authority verification
+
+- Fresh GitHub main HEAD was fetched immediately before this update: `ed08cb8a5e1940321f8a6b9d4e48b9ffc05ad1b3`. The current HEAD commit `ed08cb8a5e1940321f8a6b9d4e48b9ffc05ad1b3` has parent `adb4ea6d40c55462fa045c341137464ff7b7b146` and changes only `coordination/COORDINATOR_STATE.md`.
+- Compare game/base SHA `bbe494e7ba127b560aba87d233551e53f1ab78de` → main: **123 commits ahead / 0 behind**. The compare includes coordination/, `plans/DEVELOPER_STATE.md` and qa/ administrative files; no gameplay source path is changed.
+- Current Developer STATE blob before this write: `e5cd13bf0d52a72bcee8a8ebd5007c5b6bdf7c69`. The previous Developer STATE commit `c3eab678...` is a single-path STATE-only commit.
+- Authority rechecked against PROJECT_RULES.md, ROLES.md and CONTINUITY_PROTOCOL.md: developer may independently update only `plans/DEVELOPER_STATE.md` in a separate administrative commit. No game code integration, changes to other documents, or acceptance authority.
+- Current Windows working copy is not mounted/accessible in this session. Therefore `git status --short` and a fresh full local diff are **NOT ACCESSIBLE**. Last known dirty paths remain protected: `M scenes/Main.tscn`, `M scenes/debug/stress_test.tscn`, `?? C8.1-profiling.patch`. Do not reset, clean, revert or assume the tree is clean. No DLL was changed or rebuilt in this checkpoint; DLL hashes are N/A.
+
+### 17.2. Developer clean-chat round-trip
+
+- A separate Developer BOOTSTRAP REPORT was supplied from a new chat; report link: [shared Developer chat](https://chatgpt.com/share/6b12e5ca-c8f0-83ed-bb92-85b77b44e07a).
+- The report independently restored the Developer role and sole write path, DEV-C8.1b / P1, Draft-02.4c, base/candidate identity, DEC-013 scope, completed Extended/Performance/Endurance checks, evidence locations, dirty-tree protection, NOT RUN items and the then-current next gate. These critical facts were consistent with the Developer STATE and source snapshot at the report's time.
+- The shared transcript URL was not independently opened in the connector session; the complete report text was supplied in-chat and its technical claims were checked against GitHub/Drive sources. Thus this is recorded as **PASS WITH RISKS**, not an unqualified independent transcript audit.
+- The supplied report predates later work: the latest Developer STATE now includes §16 Full run `20261204-190205-762` with `FAIL_STRICT`, and the administrative main HEAD has advanced from `a24c1c3...` to `ed08cb8a5e1940321f8a6b9d4e48b9ffc05ad1b3` through coordination-only commits. This is a legitimate post-report delta, not a reason to rewrite the earlier report. The current bootstrap re-read the latest STATE and detected the change.
+- **Developer clean-chat round-trip: PASS WITH RISKS** — the second-chat report restored the correct task and constraints for its snapshot; later changes were re-synced from current primary sources.
+
+### 17.3. Canonical artifacts and availability
+
+| Artifact | Size | SHA-256 | Canonical location / status |
+|---|---:|---|---|
+| Candidate ZIP Draft-02.4c | 4,685,096 B | `b1320bea9ce1039f2c37abfdc902e307b9744f9729822302a6ce765cf9279937` | Drive ID `1tIQInTzSwnDQDgHh3nrB6vWg_OVJn3-Q`; metadata freshly checked, application/zip, Handoffs parent |
+| Developer handoff | 4,719 B | `f67a3b108c55d02af9ce39c2493398fd017a3f2c3c1ad078210fff183634dcfd` | Drive ID `1vLlGVluvIsylQnl0HoouK8guN3vAm4ln`; metadata freshly checked, text/markdown, Handoffs parent; hash/readback previously recorded |
+| Extended evidence, run `20261204-133751-065` | 198,700 B | `992625084928a3e07b14e8a685c5c34b68f067e41e159cd0532f9cda1ac1269b` | Drive ID `1mmD9HcQ6TUOk_PugnzMrMOv3-iL72EA9`; metadata freshly checked; prior raw readback / ZIP CRC / SHA256SUMS 166/166 PASS |
+| Performance evidence, run `20261204-140328-230` | 234,209 B | `6fe067790d17f6b212954ea747965c281a85df2c1fb549d2014c806581e2a503` | Drive ID `1fIEaal6dkJSLAYTL_wQ3u2SzbeCjP8sq`; metadata freshly checked; prior raw readback / ZIP CRC / SHA256SUMS 137/137 PASS |
+| Endurance evidence, run `20261204-180723-772` | 463,772 B | `46cc1628cb7b3549a6fe8e86ed0ef7bcb4128a9a968fe8a5b61d2cf8f3a9cab7` | **CHAT-LOCAL / NOT ARCHIVED**; ZIP CRC and SHA256SUMS 61/61 PASS per prior local verification; no Drive ID |
+| Full evidence, run `20261204-190205-762` | 9,525,239 B | `988dd62041ee5981805e7fae1416cfaae752cc9578af03b8d90dc45c537484da` | **CHAT-LOCAL / NOT ARCHIVED**; ZIP CRC PASS and SHA256SUMS 250/250 PASS per §16; no Drive ID |
+
+- Candidate ZIP, handoff, Extended and Performance file metadata were freshly checked in Drive: exact IDs, titles, MIME types, sizes and parent folder `03_DEVELOPMENT/Handoffs` were returned. Metadata check does not substitute for byte-level readback; previous raw readback results are cited above and in §§3/15.
+- Endurance and Full raw ZIP bytes are not available in the current working session and have no registered Drive IDs. They must not be described as archived or accessible to a future QA chat. Do not create placeholders or duplicate files; archive only the original bytes after they are available.
+- Candidate ZIP contains the approved patch; source/patch hashes remain as recorded above. No new build, DLL or unique binary was created during this checkpoint.
+
+### 17.4. Runtime and test status at this checkpoint
+
+| Gate | Actual result | Limitation |
+|---|---|---|
+| Offline | 39/39 PASS | Does not replace Godot runtime or QA |
+| Extended Interactive | PASS: 27 PASS + 4 EXPECTED_FAIL_CLEAN + 1 PASS_BYTE_EXACT; Native/GDScript Interactive PASS | Smoke only |
+| Performance | `MEASURED_NOT_A_PERFORMANCE_VERDICT`; 12/12 processes, 36 windows | Measurement only; no acceptance verdict |
+| Endurance | `PASS_ENDURANCE_SMOKE_ONLY`; four profiles | Configured cap 1000 not reached; maximum observed boundary 269 |
+| Full | `FAIL_STRICT`; same-backend Base/Candidate parity PASS; strict cross-backend Native/GDScript parity FAIL in Base and Candidate | Reproduces known DEBT-QA-003; do not suppress assertions or call Full PASS |
+| Full Long subtest metadata | Top-level metadata says 5.0 min; process argv and CSV show 0.5 min | Open runner/report discrepancy; no silent evidence correction |
+| Release runtime | NOT RUN | No Release proof |
+| Independent C8.1b QA | NOT RUN | Exact handoff/evidence package still required |
+| Integration / manager acceptance | NOT DONE | Candidate remains non-integrated, not QA READY and not accepted |
+
+Full run details, environment, trace matrix, expected failures and discrepancy remain in §16. Performance/Endurance limits remain in §§13–15. No tests or builds were run in this checkpoint.
+
+### 17.5. CT-09 / CHECKPOINT NOW / EMERGENCY HANDOFF result
+
+| Check | Result | Reason |
+|---|---|---|
+| Developer clean-chat round-trip | **PASS WITH RISKS** | Separate-chat report received and source-checked; share URL itself not independently opened; later Full result was refreshed from current STATE |
+| CHECKPOINT NOW | **PARTIAL** | STATE is being published with current HEAD/base SHA and artifact inventory; Windows working tree cannot be rechecked; Endurance and Full ZIP remain chat-local |
+| EMERGENCY HANDOFF | **PARTIAL** | Current bootstrap/handoff information and next-step prompt are prepared below; exact original platform incident evidence remains NOT CAPTURED |
+| Developer CT-09 overall | **PARTIAL / NOT READY TO CLOSE ADM-013** | Two evidence ZIPs are not in canonical Drive; local dirty tree is inaccessible; incident evidence is incomplete |
+
+Platform incident fields: exact system notification text, screenshot, original incident chat ID/URL, exact incident time/timezone, browser console/HAR and Support case are **NOT CAPTURED**. The supplied shared-chat URL identifies the BOOTSTRAP REPORT, not necessarily the original incident chat. Whether the original incident chat accepted messages or offered Branch in new chat is **UNKNOWN**. This current checkpoint chat accepted the user's message; that does not establish the state of the earlier incident chat. The exact context meter, hidden threshold, guaranteed warning and background monitoring are unavailable; warnings remain heuristic only.
+
+No reset/clean/revert was performed. No Drive upload, duplicate creation, permission change, gameplay edit, build or runtime test was performed during this checkpoint. The two chat-local archives remain explicit blockers rather than being silently omitted.
+
+### 17.6. Next action
+
+**Executor:** developer, with the project leader supplying the original raw evidence if it is not recoverable from the originating Windows session.
+
+1. Obtain the original Endurance and Full ZIP bytes and archive them to `03_DEVELOPMENT/Handoffs`; verify exact byte size, SHA-256, ZIP CRC, internal SHA256SUMS and Drive readback. Do not repackage or alter the evidence.
+2. Prepare/refresh the exact Draft-02.4c handoff for independent QA, including candidate ZIP/patch, all four runtime evidence runs, `FAIL_STRICT`, DEBT-QA-003 and the Full Long metadata discrepancy. Do not describe QA as passed.
+3. Hand the package to independent QA. Release runtime, independent QA, integration and manager acceptance remain separate NOT RUN / NOT DONE gates.
+
+**Coordination-source mismatch (outside developer write authority):** current TASKS v3.0 / PROJECT_ENTRYPOINT v1.2 still say Full NOT RUN and describe Full as the next gate, while this STATE §16 records the completed `FAIL_STRICT` run. RESOURCE_INDEX RES-009 registers Candidate/Extended/Performance but not Endurance/Full; DEV_LOG must also be checked for the Full result. Developer does not edit coordination/. Coordinator should reconcile these sources after this STATE commit.
+
+### 17.7. Bootstrap for the next Developer chat
+
+> Ты — разработчик Beard ’n’ Horde. Это новый чат; не полагайся на историю предыдущей переписки или автоматически созданное summary.
+>
+> До любых изменений прочитай актуальные `coordination/PROJECT_ENTRYPOINT.md`, `PROJECT_RULES.md`, `ROLES.md`, `CONTINUITY_PROTOCOL.md`, `CONTINUITY_ACCEPTANCE_TEST.md`, `RESOURCE_INDEX.md`, `TASKS.md`, `DEV_LOG.md` и `plans/DEVELOPER_STATE.md`.
+>
+> Получи свежий GitHub main HEAD и отдельно игровой/base SHA. Проверь последний Developer STATE commit и diff. Единственный разрешённый путь записи — `plans/DEVELOPER_STATE.md`; не меняй игровые исходники, другие документы, coordination/ или qa/, не интегрируй код и не принимай результат.
+>
+> Активная задача — DEV-C8.1b / P1, Draft-02.4c. Full run `20261204-190205-762` завершился `FAIL_STRICT`: same-backend parity PASS, strict Native/GDScript cross-backend parity FAIL по DEBT-QA-003. Не ослабляй assertions. Performance — measurement без verdict; Endurance — smoke-only, cap 1000 не достигнут. Release runtime и independent QA NOT RUN.
+>
+> Проверь Drive RES-009: Candidate ZIP, handoff, Extended и Performance evidence. Endurance и Full ZIP остаются CHAT-LOCAL / NOT ARCHIVED; не считай их доступными без исходных байтов. Сохраняй последние известные dirty paths `scenes/Main.tscn`, `scenes/debug/stress_test.tscn`, `C8.1-profiling.patch`; не выполняй reset/clean/revert.
+>
+> Перед продолжением сообщи актуальные HEAD/base SHA, статус задачи, расхождения coordination-документов, доступность всех evidence, блокеры и один точный следующий шаг. Не запускай тесты, не меняй код и не загружай дубликаты без отдельного основания/разрешения.
