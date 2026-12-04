@@ -175,41 +175,25 @@
 cd E:\godot\C8.1b-Developer-Draft-02-4e-HIGH-DENSITY-ENDURANCE
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 $env:PYTHONDONTWRITEBYTECODE = "1"
-.\Run-C8.1b-Draft.ps1
-  -Repository 'C:\Users\Виталий\Documents\goblin-survivors-main-(2)'
-  -GodotExe 'E:\SteamLibrary\steamapps\common\Godot Engine\godot.windows.opt.tools.64.exe'
-  -Mode extended
+.\Run-C8.1b-Draft.ps1 -Repository 'C:\Users\Виталий\Documents\goblin-survivors-main-(2)' -GodotExe 'E:\SteamLibrary\steamapps\common\Godot Engine\godot.windows.opt.tools.64.exe' -Mode extended
 ```
 
 Затем Full отдельно:
 
 ```powershell
-.\Run-C8.1b-Draft.ps1
-  -Repository 'C:\Users\Виталий\Documents\goblin-survivors-main-(2)'
-  -GodotExe 'E:\SteamLibrary\steamapps\common\Godot Engine\godot.windows.opt.tools.64.exe'
-  -Mode full
+.\Run-C8.1b-Draft.ps1 -Repository 'C:\Users\Виталий\Documents\goblin-survivors-main-(2)' -GodotExe 'E:\SteamLibrary\steamapps\common\Godot Engine\godot.windows.opt.tools.64.exe' -Mode full
 ```
 
 Затем обязательный Endurance bundle (естественный спавн + High-Density 1000):
 
 ```powershell
-.\Run-C8.1b-Draft.ps1
-  -Repository 'C:\Users\Виталий\Documents\goblin-survivors-main-(2)'
-  -GodotExe 'E:\SteamLibrary\steamapps\common\Godot Engine\godot.windows.opt.tools.64.exe'
-  -Mode endurance
-  -LongFightMinutes 5
-  -TimeoutSeconds 3600
+.\Run-C8.1b-Draft.ps1 -Repository 'C:\Users\Виталий\Documents\goblin-survivors-main-(2)' -GodotExe 'E:\SteamLibrary\steamapps\common\Godot Engine\godot.windows.opt.tools.64.exe' -Mode endurance -LongFightMinutes 5 -TimeoutSeconds 3600
 ```
 
 Изолированный запуск только нового gate:
 
 ```powershell
-.\Run-C8.1b-Draft.ps1
-  -Repository 'C:\Users\Виталий\Documents\goblin-survivors-main-(2)'
-  -GodotExe 'E:\SteamLibrary\steamapps\common\Godot Engine\godot.windows.opt.tools.64.exe'
-  -Mode endurance-density
-  -LongFightMinutes 5
-  -TimeoutSeconds 3600
+.\Run-C8.1b-Draft.ps1 -Repository 'C:\Users\Виталий\Documents\goblin-survivors-main-(2)' -GodotExe 'E:\SteamLibrary\steamapps\common\Godot Engine\godot.windows.opt.tools.64.exe' -Mode endurance-density -LongFightMinutes 5 -TimeoutSeconds 3600
 ```
 
 High-Density PASS требует на каждом профиле: 5 min / 30 полных окон / 600 tick samples per row / 18,000 samples per profile / alive_target=alive_min=alive_max=alive_avg=1000 / 0 violations / 100% hold / exact round-robin type distribution / Spawner timer stopped. Любой провал сохранить; не повторять до анализа.
