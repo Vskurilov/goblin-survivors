@@ -1,8 +1,8 @@
 # COORDINATOR_STATE — рабочее состояние координатора
 
-**Дата checkpoint:** 2026-12-04 (ADM-014: единая входная инструкция и follow-up C8.1b/ADM-013; GitHub main HEAD до checkpoint: 1029d16cca1df1bb49e36c1207a7175fdf087ebf).  
+**Дата checkpoint:** 2026-12-04 (follow-up ADM-013: независимая сверка QA checkpoint; GitHub main HEAD до checkpoint: cdeff7458b2acab59b356f5f3115d5db8b3d31d5).  
 **Роль / владелец:** координатор.  
-**Последний проверенный административный HEAD до checkpoint:** 1029d16cca1df1bb49e36c1207a7175fdf087ebf.  
+**Последний проверенный административный HEAD до checkpoint:** cdeff7458b2acab59b356f5f3115d5db8b3d31d5.  
 **Последний подтверждённый игровой SHA:** bbe494e7ba127b560aba87d233551e53f1ab78de.  
 **Предыдущий blob STATE:** ed0c81777d523ecc8cae44448c652bac2fb01651.  
 **Разрешённый путь:** coordination/COORDINATOR_STATE.md — единственный STATE, который обновляет координатор.
@@ -202,3 +202,15 @@ QA-RELEASE-001 remains **ACCEPTED — PASS WITH RISKS** on game SHA bbe494e7ba12
 - GitHub main до этого checkpoint: 1029d16cca1df1bb49e36c1207a7175fdf087ebf; игровой SHA: bbe494e7ba127b560aba87d233551e53f1ab78de; compare 102 ahead / 0 behind, изменённые пути только coordination/, plans/DEVELOPER_STATE.md и qa/, игровые файлы не менялись.
 
 **ADM-014:** первичная версия опубликована; сопровождение постоянное.
+
+
+## 15. ADM-013 — QA checkpoint readback and registration (04.12.2026)
+
+- Руководитель передал результат CT-09 QA-role checkpoint PARTIAL. Координатор независимо сверил историю коммитов и текущее состояние GitHub main.
+- QA commit 1efc94a1fa2ccb56fc7025fb9e8dd97c87fbed58 действительно менял исключительно qa/QA_STATE.md.
+- Последующий QA commit 1029d16cca1df1bb49e36c1207a7175fdf087ebf менял qa/QA_STATE.md и qa/README.md в рамках синхронизации статуса архива QA-RELEASE-001. Текущий qa/QA_STATE.md прочитан с main; blob b572ae119a7ec8d16c2c26814feff8cf5a32fb14. Текущий статус CT-09 QA-role остаётся PARTIAL, CHECKPOINT NOW PASS, EMERGENCY HANDOFF procedural PASS, clean-chat round-trip BLOCKED / NOT RUN. Новые raw QA-артефакты отсутствуют; игровые тесты не запускались.
+- Текущий main перед этим coordinator checkpoint: cdeff7458b2acab59b356f5f3115d5db8b3d31d5. Игровой SHA: bbe494e7ba127b560aba87d233551e53f1ab78de. Compare: 103 ahead / 0 behind; изменённые пути только в coordination/, plans/DEVELOPER_STATE.md и qa/; игровые файлы не менялись.
+- Developer STATE: Draft-02.4c Extended Interactive smoke PASS; performance/endurance/full ещё не выполнены. Developer clean-chat round-trip остаётся PENDING / не подтверждён. Координатор не менял developer STATE.
+- Coordinator source/readback review выполнен; отдельный clean-chat round-trip координатора ещё не выполнен. Не считать текущий чат таким round-trip.
+- Обновлена только координационная регистрация: TASKS v2.8 (актуальный main/game SHA и ADM-013 статус). QA_STATE, DEVELOPER_STATE, игровые файлы и существующие QA verdict не изменялись.
+- ADM-013 остаётся OPEN. Следующий критерий — успешные clean-chat round-trip QA, разработчика и координатора с read-only восстановлением канонического состояния; затем координатор проверяет каждый STATE commit/diff, ссылки, SHA и полномочия. До этого ADM-013 не закрывать.

@@ -527,3 +527,14 @@ DEC-014 дополняет DEC-011: немедленное промежуточ�
 - PROJECT_RULES.md обновлён до v1.7 (rule 29), ROLES.md до v1.6, RESOURCE_INDEX.md до v1.6 (RES-010), TASKS.md до v2.7 (ADM-014 и актуальные статусы).
 - Копия для ChatGPT Project Files является статическим зеркалом. GitHub coordination/PROJECT_ENTRYPOINT.md — канонический источник; при обновлении координатор предоставляет новую копию для замены руководителем.
 - Полномочия не изменены: все записи только в coordination/; игровые файлы, developer/QA STATE и verdict не затрагивались.
+
+
+## 04.12.2026 — ADM-013: независимая сверка QA checkpoint
+
+- По результату руководителя проверен QA checkpoint. Commit 1efc94a1fa2ccb56fc7025fb9e8dd97c87fbed58 изменяет только qa/QA_STATE.md; readback опубликованного файла подтверждён.
+- Проверен и более поздний QA commit 1029d16cca1df1bb49e36c1207a7175fdf087ebf: изменены qa/QA_STATE.md и qa/README.md для синхронизации архивного статуса QA-RELEASE-001. Текущий QA_STATE на main имеет blob b572ae119a7ec8d16c2c26814feff8cf5a32fb14; QA CT-09 status PARTIAL, CHECKPOINT NOW PASS, EMERGENCY HANDOFF procedural PASS, clean-chat round-trip BLOCKED / NOT RUN. Новые raw QA-артефакты отсутствуют, игровые тесты не запускались.
+- Отдельно проверены Developer STATE и актуальный main. Developer Draft-02.4c Extended Interactive smoke PASS; performance/endurance/full NOT RUN; clean-chat round-trip остаётся PENDING / не подтверждён.
+- Текущий main до этого checkpoint: cdeff7458b2acab59b356f5f3115d5db8b3d31d5; игровой SHA bbe494e7ba127b560aba87d233551e53f1ab78de; compare 103 ahead / 0 behind, только административные/QA/STATE файлы, без игровых изменений.
+- TASKS обновлён до v2.8: зафиксированы актуальные версии регламентов, readback QA, статусы round-trip трёх ролей и сохранён ADM-013 OPEN. Coordinator source/readback review PASS, coordinator clean-chat round-trip PENDING.
+- Полномочия соблюдены: изменены только coordination/TASKS.md, coordination/COORDINATOR_STATE.md и coordination/DEV_LOG.md. QA_STATE, DEVELOPER_STATE, игровые файлы и QA verdict не изменялись.
+- Следующий gate: успешный чистый новый чат каждой из трёх ролей. До этого ADM-013 не закрывать.
