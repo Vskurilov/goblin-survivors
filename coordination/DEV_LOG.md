@@ -1,6 +1,6 @@
 # Beard ’n’ Horde — журнал разработки и решений
 
-Версия 1.4 | 04.12.2026 | Ответственный: координатор. Журнал добавляется по событиям, а не переписывается задним числом.
+Версия 1.5 | 04.12.2026 | Ответственный: координатор. Журнал добавляется по событиям, а не переписывается задним числом.
 
 ## Источники и достоверность
 
@@ -614,3 +614,46 @@ DEC-014 дополняет DEC-011: немедленное промежуточ�
 
 - TASKS v3.0, RESOURCE_INDEX v1.8, PROJECT_ENTRYPOINT v1.2, DEV_LOG v1.4 and COORDINATOR_STATE were updated only within `coordination/`; each file update is a separate administrative commit and is subject to post-publication single-path diff/readback verification.
 - Project Files entrypoint mirror previously attached as v1.0 is stale. A new v1.2 mirror is prepared for the leader to replace manually; Project Files does not auto-sync from GitHub.
+
+## 04.12.2026 — ADM-013 closeout review: developer owner checkpoint verified, closure blocked
+
+### GitHub / owner STATE verification
+
+- Fresh main HEAD at the start of this coordinator closeout checkpoint: cabbed7b71b1c174ba817be68ce4473d85bba2cd; game/base SHA: bbe494e7ba127b560aba87d233551e53f1ab78de. Git compare game → main: 124 ahead / 0 behind. The changed paths are administrative/role-state files under coordination/, plans/DEVELOPER_STATE.md and qa/; no gameplay source, scenes, resources or DLL paths are changed.
+- Developer owner commit [cabbed7b71b1c174ba817be68ce4473d85bba2cd](https://github.com/Vskurilov/goblin-survivors/commit/cabbed7b71b1c174ba817be68ce4473d85bba2cd), parent ed08cb8a5e1940321f8a6b9d4e48b9ffc05ad1b3, changes only plans/DEVELOPER_STATE.md. Current blob: 5f70bc30751afb693d6ffd3fe1a283b066c17872.
+- QA owner commit [cd54ae34142119474d2a7b9aa61bcd39b563731d](https://github.com/Vskurilov/goblin-survivors/commit/cd54ae34142119474d2a7b9aa61bcd39b563731d), parent 9a578e24cb33b8dcf19d6c161bccd5b4acc0815f, changes only qa/QA_STATE.md. Current blob: d4d4233fbc6db9546a23d09c0dea373aeb5961ba.
+- Coordinator owner commit [ed08cb8a5e1940321f8a6b9d4e48b9ffc05ad1b3](https://github.com/Vskurilov/goblin-survivors/commit/ed08cb8a5e1940321f8a6b9d4e48b9ffc05ad1b3), parent adb4ea6d40c55462fa045c341137464ff7b7b146, changes only coordination/COORDINATOR_STATE.md. Previous coordinator STATE blob at this checkpoint: 5296bf386fa54d91f79ef0d0aaab9ad8ddc36747.
+
+### CT-09 role results
+
+| Role | Verified result | Evidence / limitation |
+|---|---|---|
+| Coordinator | PASS | Separate clean-chat bootstrap recovery reported and source-checked; CHECKPOINT NOW PASS; procedural EMERGENCY HANDOFF PASS; owner commit ed08cb8. Historical incident data remains NOT CAPTURED. |
+| QA | PASS WITH RISKS | QA_STATE §16: clean-chat round-trip PASS, CHECKPOINT NOW PASS, EMERGENCY HANDOFF PASS (procedural); owner commit cd54ae3, only qa/QA_STATE.md. Historical incident details remain NOT CAPTURED as a non-blocking risk. |
+| Developer | PARTIAL | DEVELOPER_STATE §17.2 round-trip PASS WITH RISKS; §17.5 CHECKPOINT NOW PARTIAL and EMERGENCY HANDOFF PARTIAL; owner commit cabbed7, only plans/DEVELOPER_STATE.md. The developer explicitly records PARTIAL / NOT READY TO CLOSE ADM-013. |
+
+### Developer evidence and Drive inventory
+
+- The canonical 03_DEVELOPMENT/Handoffs folder (ID 1vH3jaedfSMX-PEI-yc-ecx2y0nC2KV6d) was listed. It contains Candidate ZIP, developer handoff, Extended evidence, Performance evidence and the existing QA Runner archive; it contains no Endurance or Full evidence ZIP.
+- Drive searches by run IDs 20261204-180723-772 and 20261204-190205-762 returned no matching files. No Drive IDs or links exist for those two evidence ZIPs.
+- Endurance: run 20261204-180723-772, 463,772 B, SHA-256 46cc1628cb7b3549a6fe8e86ed0ef7bcb4128a9a968fe8a5b61d2cf8f3a9cab7, PASS_ENDURANCE_SMOKE_ONLY; CHAT-LOCAL / NOT ARCHIVED.
+- Full: run 20261204-190205-762, 9,525,239 B, SHA-256 988dd62041ee5981805e7fae1416cfaae752cc9578af03b8d90dc45c537484da, FAIL_STRICT. Same-backend Base/Candidate parity PASS; strict Native/GDScript cross-backend parity FAIL due DEBT-QA-003. Full Long metadata says 5.0 minutes while process argv and CSV report 0.5 minutes.
+- Existing Candidate, handoff, Extended and Performance files are present in Handoffs; no duplicate uploads were created. Coordinator did not upload developer-owned files.
+
+### Closeout decision
+
+**ADM-013 remains OPEN / PARTIAL — closeout BLOCKED.** CT-09 acceptance explicitly requires owner artifacts to be available from canonical storage and says chat-local/unavailable uploads produce PARTIAL/BLOCKED; publication of STATE documents alone is insufficient. The developer checkpoint is formally published and its STATE-only diff is verified, but the role's own verdict remains PARTIAL because two unique runtime evidence ZIPs are not archived and the Windows working tree / dirty paths were not re-inspected. This coordinator cannot change the developer verdict or upload the developer's artifacts on their behalf.
+
+The missing historical platform-incident text/screenshot/time remains NOT CAPTURED; QA records this as a non-blocking risk and coordinator records it as a limitation, not a confirmed root cause. The exact context meter and guaranteed background warning are unavailable.
+
+### Required next action
+
+**Owner: developer; project leader supplies original raw ZIPs if they cannot be recovered from the original Windows run.**
+
+1. Upload the original Endurance and Full ZIP bytes to 03_DEVELOPMENT/Handoffs without repackaging or changing them.
+2. Verify exact byte size, SHA-256, ZIP CRC, internal SHA256SUMS, Drive IDs and raw Drive readback. Update only plans/DEVELOPER_STATE.md with the canonical links and evidence verification.
+3. On the original Windows checkout, run read-only git status --short and confirm the previously known paths scenes/Main.tscn, scenes/debug/stress_test.tscn and C8.1-profiling.patch remain preserved; do not reset/clean/revert. Record any differences accurately.
+4. If original ZIP bytes or the working copy cannot be accessed, keep Developer CT-09 PARTIAL/BLOCKED and ask the leader for the original attachments/access. Do not synthesize or replace evidence.
+5. After the owner update, coordinator repeats link/metadata/SHA/STATE commit/diff/authority readback. Only then reconsider ADM-013 closure.
+
+No gameplay tests, builds, runtime tests, Drive uploads, duplicate creation, permission changes or game-code changes were performed by coordinator in this checkpoint.
