@@ -1,6 +1,6 @@
 # Beard ’n’ Horde — входная инструкция проекта
 
-**Версия:** 1.0 | **Дата:** 04.12.2026  
+**Версия:** 1.1 | **Дата:** 04.12.2026  
 **Владелец:** координатор проекта  
 **Канонический источник:** GitHub → coordination/PROJECT_ENTRYPOINT.md
 
@@ -161,15 +161,17 @@ GitHub main — канонический источник. Копия в ChatGPT
 
 ## 13. Текущая контрольная точка проекта
 
-**Снимок на 04.12.2026. Перед работой перепроверь TASKS и ролевые STATE: этот раздел — навигация, не замена живым документам.**
+**Снимок на 04.12.2026, 17:42 +03:00. Перед работой перепроверь TASKS и ролевые STATE: этот раздел — навигация, не замена живым документам.**
 
 - **Последний подтверждённый игровой SHA:** bbe494e7ba127b560aba87d233551e53f1ab78de. Административный main HEAD всегда получай заново.
 - **C8.1a:** принят руководителем 02.12.2026 с QA verdict PASS WITH RISKS.
 - **QA-RELEASE-001:** принят 03.12.2026 с PASS WITH RISKS; ARC-QA-RELEASE-001-QA-001 — ARCHIVE PASS.
-- **DEV-C8.1b:** Draft-02.4c прошёл Windows/Godot Extended Interactive smoke 04.12.2026. Run ID 20261204-133751-065; evidence ZIP SHA-256 992625084928a3e07b14e8a685c5c34b68f067e41e159cd0532f9cda1ac1269b; CRC PASS, SHA256SUMS 166/166 PASS; Interactive Native/GDScript PASS. Это не performance/endurance/full, не Release proof и не QA verdict. Кандидат не интегрирован, не QA READY и не принят. Следующие gates: отдельные performance, endurance и full прогоны, каждый в своём WorkRoot и evidence ZIP.
-- **Порядок работ:** завершить согласованный C8.1b; затем обязательная ревизия плана глубокой оптимизации и сопоставимые измерения PERF-PRE-GAMEPLAY-001; получить отдельное решение руководителя; только затем переходить к геймплею. C8.2 автоматически не запускается.
+- **DEV-C8.1b:** Draft-02.4c прошёл Windows/Godot Extended Interactive smoke 04.12.2026: run 20261204-133751-065, 27 PASS, 4 EXPECTED_FAIL_CLEAN, 1 PASS_BYTE_EXACT; Interactive Native/GDScript PASS. Performance suite завершена run 20261204-140328-230: 12/12 Godot processes exit 0, 36 completed windows, RAMP 1000/2000/3000, Native/GDScript, profiling OFF/ON, 3 repeats; статус MEASURED_NOT_A_PERFORMANCE_VERDICT. Evidence ZIP SHA-256 6fe067790d17f6b212954ea747965c281a85df2c1fb549d2014c806581e2a503, 234,209 B; raw ZIP остаётся chat-local и не зарегистрирован в Drive. Endurance и Full NOT RUN. Кандидат не интегрирован, не QA READY и не принят.
+- **Артефакты кандидата:** Draft-02.4c ZIP и handoff зарегистрированы как RES-009 в 03_DEVELOPMENT/Handoffs; ZIP повторно скачан координатором, SHA-256 и ZIP CRC проверены, внутренний SHA256SUMS 36/36 PASS. Отдельная Performance evidence ZIP не найдена в Drive.
+- **Порядок работ:** Endurance на точном Draft-02.4c → анализ evidence → отдельный Full → handoff и независимый QA. Затем обязательная ревизия плана глубокой оптимизации и сопоставимые измерения PERF-PRE-GAMEPLAY-001; получить отдельное решение руководителя; только затем переходить к геймплею. C8.2 автоматически не запускается.
 - **Открытые долги:** QA-003 / DEBT-QA-003, QA-NATIVE-001, QA-LIFECYCLE-001 и PERF-C8.1a отслеживаются в TASKS. Не считать их закрытыми из-за принятия C8.1a или QA-RELEASE-001.
-- **ADM-013:** CONTINUITY v1.3 и CT-09 v1.2 опубликованы. Developer preservation PASS, developer clean-chat round-trip PENDING. QA checkpoint PARTIAL; clean-chat round-trip BLOCKED / NOT RUN, так как текущий QA-интерфейс не может создать отдельный чат. ADM-013 остаётся OPEN.
+- **ADM-013:** координаторский clean-chat bootstrap recovery подтверждён; CHECKPOINT NOW и EMERGENCY HANDOFF фиксируются в COORDINATOR_STATE. QA сообщила PASS по clean-chat round-trip, но опубликованный QA_STATE ещё содержит PARTIAL / BLOCKED / NOT RUN; требуется обновление владельцем QA. Developer bootstrap report восстановил актуальную задачу и SHA, но формальный CT-09 checkpoint/round-trip ещё должен быть отражён разработчиком в собственном STATE. ADM-013 остаётся OPEN до owner STATE commits/readback и финальной проверки координатором.
+- **Передача от разработчика:** отдельная передача данных из основной ветки разработки в чат координатора не требуется по уточнению руководителя; источники — канонический DEVELOPER_STATE и представленный bootstrap report. Это не меняет статуса Performance ZIP: он не считается архивированным, пока не доступен по канонической Drive-ссылке или не принят отдельный waiver руководителя.
 
 ## 14. Что делать при расхождении или недостатке данных
 
