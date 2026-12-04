@@ -1,6 +1,6 @@
 # Beard ’n’ Horde — журнал разработки и решений
 
-Версия 1.10 | 04.12.2026 | Ответственный: координатор. Журнал добавляется по событиям, а не переписывается задним числом.
+Версия 1.11 | 04.12.2026 | Ответственный: координатор. Журнал добавляется по событиям, а не переписывается задним числом.
 
 ## Источники и достоверность
 
@@ -731,3 +731,45 @@ Later Draft-02.4d Full run 20261204-194837-110 (SHA-256 b6c05798f1e410e0f837c89b
 Non-blocking residual risks: exact historical platform incident details remain NOT CAPTURED; current Windows working-copy status was not freshly inspected, and the last-known dirty paths are recorded as last-known rather than asserted current. Context-meter/background-alert internals remain unavailable. These limitations are disclosed in the owner STATE files and do not invalidate the completed administrative round-trip and archive-preservation checks under the agreed ADM-013 scope.
 
 TASKS, RESOURCE_INDEX and PROJECT_ENTRYPOINT were synchronized. DEV-C8.1b / QA-C8.1b remain separate technical workstreams. No game code, QA verdict, Drive permissions, ownership or retention were changed.
+
+## 04.12.2026 — Draft-02.4f High-Density runtime review
+
+Project lead supplied the Windows/Godot Endurance-Density evidence archive from Runner DRAFT-02.4f. Coordinator inspected the original archive and registered an unchanged copy in 03_DEVELOPMENT/Handoffs as RES-011.
+
+### Evidence identity and integrity
+
+- Run ID 20261204-233110-239; metadata timestamp 2026-12-04T20:31:12.744553Z.
+- Archive C8.1b-draft02-evidence(20261204-205521).zip: 410,349 bytes; SHA-256 80c3f3bfcc1db481a782ca9e47828350331718fa56fc5caab853f4bf85cbe99f.
+- ZIP: 62 entries, CRC PASS; SHA256SUMS.txt: 61/61 PASS. Drive ID 1k4OpZX7qVqtGfvJ7r1tMTITn_Jcg50R-; metadata confirms application/zip, exact size, SHA-256 and Handoffs parent.
+- Runner DRAFT-02.4f-HIGH-DENSITY-REPORT-FIX; base/game SHA bbe494e7ba127b560aba87d233551e53f1ab78de; Godot 4.6.3.stable.steam.7d41c59c4; Windows 11 build 22631; DEBUG editor only.
+- Reference stress_test.gd is byte-exact to candidate: SHA-256 1330729aff564ca68a8a21e6662ca1ea14d9f34fa09d66a66deb6ed0f8ce7f72. Base/candidate source inventory: 255/255 paths, exactly one changed path scripts/debug/stress_test.gd. Game patch remains unchanged, SHA-256 67dcb4b0a759ddf4c5c47a485ccb38b3e62a14a8489bd6485e41ee054d8198f0.
+- Offline tests 59/59 PASS (12 selftest, 8 extended, 6 analysis, 16 interactive, 17 Runner contract). Eight recorded processes exit 0; no timeouts. Godot logs: no ERROR, SCRIPT ERROR, Parse Error or WARNING.
+
+### Runtime result
+
+- Runner report status BLOCKED_OR_FAILED; error: long-fight total game duration mismatch.
+- All four stress processes emit their own C8.1b STRESS_RESULT status=PASS rows=30 marker; each CSV has 30 complete rows and config_changed=0.
+- All four profiles record exactly 1000 alive on every captured physics tick, alive_min=alive_max=alive_avg=1000, zero target violations, 100% target hold.
+- Historical Native, Historical GDScript and Current Native profiles validate normally at 18,000 samples / 300.0 game seconds.
+- Current GDScript raw CSV: 18,005 samples, 300.085 game seconds; 25 windows have 600 ticks and 5 windows have 601 ticks. Every sample is exactly 1000 alive. The raw Godot process exits 0 and emits the PASS marker; the Runner rejects the aggregate duration after the CSV has been written.
+- The 2.4f metadata and report suite contract both declare 18,000 expected samples/profile. The top-level report.high_density_endurance object is absent because validation aborts before the report-summary builder; therefore the runtime confirmation of the report-summary fix remains incomplete.
+
+### Root cause and required correction
+
+The per-window validator in validate_extended.py allows 600–601 ticks for a 10-second row because active_max_steps=2 and its explicit upper bound is expected_ticks + max_steps - 1. The aggregate duration check then allows only 0.002 × 30 = 0.06 seconds of drift. Five additional ticks equal 5/60 = 0.08333 seconds, so the aggregate check fails despite every individual window satisfying the declared tick bound. summarize_long_fight in run_ab.py repeats the same 0.06-second check.
+
+This is an internal Runner validation inconsistency, not evidence that the high-density population fell below 1000. The correct fix is to derive the aggregate overshoot allowance from the same per-window bound (rows × (max_steps - 1) / physics_tps, plus a small floating-point tolerance), or validate aggregate tick counts against the sum of per-window limits. Keep the nominal expected sample count at 18,000; record actual 18,005 separately. Add regression tests for 600/601 tick windows passing and 602 ticks, missing ticks or incomplete rows failing. Do not edit the received archive or game patch.
+
+### Descriptive frame measurements and boundaries
+
+DEBUG/editor sidecars only; these are not a performance verdict, not Release evidence and not a 60-FPS guarantee:
+- Historical Native: mean 5.104 ms, P99 10.771 ms, max 16.384 ms; 0% over 16.67 ms.
+- Historical GDScript: mean 47.733 ms, P99 54.124 ms, max 61.102 ms; 100% over 16.67 ms.
+- Current Native: mean 4.825 ms, P99 5.802 ms, max 7.858 ms; 0% over 16.67 ms.
+- Current GDScript: mean 23.162 ms, P99 34.110 ms, max 37.514 ms; 82.30% over 16.67 ms and 7.56% over 33.33 ms.
+
+The checkout status recorded by the Runner at preflight was M scenes/Main.tscn, M scenes/debug/stress_test.tscn, and untracked C8.1-profiling.patch. Treat these as last-known dirty paths and do not reset, clean or revert them.
+
+### Next gate
+
+Developer corrects the two aggregate duration checks, adds offline regression coverage, reruns Draft-02.4f endurance-density and supplies the new evidence. Acceptance requires metadata contract, report suite contract and top-level high-density summary all to report expected_samples_per_profile=18000, with actual per-profile samples, 30 complete rows and exact 1000 alive per recorded physics tick. Release runtime, dedicated Performance suite, independent QA, integration and manager acceptance remain separate NOT RUN / NOT DONE gates. Full remains FAIL_STRICT by DEBT-QA-003; no assertions are suppressed. Existing debts remain open and C8.2 remains deferred.
