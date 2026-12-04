@@ -1,6 +1,6 @@
 # Beard ’n’ Horde — журнал разработки и решений
 
-Версия 1.6 | 04.12.2026 | Ответственный: координатор. Журнал добавляется по событиям, а не переписывается задним числом.
+Версия 1.7 | 04.12.2026 | Ответственный: координатор. Журнал добавляется по событиям, а не переписывается задним числом.
 
 ## Источники и достоверность
 
@@ -677,3 +677,18 @@ Current role snapshot at correction:
 Next action: developer uploads original Endurance and Full ZIPs to 03_DEVELOPMENT/Handoffs without repackaging, verifies exact size/SHA-256/CRC/internal sums and Drive readback, and updates only plans/DEVELOPER_STATE.md. Coordinator verifies the owner commit/diff/readback and artifact links/hashes, then closes ADM-013 if the administrative CT-09 criteria are satisfied. A fresh Windows git status is not a separate engineering gate; preserve and report the last known dirty paths, and do not reset/clean/revert them.
 
 This correction supersedes the earlier wording that described C8.1b technical gates as conditions for ADM-013 closure. No game code, QA verdict, C8.1b engineering status or Drive sharing/ownership was changed by this correction.
+
+## 04.12.2026 — Developer CT-09 artifact preservation verified
+
+Developer-owned Endurance and Full ZIPs appeared in the canonical 03_DEVELOPMENT/Handoffs folder. Coordinator listed the folder, fetched both original Drive objects with raw-file download, and independently checked the downloaded bytes.
+
+| Artifact | Drive ID | Size | SHA-256 | ZIP CRC | Internal SHA256SUMS |
+|---|---|---:|---|---|---|
+| Endurance, run 20261204-180723-772 | 1juELPBhgUnMPh6bI_FKwCgwVxGfPvKHz | 463,772 B | 46cc1628cb7b3549a6fe8e86ed0ef7bcb4128a9a968fe8a5b61d2cf8f3a9cab7 | PASS, 62 entries | 61/61 PASS |
+| Full, run 20261204-190205-762 | 1DgD8jnL1wpXuED6z2W6lnU99ZRadwK53 | 9,525,239 B | 988dd62041ee5981805e7fae1416cfaae752cc9578af03b8d90dc45c537484da | PASS, 251 entries | 250/250 PASS |
+
+Drive metadata confirms application/zip, exact size, SHA-256 checksum and parent folder ID 1vH3jaedfSMX-PEI-yc-ecx2y0nC2KV6d for both. Downloaded Drive bytes match the source hashes exactly. No duplicate upload or repackaging was performed by coordinator.
+
+**ADM-013 interpretation:** these are developer-owned artifacts used to validate CT-09 preservation and cross-chat recoverability. Their technical content is not being re-evaluated. Full remains the developer-reported FAIL_STRICT result for the separate C8.1b engineering workstream; this does not block ADM-013.
+
+**Remaining action:** developer publishes a STATE-only update in plans/DEVELOPER_STATE.md reflecting the two canonical Drive IDs/links and verified readback, and updates the administrative CT-09 status. Coordinator then verifies that owner commit/diff/readback and closes ADM-013 if the administrative criteria remain satisfied. No C8.1b engineering gate is awaited.
