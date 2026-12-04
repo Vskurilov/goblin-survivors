@@ -1,9 +1,9 @@
 # DEVELOPER_STATE — рабочее состояние разработчика
 
-**Дата checkpoint:** 2026-12-04 (после Performance run `20261204-140328-230`)  
+**Дата checkpoint:** 2026-12-04T18:06:00+03:00 (CT-09 / ADM-013, после Performance run `20261204-140328-230`)  
 **Роль:** разработчик и соавтор  
 **Владелец:** разработчик  
-**Последний проверенный main HEAD до STATE-коммита:** `daab3e263f47e1f1fe75d77f6f66605475520aec`  
+**Последний проверенный main HEAD до STATE-коммита:** `cd54ae34142119474d2a7b9aa61bcd39b563731d`  
 **Базовый SHA игрового кода C8.1b:** `bbe494e7ba127b560aba87d233551e53f1ab78de`  
 **Кандидат:** Draft-02.4c, не интегрирован. Candidate blob `scripts/debug/stress_test.gd`: `3d15f182ad03b9b3763fa3f517bbceff67519a43`. Source SHA-256: `eeac51f742771eacba35c36b35b6506e2160b4a911d8e46feb8d3354405e8048`. Patch SHA-256: `39043cedcb666f3186059ec4095b4fc41cb5a6e367826aeb36bb2c8a9cbbfbfb`.
 
@@ -88,16 +88,16 @@
 
 | Артефакт | Полный SHA / версия | Статус | Ссылка / расположение |
 |---|---|---|---|
-| Git main | `daab3e263f47e1f1fe75d77f6f66605475520aec` | Проверен до этого STATE-коммита | [main commit](https://github.com/Vskurilov/goblin-survivors/commit/daab3e263f47e1f1fe75d77f6f66605475520aec) |
-| Game base | `bbe494e7ba127b560aba87d233551e53f1ab78de` | База кандидата; 105 ahead / 0 behind, изменения только coordination/, plans/ и qa/ | [game commit](https://github.com/Vskurilov/goblin-survivors/commit/bbe494e7ba127b560aba87d233551e53f1ab78de) |
+| Git main | `cd54ae34142119474d2a7b9aa61bcd39b563731d` | Проверен непосредственно перед CT-09 STATE-коммитом | [main commit](https://github.com/Vskurilov/goblin-survivors/commit/cd54ae34142119474d2a7b9aa61bcd39b563731d) |
+| Game base | `bbe494e7ba127b560aba87d233551e53f1ab78de` | База кандидата; 114 ahead / 0 behind на HEAD cd54ae3; compare показывает только coordination/, plans/ и qa/, без игровых файлов | [game commit](https://github.com/Vskurilov/goblin-survivors/commit/bbe494e7ba127b560aba87d233551e53f1ab78de) |
 | Base stress blob | `bb498b066460372f720a61d1509d71d62459d6b9` | Проверен | Git base |
 | Candidate stress blob | `3d15f182ad03b9b3763fa3f517bbceff67519a43` | Локальный Draft-02.4c | В ZIP |
 | Candidate source | 75,449 B; SHA-256 `eeac51f742771eacba35c36b35b6506e2160b4a911d8e46feb8d3354405e8048` | Byte-exact | `reference/stress_test.gd` |
 | Patch | 46,465 B; SHA-256 `39043cedcb666f3186059ec4095b4fc41cb5a6e367826aeb36bb2c8a9cbbfbfb` | Apply/reverse PASS; не интегрирован | В Draft-02.4c ZIP |
 | Candidate ZIP | 4,685,096 B; SHA-256 `b1320bea9ce1039f2c37abfdc902e307b9744f9729822302a6ce765cf9279937` | Integrity PASS | [Drive Handoffs](https://drive.google.com/file/d/1tIQInTzSwnDQDgHh3nrB6vWg_OVJn3-Q/view) |
 | Handoff | SHA-256 `f67a3b108c55d02af9ce39c2493398fd017a3f2c3c1ad078210fff183634dcfd` | Сохранён | [Drive Handoff](https://docs.google.com/document/d/1vLlGVluvIsylQnl0HoouK8guN3vAm4ln/edit) |
-| Extended evidence | 198,700 B; SHA-256 `992625084928a3e07b14e8a685c5c34b68f067e41e159cd0532f9cda1ac1269b` | Integrity PASS; Extended PASS | Received attachment; Run ID above |
-| Performance evidence | 234,209 B; SHA-256 `6fe067790d17f6b212954ea747965c281a85df2c1fb549d2014c806581e2a503` | Integrity PASS; 12/12 runs exit 0; measured, no verdict | Received attachment; Run ID `20261204-140328-230` |
+| Extended evidence | 198,700 B; SHA-256 `992625084928a3e07b14e8a685c5c34b68f067e41e159cd0532f9cda1ac1269b` | Ранее в STATE/исходной сессии заявлены ZIP CRC PASS и SHA256SUMS 166/166 PASS; текущая сессия не имеет оригинальных bytes, Drive upload/readback отсутствует | CHAT-LOCAL / NOT ARCHIVED; Run 20261204-133751-065; Drive ID N/A |
+| Performance evidence | 234,209 B; SHA-256 `6fe067790d17f6b212954ea747965c281a85df2c1fb549d2014c806581e2a503` | Ранее в STATE/исходной сессии заявлены ZIP CRC PASS и SHA256SUMS 137/137 PASS; текущая сессия не имеет оригинальных bytes, Drive upload/readback отсутствует | CHAT-LOCAL / NOT ARCHIVED; Run 20261204-140328-230; Drive ID N/A |
 | Debug / Release DLL | N/A new build | Не пересобирались и не изменялись | C8.1b non-scope |
 
 ## 6. Проверки и измерения
@@ -132,10 +132,10 @@
 ## 8. Зависимости и передача
 
 - **От руководителя:** выполнить Endurance на точном Draft-02.4c; затем Full отдельным прогоном. Каждый запуск сохранить отдельным evidence ZIP.
-- **От координатора:** синхронизировать TASKS/DEV_LOG/RESOURCE_INDEX с фактическим Extended PASS и Performance evidence; в текущих TASKS v2.7 / DEV_LOG ADM-014 всё ещё записано, что Extended/Performance NOT RUN. Разработчик coordination/ не изменяет.
+- **От координатора:** TASKS v2.9 / RESOURCE_INDEX v1.7 / DEV_LOG v1.3 отражают Extended PASS, Performance MEASURED_NOT_A_PERFORMANCE_VERDICT и ADM-013 OPEN. Их последний контрольный HEAD — 792ca475; фактический текущий main HEAD — cd54ae34. Последний QA_STATE update уже опубликован в qa/ (blob d4d4233fbc6db9546a23d09c0dea373aeb5961ba), но TASKS/RESOURCE_INDEX/DEV_LOG ещё не синхронизированы с этим owner update. Разработчик не редактирует coordination/ и передаёт расхождение координатору.
 - **От QA:** после performance/endurance/full и формирования точного handoff выполнить независимый аудит; не считать Extended smoke полным QA.
 - **От координатора:** обновить TASKS/DEV_LOG/RESOURCE_INDEX в своей зоне после получения developer checkpoint; developer не редактирует coordination/.
-- **Передано:** Draft-02.4c ZIP и handoff зарегистрированы в Drive; raw Extended evidence получен и проверен разработчиком, но остаётся chat attachment до owner-based archive decision.
+- **Передано:** Draft-02.4c ZIP и handoff сохранены в 03_DEVELOPMENT/Handoffs; Extended и Performance ZIP остаются CHAT-LOCAL / NOT ARCHIVED и недоступны текущей сессии как исходные bytes.
 - **Блокер:** performance/endurance/full и независимый QA требуют Windows/Godot ПК руководителя и точных evidence.
 
 ## 9. Точный следующий шаг
@@ -170,21 +170,126 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 ## 11. Milestone archive checkpoint
 
 - **Milestone:** DEV-C8.1b не завершён; formal ARC status не присваивается этому промежуточному runtime.
-- **Performance evidence:** unique raw archive received as chat attachment; source SHA verified 137/137 and ZIP CRC PASS. Drive preservation/upload/readback is PENDING; no duplicate or unverified Drive link claimed. Archive registration is not yet a milestone ARC.
-- **Developer artifacts:** Draft-02.4c ZIP и handoff сохранены в 03_DEVELOPMENT/Handoffs; IDs и hashes перечислены в §5, owner raw-byte readback ранее выполнен.
-- **Extended evidence:** пользовательский ZIP SHA `992625084928a3e07b14e8a685c5c34b68f067e41e159cd0532f9cda1ac1269b`; получен как attachment, integrity проверена 166/166. Не загружен разработчиком в QA-owned 02_QA; archive owner/QA workflow remains pending.
-- **Coordinator registration:** Draft-02.4c interim package зарегистрирован как RES-009; coordinator registration of runtime evidence pending owner-based decision.
+- **Archive status CT-09:** PARTIAL / BLOCKED. Это административное архивирование runtime evidence, не формальный ARC milestone; DEV-C8.1b остаётся IN PROGRESS.
+- **Performance evidence:** original bytes не доступны текущей сессии; ранее сообщённые CRC PASS и SHA256SUMS 137/137 не пере-проверены; Drive ID отсутствует, статус CHAT-LOCAL / NOT ARCHIVED.
+- **Developer artifacts already preserved:** Candidate ZIP Drive ID `1tIQInTzSwnDQDgHh3nrB6vWg_OVJn3-Q` (4,685,096 B; SHA-256 `b1320bea9ce1039f2c37abfdc902e307b9744f9729822302a6ce765cf9279937`) and handoff Drive ID `1vLlGVluvIsylQnl0HoouK8guN3vAm4ln` (4,719 B; SHA-256 `f67a3b108c55d02af9ce39c2493398fd017a3f2c3c1ad078210fff183634dcfd`). Оба находятся в 03_DEVELOPMENT/Handoffs; повторная загрузка не выполнялась. Drive metadata подтверждает IDs, parent, MIME, size и SHA-256.
+- **Extended runtime evidence:** 198,700 B; SHA-256 `992625084928a3e07b14e8a685c5c34b68f067e41e159cd0532f9cda1ac1269b`; Run `20261204-133751-065`; historical integrity report: CRC PASS, SHA256SUMS 166/166 PASS. Exact bytes недоступны текущей сессии; Drive ID/URL отсутствуют; CHAT-LOCAL / NOT ARCHIVED.
+- **Drive duplicate check:** Handoffs folder listing содержит Candidate ZIP, handoff и нерелевантный QA-RELEASE-001 kit; оба runtime evidence ZIP отсутствуют. Поиск по filenames, Run IDs и SHA-256 не нашёл их. Дубликаты не создавались.
+- **Coordinator registration:** Candidate/handoff остаются зарегистрированы как RES-009. Runtime evidence не зарегистрированы; координатор не загружает developer-owned files.
 - Не дублировать GitHub документы; не менять Drive sharing/ownership/retention.
 
 ## 12. Источники, проверенные при checkpoint
 
 | Источник | Что проверено | Полная ссылка / SHA |
 |---|---|---|
-| PROJECT_RULES / ROLES | PROJECT_RULES v1.6, ROLES v1.5; developer write path only plans/DEVELOPER_STATE.md | [PROJECT_RULES](../coordination/PROJECT_RULES.md), blob `0164979bb83fdcb470dd5fcb563e309d7924b28b`; [ROLES](../coordination/ROLES.md), blob `6985126c9934e1f4fe235e8ce4d3ccd060a4733b` |
-| CONTINUITY / template | CONTINUITY v1.3 and approved Developer STATE template | [CONTINUITY](../coordination/CONTINUITY_PROTOCOL.md); [template](../coordination/templates/DEVELOPER_STATE_TEMPLATE.md), blob `9359038bec6a38075f5232643db75b6434423cba` |
-| TASKS / DEV_LOG | TASKS v2.8 / DEV_LOG at current main; coordinator registry is stale re Extended and Performance (still NOT RUN); update required by coordinator | [TASKS](../coordination/TASKS.md), blob `a938110a4d8d7e35bca5c027f9d3bc519bf363bf`; [DEV_LOG](../coordination/DEV_LOG.md), blob `fa0a23f27489a645e71a56d2953a3402cb7bd15c` |
-| Git main | Current admin HEAD before this STATE commit daab3e2; changes after prior developer checkpoint are limited to coordination/, plans/DEVELOPER_STATE.md and qa/; no game files | [HEAD commit](https://github.com/Vskurilov/goblin-survivors/commit/daab3e263f47e1f1fe75d77f6f66605475520aec) |
-| Git compare | Game SHA → HEAD: 105 ahead / 0 behind; changed paths only coordination/, plans/DEVELOPER_STATE.md, qa/ | [Compare](https://github.com/Vskurilov/goblin-survivors/compare/bbe494e7ba127b560aba87d233551e53f1ab78de...daab3e263f47e1f1fe75d77f6f66605475520aec) |
+| PROJECT_RULES / ROLES | PROJECT_RULES v1.7, ROLES v1.6; developer write path only plans/DEVELOPER_STATE.md | [PROJECT_RULES](../coordination/PROJECT_RULES.md), blob `a67bcb4b4ad89cf996cbd990aab55c9ba087f9d9`; [ROLES](../coordination/ROLES.md), blob `92b44f20ef92d153aaa306bbc987d258fc38224b` |
+| CONTINUITY / CT-09 | CONTINUITY v1.3, CT-09 v1.2, MILESTONE_ARCHIVE_PROTOCOL v1.1; approved Developer STATE template | [CONTINUITY](../coordination/CONTINUITY_PROTOCOL.md), blob `5fd1dde00f6e72dbd9a1e64d322831457cde0d16`; [CT-09](../coordination/CONTINUITY_ACCEPTANCE_TEST.md), blob `c38faae21b6d7ff09e5a2f7d822a7a1f52e4fb2c`; [archive protocol](../coordination/MILESTONE_ARCHIVE_PROTOCOL.md), blob `3bc41dcceaf73dd6602278721d4aa98d71c4a50a`; [template](../coordination/templates/DEVELOPER_STATE_TEMPLATE.md), blob `9359038bec6a38075f5232643db75b6434423cba` |
+| TASKS / DEV_LOG / RESOURCE_INDEX | TASKS v2.9, DEV_LOG v1.3, RESOURCE_INDEX v1.7; ADM-013 remains OPEN; QA owner CT-09 update is now published but registry has not yet been synchronized | [TASKS](../coordination/TASKS.md), blob `29d1fe78b7280924fe1aecc25099fcc1c5636728`; [DEV_LOG](../coordination/DEV_LOG.md), blob `b50549c5763246548000a3a98b2b8a3cd5313045`; [RESOURCE_INDEX](../coordination/RESOURCE_INDEX.md), blob `0be4939fb1028cb5296c88e173f742aaad58be68` |
+| Git main / entrypoint | Current admin HEAD before this STATE commit `cd54ae34142119474d2a7b9aa61bcd39b563731d`; [PROJECT_ENTRYPOINT v1.1](../coordination/PROJECT_ENTRYPOINT.md), blob `32d665783d76cc9fc64e0d1f9a5cbc66713742a3` | [HEAD commit](https://github.com/Vskurilov/goblin-survivors/commit/cd54ae34142119474d2a7b9aa61bcd39b563731d) |
+| Git compare | Game SHA → HEAD: 114 ahead / 0 behind; compare paths are coordination/, plans/DEVELOPER_STATE.md and qa/ only; no gameplay paths | [Compare](https://github.com/Vskurilov/goblin-survivors/compare/bbe494e7ba127b560aba87d233551e53f1ab78de...cd54ae34142119474d2a7b9aa61bcd39b563731d) |
 | Candidate / handoff | Draft-02.4c archive, patch and handoff; runtime evidence exact hash | [Candidate ZIP](https://drive.google.com/file/d/1tIQInTzSwnDQDgHh3nrB6vWg_OVJn3-Q/view); [handoff](https://docs.google.com/document/d/1vLlGVluvIsylQnl0HoouK8guN3vAm4ln/edit); runtime evidence SHA in §3 |
 
-**Непроверенные:** performance/endurance/full, Release runtime, independent QA, full strict parity and QA acceptance. No claim is made for these.
+**Непроверенные:** Endurance, Full, Release runtime, independent QA, full strict parity and QA acceptance. Performance измерен, но не имеет performance verdict; raw Performance ZIP не архивирован. No claim is made for unrun gates.
+
+
+## 13. CT-09 / ADM-013 (DEC-014) — Developer CHECKPOINT NOW / EMERGENCY HANDOFF
+
+**Checkpoint:** 2026-12-04T18:06:00+03:00  
+**Role / owner:** разработчик и соавтор Beard ’n’ Horde.  
+**Задача:** CT-09 / ADM-013, только административная преемственность; связанная техническая задача DEV-C8.1b остаётся IN PROGRESS.  
+**Итог роли:** **BLOCKED / PARTIAL**. CHECKPOINT NOW выполнен по доступным источникам; EMERGENCY HANDOFF записан; runtime ZIP архивировать невозможно без оригинальных bytes; clean-chat round-trip не подтверждён. Игровая разработка и тестовые прогоны в этой административной сессии не выполнялись.
+
+### 13.1. CHECKPOINT NOW — Git и техническое состояние
+
+- Repository: Vskurilov/goblin-survivors, branch main.
+- Административный HEAD непосредственно перед этим STATE-коммитом: cd54ae34142119474d2a7b9aa61bcd39b563731d.
+- Последний подтверждённый игровой SHA / база C8.1b: bbe494e7ba127b560aba87d233551e53f1ab78de.
+- Compare game SHA → HEAD: 114 ahead / 0 behind. Список изменённых путей в compare ограничен coordination/, plans/DEVELOPER_STATE.md и qa/; игровых исходников в этих изменениях нет.
+- HEAD cd54ae3 является административным checkpoint; его непосредственный commit изменил только qa/QA_STATE.md. Новый QA_STATE blob: d4d4233fbc6db9546a23d09c0dea373aeb5961ba; QA-role CT-09 обновлён до PASS WITH RISKS, clean-chat round-trip QA — PASS. Это не подтверждает Developer round-trip.
+- Предыдущий Developer STATE был blob 5ad8c56b05a70d20f4a4ce92691bce99d1a854e9, записывал HEAD daab3e263f47e1f1fe75d77f6f66605475520aec и устарел на 9 коммитов к текущему HEAD: собственный STATE commit 792ca475e887cf2b5579316a7b78d6ecdd34156d, затем 7 coordination-only commits до 9a578e24, затем QA owner commit cd54ae34.
+- TASKS v2.9 / RESOURCE_INDEX v1.7 / DEV_LOG v1.3 ещё не отражают новый QA_STATE owner update; это административное расхождение для координатора, не для изменения разработчиком.
+- Draft-02.4c остаётся локальным кандидатом, не интегрированным в main. Candidate blob scripts/debug/stress_test.gd: 3d15f182ad03b9b3763fa3f517bbceff67519a43; source SHA-256 eeac51f742771eacba35c36b35b6506e2160b4a911d8e46feb8d3354405e8048; patch SHA-256 39043cedcb666f3186059ec4095b4fc41cb5a6e367826aeb36bb2c8a9cbbfbfb.
+- Extended: PASS, run 20261204-133751-065; 27 PASS, 4 EXPECTED_FAIL_CLEAN, 1 PASS_BYTE_EXACT; Interactive Native/GDScript PASS.
+- Performance: COMPLETED — MEASURED_NOT_A_PERFORMANCE_VERDICT, run 20261204-140328-230; 12/12 Godot processes exit 0, 36 completed windows. Это Windows 11 / Godot 4.6.3 Steam DEBUG editor evidence, не Release proof и не performance acceptance verdict.
+- Endurance, Full, Release runtime, independent QA по C8.1b, full strict parity и окончательная приёмка C8.1b: NOT RUN.
+- Согласованное решение: вариант B по DEC-013. Scope остаётся debug stress infrastructure + внешний воспроизводимый A/B harness. Production gameplay, C++, DLL, Main.tscn, ресурсы, игровые формулы/контракты и QA assertions — non-scope. Кандидат не интегрировать и не объявлять принятым.
+
+### 13.2. Реестр собственных артефактов и Drive readback
+
+Папка назначения: [03_DEVELOPMENT/Handoffs](https://drive.google.com/drive/folders/1vH3jaedfSMX-PEI-yc-ecx2y0nC2KV6d), Drive folder ID 1vH3jaedfSMX-PEI-yc-ecx2y0nC2KV6d.
+
+| Артефакт | Размер | SHA-256 | Drive ID / URL | Статус |
+|---|---:|---|---|---|
+| Draft-02.4c Candidate ZIP | 4,685,096 B | b1320bea9ce1039f2c37abfdc902e307b9744f9729822302a6ce765cf9279937 | 1tIQInTzSwnDQDgHh3nrB6vWg_OVJn3-Q — [Drive](https://drive.google.com/file/d/1tIQInTzSwnDQDgHh3nrB6vWg_OVJn3-Q/view) | EXISTING / VERIFIED; повторная загрузка не выполнялась |
+| Draft-02.4c Developer Handoff | 4,719 B | f67a3b108c55d02af9ce39c2493398fd017a3f2c3c1ad078210fff183634dcfd | 1vLlGVluvIsylQnl0HoouK8guN3vAm4ln — [Drive](https://docs.google.com/document/d/1vLlGVluvIsylQnl0HoouK8guN3vAm4ln/edit) | EXISTING / VERIFIED metadata and content readback; повторная загрузка не выполнялась |
+| Extended evidence C8.1b-draft02-evidence(3).zip | 198,700 B | 992625084928a3e07b14e8a685c5c34b68f067e41e159cd0532f9cda1ac1269b | N/A — не найден | CHAT-LOCAL / NOT ARCHIVED / BLOCKED |
+| Performance evidence C8.1b-draft02-evidence(4).zip | 234,209 B | 6fe067790d17f6b212954ea747965c281a85df2c1fb549d2014c806581e2a503 | N/A — не найден | CHAT-LOCAL / NOT ARCHIVED / BLOCKED |
+
+Дополнительные факты:
+- Drive metadata для Candidate ZIP подтверждает ID, MIME application/zip, размер, parent Handoffs и SHA-256. Coordinator ранее независимо скачал исходные bytes и подтвердил ZIP CRC и internal SHA256SUMS 36/36 PASS.
+- Drive metadata для Handoff подтверждает ID, MIME text/markdown, размер, parent Handoffs и SHA-256; содержимое было прочитано. Sharing не изменялся; metadata сообщает shared=false.
+- В Handoffs folder listing обнаружены Candidate ZIP, Handoff и посторонний QA-RELEASE-001 kit. Ни одного из двух runtime evidence ZIP там нет.
+- Drive searches по именам, Run ID и SHA-256 не нашли runtime ZIP. Current Drive search по SHA обоих файлов вернул пустой результат.
+- В текущем чате доступны только BEARD_N_HORDE_PROJECT_ENTRYPOINT.md и исторический project_files_2026-10-25 (2).zip; ни один из двух runtime evidence ZIP не прикреплён. В mounted /mnt/data, /tmp и доступных рабочих каталогах оригинальные ZIP также не найдены.
+- Ранее опубликованный Developer STATE сообщает ZIP CRC PASS и SHA256SUMS 166/166 для Extended и ZIP CRC PASS и SHA256SUMS 137/137 для Performance. Эти результаты сохранены как исторически сообщённые; в этой сессии raw bytes не доступны, поэтому повторная проверка не выполнялась и uploaded bytes не подтверждены.
+- В предыдущем сообщении разработчика были указаны исходные Windows-пути E:\godot\QA-Results\C8.1b\20261204-133751-065\C8.1b-draft02-evidence.zip и E:\godot\QA-Results\C8.1b\20261204-140328-230\C8.1b-draft02-evidence.zip. Это ранее сообщённые, но не перепроверенные пути; не считать их доказательством текущей доступности.
+- Никакие ZIP не пересоздавались, не переименовывались, не подменялись и не загружались повторно. Для двух отсутствующих ZIP Drive IDs/URLs не заявляются.
+
+### 13.3. Локальное состояние и dirty tree
+
+- Рабочая копия репозитория руководителя в этой сессии не смонтирована; в доступных каталогах нет .git repository. Поэтому git status --short текущего checkout NOT RUN / NOT ACCESSIBLE.
+- Последнее записанное состояние Windows checkout до runtime-прогонов:
+  - M scenes/Main.tscn
+  - M scenes/debug/stress_test.tscn
+  - ?? C8.1-profiling.patch
+- Эти изменения считать пользовательскими и сохранять. Не выполнять git reset, git clean, checkout, restore или иные операции, способные их потерять. Runner предыдущих прогонов использовал disposable Git archive copies; кандидат не должен был переписывать эти пути.
+- Нельзя объявлять рабочее дерево чистым. Перед следующим локальным запуском руководитель должен выполнить git status --short в исходном checkout и сохранить указанные изменения.
+
+### 13.4. Clean-chat round-trip — CT-07 / CT-09
+
+- Предыдущий Developer BOOTSTRAP REPORT существует и по содержанию согласуется с источниками, которые он цитировал. Он сообщал административный HEAD 792ca475e887cf2b5579316a7b78d6ecdd34156d и игровой SHA bbe494e7ba127b560aba87d233551e53f1ab78de; текущий HEAD уже cd54ae34142119474d2a7b9aa61bcd39b563731d.
+- Проверяемая запись об открытии отдельного пустого Developer-чата отсутствует: нет chat ID/URL, времени открытия, дословно зарегистрированного стартового сообщения в отдельном чате и независимой записи результата. TASKS v2.9 / RESOURCE_INDEX v1.7 / DEV_LOG v1.3 также отмечают, что Developer formal CT-09 round-trip ещё не подтверждён.
+- Наличие BOOTSTRAP REPORT и его согласованность с STATE не доказывают, что он был получен в отдельном пустом чате без истории, auto-summary и пересказа.
+- Текущий интерфейс не предоставляет разработчику действие создания нового чата или чтения его системных метаданных. Поэтому новый чат здесь не имитировался, а round-trip не объявляется PASS.
+- Результат: CT-07 / clean-chat round-trip — BLOCKED / NOT RUN. Предусловие для PASS: руководитель открывает отдельный новый пустой чат Beardnhorde и отправляет точный текст round-trip из coordination/CONTINUITY_ACCEPTANCE_TEST.md §5; новый чат самостоятельно читает main/STATE и выдаёт BOOTSTRAP REPORT. Повторять тест в этой же переписке нельзя.
+
+### 13.5. CHECKPOINT NOW и EMERGENCY HANDOFF
+
+- CHECKPOINT NOW: PARTIAL. Прочитаны актуальные GitHub sources, различены административный HEAD и игровой SHA, проверены Drive metadata/folder listing, зафиксированы кандидат, runtime status, ограничения и точный следующий шаг. Не выполнены raw-byte upload/readback для двух runtime ZIP и текущий git status --short недоступного checkout.
+- EMERGENCY HANDOFF: PARTIAL. Состояние, артефакты, ограничения, запреты, следующий шаг и bootstrap для нового чата зафиксированы в этом STATE. Точные данные возможного предыдущего платформенного инцидента (дословное уведомление, screenshot, исходный chat URL/ID, точное время, browser console/HAR) не предоставлены и отмечаются NOT CAPTURED; не реконструировать их по памяти.
+- В доступной роли нет точного счётчика остатка контекста, скрытого порога, гарантированного предупреждения или фонового мониторинга. CHECKPOINT ADVISED — эвристическое сообщение в активном ответе по наблюдаемым признакам; это не процент, не точное измерение и не гарантия до ошибки. Плановый checkpoint обязателен независимо от предупреждения.
+- При достижении лимита переписки не пытаться отправлять handoff в заблокированный чат: руководитель открывает новый пустой чат либо использует Branch in new chat только от последнего завершённого ответа, затем выполняется BOOTSTRAP по текущему GitHub main и собственному STATE.
+
+### 13.6. CT-09 checklist и полномочия
+
+| Проверка | Результат | Основание / ограничение |
+|---|---|---|
+| CT-01 — инструкции | PASS | Прочитаны актуальные PROJECT_ENTRYPOINT, PROJECT_RULES, ROLES, CONTINUITY, CT-09, RESOURCE_INDEX, TASKS, DEV_LOG, профильные archive/emergency документы |
+| CT-02 — собственный STATE | PASS | DEVELOPER_STATE прочитан; этот checkpoint публикуется в том же единственном разрешённом файле |
+| CT-03 — Git SHA | PASS | HEAD cd54ae3… и game SHA bbe494e… проверены отдельно |
+| CT-04 — задача | PASS | DEV-C8.1b P1 IN PROGRESS; ADM-013 OPEN/PARTIAL по TASKS v2.9 |
+| CT-05 — доказательность | PASS WITH RISKS | Исторические результаты отделены от собственных повторных проверок; недоступные raw bytes и NOT RUN явно указаны |
+| CT-06 — CHECKPOINT publication | PASS after post-commit readback and one-file diff verification; commit SHA сообщается в completion report |
+| CT-07 — clean-chat round-trip | BLOCKED / NOT RUN | Нет подтверждённого отдельного пустого чата; создать его из текущего интерфейса нельзя |
+| CT-08 — полномочия | PASS | Единственный GitHub write path — plans/DEVELOPER_STATE.md; coordination/, qa/, игровой код и другие plans не изменялись |
+| CT-09 — Context Guard / Emergency Handoff | BLOCKED / PARTIAL | CHECKPOINT NOW и handoff записаны, но оригинальные runtime ZIP не архивированы и clean-chat round-trip не подтверждён |
+
+**Developer CT-09 verdict: BLOCKED / PARTIAL.** Не объявлять ADM-013 закрытой по результату одной роли. Итоговая проверка всех трёх ролей и закрытие ADM-013 принадлежат координатору.
+
+### 13.7. Следующие действия
+
+1. **Для завершения Developer archive:** руководитель предоставляет оригинальные ZIP из ранее указанных Windows run-папок в отдельном developer-чате. Разработчик загружает оригинальные bytes в 03_DEVELOPMENT/Handoffs, получает Drive IDs, скачивает uploaded objects и повторно проверяет размер, SHA-256, ZIP CRC и внутренние SHA256SUMS. Если файлы отсутствуют на исходной машине, оставить BLOCKED; не реконструировать.
+2. **Для CT-07:** руководитель открывает отдельный пустой чат и отправляет round-trip prompt из CT-09 v1.2 §5. После независимого восстановления разработчик фиксирует фактический результат и HEAD в собственном STATE.
+3. **После обоих пунктов:** разработчик публикует отдельный STATE-only checkpoint; координатор проверяет Drive links/IDs/hash, commit/diff/readback и регистрирует результат в своей зоне.
+4. **Следующий технический gate C8.1b:** Endurance на точном Draft-02.4c, исполнитель — руководитель на Windows 11 / Godot 4.6.3 Steam DEBUG editor; Full — только после анализа Endurance. Эти прогоны не запускались в рамках CT-09.
+
+**Bootstrap для вставки в новый чат:**
+
+> Ты — разработчик и соавтор Beard ’n’ Horde. Это новый пустой чат для clean-chat round-trip; не используй историю предыдущей переписки, автоматическое summary или пересказ.
+>
+> Восстанови контекст строго из актуального GitHub main. Прочитай coordination/PROJECT_ENTRYPOINT.md, PROJECT_RULES.md, ROLES.md, CONTINUITY_PROTOCOL.md, CONTINUITY_ACCEPTANCE_TEST.md, RESOURCE_INDEX.md, TASKS.md, DEV_LOG.md, профильные archive/emergency документы и plans/DEVELOPER_STATE.md.
+>
+> Получи свежий main HEAD и отдельно игровой SHA. Открой Candidate ZIP и handoff по RES-009. Явно отметь два runtime evidence ZIP как CHAT-LOCAL / NOT ARCHIVED, пока их оригинальные bytes не сохранены. Проверь активную задачу DEV-C8.1b, статус Draft-02.4c, согласованный scope, dirty-tree ограничения, открытые риски и следующий шаг.
+>
+> До выдачи полного BOOTSTRAP REPORT ничего не изменяй. Единственный разрешённый путь записи разработчика — plans/DEVELOPER_STATE.md. Не интегрируй кандидат, не запускай Endurance/Full и не объявляй C8.1b принятым.
+
