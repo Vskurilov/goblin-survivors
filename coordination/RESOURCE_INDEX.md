@@ -1,6 +1,6 @@
 # Beardnhorde — Resource Index
 
-Updated: 2026-12-03. Version: 1.3. Owner: Project Coordinator.
+Updated: 2026-12-04. Version: 1.4. Owner: Project Coordinator.
 
 This index is the navigation point for shared project resources. GitHub remains the source of truth for current code and engineering documentation. Google Drive stores large artifacts and backups. ChatGPT Project provides shared working context; chat-local attachments are not assumed to be available across chats.
 
@@ -41,8 +41,9 @@ This index is the navigation point for shared project resources. GitHub remains 
 | RES-003 | Coordination rules and logs | [coordination/](https://github.com/Vskurilov/goblin-survivors/tree/main/coordination) | Current committed documents |
 | RES-004 | QA instructions and reports | [qa/](https://github.com/Vskurilov/goblin-survivors/tree/main/qa) | Current committed documents |
 | RES-005 | C8.1a/b test evidence | Google Drive QA folders / GitHub QA reports | Register each artifact with SHA-256 when received |
-| RES-006 | Continuity protocol, role STATE templates and acceptance tests | [CONTINUITY_PROTOCOL.md](CONTINUITY_PROTOCOL.md) / [CONTINUITY_ACCEPTANCE_TEST.md](CONTINUITY_ACCEPTANCE_TEST.md) | Approved 02.12.2026; active STATE files are maintained by each role in its delegated path |
-| RES-007 | Milestone archive protocol and manifest template | [MILESTONE_ARCHIVE_PROTOCOL.md](MILESTONE_ARCHIVE_PROTOCOL.md) / [manifest template](templates/MILESTONE_ARCHIVE_MANIFEST_TEMPLATE.md) | DEC-011 approved 02.12.2026; first operational use completed 03.12.2026 under ARC-QA-RELEASE-001-QA-001 — ARCHIVE PASS |
+| RES-006 | Continuity protocol, role STATE templates and acceptance tests | [CONTINUITY_PROTOCOL.md](CONTINUITY_PROTOCOL.md) / [CONTINUITY_ACCEPTANCE_TEST.md](CONTINUITY_ACCEPTANCE_TEST.md) | DEC-009, updated to v1.2 on 04.12.2026 by DEC-014; active STATE files remain owner-maintained in delegated paths |
+| RES-007 | Milestone archive protocol and manifest template | [MILESTONE_ARCHIVE_PROTOCOL.md](MILESTONE_ARCHIVE_PROTOCOL.md) / [manifest template](templates/MILESTONE_ARCHIVE_MANIFEST_TEMPLATE.md) | DEC-011 approved 02.12.2026; v1.1 adds immediate artifact preservation under DEC-014; first operational ARC remains ARCHIVE PASS |
+| RES-008 | Context Guard / Emergency Handoff protocol and template | CONTINUITY_PROTOCOL.md §12, ROLES.md, CONTINUITY_ACCEPTANCE_TEST.md CT-09, templates/EMERGENCY_HANDOFF_TEMPLATE.md | DEC-014 approved 04.12.2026; warning is heuristic only, no exact context meter or background alert; ADM-013 role validation pending |
 | ARC-QA-RELEASE-001-QA-001 | QA-RELEASE-001 evidence package (Evidence ZIP, historical Runner Kit v4, corrected ARCHIVE-FIX-01, manifest revisions 01/02) | [Manifest rev02](https://docs.google.com/document/d/1EsT-O1sKuC-pbUFBg0_huu3zcPTU-LHK/edit); [Evidence ZIP](https://drive.google.com/file/d/1dZkQXa6C5VcxtOJO6FExwsyL-7AskoOv/view); [historical Runner Kit v4](https://drive.google.com/file/d/15axVmUp2KhcApCLjPOGIiAmTVatECwAQ/view); [corrected Runner Kit ARCHIVE-FIX-01](https://drive.google.com/file/d/1q7UHnBhxRptNLidJe6Fkh8DTwulkWPI5/view); 02_QA/Traces/QA-RELEASE-001 + 02_QA/Reports/QA-RELEASE-001 + 03_DEVELOPMENT/Handoffs | **ARCHIVE PASS** — coordinator readback and registration complete; ZIP CRC 20/20, SHA256SUMS 19/19, root manifest 18/18, baseline manifest 6/6, Runner source hashes 5/5. Game SHA bbe494e; no game-code changes. |
 
 ## Operating rules
@@ -58,6 +59,7 @@ This index is the navigation point for shared project resources. GitHub remains 
 9. Register milestone packages here with stable ID ARC-<MILESTONE>-<ROLE>-NNN, canonical Drive folder/file links, owner, milestone, source code SHA, admin HEAD, size, SHA-256, and verification state. The manifest lists every file.
 10. A role verifies the uploaded file after upload (metadata and, where possible, uploaded bytes). If SHA-256 cannot be independently checked, record that limitation and mark the package PARTIAL/BLOCKED, never PASS.
 11. Do not alter Drive sharing, ownership, retention or delete/overwrite existing artifacts without explicit approval from the project lead.
+12. Under DEC-014, preserve unique reproducible chat artifacts needed for the next step as soon as created/received; owner uploads own files, checks source/upload SHA-256, and reports CHAT-LOCAL/LOCAL-ONLY/BLOCKED if unavailable. This interim preservation does not create an ARC package per file.
 
 ## Approved cross-role resource workflow (02.12.2026)
 

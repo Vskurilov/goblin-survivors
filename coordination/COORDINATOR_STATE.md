@@ -1,14 +1,13 @@
 # COORDINATOR_STATE — рабочее состояние координатора
 
-**Дата checkpoint:** 2026-12-03 (после регистрации ARCHIVE PASS и публикации DEC-012; GitHub main HEAD до этой регистрации: `86212820b21ece24e44d6c57bce9604beffc6b7f`).  
+**Дата checkpoint:** 2026-12-04 (DEC-014 / ADM-013; GitHub main HEAD до checkpoint: 3e08f06c48220d24ad9bcfa1ee64dc9ec03b4e6d).  
 **Роль / владелец:** координатор.  
-**Последний проверенный административный HEAD до этой регистрации:** `86212820b21ece24e44d6c57bce9604beffc6b7f`.  
-**Последний подтверждённый игровой SHA:** `bbe494e7ba127b560aba87d233551e53f1ab78de`.  
-**Blob STATE до обновления:** `848c0645dc9a025d85fa57af9fbe8364f1d085d1`.  
-**Разрешённый путь этого CHECKPOINT:** `coordination/COORDINATOR_STATE.md`.
+**Последний проверенный административный HEAD до checkpoint:** 3e08f06c48220d24ad9bcfa1ee64dc9ec03b4e6d.  
+**Последний подтверждённый игровой SHA:** bbe494e7ba127b560aba87d233551e53f1ab78de.  
+**Предыдущий blob STATE:** e814f1846d93ffb71d91def9e8a7c4335a2b1b55.  
+**Разрешённый путь:** coordination/COORDINATOR_STATE.md — единственный STATE, который обновляет координатор.
 
-> Навигационный снимок. GitHub main — источник фактического состояния; TASKS.md — канонический реестр; DEV_LOG.md — журнал решений. Исторические checkpoints, CT-01—CT-08 и предыдущие подробные записи доступны в [предыдущем STATE](https://github.com/Vskurilov/goblin-survivors/blob/dc54c57d1d9ae81b8c3f9b21f064302ed41a94d1/coordination/COORDINATOR_STATE.md). SHA текущего STATE-коммита сообщается после публикации и readback.
-
+> Навигационный снимок. GitHub main — источник фактического состояния; TASKS.md — канонический реестр; DEV_LOG.md — журнал решений. Исторический STATE до DEC-014 доступен в [родительском коммите](https://github.com/Vskurilov/goblin-survivors/blob/3e08f06c48220d24ad9bcfa1ee64dc9ec03b4e6d/coordination/COORDINATOR_STATE.md).
 ## 1. Текущая позиция
 
 - **QA-RELEASE-001: CLOSED / ACCEPTED 03.12.2026 — PASS WITH RISKS.** Руководитель одобрил итоговое независимое заключение [QA-RELEASE-001-002](../qa/reports/RELEASE/QA-RELEASE-001-002.md) по игровому SHA bbe494e7ba127b560aba87d233551e53f1ab78de. QA report фиксирует границы доказательств и Runner v4 reporting defect; приёмка не распространяется на отдельные технические долги.
@@ -151,3 +150,18 @@ QA-RELEASE-001 remains **ACCEPTED — PASS WITH RISKS** on game SHA bbe494e7ba12
 - Разрешено: BOOTSTRAP, анализ источников, подготовка scope/handoff proposal. Не разрешено до следующего одобрения: изменение игрового кода/DLL/scenes/settings, самостоятельное утверждение архитектуры/объёма и интеграция.
 - Если authoritative scope не найден — BLOCKED и конкретный вопрос руководителю. После одобрения handoff — candidate/patch и evidence; затем независимый QA на точном SHA и решение руководителя.
 
+
+
+## 11. Текущая контрольная точка — DEC-014 / ADM-013 (04.12.2026)
+
+Этот раздел — актуальный снимок и supersedes устаревшие статусы в исторических разделах выше; для статусов задач использовать TASKS.md v2.5.
+
+- Main до checkpoint: 3e08f06c48220d24ad9bcfa1ee64dc9ec03b4e6d; game SHA: bbe494e7ba127b560aba87d233551e53f1ab78de; compare 93 ahead / 0 behind, без игровых файлов в diff.
+- C8.1a и QA-RELEASE-001 приняты PASS WITH RISKS; ARC-QA-RELEASE-001-QA-001 — ARCHIVE PASS.
+- C8.1b: Draft-02.4b offline 35/35 PASS; Windows/Godot runtime NOT RUN. ZIP/patch в Developer STATE помечены chat-local, Drive upload/readback не подтверждён.
+- Следующий шаг разработчика: проверить доступность и сохранить собственные ZIP/patch в 03_DEVELOPMENT; если исходник недоступен — BLOCKED, не реконструировать.
+- QA-C8.1b-FINAL ожидает точный кандидат/handoff/evidence.
+- PERF-PRE-GAMEPLAY-001 обязательна до gameplay; C8.2 отложен.
+- DEC-014 документы опубликованы этим checkpoint. ADM-013 OPEN до подтверждения всех трёх ролей и CT-09.
+- Координатор пишет только coordination/, проверяет и регистрирует, но не загружает чужие артефакты и не редактирует чужие STATE. Developer STATE и QA STATE обновляют только их владельцы.
+- Ассистент не имеет точного context meter и не может отправлять фоновое предупреждение. CHECKPOINT ADVISED — эвристика в активном ответе. Команды: CHECKPOINT NOW и EMERGENCY HANDOFF.
