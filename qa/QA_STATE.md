@@ -4,9 +4,10 @@
 **Дата checkpoint:** 2026-12-04T13:35:00+03:00  
 **Роль:** независимый QA  
 **Владелец:** QA-инженер  
-**Последний проверенный административный HEAD до STATE-коммита:** 967f26259fc5acc34b7152b597035214e5d979b9  
+**Последний проверенный административный HEAD до STATE-коммита:** 10fca361d2eec031c0659524fbb5dc469335b183  
 **Последний QA-проверенный и текущий игровой SHA:** bbe494e7ba127b560aba87d233551e53f1ab78de  
-**Blob QA_STATE до обновления:** 41f7425db5d86a6efbfc87c6e1842418cec2ffbe
+**Blob QA_STATE до первоначального CT-09 checkpoint:** 41f7425db5d86a6efbfc87c6e1842418cec2ffbe  
+**Blob QA_STATE до актуализации concurrent main HEAD:** c9ce6c34eb30081e02d6676a5ac1aeb033f3c67c
 
 > Навигационный снимок, не новый QA-отчёт и не новый verdict. SHA этого STATE-коммита и результат readback передаются координатору после публикации.
 
@@ -22,7 +23,7 @@
 - **Runner v4 runtime-замечания:** R-01 CRLF summary count, R-02 first-difference classifier и R-03 runtime-status documentation остаются отдельными замечаниями к Runner. ARCHIVE-FIX-01 исправляет только архивную документацию/контрольные суммы, а не поведение Runner.
 - **Архивная коррекция:** первоначальный Runner Kit v4 на самом деле проходит path-qualified SHA256SUMS 17/17; root manifest 16/16; baseline manifest 6/6. Предыдущая запись QA о 18/18 была ошибочной. Два файла manifest.json имеют разные полные пути и разные корректные SHA. Исправление зафиксировано в QA-RELEASE-001-003.
 - **Исправленный Runner Kit ARCHIVE-FIX-01:** 20 entries, ZIP CRC PASS, SHA256SUMS 19/19, root manifest 18/18, baseline manifest 6/6, Runner source hashes 5/5 совпадают с оригиналом. Размер 4 622 844 bytes; SHA-256 319488a43fdfe6549e4a6c570365e0e6270d660401004cbcd47369291c8f482f.
-- **Git:** compare игрового SHA → проверенный HEAD 967f26259fc5acc34b7152b597035214e5d979b9: 97 коммитов вперёд / 0 назад; 23 изменённых пути только coordination/, plans/DEVELOPER_STATE.md и qa/. Игровых файлов в diff нет.
+- **Git:** compare игрового SHA → проверенный HEAD 10fca361d2eec031c0659524fbb5dc469335b183: 100 коммитов вперёд / 0 назад; 23 изменённых пути только coordination/, plans/DEVELOPER_STATE.md и qa/. Игровых файлов в diff нет.
 - **Архив QA-RELEASE-001:** пакет ARC-QA-RELEASE-001-QA-001 имеет текущий статус **ARCHIVE PASS** по актуальным RESOURCE_INDEX.md и TASKS.md; Drive metadata/readback повторно сверены в CT-09. Evidence ZIP, исторический Runner Kit v4 и manifest revisions 01/02 находятся в 02_QA. Исправленный ARCHIVE-FIX-01 остаётся developer-owned в 03_DEVELOPMENT/Handoffs и не копировался в QA. Исторический отчёт §13 сохраняет прежний checkpoint, не текущий archive status.
 - **Архив C8.1a:** ARC-C8.1A-QA-001 остаётся PARTIAL; это отдельный пакет и не меняет QA-RELEASE-001 acceptance.
 
@@ -92,7 +93,7 @@
 
 **Действие:** завершить CT-09 QA-role round-trip в отдельном пустом чате после его ручного открытия руководителем; вставить bootstrap из §14. До получения результата round-trip не маркировать QA validation PASS. Передать координатору commit SHA и diff этого STATE checkpoint, а также факт PARTIAL; координатор отдельно синхронизирует ADM-013 в TASKS/RESOURCE_INDEX в пределах своих полномочий.
 
-**Проверяемый SHA:** игровой bbe494e7ba127b560aba87d233551e53f1ab78de; административный HEAD до этого STATE-коммита 967f26259fc5acc34b7152b597035214e5d979b9. Blob QA_STATE до обновления `41f7425db5d86a6efbfc87c6e1842418cec2ffbe`.
+**Проверяемый SHA:** игровой bbe494e7ba127b560aba87d233551e53f1ab78de; административный HEAD до этого STATE-коммита 10fca361d2eec031c0659524fbb5dc469335b183. Первоначальный blob QA_STATE `41f7425db5d86a6efbfc87c6e1842418cec2ffbe`; blob перед этой актуализацией `c9ce6c34eb30081e02d6676a5ac1aeb033f3c67c`.
 
 **Входные материалы:** Evidence ZIP, первоначальный Runner Kit v4, исправленный ARCHIVE-FIX-01, manifest revision 02 и QA-RELEASE-001-003.
 
@@ -225,9 +226,10 @@
 ### 14.1. BOOTSTRAP и источники
 
 - Репозиторий: `Vskurilov/goblin-survivors`, ветка `main`.
-- Проверенный административный HEAD до STATE-коммита: `967f26259fc5acc34b7152b597035214e5d979b9`.
+- Проверенный административный HEAD до STATE-коммита: `10fca361d2eec031c0659524fbb5dc469335b183`.
 - Последний подтверждённый игровой SHA: `bbe494e7ba127b560aba87d233551e53f1ab78de`.
-- Git compare: 97 ahead / 0 behind; 23 изменённых пути — только `coordination/`, `plans/DEVELOPER_STATE.md` и `qa/`; игровых файлов в diff нет.
+- Git compare: 100 ahead / 0 behind; 23 изменённых пути — только `coordination/`, `plans/DEVELOPER_STATE.md` и `qa/`; игровых файлов в diff нет.
+- После первоначальной публикации CT-09 STATE коммитом `cea3a38b95ba11186bf7ab35251622c8f5076fe4` main продвинулся двумя developer STATE-коммитами: `4455b35a85cfa3f7a991e044a3b294356ba54bb6` и `10fca361d2eec031c0659524fbb5dc469335b183`. Оба изменили только `plans/DEVELOPER_STATE.md`; последний содержит developer-reported Draft-02.4c Extended Interactive smoke PASS. Это не независимый QA verdict и не результат тестов, выполненных данным QA-сеансом. Игровой SHA остался `bbe494e7ba127b560aba87d233551e53f1ab78de`.
 - Прочитаны актуальные документы и зафиксированные blob SHA:
   - `coordination/PROJECT_RULES.md` v1.6 — `0164979bb83fdcb470dd5fcb563e309d7924b28b`;
   - `coordination/ROLES.md` v1.5 — `6985126c9934e1f4fe235e8ce4d3ccd060a4733b`;
@@ -255,7 +257,7 @@
 
 ### 14.3. EMERGENCY HANDOFF
 
-Аварийная передача проверена процедурно по `coordination/templates/EMERGENCY_HANDOFF_TEMPLATE.md`; ниже зафиксированы данные текущего handoff.
+Аварийная передача проверена процедурно по `coordination/templates/EMERGENCY_HANDOFF_TEMPLATE.md`; поля шаблона зафиксированы в этом STATE, отдельный файл не создавался.
 
 - **Дата/время:** `2026-12-04T13:35:00+03:00`.
 - **Роль / задача:** независимый QA / CT-09 QA-role validation / ADM-013.
@@ -291,9 +293,9 @@
 | Проверка | Результат | Основание |
 |---|---|---|
 | Чтение актуальных правил, ролей, протокола, acceptance test, TASKS, RESOURCE_INDEX и QA sources | PASS | Файлы прочитаны с текущего main; blob SHA записаны выше |
-| Отдельная проверка main HEAD и game SHA | PASS | HEAD `967f262...`; game SHA `bbe494e...`; compare 97/0, только административные пути |
+| Отдельная проверка main HEAD и game SHA | PASS | HEAD `10fca361...`; game SHA `bbe494e...`; compare 100/0, только административные пути |
 | Проверка собственных QA-артефактов и 02_QA | PASS | Папки и metadata проверены; новые уникальные raw артефакты отсутствуют; дубликаты не создавались |
-| CHECKPOINT NOW | PASS после публикации и readback этого STATE-коммита | Diff должен содержать только `qa/QA_STATE.md` |
+| CHECKPOINT NOW | PASS после публикации и readback этого STATE-коммита | Verified commit diff содержит только `qa/QA_STATE.md` |
 | EMERGENCY HANDOFF | PASS для процедурной подготовки; инцидентные данные PARTIAL / NOT CAPTURED | Шаблон заполнен, bootstrap подготовлен; историческая ошибка не воспроизводилась |
 | Чистый новый чат / BOOTSTRAP round-trip | **BLOCKED / NOT RUN** | Текущий интерфейс не предоставляет QA-сеансу действие создания отдельного нового чата. Симуляция в этом же чате не считается round-trip и не объявляется PASS |
 | Игровые тесты | NOT RUN | Не входили в поручение; отдельного запуска не было |
