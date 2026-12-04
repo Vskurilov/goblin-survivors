@@ -399,3 +399,42 @@ Drive metadata confirms application/zip, exact size/SHA-256 and parent folder fo
 These checks satisfy the CT-09 developer artifact-preservation/readback requirement. The content of the Full ZIP remains the separate C8.1b engineering result FAIL_STRICT; that result is not an ADM-013 gate.
 
 **Only remaining action:** developer must publish an owner STATE-only update in plans/DEVELOPER_STATE.md with the two canonical Drive IDs/links, exact size/SHA-256, CRC/internal sums/readback, and a corrected administrative CT-09 status. Coordinator then verifies that commit/diff/readback and closes ADM-013 if no new administrative discrepancy appears. No C8.1b technical QA, Release, integration or performance gate is awaited.
+## 20. ADM-013 / CT-09 final coordinator closeout — 04.12.2026
+
+### 20.1. Developer owner commit verification
+
+Current main HEAD at start of closeout: 6a3379d288f5b2ab9985bfcaa8050cddc6df0542; game/base SHA remains bbe494e7ba127b560aba87d233551e53f1ab78de.
+
+Verified developer commit [6a3379d](https://github.com/Vskurilov/goblin-survivors/commit/6a3379d288f5b2ab9985bfcaa8050cddc6df0542):
+- parent 1ccbb802b9415c396a44aca1f6e30d0f2c420943;
+- only changed path: plans/DEVELOPER_STATE.md;
+- 84 additions / 23 deletions;
+- commit-time STATE blob and current main readback both 810643994beb54c6d41a605dd58afc967f7436e6;
+- owner verdict in §21.1 is PASS WITH RISKS; six-item archive inventory is in §21.2; residual risks are explicitly listed in §21.3.
+No owner STATE, QA file, gameplay file, or Drive permission was changed by coordinator.
+
+### 20.2. Three role results and owner boundaries
+
+| Role | Verified owner commit / readback | CT-09 result |
+|---|---|---|
+| Coordinator | [fd98a584](https://github.com/Vskurilov/goblin-survivors/commit/fd98a58471cf6f0201ff987197cab6ecd3bf5165), only coordination/COORDINATOR_STATE.md; blob 6642c18b36de4d1dbd8d2ce1c83bf6875adf0067 | PASS |
+| QA | [cd54ae3](https://github.com/Vskurilov/goblin-survivors/commit/cd54ae34142119474d2a7b9aa61bcd39b563731d), only qa/QA_STATE.md; blob d4d4233fbc6db9546a23d09c0dea373aeb5961ba | PASS WITH RISKS |
+| Developer | [6a3379d](https://github.com/Vskurilov/goblin-survivors/commit/6a3379d288f5b2ab9985bfcaa8050cddc6df0542), only plans/DEVELOPER_STATE.md; blob 810643994beb54c6d41a605dd58afc967f7436e6 | PASS WITH RISKS |
+
+The three role-specific clean-chat recovery/checkpoint results are present in their own STATE files. QA and Developer limitations are accurately disclosed; no missing incident data or current local Git status has been invented.
+
+### 20.3. Archive and scope check
+
+The six-item Draft-02.4c developer CT-09 archive set is canonical in RESOURCE_INDEX RES-009: Candidate ZIP, Developer handoff, Extended, Performance, Endurance and Full. Coordinator independently downloaded the Endurance and Full Drive objects and verified exact size/source SHA-256, ZIP CRC (62 / 251 entries), internal SHA256SUMS (61/61 / 250/250), MIME and Handoffs parent. Raw Drive readback matches source hashes. No duplicate or repackaging was performed.
+
+Later Draft-02.4d Full run 20261204-194837-110 remains CHAT-LOCAL / NOT ARCHIVED as separate C8.1b technical evidence, outside the six-item CT-09 set. It must be preserved before its technical QA handoff, but it does not block ADM-013. C8.1b Full FAIL_STRICT / DEBT-QA-003, Release, independent QA, integration and manager acceptance are separate engineering gates.
+
+### 20.4. Closeout decision
+
+**ADM-013 CLOSED 04.12.2026 — PASS WITH RISKS.**
+
+Coordinator PASS; QA PASS WITH RISKS; Developer PASS WITH RISKS. Three role-specific checkpoints/clean-chat round-trips, owner STATE commit/diff/readbacks, archive preservation and role write boundaries have been verified.
+
+Non-blocking residual risks: historical platform incident details remain NOT CAPTURED; current Windows working-copy status was not freshly inspected and last-known dirty paths are recorded as last-known, not asserted current; exact context meter/background alert internals are unavailable. These limitations are explicitly disclosed and do not invalidate ADM-013 under the clarified administrative scope.
+
+TASKS, RESOURCE_INDEX and PROJECT_ENTRYPOINT are synchronized. No game code, QA verdict, Developer/QA STATE, Drive permission, ownership or retention was changed by coordinator.
