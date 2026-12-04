@@ -1,8 +1,8 @@
 # COORDINATOR_STATE — рабочее состояние координатора
 
-**Дата checkpoint:** 2026-12-04 (follow-up ADM-013 после повторного сообщения об ошибке размера переписки; время сообщения руководителя: 08:52+03:00; GitHub main HEAD до checkpoint: 56c9e89a4bd8aa55f172071463f261478ae4360b).  
+**Дата checkpoint:** 2026-12-04 (ADM-014: единая входная инструкция и follow-up C8.1b/ADM-013; GitHub main HEAD до checkpoint: 1029d16cca1df1bb49e36c1207a7175fdf087ebf).  
 **Роль / владелец:** координатор.  
-**Последний проверенный административный HEAD до checkpoint:** 56c9e89a4bd8aa55f172071463f261478ae4360b.  
+**Последний проверенный административный HEAD до checkpoint:** 1029d16cca1df1bb49e36c1207a7175fdf087ebf.  
 **Последний подтверждённый игровой SHA:** bbe494e7ba127b560aba87d233551e53f1ab78de.  
 **Предыдущий blob STATE:** ed0c81777d523ecc8cae44448c652bac2fb01651.  
 **Разрешённый путь:** coordination/COORDINATOR_STATE.md — единственный STATE, который обновляет координатор.
@@ -181,3 +181,24 @@ QA-RELEASE-001 remains **ACCEPTED — PASS WITH RISKS** on game SHA bbe494e7ba12
 - **Next:** developer/lead complete the exact Windows/Godot Extended step for Draft-02.4c as recorded in Developer STATE; developer then performs a clean-chat CT-09 round-trip. QA performs BOOTSTRAP, preserves its own unique evidence if any, updates only qa/QA_STATE.md and performs its CT-09 round-trip. Coordinator verifies the resulting links, IDs/SHA, STATE commit/diff and authority boundaries.
 
 **Overall:** coordinator work completed PARTIAL; developer artifact preservation verified; ADM-013 not closed; no system-wide PASS claim.
+
+
+## 13. ADM-014 — единая входная инструкция проекта (04.12.2026)
+
+- По запросу руководителя создан coordination/PROJECT_ENTRYPOINT.md v1.0 — общий overview Beard ’n’ Horde и обязательная точка инициализации для всех ролей.
+- Файл включает общий BOOTSTRAP, отдельные инструкции для руководителя, координатора, разработчика, QA, ассистента геймдизайнера и художника; источники истины, полномочия, правила преемственности и формат короткого bootstrap report.
+- Проектный overview опирается на дизайн snapshot v1.11 от 25.10.2026 и действующие coordination-документы. Исторический ZIP не объявлен актуальным источником кода/правил.
+- Состояние на дату создания: игровой SHA bbe494e7ba127b560aba87d233551e53f1ab78de; C8.1a и QA-RELEASE-001 приняты PASS WITH RISKS; C8.1b Draft-02.4c Extended Interactive smoke PASS, performance/endurance/full NOT RUN; кандидат не интегрирован и не QA READY; ADM-013 OPEN.
+- QA CT-09 checkpoint: PARTIAL; clean-chat round-trip BLOCKED/NOT RUN из-за отсутствия действия создания нового чата в текущем QA-сеансе. Developer CT-09 round-trip PENDING.
+- Координатор обновляет канонический файл при существенных изменениях видения, правил, ролей, источников, roadmap, milestone или статуса проекта; не после каждого сообщения/обычного коммита. Обновлённое зеркало для Project Files предоставляется руководителю для ручной замены, поскольку автоматической синхронизации нет.
+- Публикация этого checkpoint не изменяет чужие STATE, QA verdict, игровые файлы или Drive permissions. Разрешённый путь записи координатора остаётся coordination/.
+
+## 14. Follow-up C8.1b / ADM-013 по состоянию на 04.12.2026
+
+- Developer STATE опубликован коммитом 4455b35, изменён только plans/DEVELOPER_STATE.md. Draft-02.4c Windows/Godot Extended Interactive smoke PASS: run 20261204-133751-065, evidence ZIP SHA-256 992625084928a3e07b14e8a685c5c34b68f067e41e159cd0532f9cda1ac1269b, CRC PASS, SHA256SUMS 166/166; 27 PASS, 4 EXPECTED_FAIL_CLEAN, 1 PASS_BYTE_EXACT; Native/GDScript Interactive PASS.
+- Это не performance/endurance/full, не Release proof, не independent QA и не приёмка. Следующие отдельные gates: performance, endurance, full; только после них — точный handoff и независимый QA.
+- QA STATE checkpoint от 13:55: CT-09 QA-role checkpoint PARTIAL; CHECKPOINT NOW и EMERGENCY HANDOFF PASS; clean-chat round-trip BLOCKED/NOT RUN, потому что текущий интерфейс QA-сеанса не может создать отдельный новый чат. Координатор не подменяет этот тест симуляцией в том же чате.
+- ADM-013 остаётся OPEN: developer preservation PASS / developer round-trip PENDING; QA checkpoint PARTIAL / clean-chat round-trip BLOCKED; coordinator source review PARTIAL.
+- GitHub main до этого checkpoint: 1029d16cca1df1bb49e36c1207a7175fdf087ebf; игровой SHA: bbe494e7ba127b560aba87d233551e53f1ab78de; compare 102 ahead / 0 behind, изменённые пути только coordination/, plans/DEVELOPER_STATE.md и qa/, игровые файлы не менялись.
+
+**ADM-014:** первичная версия опубликована; сопровождение постоянное.

@@ -514,3 +514,16 @@ DEC-014 дополняет DEC-011: немедленное промежуточ�
 ### Статус и границы
 
 **ADM-013 остаётся OPEN.** Координаторская проверка источников, metadata readback developer artifacts и протокольное уточнение выполнены; это PARTIAL, не общий PASS. Developer preservation = PASS, но его CT-09 round-trip ещё не проверен. QA checkpoint, preservation (если есть уникальные новые QA artifacts) и CT-09 остаются PENDING. Координатор не менял plans/DEVELOPER_STATE.md, qa/QA_STATE.md, игровой код, DLL, сцены, QA verdict, Drive sharing/ownership/retention и не загружал чужие артефакты. Windows/Godot Extended Draft-02.4c, игровые тесты и независимый QA не выполнялись.
+
+
+## 04.12.2026 — ADM-014: единая входная инструкция проекта и обновление C8.1b
+
+- По запросу руководителя создан coordination/PROJECT_ENTRYPOINT.md v1.0 — единая первая точка входа для новых чатов и ролей.
+- Файл содержит краткое описание Beard ’n’ Horde, пять столпов, техническую рамку, иерархию источников истины, общий BOOTSTRAP и отдельные шаги для руководителя, координатора, разработчика, QA, ассистента геймдизайнера и художника.
+- Включён актуализированный снимок состояния на 04.12.2026: игровой base SHA bbe494e7ba127b560aba87d233551e53f1ab78de; C8.1a и QA-RELEASE-001 приняты PASS WITH RISKS; C8.1b Draft-02.4c прошёл Extended Interactive smoke, performance/endurance/full ещё не запускались, кандидат не интегрирован и не QA READY.
+- Developer STATE опубликован коммитом 4455b35: Windows 11 / Godot 4.6.3 Steam Extended run 20261204-133751-065 — PASS: 27 PASS, 4 EXPECTED_FAIL_CLEAN, 1 PASS_BYTE_EXACT; Native и GDScript Interactive PASS; evidence ZIP SHA-256 992625084928a3e07b14e8a685c5c34b68f067e41e159cd0532f9cda1ac1269b, CRC PASS, SHA256SUMS 166/166. Следующие gates — performance, endurance, full; evidence ZIP пока chat attachment, архивная регистрация владельца не подтверждена.
+- QA STATE checkpoint от 13:55 опубликован; CT-09 QA-role checkpoint PARTIAL, CHECKPOINT NOW и EMERGENCY HANDOFF PASS, clean-chat round-trip BLOCKED/NOT RUN, поскольку интерфейс этого QA-сеанса не может создать отдельный чат. Отдельно QA завершил workstream QA-RELEASE-001 и зафиксировал его закрытие; это не закрывает ADM-013.
+- Entry point намеренно не закрепляет административный main HEAD: каждая роль обязана получить его заново при BOOTSTRAP. Архив project_files_2026-10-25 (2).zip отмечен как исторический snapshot, а не текущий код/правила.
+- PROJECT_RULES.md обновлён до v1.7 (rule 29), ROLES.md до v1.6, RESOURCE_INDEX.md до v1.6 (RES-010), TASKS.md до v2.7 (ADM-014 и актуальные статусы).
+- Копия для ChatGPT Project Files является статическим зеркалом. GitHub coordination/PROJECT_ENTRYPOINT.md — канонический источник; при обновлении координатор предоставляет новую копию для замены руководителем.
+- Полномочия не изменены: все записи только в coordination/; игровые файлы, developer/QA STATE и verdict не затрагивались.
