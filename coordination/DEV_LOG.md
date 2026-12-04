@@ -1,6 +1,6 @@
 # Beard ’n’ Horde — журнал разработки и решений
 
-Версия 1.8 | 04.12.2026 | Ответственный: координатор. Журнал добавляется по событиям, а не переписывается задним числом.
+Версия 1.9 | 04.12.2026 | Ответственный: координатор. Журнал добавляется по событиям, а не переписывается задним числом.
 
 ## Источники и достоверность
 
@@ -704,7 +704,7 @@ Developer commit [6a3379d](https://github.com/Vskurilov/goblin-survivors/commit/
 - parent: 1ccbb802b9415c396a44aca1f6e30d0f2c420943;
 - exactly one changed path: plans/DEVELOPER_STATE.md;
 - diff: 84 additions / 23 deletions;
-- current main STATE blob equals the blob at the owner commit: 810643994beb54c6d41a605dd58afc967f7436e6;
+- immediate post-commit STATE readback matched the owner commit blob (810643994beb54c6d41a605dd58afc967f7436e6); a subsequent developer technical STATE-only commit 015e23348e267d9ddbba7c748c5efe0d6cf38529 (parent 6a3379d; only plans/DEVELOPER_STATE.md, 83 additions / 4 deletions) records Draft-02.4d Endurance evidence. Its blob e06d05981ac401a91e37af82bf560bf4b10e73e1 matches current main readback, and §21.1 still records Developer CT-09 PASS WITH RISKS;
 - §21.1 verdict: Developer CT-09 PASS WITH RISKS; §21.2 lists all six canonical archive items and §21.3 discloses residual risks.
 No developer/QA/game file was changed by the coordinator.
 
@@ -722,7 +722,7 @@ All three role-specific checkpoint/clean-chat round-trip results are present in 
 
 The six-item Draft-02.4c CT-09 preservation set is registered in RES-009 under 03_DEVELOPMENT/Handoffs: Candidate ZIP, Developer handoff, Extended, Performance, Endurance and Full. Endurance and Full raw Drive objects were independently downloaded and checked against the source hashes; exact size/SHA-256, ZIP CRC (62 / 251 entries), internal SHA256SUMS (61/61 / 250/250) and parent folder are PASS. No duplicate or repackaging was performed.
 
-A later Draft-02.4d Full run 20261204-194837-110 remains CHAT-LOCAL / NOT ARCHIVED as a separate C8.1b technical evidence item. It is not part of the six-item CT-09 set and is not an ADM-013 blocker; it must be preserved before its own technical QA handoff.
+Later Draft-02.4d Full run 20261204-194837-110 (SHA-256 b6c05798f1e410e0f837c89b3863d38f93fc81e571defa3af0f541739946feca) and Endurance run 20261204-200714-787 (465,309 B; SHA-256 3496761dd0b0786e27de9cab4750dd3fe7d93805f45d7b8a8a41f0aac35a50a7) remain CHAT-LOCAL / NOT ARCHIVED as separate C8.1b technical evidence items. They are not part of the six-item CT-09 set and are not ADM-013 blockers; preserve them before their technical QA handoff.
 
 ### Final verdict
 
