@@ -1,9 +1,9 @@
 # DEVELOPER_STATE — рабочее состояние разработчика
 
-**Дата checkpoint:** 2026-12-04T13:44:00+03:00  
+**Дата checkpoint:** 2026-12-04 (после Performance run `20261204-140328-230`)  
 **Роль:** разработчик и соавтор  
 **Владелец:** разработчик  
-**Последний проверенный main HEAD до STATE-коммита:** `4455b35a85cfa3f7a991e044a3b294356ba54bb6`  
+**Последний проверенный main HEAD до STATE-коммита:** `cdeff7458b2acab59b356f5f3115d5db8b3d31d5`  
 **Базовый SHA игрового кода C8.1b:** `bbe494e7ba127b560aba87d233551e53f1ab78de`  
 **Кандидат:** Draft-02.4c, не интегрирован. Candidate blob `scripts/debug/stress_test.gd`: `3d15f182ad03b9b3763fa3f517bbceff67519a43`. Source SHA-256: `eeac51f742771eacba35c36b35b6506e2160b4a911d8e46feb8d3354405e8048`. Patch SHA-256: `39043cedcb666f3186059ec4095b4fc41cb5a6e367826aeb36bb2c8a9cbbfbfb`.
 
@@ -12,10 +12,10 @@
 ## 1. Текущая позиция
 
 - **Активный срез:** DEV-C8.1b / P1, согласованный вариант B по DEC-013.
-- **Стадия:** Draft-02.4c прошёл Windows/Godot Extended Interactive smoke gate; требуется отдельное performance, endurance и full тестирование. Не QA READY, не интегрирован, не принят.
+- **Стадия:** Draft-02.4c прошёл Windows/Godot Extended Interactive smoke gate и завершил Performance suite со статусом `MEASURED_NOT_A_PERFORMANCE_VERDICT`; Endurance и Full pending. Не QA READY, не интегрирован, не принят.
 - **Scope:** debug stress infrastructure + внешний воспроизводимый A/B harness; Historical / Current / Custom без фиксированного лимита типов; Inspector/CLI; Interactive/Benchmark; функциональные проверки, строгие сравнения, CSV/traces и sensitivity controls.
 - **Non-scope:** production gameplay, Main.tscn, игровые ресурсы/формулы/контракты, C++, Debug/Release DLL, QA assertions. GDScript fallback сохраняется.
-- **Следующий gate:** отдельные Windows/Godot suites: performance → endurance → full. Каждый прогон в отдельном WorkRoot и отдельный evidence ZIP.
+- **Следующий gate:** отдельные Windows/Godot suites: Endurance → Full → независимый QA. Performance evidence получен; это измерение без автоматического PASS/FAIL. Каждый прогон — отдельный timestamped WorkRoot и evidence ZIP.
 
 ## 2. Активная задача
 
@@ -46,6 +46,35 @@
 - Runner created disposable base/candidate Git archive copies. At preflight the supplied checkout already had `M scenes/Main.tscn`, `M scenes/debug/stress_test.tscn`, and untracked `C8.1-profiling.patch`; these were recorded, not overwritten or reset. Candidate patch did not target these paths.
 - Raw evidence is currently the received chat attachment; not uploaded by developer into QA-owned 02_QA. Independent QA and its archive/manifest are still pending.
 
+### Draft-02.4c Windows Performance — MEASURED_NOT_A_PERFORMANCE_VERDICT
+
+- **Run ID:** `20261204-140328-230`; metadata timestamp `2026-12-04T11:03:29Z` (14:03:29 +03).
+- **Evidence:** `C8.1b-draft02-evidence(4).zip`, 234,209 bytes, SHA-256 `6fe067790d17f6b212954ea747965c281a85df2c1fb549d2014c806581e2a503`.
+- ZIP: 138 entries; CRC PASS; `SHA256SUMS.txt`: 137/137 PASS. Separate root manifest is absent; report, metadata, source inventory and path-qualified sums are present.
+- Runner revision: `DRAFT-02.4c-INTERACTIVE-CONTEXT-SEED-FIX`; candidate reference byte-exact PASS; game base `bbe494e7ba127b560aba87d233551e53f1ab78de`.
+- Environment: Windows 11 build 22631; Godot `4.6.3.stable.steam.7d41c59c4`; DEBUG editor executable (no Release proof); Intel Core i5-9400F / 6 cores; NVIDIA RTX 4060; Mobile renderer / D3D12; 1280×720 window, 640×360 view, VSync off; physics TPS 60.
+- Scenario: Historical pool (six enemy resource paths), seed 7; RAMP 1000/2000/3000; 5 game seconds per window; 3 repeats; Native and GDScript; profiling OFF/ON.
+- **12/12 Godot processes:** exit code 0, no timeout. Godot logs: no `ERROR`, `SCRIPT ERROR`, parse error or warning. Offline selftest, extended, analysis and interactive tests PASS. Six profile-capture checks PASS; reference PASS_BYTE_EXACT.
+- **CSV:** 12 files × 3 rows = 36 completed windows; every row `window_complete=1`, `config_changed=0`. **Frame sidecars:** 12 files × 900 samples; 300 samples per load, seed 7 throughout, backend labels correct.
+- Raw tick-frame statistics below are exact over 900 sidecar samples per backend/load/profile OFF. Mean/P99/Max in ms; percentages are exact sample shares.
+
+| Backend | Enemies | Mean tick ms | P99 tick ms | Max tick ms | Tick >16.67 ms | Tick >33.33 ms | All rendered frames >16.67 ms* |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Native | 1000 | 4.737 | 9.870 | 11.397 | 0.000% | 0% | 0.000% |
+| Native | 2000 | 8.568 | 18.600 | 20.126 | 1.667% | 0% | 0.124% |
+| Native | 3000 | 12.443 | 27.992 | 28.994 | 5.222% | 0% | 1.431% |
+| GDScript | 1000 | 15.670 | 20.857 | 21.790 | 15.111% | 0% | 7.080% |
+| GDScript | 2000 | 39.329 | 44.932 | 46.980 | 100% | 100% | 100% |
+| GDScript | 3000 | 66.661 | 73.282 | 74.594 | 100% | 100% | 100% |
+
+\*All-frame percentages are the mean of three per-run window percentages from CSV analysis, not a merged exact frame-sample distribution. Tick percentages are computed from raw tick-frame sidecars.
+
+- Measured simulation speed (mean across repeats): Native ≈1.00× at all three loads; GDScript ≈1.00× / 0.42× / 0.25× at 1000/2000/3000.
+- Profiling overhead aggregate: Native mean 0.736% (repeat range 0.596–0.949%); GDScript mean 1.166% (repeat range −0.321–2.070%). Negative repeat is measurement variation, not a claimed optimization.
+- **Interpretation:** Native meets the 16.67 ms mean budget at all loads, but at 3000 its tick P99 is 27.992 ms and 5.222% of tick samples exceed 16.67 ms. GDScript fallback is close to the 60 FPS boundary at 1000 and severely exceeds budget at 2000/3000 (all tick samples >33.33 ms). These are measured results on the stated DEBUG/editor machine, not universal hardware guarantees or a performance acceptance verdict.
+- Report status remains `MEASURED_NOT_A_PERFORMANCE_VERDICT`; no automatic pass/fail threshold was configured. `same_backend`, `strict_cross_backend`, and `known_baseline_exact` are NOT_RUN in this Performance suite.
+- Source inventory Base/Candidate contains exactly one changed tracked path: `scripts/debug/stress_test.gd`. No C++, DLL, Main.tscn, stress_test.tscn, resource or production gameplay changes. Supplied checkout dirty state was preserved: `M scenes/Main.tscn`, `M scenes/debug/stress_test.tscn`, `?? C8.1-profiling.patch`.
+- This RAMP-only run is not the full `PERF-PRE-GAMEPLAY-001`: Mixed Horde, synthetic projectile stress and Mass Death are not covered here. The result should inform that later checkpoint, not silently expand C8.1b scope.
 ## 4. Архитектура и контракты
 
 - Historical — fixed historical pool; Current — actual Spawner pool; Custom — arbitrary ordered pool including repeated weighted entries, no fixed six-type limit.
@@ -59,8 +88,8 @@
 
 | Артефакт | Полный SHA / версия | Статус | Ссылка / расположение |
 |---|---|---|---|
-| Git main | `4455b35a85cfa3f7a991e044a3b294356ba54bb6` | Проверен до этого STATE-коммита | [main commit](https://github.com/Vskurilov/goblin-survivors/commit/4455b35a85cfa3f7a991e044a3b294356ba54bb6) |
-| Game base | `bbe494e7ba127b560aba87d233551e53f1ab78de` | База кандидата; 99 ahead / 0 behind, изменения только coordination/, plans/ и qa/ | [game commit](https://github.com/Vskurilov/goblin-survivors/commit/bbe494e7ba127b560aba87d233551e53f1ab78de) |
+| Git main | `cdeff7458b2acab59b356f5f3115d5db8b3d31d5` | Проверен до этого STATE-коммита | [main commit](https://github.com/Vskurilov/goblin-survivors/commit/cdeff7458b2acab59b356f5f3115d5db8b3d31d5) |
+| Game base | `bbe494e7ba127b560aba87d233551e53f1ab78de` | База кандидата; 103 ahead / 0 behind, изменения только coordination/, plans/ и qa/ | [game commit](https://github.com/Vskurilov/goblin-survivors/commit/bbe494e7ba127b560aba87d233551e53f1ab78de) |
 | Base stress blob | `bb498b066460372f720a61d1509d71d62459d6b9` | Проверен | Git base |
 | Candidate stress blob | `3d15f182ad03b9b3763fa3f517bbceff67519a43` | Локальный Draft-02.4c | В ZIP |
 | Candidate source | 75,449 B; SHA-256 `eeac51f742771eacba35c36b35b6506e2160b4a911d8e46feb8d3354405e8048` | Byte-exact | `reference/stress_test.gd` |
@@ -68,6 +97,7 @@
 | Candidate ZIP | 4,685,096 B; SHA-256 `b1320bea9ce1039f2c37abfdc902e307b9744f9729822302a6ce765cf9279937` | Integrity PASS | [Drive Handoffs](https://drive.google.com/file/d/1tIQInTzSwnDQDgHh3nrB6vWg_OVJn3-Q/view) |
 | Handoff | SHA-256 `f67a3b108c55d02af9ce39c2493398fd017a3f2c3c1ad078210fff183634dcfd` | Сохранён | [Drive Handoff](https://docs.google.com/document/d/1vLlGVluvIsylQnl0HoouK8guN3vAm4ln/edit) |
 | Extended evidence | 198,700 B; SHA-256 `992625084928a3e07b14e8a685c5c34b68f067e41e159cd0532f9cda1ac1269b` | Integrity PASS; Extended PASS | Received attachment; Run ID above |
+| Performance evidence | 234,209 B; SHA-256 `6fe067790d17f6b212954ea747965c281a85df2c1fb549d2014c806581e2a503` | Integrity PASS; 12/12 runs exit 0; measured, no verdict | Received attachment; Run ID `20261204-140328-230` |
 | Debug / Release DLL | N/A new build | Не пересобирались и не изменялись | C8.1b non-scope |
 
 ## 6. Проверки и измерения
@@ -80,7 +110,7 @@
 | Interactive Native | Same Windows/Godot | Same | PASS; 10 rows; 298 sidecar frames; seed 7; 7 valid updates; rejected backend/seed change | CSV/log/sidecar in evidence |
 | Interactive GDScript | Same Windows/Godot | Same | PASS; 10 rows; 298 sidecar frames; seed 7; 7 valid updates; rejected backend/seed change | CSV/log/sidecar in evidence |
 | same_backend / strict_cross_backend / known_baseline_exact | — | — | NOT RUN | Extended smoke does not run full parity matrix |
-| Performance suite | Windows/Godot | Candidate source SHA above | NOT RUN | Next separate run |
+| Performance suite | Windows 11 / Godot 4.6.3 DEBUG editor; Intel i5-9400F; candidate source SHA above; evidence SHA above | Candidate source SHA above | Completed; 12/12 processes exit 0; RAMP 1000/2000/3000 × Native/GDScript × profiling OFF/ON × 3 repeats; `MEASURED_NOT_A_PERFORMANCE_VERDICT` | Evidence Run ID `20261204-140328-230` |
 | Endurance suite | Windows/Godot | Candidate source SHA above | NOT RUN | Next separate run |
 | Full suite / lifecycle mutation + strict A/B | Windows/Godot | Candidate source SHA above | NOT RUN | Next separate run |
 | Release runtime | — | — | NOT RUN; runner uses Debug editor executable | Outside current proof |
@@ -90,7 +120,7 @@
 
 | ID | Состояние | Факт / ограничение | Требуемое действие |
 |---|---|---|---|
-| DEV-C8.1b | IN PROGRESS | Extended smoke PASS; candidate not integrated/accepted | Performance → endurance → full; then QA |
+| DEV-C8.1b | IN PROGRESS | Extended smoke PASS; Performance measurements complete (no pass/fail verdict); candidate not integrated/accepted | Endurance → full; then independent QA |
 | QA-C8.1b-FINAL | PENDING | Independent audit not started | QA audits exact candidate and evidence |
 | DEBT-QA-003 | OPEN / strict parity FAIL | Extended smoke does not test strict cross-backend parity | Keep assertions; full suite must report actual mismatch |
 | QA-NATIVE-001 | OPEN | Native mutation/rebuild task remains separate | Do not close via this smoke |
@@ -101,7 +131,8 @@
 
 ## 8. Зависимости и передача
 
-- **От руководителя:** запустить три отдельные suite на точном Draft-02.4c; каждый прогон сохранить отдельным evidence ZIP.
+- **От руководителя:** выполнить Endurance на точном Draft-02.4c; затем Full отдельным прогоном. Каждый запуск сохранить отдельным evidence ZIP.
+- **От координатора:** синхронизировать TASKS/DEV_LOG/RESOURCE_INDEX с фактическим Extended PASS и Performance evidence; в текущих TASKS v2.7 / DEV_LOG ADM-014 всё ещё записано, что Extended/Performance NOT RUN. Разработчик coordination/ не изменяет.
 - **От QA:** после performance/endurance/full и формирования точного handoff выполнить независимый аудит; не считать Extended smoke полным QA.
 - **От координатора:** обновить TASKS/DEV_LOG/RESOURCE_INDEX в своей зоне после получения developer checkpoint; developer не редактирует coordination/.
 - **Передано:** Draft-02.4c ZIP и handoff зарегистрированы в Drive; raw Extended evidence получен и проверен разработчиком, но остаётся chat attachment до owner-based archive decision.
@@ -109,15 +140,23 @@
 
 ## 9. Точный следующий шаг
 
-**Действие:** выполнить три отдельные команды в новой папке Draft-02.4c; не использовать `-Mode all`, поскольку suites должны иметь раздельные evidence и verdicts.
+**Действие:** выполнить Endurance на Draft-02.4c отдельным прогоном; Full не запускать до анализа Endurance evidence.
 
-1. Performance: `-Mode performance -PerformanceRepeats 3`. Это 1000/2000/3000 RAMP, Native и GDScript, profiling OFF/ON, три парных повтора на backend. Ожидаемый статус отчёта — `MEASURED_NOT_A_PERFORMANCE_VERDICT`; он даёт измерения, а не автоматический PASS.
-2. Endurance: `-Mode endurance -LongFightMinutes 5`. Четыре профиля (Historical Native/GDScript, Current Native/GDScript), по 5 минут каждый. Ожидаемый статус — `PASS_ENDURANCE_SMOKE_ONLY`.
-3. Full: `-Mode full`. Включает import/parse, lifecycle positive/negative/restored, full A/B trace matrix, Extended и Interactive smoke. Строгий cross-backend parity не ослаблять; известный DEBT-QA-003 может дать `FAIL_STRICT`, это будет фактический результат, не причина отключать assertion.
+```powershell
+cd E:\godot\C8.1b-Developer-Draft-02-4c-INTERACTIVE-CONTEXT-SEED-FIX
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\Run-C8.1b-Draft.ps1 `
+  -Repository 'C:\Users\Виталий\Documents\goblin-survivors-main-(2)' `
+  -GodotExe 'E:\SteamLibrary\steamapps\common\Godot Engine\godot.windows.opt.tools.64.exe' `
+  -Mode endurance `
+  -LongFightMinutes 5
+```
 
-**Исполнитель:** руководитель на Windows 11 / Godot 4.6.3 Steam.  
-**Предусловие:** использовать точный candidate ZIP SHA-256 `b1320bea9ce1039f2c37abfdc902e307b9744f9729822302a6ce765cf9279937`; не менять исходный checkout и не применять patch вручную. Runner создаёт disposable base/candidate копии; исходные dirty files должны сохраниться. Каждый режим запускается отдельно и получает свой timestamp WorkRoot.  
-**Критерий завершения:** каждый evidence ZIP получен, его SHA/manifest проверены, report/CSV/traces/logs проанализированы; все FAIL/NOT RUN сохранены без маскировки. Performance/endurance/full не являются независимой QA-приёмкой.
+**Исполнитель:** руководитель на Windows 11 / Godot 4.6.3 Steam DEBUG editor.  
+**Предусловие:** точный Draft-02.4c ZIP SHA-256 `b1320bea9ce1039f2c37abfdc902e307b9744f9729822302a6ce765cf9279937`; не применять patch вручную, не очищать dirty checkout. Runner создаёт disposable base/candidate copies и timestamped WorkRoot.  
+**Ожидаемый объём:** Historical Native/GDScript и Current Native/GDScript, по 5 минут каждый.  
+**Ожидаемый статус:** `PASS_ENDURANCE_SMOKE_ONLY` при выполнении всех проверок; иначе сохранить FAIL и остановиться.  
+**Критерий завершения:** отдельный evidence ZIP с проверенными SHA, отчётом, CSV, traces и logs; затем анализ разработчика. Full и независимый QA остаются NOT RUN.
 
 ## 10. Границы полномочий и предупреждения
 
@@ -131,6 +170,7 @@
 ## 11. Milestone archive checkpoint
 
 - **Milestone:** DEV-C8.1b не завершён; formal ARC status не присваивается этому промежуточному runtime.
+- **Performance evidence:** unique raw archive received as chat attachment; source SHA verified 137/137 and ZIP CRC PASS. Drive preservation/upload/readback is PENDING; no duplicate or unverified Drive link claimed. Archive registration is not yet a milestone ARC.
 - **Developer artifacts:** Draft-02.4c ZIP и handoff сохранены в 03_DEVELOPMENT/Handoffs; IDs и hashes перечислены в §5, owner raw-byte readback ранее выполнен.
 - **Extended evidence:** пользовательский ZIP SHA `992625084928a3e07b14e8a685c5c34b68f067e41e159cd0532f9cda1ac1269b`; получен как attachment, integrity проверена 166/166. Не загружен разработчиком в QA-owned 02_QA; archive owner/QA workflow remains pending.
 - **Coordinator registration:** Draft-02.4c interim package зарегистрирован как RES-009; coordinator registration of runtime evidence pending owner-based decision.
@@ -142,9 +182,9 @@
 |---|---|---|
 | PROJECT_RULES / ROLES | PROJECT_RULES v1.6, ROLES v1.5; developer write path only plans/DEVELOPER_STATE.md | [PROJECT_RULES](../coordination/PROJECT_RULES.md), blob `0164979bb83fdcb470dd5fcb563e309d7924b28b`; [ROLES](../coordination/ROLES.md), blob `6985126c9934e1f4fe235e8ce4d3ccd060a4733b` |
 | CONTINUITY / template | CONTINUITY v1.3 and approved Developer STATE template | [CONTINUITY](../coordination/CONTINUITY_PROTOCOL.md); [template](../coordination/templates/DEVELOPER_STATE_TEMPLATE.md), blob `9359038bec6a38075f5232643db75b6434423cba` |
-| TASKS / DEV_LOG | TASKS v2.6 / DEV_LOG at main; DEV-C8.1b registry remains pending runtime update | [TASKS](../coordination/TASKS.md), blob `fbb9267b9fd019785d894bf4fc249793c8e079b8`; [DEV_LOG](../coordination/DEV_LOG.md) |
-| Git main | Current admin HEAD before this STATE commit 4455b35; after prior developer checkpoint, changes are limited to coordination/, plans/DEVELOPER_STATE.md and qa/QA_STATE.md | [HEAD commit](https://github.com/Vskurilov/goblin-survivors/commit/967f26259fc5acc34b7152b597035214e5d979b9) |
-| Git compare | Game SHA → HEAD: 99 ahead / 0 behind; changed paths only coordination/, plans/DEVELOPER_STATE.md, qa/ | [Compare](https://github.com/Vskurilov/goblin-survivors/compare/bbe494e7ba127b560aba87d233551e53f1ab78de...967f26259fc5acc34b7152b597035214e5d979b9) |
+| TASKS / DEV_LOG | TASKS v2.7 / DEV_LOG at current main; coordinator registry is stale re Extended and Performance (still NOT RUN); update required by coordinator | [TASKS](../coordination/TASKS.md), blob `fbb9267b9fd019785d894bf4fc249793c8e079b8`; [DEV_LOG](../coordination/DEV_LOG.md) |
+| Git main | Current admin HEAD before this STATE commit cdeff745; changes after prior developer checkpoint are limited to coordination/, plans/DEVELOPER_STATE.md and qa/; no game files | [HEAD commit](https://github.com/Vskurilov/goblin-survivors/commit/cdeff7458b2acab59b356f5f3115d5db8b3d31d5) |
+| Git compare | Game SHA → HEAD: 103 ahead / 0 behind; changed paths only coordination/, plans/DEVELOPER_STATE.md, qa/ | [Compare](https://github.com/Vskurilov/goblin-survivors/compare/bbe494e7ba127b560aba87d233551e53f1ab78de...967f26259fc5acc34b7152b597035214e5d979b9) |
 | Candidate / handoff | Draft-02.4c archive, patch and handoff; runtime evidence exact hash | [Candidate ZIP](https://drive.google.com/file/d/1tIQInTzSwnDQDgHh3nrB6vWg_OVJn3-Q/view); [handoff](https://docs.google.com/document/d/1vLlGVluvIsylQnl0HoouK8guN3vAm4ln/edit); runtime evidence SHA in §3 |
 
 **Непроверенные:** performance/endurance/full, Release runtime, independent QA, full strict parity and QA acceptance. No claim is made for these.
