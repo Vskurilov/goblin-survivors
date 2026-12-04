@@ -1,6 +1,6 @@
 # Beard ’n’ Horde — входная инструкция проекта
 
-**Версия:** 1.4 | **Дата:** 04.12.2026  
+**Версия:** 1.5 | **Дата:** 04.12.2026  
 **Владелец:** координатор проекта  
 **Канонический источник:** GitHub → coordination/PROJECT_ENTRYPOINT.md
 
@@ -170,7 +170,7 @@ GitHub main — канонический источник. Копия в ChatGPT
 - **Артефакты кандидата:** Candidate ZIP, handoff, Extended и Performance evidence находятся в RES-009 / 03_DEVELOPMENT/Handoffs. Endurance run 20261204-180723-772 (463,772 B; SHA-256 46cc1628cb7b3549a6fe8e86ed0ef7bcb4128a9a968fe8a5b61d2cf8f3a9cab7) и Full run 20261204-190205-762 (9,525,239 B; SHA-256 988dd62041ee5981805e7fae1416cfaae752cc9578af03b8d90dc45c537484da) остаются CHAT-LOCAL / NOT ARCHIVED; Drive IDs отсутствуют. Не считать их доступными QA из другого чата.
 - **Порядок работ:** технический следующий gate — владелец архивирует оригинальные Endurance/Full ZIP в 03_DEVELOPMENT/Handoffs и передаёт точный handoff независимому QA. Full FAIL_STRICT и DEBT-QA-003 не маскировать; сначала независимо оценить фактический результат и discrepancy Full Long. Release runtime, интеграция и manager acceptance — отдельные gates. После согласованного C8.1b решения остаётся обязательным PERF-PRE-GAMEPLAY-001; C8.2 автоматически не запускается.
 - **Открытые долги:** QA-003 / DEBT-QA-003, QA-NATIVE-001, QA-LIFECYCLE-001 и PERF-C8.1a отслеживаются в TASKS. Не считать их закрытыми из-за принятия C8.1a или QA-RELEASE-001.
-- **ADM-013:** самостоятельная административная приёмка DEC-014 / CT-09: Context Guard, CHECKPOINT NOW, EMERGENCY HANDOFF, сохранение developer/QA/coordinator artifacts и clean-chat round-trip трёх ролей. Coordinator PASS; QA PASS WITH RISKS; Developer clean-chat round-trip PASS WITH RISKS, но owner STATE §17.5 пока PARTIAL по checkpoint/archive. Остаётся проверить только developer-owned artifacts для continuity (Endurance/Full originals как файлы, не как инженерные verdicts), Drive readback и owner STATE update; затем coordinator final readback. C8.1b Full FAIL_STRICT / DEBT-QA-003 / Release / independent QA / integration — отдельная инженерная работа и НЕ является gate ADM-013. Исторические incident details NOT CAPTURED — residual risk.
+- **ADM-013:** административная приёмка DEC-014 / CT-09. Coordinator PASS; QA PASS WITH RISKS; Developer clean-chat round-trip PASS WITH RISKS. Developer Endurance/Full originals now archived in 03_DEVELOPMENT/Handoffs; coordinator raw Drive readback, size, SHA-256, ZIP CRC and internal sums PASS for both. Остался только developer owner STATE-only update с новыми Drive IDs/hashes и корректным статусом checkpoint/handoff; затем coordinator проверяет owner diff/readback и закрывает ADM-013. C8.1b Full FAIL_STRICT / DEBT-QA-003 / Release / independent QA / integration — отдельные инженерные gates и НЕ блокируют ADM-013. Исторические incident details NOT CAPTURED — residual risk.
 - **Передача от разработчика:** для ADM-013 разработчик публикует только собственный STATE и сохраняет свои уникальные артефакты для восстановления в новом чате. Координатор проверяет canonical links/hashes/readback и owner diff, но не загружает чужие файлы. Не смешивать этот административный архивный checkpoint с технической приёмкой C8.1b.
 
 ## 14. Что делать при расхождении или недостатке данных
