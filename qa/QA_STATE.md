@@ -1,21 +1,22 @@
 # QA_STATE — рабочее состояние QA
 
-**Статус:** CT-09 QA-role checkpoint — **PARTIAL**. CHECKPOINT NOW и EMERGENCY HANDOFF зафиксированы; clean-chat round-trip **BLOCKED / NOT RUN** (для него требуется отдельный новый чат, который текущий интерфейс этого QA-сеанса не может создать). ADM-013 остаётся **OPEN**. Прежние игровые QA verdict не менялись.  
-**Дата checkpoint:** 2026-12-04T13:55:00+03:00  
+**Статус:** CT-09 QA-role checkpoint — **PASS WITH RISKS**. Отдельный clean-chat round-trip **PASS**; CHECKPOINT NOW **PASS** после публикации и readback этого STATE-коммита; EMERGENCY HANDOFF **PASS (procedural)**. ADM-013 остаётся **OPEN** до завершения checkpoint разработчика и финальной проверки координатором. Прежние игровые QA verdict не менялись.  
+**Дата checkpoint:** 2026-12-04T18:06+03:00  
 **Роль:** независимый QA  
 **Владелец:** QA-инженер  
-**Последний проверенный административный HEAD до STATE-коммита:** 1efc94a1fa2ccb56fc7025fb9e8dd97c87fbed58  
+**Последний проверенный административный HEAD до STATE-коммита:** 9a578e24cb33b8dcf19d6c161bccd5b4acc0815f  
 **Последний QA-проверенный и текущий игровой SHA:** bbe494e7ba127b560aba87d233551e53f1ab78de  
-**Blob QA_STATE до первоначального CT-09 checkpoint:** 41f7425db5d86a6efbfc87c6e1842418cec2ffbe  
-**Blob QA_STATE до актуализации concurrent main HEAD:** c9ce6c34eb30081e02d6676a5ac1aeb033f3c67c  
-**Blob QA_STATE до финального сверочного checkpoint:** 7ac6f3085e8527357872d97ec1dcfd8a2c89ca2c
+**HEAD предыдущего clean-chat round-trip:** cdeff7458b2acab59b356f5f3115d5db8b3d31d5  
+**Game SHA предыдущего clean-chat round-trip:** bbe494e7ba127b560aba87d233551e53f1ab78de  
+**Blob QA_STATE до этого checkpoint:** b572ae119a7ec8d16c2c26814feff8cf5a32fb14  
+**Предыдущий QA STATE commit:** 1029d16cca1df1bb49e36c1207a7175fdf087ebf
 
-> Навигационный снимок, не новый QA-отчёт и не новый verdict. SHA этого STATE-коммита и результат readback передаются координатору после публикации.
+> Навигационный снимок, не новый игровой QA-отчёт и не новая приёмка среза. Этот checkpoint закрывает только QA-role часть CT-09; SHA нового STATE-коммита передаётся координатору отдельно после публикации и readback.
 
 ## 1. Текущая позиция
 
 - **Техническая приёмка QA-RELEASE-001:** руководитель одобрил, координатор зарегистрировал **ACCEPTED — PASS WITH RISKS**. Игровой SHA: bbe494e7ba127b560aba87d233551e53f1ab78de. Этот verdict не пересматривается архивной проверкой.
-- **Текущая QA-работа:** CT-09 QA-role validation — **PARTIAL**. Регламенты, текущие SHA и инвентарь 02_QA проверены; новых уникальных raw QA-артефактов не создавалось; CHECKPOINT NOW и EMERGENCY HANDOFF выполнены в пределах доступных инструментов. Round-trip в отдельном чистом чате не запускался (**BLOCKED**: текущий интерфейс не предоставляет действие создания отдельного чата). ADM-013 не закрыта.
+- **Текущая QA-работа:** CT-09 QA-role validation — **PASS WITH RISKS**. Отдельный чистый QA-чат выполнил BOOTSTRAP без истории/summary прежней переписки; восстановлены роль, единственный write path qa/, ADM-013/CT-09, HEAD/game SHA, QA-артефакты, риски и следующий шаг. CHECKPOINT NOW и процедурный EMERGENCY HANDOFF зафиксированы новым owner STATE checkpoint. Новых уникальных raw QA-артефактов нет. ADM-013 остаётся OPEN до developer owner STATE update и финальной проверки координатором.
 - **Последний QA-отчёт:** [QA-RELEASE-001-003 — независимый readback исправленного Runner Kit v4](reports/RELEASE/QA-RELEASE-001-003.md), 03.12.2026. Предыдущий технический verdict остаётся в [QA-RELEASE-001-002](reports/RELEASE/QA-RELEASE-001-002.md).
 - **Release DLL:** опубликованный файл на bbe494e независимо захеширован; 401 920 bytes, SHA-256 038884967a6c975d0195cc2ca51292a14d0c79e1411300aef9cb0acf39b478d2. Шесть trace-процессов и два Release lifecycle-процесса подтверждают загрузку ожидаемого Release-модуля.
 - **Release traces:** 6/6 полных последовательных трассировок; каждая побайтно совпадает с соответствующим историческим Debug baseline. Same-backend Release/Debug: 6/6 PASS.
@@ -24,7 +25,7 @@
 - **Runner v4 runtime-замечания:** R-01 CRLF summary count, R-02 first-difference classifier и R-03 runtime-status documentation остаются отдельными замечаниями к Runner. ARCHIVE-FIX-01 исправляет только архивную документацию/контрольные суммы, а не поведение Runner.
 - **Архивная коррекция:** первоначальный Runner Kit v4 на самом деле проходит path-qualified SHA256SUMS 17/17; root manifest 16/16; baseline manifest 6/6. Предыдущая запись QA о 18/18 была ошибочной. Два файла manifest.json имеют разные полные пути и разные корректные SHA. Исправление зафиксировано в QA-RELEASE-001-003.
 - **Исправленный Runner Kit ARCHIVE-FIX-01:** 20 entries, ZIP CRC PASS, SHA256SUMS 19/19, root manifest 18/18, baseline manifest 6/6, Runner source hashes 5/5 совпадают с оригиналом. Размер 4 622 844 bytes; SHA-256 319488a43fdfe6549e4a6c570365e0e6270d660401004cbcd47369291c8f482f.
-- **Git:** compare игрового SHA → проверенный HEAD 1efc94a1fa2ccb56fc7025fb9e8dd97c87fbed58: 101 коммит вперёд / 0 назад; 23 изменённых пути только coordination/, plans/DEVELOPER_STATE.md и qa/. Игровых файлов в diff нет.
+- **Git:** текущий main HEAD 9a578e24cb33b8dcf19d6c161bccd5b4acc0815f; game SHA bbe494e7ba127b560aba87d233551e53f1ab78de; compare 113 ahead / 0 behind, 24 изменённых пути только в coordination/, plans/DEVELOPER_STATE.md и qa/, игровых файлов нет. Предыдущий round-trip выполнен на HEAD cdeff7458b2acab59b356f5f3115d5db8b3d31d5; compare от него до текущего main — 10 ahead / 0 behind, изменения только в coordination/ и plans/DEVELOPER_STATE.md.
 - **Архив QA-RELEASE-001:** пакет ARC-QA-RELEASE-001-QA-001 имеет текущий статус **ARCHIVE PASS** по RESOURCE_INDEX.md, TASKS.md, DEV_LOG.md и COORDINATOR_STATE.md; координатор завершил независимый raw-byte/metadata readback 04.12.2026. Evidence ZIP, исторический Runner Kit v4 и manifest revisions 01/02 находятся в 02_QA. Исправленный ARCHIVE-FIX-01 остаётся developer-owned в 03_DEVELOPMENT/Handoffs и не копировался в QA. QA-README синхронизирован с финальным статусом; manifest rev02 сохраняет корректный исторический статус PENDING на момент его подготовки.
 - **Архив C8.1a:** ARC-C8.1A-QA-001 остаётся PARTIAL; это отдельный пакет и не меняет QA-RELEASE-001 acceptance.
 
@@ -92,17 +93,15 @@
 
 ## 7. Точный следующий шаг QA
 
-**Действие:** завершить CT-09 QA-role round-trip в отдельном пустом чате после его ручного открытия руководителем; вставить bootstrap из §14. До получения результата round-trip не маркировать QA validation PASS. Передать координатору commit SHA и diff этого STATE checkpoint, а также факт PARTIAL; координатор отдельно синхронизирует ADM-013 в TASKS/RESOURCE_INDEX в пределах своих полномочий.
+**Действие:** QA завершила собственную часть CT-09 и опубликовала owner checkpoint в единственном разрешённом файле. Следующий исполнитель — координатор: независимо прочитать новый commit и blob, подтвердить diff только qa/QA_STATE.md, сверить ссылки/HEAD/game SHA и дождаться аналогичного owner checkpoint разработчика в plans/DEVELOPER_STATE.md. После этого координатор выполняет финальную проверку всех трёх ролей и только затем решает вопрос о закрытии ADM-013.
 
-**Проверяемый SHA:** игровой bbe494e7ba127b560aba87d233551e53f1ab78de; административный HEAD до этого STATE-коммита 10fca361d2eec031c0659524fbb5dc469335b183. Первоначальный blob QA_STATE `41f7425db5d86a6efbfc87c6e1842418cec2ffbe`; blob перед этой актуализацией `c9ce6c34eb30081e02d6676a5ac1aeb033f3c67c`.
+**Текущая база перед этим STATE-коммитом:** административный HEAD 9a578e24cb33b8dcf19d6c161bccd5b4acc0815f; игровой SHA bbe494e7ba127b560aba87d233551e53f1ab78de. Предыдущий QA_STATE blob b572ae119a7ec8d16c2c26814feff8cf5a32fb14.
 
-**Входные материалы:** Evidence ZIP, первоначальный Runner Kit v4, исправленный ARCHIVE-FIX-01, manifest revision 02 и QA-RELEASE-001-003.
+**Не запускать в рамках ADM-013:** игровые тесты, Godot, сборки, C++/GDScript runtime и performance measurements. C8.1b остаётся вне QA verdict до отдельного точного handoff/candidate/evidence.
 
-**Ожидаемый артефакт:** coordinator readback нового Drive file ID 1q7UHnBhxRptNLidJe6Fkh8DTwulkWPI5, сверка manifest rev02 и обновление RESOURCE_INDEX/TASKS/DEV_LOG/COORDINATOR_STATE. QA не редактирует coordination/.
+**Следующие отдельные QA-направления:** QA-003 / DEBT-QA-003 остаётся строгим FAIL / accepted debt; QA-NATIVE-001 (C++ mutation/rebuild), QA-LIFECYCLE-001 (per-target gem/drop и callbacks/reentrancy) и PERF-C8.1a (повтор RAMP 2000/3000) остаются открытыми. QA-C8.1b-FINAL ожидает точный кандидат, handoff и доказательства.
 
-**Следующие отдельные QA-направления:** QA-003 остаётся строгим FAIL/accepted debt; QA-NATIVE-001 (C++ mutation/rebuild), QA-LIFECYCLE-001 (per-target gem/drop и callbacks/reentrancy) и PERF-C8.1a (повтор RAMP 2000/3000) остаются открытыми. Повторный запуск Release traces из-за archive-only correction не требуется.
-
-**Архивирование:** QA role READY; coordinator validation PENDING. Не объявлять ARC полностью архивированным до coordinator readback/registration.
+**Архивирование:** новых уникальных raw QA-артефактов для CT-09 нет; статус — NO NEW QA ARCHIVE ARTIFACTS. Существующие архивы переиспользованы по зарегистрированным IDs; дубликаты не создавались.
 
 ## 8. Границы полномочий
 
@@ -334,4 +333,121 @@
 - Google Drive canonical objects: Evidence ZIP ID `1dZkQXa6C5VcxtOJO6FExwsyL-7AskoOv`; historical Runner Kit v4 ID `15axVmUp2KhcApCLjPOGIiAmTVatECwAQ`; corrected ARCHIVE-FIX-01 ID `1q7UHnBhxRptNLidJe6Fkh8DTwulkWPI5`; manifest revision 02 ID `1EsT-O1sKuC-pbUFBg0_huu3zcPTU-LHK`. Metadata, size, SHA-256 and parent IDs согласованы с RESOURCE_INDEX и coordinator readback. Manifest rev02 намеренно остаётся снимком QA READY / coordinator PENDING на момент подготовки; окончательный статус coordinator validation PASS зафиксирован в текущих GitHub coordination sources.
 - Финальный административный статус: QA-RELEASE-001 = CLOSED / ACCEPTED — PASS WITH RISKS; ARC-QA-RELEASE-001-QA-001 = ARCHIVE PASS. Чат может быть закрыт для данного workstream; новые действия по QA-RELEASE-001 не ожидаются.
 - Не закрыты и не входят в этот chat-close decision: QA-003 / DEBT-QA-003, QA-NATIVE-001, QA-LIFECYCLE-001, PERF-C8.1a, C8.1b, ADM-013 / CT-09, а также отдельный ARC-C8.1A-QA-001 со статусом PARTIAL.
+
+
+
+## 16. CT-09 — clean-chat round-trip и финальный QA-role checkpoint (04.12.2026)
+
+**Scope:** завершение только QA-role части ADM-013 / DEC-014 / CT-09. Это административная проверка преемственности, не новый игровой QA verdict, не повторная приёмка C8.1a/QA-RELEASE-001 и не закрытие ADM-013.  
+**QA-role verdict:** **PASS WITH RISKS**. Все обязательные критерии QA-role CT-09 выполнены; остаточный риск — неполная историческая фиксация прежнего платформенного инцидента.  
+**ADM-013:** **OPEN**. Разработчик ещё должен опубликовать собственный CT-09 checkpoint в plans/DEVELOPER_STATE.md; координатор завершает финальную межролевую проверку.  
+**Дата/время CHECKPOINT NOW / EMERGENCY HANDOFF:** 2026-12-04T18:06+03:00.  
+**Роль / задача:** независимый QA / ADM-013 / DEC-014 / CT-09.  
+**Текущий чат:** QA owner checkpoint; URL/ID чата в STATE не сохранён (NOT CAPTURED).
+
+### 16.1. BOOTSTRAP, HEAD и канонические источники
+
+- Репозиторий: Vskurilov/goblin-survivors, ветка main.
+- **Текущий административный HEAD до этого STATE-коммита:** 9a578e24cb33b8dcf19d6c161bccd5b4acc0815f.
+- **Игровой SHA:** bbe494e7ba127b560aba87d233551e53f1ab78de. Проверен отдельно по GitHub; compare game SHA → current main: 113 ahead / 0 behind.
+- В 24 изменённых путях между игровым SHA и текущим main присутствуют только административные/QA файлы в coordination/, plans/DEVELOPER_STATE.md и qa/; игровых исходников, сцен, ресурсов или DLL в diff нет.
+- **HEAD clean-chat round-trip:** cdeff7458b2acab59b356f5f3115d5db8b3d31d5; **game SHA на момент round-trip:** bbe494e7ba127b560aba87d233551e53f1ab78de. В отчёте той сессии compare был 103 ahead / 0 behind, 23 изменённых пути только в административных/QA/STATE областях. Compare от round-trip HEAD до текущего HEAD: 10 ahead / 0 behind; изменены только coordination/ и plans/DEVELOPER_STATE.md. QA_STATE и игровой код после round-trip не менялись до текущего checkpoint.
+- TASKS/DEV_LOG/COORDINATOR_STATE фиксируют HEAD 792ca475e887cf2b5579316a7b78d6ecdd34156d как базу предыдущего coordinator checkpoint. Текущий main опережает его на 7 административных коммитов; compare показывает изменения только в coordination paths. Это временная разница checkpoint, не конфликт игрового SHA.
+- Прочитаны актуальные источники main и их blob SHA:
+  - PROJECT_RULES v1.7 — a67bcb4b4ad89cf996cbd990aab55c9ba087f9d9;
+  - ROLES v1.6 — 92b44f20ef92d153aaa306bbc987d258fc38224b;
+  - CONTINUITY_PROTOCOL v1.3 — 5fd1dde00f6e72dbd9a1e64d322831457cde0d16;
+  - CONTINUITY_ACCEPTANCE_TEST v1.2 — c38faae21b6d7ff09e5a2f7d822a7a1f52e4fb2c;
+  - RESOURCE_INDEX v1.7 — 0be4939fb1028cb5296c88e173f742aaad58be68;
+  - TASKS v2.9 — 29d1fe78b7280924fe1aecc25099fcc1c5636728;
+  - DEV_LOG — b50549c5763246548000a3a98b2b8a3cd5313045;
+  - PROJECT_ENTRYPOINT v1.1 — 32d665783d76cc9fc64e0d1f9a5cbc66713742a3;
+  - QA_RULES — 20db90f6d8b74fcb95c45a60728186b1cd6818d2;
+  - TEST_PLAN — 04c7716c491d2db3e792899f7eb07582edddb366;
+  - REGRESSION — a3cbd89518df10605ec261edf5bdeab4041ac2c9;
+  - qa/README — 69cf23d998af6f4377f1edc29b3f4855d907b384;
+  - QA_STATE before this update — b572ae119a7ec8d16c2c26814feff8cf5a32fb14;
+  - latest QA report QA-RELEASE-001-003 — 9a3bf51df831807c2fd017445d7f390adf3bf3d2.
+- Последний QA report по прежнему STATE — QA-RELEASE-001-003, archive-only PASS. Он не является отчётом о новом игровом тесте и не заменяет этот административный checkpoint.
+- TASKS указывает ADM-013 OPEN: координаторский recovery подтверждён, developer formal owner checkpoint остаётся pending, QA clean-chat report ранее был PASS, но QA_STATE ещё требовал owner update. Этот раздел выполняет требуемый QA owner update.
+
+### 16.2. Результат clean-chat round-trip
+
+**Результат: PASS.** Тест уже был выполнен в отдельном пустом QA-чате; повторное открытие третьего чата и повтор теста не требуются.
+
+- Стартовое сообщение требовало не использовать историю предыдущей переписки, автосводку или пересказ и выполнять BOOTSTRAP только по GitHub main/RESOURCE_INDEX/Drive.
+- Отдельная сессия восстановила роль независимого QA, разрешённый путь записи только qa/, активную задачу CT-09 в рамках ADM-013, последний checkpoint, риски, блокеры и следующий шаг.
+- В той сессии отдельно проверены административный HEAD cdeff7458b2acab59b356f5f3115d5db8b3d31d5 и игровой SHA bbe494e7ba127b560aba87d233551e53f1ab78de.
+- Сессия прочитала обязательные coordination/QA документы, последний QA report и открыла зарегистрированные Drive resources; перечислила расхождения и ограничения.
+- Игровые тесты, сборки и изменения не выполнялись. Тот clean-chat report был read-only; публикация текущего owner STATE выполняется отдельно этим checkpoint.
+- Независимое подтверждение в актуальном DEV_LOG §16.4: координатор записал, что отдельный clean-chat QA report сообщил PASS и что только QA owner может обновить qa/QA_STATE.md.
+
+### 16.3. CHECKPOINT NOW
+
+| Поле | Результат |
+|---|---|
+| Роль / задача | Independent QA / ADM-013 / CT-09 |
+| Дата/время | 2026-12-04T18:06+03:00 |
+| Main HEAD до STATE-коммита | 9a578e24cb33b8dcf19d6c161bccd5b4acc0815f |
+| Game SHA | bbe494e7ba127b560aba87d233551e53f1ab78de |
+| Собственный STATE | qa/QA_STATE.md; предыдущий blob b572ae119a7ec8d16c2c26814feff8cf5a32fb14 |
+| Разрешённый write path | Только qa/ |
+| Локальный checkout / git status | Не использовался; git status --short, локальный diff и dirty tree NOT INSPECTED |
+| Файлы текущего изменения | Только qa/QA_STATE.md |
+| Игровые тесты / Godot / build / native rebuild / performance | NOT RUN |
+| Новые уникальные raw QA-артефакты | NO NEW QA ARCHIVE ARTIFACTS |
+| Итог CHECKPOINT NOW | PASS после публикации и GitHub readback этого commit |
+
+Никаких изменений в coordination/, plans/, QA reports, игровом коде, DLL, сценах, других STATE или Drive не выполнялось.
+
+### 16.4. EMERGENCY HANDOFF
+
+**Итог:** **PASS (procedural)**; исторические incident fields имеют статус NOT CAPTURED и сохранены как риск, не как новый провал round-trip.
+
+- Причина checkpoint: явное поручение завершить QA-role CT-09 и опубликовать owner STATE; применение DEC-014 Context Guard перед передачей результата координатору.
+- Исторический инцидент известен только по упоминанию руководителем «ошибка размера переписки». Дословный текст системного уведомления — NOT CAPTURED.
+- Screenshot, URL/ID исходного чата, точное время старого инцидента, модель, браузер/приложение и версия, ОС, доступность Branch in new chat, результат короткого сообщения в отдельном чате, проверка OpenAI Status/приватного окна/другого браузера, HAR/console errors и обращение в Support — NOT CAPTURED. Не восстанавливать эти сведения по памяти.
+- Причина старого сбоя остаётся LIKELY CONVERSATION-LENGTH LIMIT / NOT CONFIRMED. В текущем checkpoint новый платформенный сбой не воспроизводился; старый чат искусственно не переполнялся.
+- Точный остаток context window, скрытый счётчик и фоновое предупреждение недоступны. CHECKPOINT ADVISED — эвристика только в активном ответе; проценты, фиксированный лимит сообщений и гарантированное предупреждение не заявляются.
+- При новом сообщении о максимальной длине: не продолжать заблокированный чат; открыть новый пустой чат и выполнить BOOTSTRAP по текущему GitHub main, RESOURCE_INDEX и собственному STATE. Branch переносит только историю до выбранного ответа; более поздние сообщения сверять отдельно.
+- Локальная рабочая копия отсутствует в проверяемой среде; не утверждать, что локальный checkout чистый.
+- Полномочия: QA пишет только в qa/; не меняет coordination/, plans/, игровой код, DLL, Drive sharing/ownership/retention или STATE других ролей.
+
+### 16.5. QA-артефакты и Drive readback
+
+**Результат:** зарегистрированные ресурсы доступны через подключённый Google Drive; metadata/size/MIME/SHA/parent согласованы с RESOURCE_INDEX и manifest. Манифесты повторно открыты. В предыдущем отдельном clean-chat QA checkpoint raw bytes Evidence ZIP и Runner Kit v4 были скачаны и их SHA-256 независимо вычислены; в текущей сессии binary ZIP повторно не скачивались и не хешировались, использован read-only metadata readback.
+
+| Артефакт | Drive ID | MIME / размер | SHA-256 | Canonical parent |
+|---|---|---:|---|---|
+| QA Evidence ZIP | 1dZkQXa6C5VcxtOJO6FExwsyL-7AskoOv | application/zip / 16,884,311 B | d5ce29a1c9ce33d32a24fa6e48dceddcc26c45ce8155648d39e433bd5a13e844 | 02_QA/Traces/QA-RELEASE-001 |
+| Original Runner Kit v4 (historical) | 15axVmUp2KhcApCLjPOGIiAmTVatECwAQ | application/zip / 4,619,575 B | 8f51edc6cd38c856f09506dbfcc68c5d8e0ab5b2d28911be6c295452897395ec | 02_QA/Reports/QA-RELEASE-001 |
+| Manifest revision 02 | 1EsT-O1sKuC-pbUFBg0_huu3zcPTU-LHK | text/markdown / 8,706 B | f7a8b3d6743817c88fd08865b15f51310fe02f9f21f0912a2561300f3ee20d35 | 02_QA/Reports/QA-RELEASE-001 |
+| Manifest revision 01 | 1q2Nq562PmSPF5Huj0w-M1ALaibpD7osq | text/markdown / 7,763 B | ded2b8674e68f7d40e9d3e9c1318edd6b1742bcf064ce560cd642f6b378e22b3 | 02_QA/Reports/QA-RELEASE-001 |
+| C8.1a manifest | 1DmCXNSeO4373RtLHdDSSSUSulVuFAzRG | text/markdown / 15,080 B | d20043633ba083ba43b33ea90ff47de34241528880a6be6fdb1a7f619269069d | 02_QA/Reports/C8.1a |
+
+- Current Drive metadata readback: PASS for all five registered IDs. Folder listing confirms Evidence ZIP in Traces/QA-RELEASE-001, Runner Kit v4 and both release manifests in Reports/QA-RELEASE-001; the 02_QA root contains the registered category folders.
+- Manifest revision 02, revision 01 and C8.1a manifest content were fetched and opened. The C8.1a manifest records 10 existing QA evidence files (6 CSV + 4 ZIP); their previous archive verification remains documented in the manifest and §14.4. Current checkpoint did not re-download those ten raw files.
+- Developer-owned corrected Runner Kit ARCHIVE-FIX-01 (Drive ID 1q7UHnBhxRptNLidJe6Fkh8DTwulkWPI5, SHA-256 319488a43fdfe6549e4a6c570365e0e6270d660401004cbcd47369291c8f482f) remains in 03_DEVELOPMENT/Handoffs. It is referenced as developer-owned and is not counted as a QA-owned artifact or copied into 02_QA.
+- No uploads, overwrites, moves, permission changes or duplicate creation occurred.
+- **New unique raw QA artifacts: NO NEW QA ARCHIVE ARTIFACTS.** QA_STATE is committed in GitHub and is not duplicated to Drive.
+
+### 16.6. Открытые риски и непроверенные пункты
+
+- **Неблокирующий риск CT-09:** точный текст старого платформенного уведомления, screenshot, URL/ID и incident timestamp не сохранились. Это ограничивает ретроспективный анализ причины сбоя, но не отменяет фактически выполненный clean-chat round-trip.
+- Точный context meter и фоновое предупреждение недоступны по дизайну платформы; никаких процентов или гарантий не заявляется.
+- Локальный git status / dirty working tree не проверялся, поскольку локальный проектный checkout не использовался.
+- Отдельные игровые долги не закрываются этим административным checkpoint: DEBT-QA-003 / strict parity FAIL accepted debt; QA-NATIVE-001 C++ mutation/rebuild NOT RUN; QA-LIFECYCLE-001 per-target gem/drop и callback/reentrancy неполны; PERF-C8.1a повтор RAMP 2000/3000 открыт; QA-C8.1b-FINAL ждёт отдельный точный кандидат и handoff.
+- ARC-C8.1A-QA-001 остаётся PARTIAL по исторически недоступным baseline raw CSV и reproducibility kit/scripts. ARC-QA-RELEASE-001-QA-001 остаётся ARCHIVE PASS. Это разные пакеты.
+- Никакие игровые тесты, сборки и performance measurements в CT-09 не запускались и не требовались.
+
+### 16.7. Следующий шаг и ownership
+
+1. **QA:** собственный CT-09 round-trip и STATE checkpoint опубликованы в пределах qa/. Дополнительные QA raw artifacts не создавались.
+2. **Разработчик:** самостоятельно зафиксировать CT-09 round-trip, CHECKPOINT NOW и EMERGENCY HANDOFF только в plans/DEVELOPER_STATE.md; формальный owner checkpoint ещё ожидается в TASKS/DEV_LOG на момент этого QA checkpoint.
+3. **Координатор:** проверить этот STATE commit/diff/readback, затем проверить developer STATE commit/diff/readback, ссылки, HEAD/game SHA и полномочия всех ролей. Только координатор после полной проверки может вынести ADM-013 на закрытие.
+4. **ADM-013 остаётся OPEN.** Этот QA checkpoint не закрывает межролевую задачу.
+
+### 16.8. Bootstrap для последующего QA-чата
+
+Если потребуется новая QA-сессия, начать с coordination/PROJECT_ENTRYPOINT.md, затем прочитать актуальные PROJECT_RULES, ROLES, CONTINUITY_PROTOCOL, CONTINUITY_ACCEPTANCE_TEST, RESOURCE_INDEX, TASKS, DEV_LOG, QA_RULES, TEST_PLAN, REGRESSION, qa/README, qa/QA_STATE и профильный QA report. Повторно получить свежий main HEAD и отдельно игровой SHA; проверить IDs из RESOURCE_INDEX. Следующий игровой QA gate — отдельный handoff/candidate/evidence C8.1b; не начинать аудит до получения точного набора. Не запускать игровые тесты в рамках ADM-013.
 
