@@ -3,7 +3,7 @@
 **Дата checkpoint:** 2026-12-04T13:44:00+03:00  
 **Роль:** разработчик и соавтор  
 **Владелец:** разработчик  
-**Последний проверенный main HEAD до STATE-коммита:** `967f26259fc5acc34b7152b597035214e5d979b9`  
+**Последний проверенный main HEAD до STATE-коммита:** `4455b35a85cfa3f7a991e044a3b294356ba54bb6`  
 **Базовый SHA игрового кода C8.1b:** `bbe494e7ba127b560aba87d233551e53f1ab78de`  
 **Кандидат:** Draft-02.4c, не интегрирован. Candidate blob `scripts/debug/stress_test.gd`: `3d15f182ad03b9b3763fa3f517bbceff67519a43`. Source SHA-256: `eeac51f742771eacba35c36b35b6506e2160b4a911d8e46feb8d3354405e8048`. Patch SHA-256: `39043cedcb666f3186059ec4095b4fc41cb5a6e367826aeb36bb2c8a9cbbfbfb`.
 
@@ -59,8 +59,8 @@
 
 | Артефакт | Полный SHA / версия | Статус | Ссылка / расположение |
 |---|---|---|---|
-| Git main | `967f26259fc5acc34b7152b597035214e5d979b9` | Проверен до STATE-коммита | [main commit](https://github.com/Vskurilov/goblin-survivors/commit/967f26259fc5acc34b7152b597035214e5d979b9) |
-| Game base | `bbe494e7ba127b560aba87d233551e53f1ab78de` | База кандидата; 97 ahead / 0 behind, изменения только coordination/, plans/ и qa/ | [game commit](https://github.com/Vskurilov/goblin-survivors/commit/bbe494e7ba127b560aba87d233551e53f1ab78de) |
+| Git main | `4455b35a85cfa3f7a991e044a3b294356ba54bb6` | Проверен до этого STATE-коммита | [main commit](https://github.com/Vskurilov/goblin-survivors/commit/4455b35a85cfa3f7a991e044a3b294356ba54bb6) |
+| Game base | `bbe494e7ba127b560aba87d233551e53f1ab78de` | База кандидата; 99 ahead / 0 behind, изменения только coordination/, plans/ и qa/ | [game commit](https://github.com/Vskurilov/goblin-survivors/commit/bbe494e7ba127b560aba87d233551e53f1ab78de) |
 | Base stress blob | `bb498b066460372f720a61d1509d71d62459d6b9` | Проверен | Git base |
 | Candidate stress blob | `3d15f182ad03b9b3763fa3f517bbceff67519a43` | Локальный Draft-02.4c | В ZIP |
 | Candidate source | 75,449 B; SHA-256 `eeac51f742771eacba35c36b35b6506e2160b4a911d8e46feb8d3354405e8048` | Byte-exact | `reference/stress_test.gd` |
@@ -143,8 +143,8 @@
 | PROJECT_RULES / ROLES | PROJECT_RULES v1.6, ROLES v1.5; developer write path only plans/DEVELOPER_STATE.md | [PROJECT_RULES](../coordination/PROJECT_RULES.md), blob `0164979bb83fdcb470dd5fcb563e309d7924b28b`; [ROLES](../coordination/ROLES.md), blob `6985126c9934e1f4fe235e8ce4d3ccd060a4733b` |
 | CONTINUITY / template | CONTINUITY v1.3 and approved Developer STATE template | [CONTINUITY](../coordination/CONTINUITY_PROTOCOL.md); [template](../coordination/templates/DEVELOPER_STATE_TEMPLATE.md), blob `9359038bec6a38075f5232643db75b6434423cba` |
 | TASKS / DEV_LOG | TASKS v2.6 / DEV_LOG at main; DEV-C8.1b registry remains pending runtime update | [TASKS](../coordination/TASKS.md), blob `fbb9267b9fd019785d894bf4fc249793c8e079b8`; [DEV_LOG](../coordination/DEV_LOG.md) |
-| Git main | Current admin HEAD 967f262; two commits after prior developer checkpoint are coordination-only | [HEAD commit](https://github.com/Vskurilov/goblin-survivors/commit/967f26259fc5acc34b7152b597035214e5d979b9) |
-| Git compare | Game SHA → HEAD: 97 ahead / 0 behind; changed paths only coordination/, plans/DEVELOPER_STATE.md, qa/ | [Compare](https://github.com/Vskurilov/goblin-survivors/compare/bbe494e7ba127b560aba87d233551e53f1ab78de...967f26259fc5acc34b7152b597035214e5d979b9) |
+| Git main | Current admin HEAD before this STATE commit 4455b35; after prior developer checkpoint, changes are limited to coordination/, plans/DEVELOPER_STATE.md and qa/QA_STATE.md | [HEAD commit](https://github.com/Vskurilov/goblin-survivors/commit/967f26259fc5acc34b7152b597035214e5d979b9) |
+| Git compare | Game SHA → HEAD: 99 ahead / 0 behind; changed paths only coordination/, plans/DEVELOPER_STATE.md, qa/ | [Compare](https://github.com/Vskurilov/goblin-survivors/compare/bbe494e7ba127b560aba87d233551e53f1ab78de...967f26259fc5acc34b7152b597035214e5d979b9) |
 | Candidate / handoff | Draft-02.4c archive, patch and handoff; runtime evidence exact hash | [Candidate ZIP](https://drive.google.com/file/d/1tIQInTzSwnDQDgHh3nrB6vWg_OVJn3-Q/view); [handoff](https://docs.google.com/document/d/1vLlGVluvIsylQnl0HoouK8guN3vAm4ln/edit); runtime evidence SHA in §3 |
 
 **Непроверенные:** performance/endurance/full, Release runtime, independent QA, full strict parity and QA acceptance. No claim is made for these.
