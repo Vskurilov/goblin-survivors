@@ -1,6 +1,6 @@
 # Beard ’n’ Horde — входная инструкция проекта
 
-**Версия:** 1.2 | **Дата:** 04.12.2026  
+**Версия:** 1.3 | **Дата:** 04.12.2026  
 **Владелец:** координатор проекта  
 **Канонический источник:** GitHub → coordination/PROJECT_ENTRYPOINT.md
 
@@ -161,17 +161,17 @@ GitHub main — канонический источник. Копия в ChatGPT
 
 ## 13. Текущая контрольная точка проекта
 
-**Снимок на 04.12.2026, 19:10 +03:00. Перед работой перепроверь TASKS и ролевые STATE: этот раздел — навигация, не замена живым документам.**
+**Снимок на 04.12.2026, 19:31 +03:00. Перед работой перепроверь TASKS и ролевые STATE: этот раздел — навигация, не замена живым документам.**
 
 - **Последний подтверждённый игровой SHA:** bbe494e7ba127b560aba87d233551e53f1ab78de. Административный main HEAD всегда получай заново.
 - **C8.1a:** принят руководителем 02.12.2026 с QA verdict PASS WITH RISKS.
 - **QA-RELEASE-001:** принят 03.12.2026 с PASS WITH RISKS; ARC-QA-RELEASE-001-QA-001 — ARCHIVE PASS.
-- **DEV-C8.1b:** Draft-02.4c прошёл Extended Interactive smoke 04.12.2026: run 20261204-133751-065, 27 PASS, 4 EXPECTED_FAIL_CLEAN, 1 PASS_BYTE_EXACT; Interactive Native/GDScript PASS. Performance run 20261204-140328-230 завершён: 12/12 процессов, 36 окон; `MEASURED_NOT_A_PERFORMANCE_VERDICT` (не performance acceptance). Endurance run 20261204-180723-772: `PASS_ENDURANCE_SMOKE_ONLY`; четыре профиля, configured cap 1000 не достигнут, максимальная наблюдаемая граница 269. Full, Release runtime и полная strict parity NOT RUN. Кандидат не интегрирован, не QA READY и не принят.
-- **Артефакты кандидата:** Candidate ZIP и handoff, а также Extended и Performance evidence ZIP зарегистрированы в RES-009 / 03_DEVELOPMENT/Handoffs. Drive metadata подтверждает IDs, MIME, размеры и SHA-256. Byte-level readback, ZIP CRC и внутренние SHA256SUMS для двух runtime ZIP зафиксированы разработчиком в DEVELOPER_STATE; координатор повторно скачивание этих ZIP не выполнял. Endurance ZIP остаётся CHAT-LOCAL / NOT ARCHIVED.
-- **Порядок работ:** следующий технический gate — отдельный Full на точном Draft-02.4c, но запускать его только после явного разрешения руководителя. Не ослаблять strict parity assertions. После Full — анализ, точный handoff и независимый QA. Затем обязательная ревизия плана глубокой оптимизации и сопоставимые измерения PERF-PRE-GAMEPLAY-001; отдельное решение руководителя — только затем переход к геймплею. C8.2 автоматически не запускается.
+- **DEV-C8.1b:** Draft-02.4c: Extended Interactive smoke PASS; Performance MEASURED_NOT_A_PERFORMANCE_VERDICT; Endurance PASS_ENDURANCE_SMOKE_ONLY (cap 1000 не достигнут, max observed boundary 269); Full завершился FAIL_STRICT: same-backend Base/Candidate parity PASS, strict Native/GDScript cross-backend parity FAIL по DEBT-QA-003. Full Long metadata says 5.0 min, argv/CSV say 0.5 min. Кандидат не интегрирован, не QA READY, независимый QA C8.1b ещё не начинался, не принят. Release runtime NOT RUN.
+- **Артефакты кандидата:** Candidate ZIP, handoff, Extended и Performance evidence находятся в RES-009 / 03_DEVELOPMENT/Handoffs. Endurance run 20261204-180723-772 (463,772 B; SHA-256 46cc1628cb7b3549a6fe8e86ed0ef7bcb4128a9a968fe8a5b61d2cf8f3a9cab7) и Full run 20261204-190205-762 (9,525,239 B; SHA-256 988dd62041ee5981805e7fae1416cfaae752cc9578af03b8d90dc45c537484da) остаются CHAT-LOCAL / NOT ARCHIVED; Drive IDs отсутствуют. Не считать их доступными QA из другого чата.
+- **Порядок работ:** технический следующий gate — владелец архивирует оригинальные Endurance/Full ZIP в 03_DEVELOPMENT/Handoffs и передаёт точный handoff независимому QA. Full FAIL_STRICT и DEBT-QA-003 не маскировать; сначала независимо оценить фактический результат и discrepancy Full Long. Release runtime, интеграция и manager acceptance — отдельные gates. После согласованного C8.1b решения остаётся обязательным PERF-PRE-GAMEPLAY-001; C8.2 автоматически не запускается.
 - **Открытые долги:** QA-003 / DEBT-QA-003, QA-NATIVE-001, QA-LIFECYCLE-001 и PERF-C8.1a отслеживаются в TASKS. Не считать их закрытыми из-за принятия C8.1a или QA-RELEASE-001.
-- **ADM-013:** координаторский CT-09 checkpoint и recovery — PASS. Текущий QA_STATE summary и §16 фиксируют QA-role PASS WITH RISKS и clean-chat round-trip PASS; §14.5 — исторический прежний PARTIAL. Developer clean-chat BOOTSTRAP REPORT получен и согласуется с текущими источниками; формальный owner STATE-only checkpoint с CHECKPOINT NOW / EMERGENCY HANDOFF ещё ожидается. ADM-013 остаётся OPEN / PARTIAL до developer commit/readback и финальной проверки координатором.
-- **Передача от разработчика:** отдельная передача данных из основной ветки разработки в чат координатора не требуется; источники — канонический DEVELOPER_STATE, Drive IDs и bootstrap report. Extended/Performance evidence архивированы; Endurance ZIP не архивирован. Developer STATE checkpoint остаётся ответственностью разработчика.
+- **ADM-013:** Coordinator CT-09 PASS; QA CT-09 PASS WITH RISKS; Developer clean-chat round-trip PASS WITH RISKS, но developer checkpoint и emergency handoff PARTIAL. Owner commits/diffs проверены: coordinator ed08cb8, QA cd54ae3, developer cabbed7, каждый изменил только свой разрешённый STATE-файл. ADM-013 остаётся OPEN / PARTIAL: Endurance и Full evidence chat-local, local Windows working tree/dirty paths не re-inspected. Закрытие только после developer archive/readback и подтверждения сохранности local changes, затем coordinator final readback.
+- **Передача от разработчика:** отдельная пересылка данных в чат координатора не требуется, но оригинальные Endurance/Full ZIP должны быть доступны в каноническом Drive для следующего чата QA. Их загрузка и подтверждение локального dirty tree — ответственность разработчика; координатор не загружает чужие файлы вместо владельца.
 
 ## 14. Что делать при расхождении или недостатке данных
 
