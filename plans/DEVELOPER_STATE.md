@@ -3,7 +3,7 @@
 **Дата checkpoint:** 2026-12-04 (после Performance run `20261204-140328-230`)  
 **Роль:** разработчик и соавтор  
 **Владелец:** разработчик  
-**Последний проверенный main HEAD до STATE-коммита:** `cdeff7458b2acab59b356f5f3115d5db8b3d31d5`  
+**Последний проверенный main HEAD до STATE-коммита:** `daab3e263f47e1f1fe75d77f6f66605475520aec`  
 **Базовый SHA игрового кода C8.1b:** `bbe494e7ba127b560aba87d233551e53f1ab78de`  
 **Кандидат:** Draft-02.4c, не интегрирован. Candidate blob `scripts/debug/stress_test.gd`: `3d15f182ad03b9b3763fa3f517bbceff67519a43`. Source SHA-256: `eeac51f742771eacba35c36b35b6506e2160b4a911d8e46feb8d3354405e8048`. Patch SHA-256: `39043cedcb666f3186059ec4095b4fc41cb5a6e367826aeb36bb2c8a9cbbfbfb`.
 
@@ -88,8 +88,8 @@
 
 | Артефакт | Полный SHA / версия | Статус | Ссылка / расположение |
 |---|---|---|---|
-| Git main | `cdeff7458b2acab59b356f5f3115d5db8b3d31d5` | Проверен до этого STATE-коммита | [main commit](https://github.com/Vskurilov/goblin-survivors/commit/cdeff7458b2acab59b356f5f3115d5db8b3d31d5) |
-| Game base | `bbe494e7ba127b560aba87d233551e53f1ab78de` | База кандидата; 103 ahead / 0 behind, изменения только coordination/, plans/ и qa/ | [game commit](https://github.com/Vskurilov/goblin-survivors/commit/bbe494e7ba127b560aba87d233551e53f1ab78de) |
+| Git main | `daab3e263f47e1f1fe75d77f6f66605475520aec` | Проверен до этого STATE-коммита | [main commit](https://github.com/Vskurilov/goblin-survivors/commit/daab3e263f47e1f1fe75d77f6f66605475520aec) |
+| Game base | `bbe494e7ba127b560aba87d233551e53f1ab78de` | База кандидата; 105 ahead / 0 behind, изменения только coordination/, plans/ и qa/ | [game commit](https://github.com/Vskurilov/goblin-survivors/commit/bbe494e7ba127b560aba87d233551e53f1ab78de) |
 | Base stress blob | `bb498b066460372f720a61d1509d71d62459d6b9` | Проверен | Git base |
 | Candidate stress blob | `3d15f182ad03b9b3763fa3f517bbceff67519a43` | Локальный Draft-02.4c | В ZIP |
 | Candidate source | 75,449 B; SHA-256 `eeac51f742771eacba35c36b35b6506e2160b4a911d8e46feb8d3354405e8048` | Byte-exact | `reference/stress_test.gd` |
@@ -182,9 +182,9 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 |---|---|---|
 | PROJECT_RULES / ROLES | PROJECT_RULES v1.6, ROLES v1.5; developer write path only plans/DEVELOPER_STATE.md | [PROJECT_RULES](../coordination/PROJECT_RULES.md), blob `0164979bb83fdcb470dd5fcb563e309d7924b28b`; [ROLES](../coordination/ROLES.md), blob `6985126c9934e1f4fe235e8ce4d3ccd060a4733b` |
 | CONTINUITY / template | CONTINUITY v1.3 and approved Developer STATE template | [CONTINUITY](../coordination/CONTINUITY_PROTOCOL.md); [template](../coordination/templates/DEVELOPER_STATE_TEMPLATE.md), blob `9359038bec6a38075f5232643db75b6434423cba` |
-| TASKS / DEV_LOG | TASKS v2.7 / DEV_LOG at current main; coordinator registry is stale re Extended and Performance (still NOT RUN); update required by coordinator | [TASKS](../coordination/TASKS.md), blob `fbb9267b9fd019785d894bf4fc249793c8e079b8`; [DEV_LOG](../coordination/DEV_LOG.md) |
-| Git main | Current admin HEAD before this STATE commit cdeff745; changes after prior developer checkpoint are limited to coordination/, plans/DEVELOPER_STATE.md and qa/; no game files | [HEAD commit](https://github.com/Vskurilov/goblin-survivors/commit/cdeff7458b2acab59b356f5f3115d5db8b3d31d5) |
-| Git compare | Game SHA → HEAD: 103 ahead / 0 behind; changed paths only coordination/, plans/DEVELOPER_STATE.md, qa/ | [Compare](https://github.com/Vskurilov/goblin-survivors/compare/bbe494e7ba127b560aba87d233551e53f1ab78de...967f26259fc5acc34b7152b597035214e5d979b9) |
+| TASKS / DEV_LOG | TASKS v2.8 / DEV_LOG at current main; coordinator registry is stale re Extended and Performance (still NOT RUN); update required by coordinator | [TASKS](../coordination/TASKS.md), blob `a938110a4d8d7e35bca5c027f9d3bc519bf363bf`; [DEV_LOG](../coordination/DEV_LOG.md), blob `fa0a23f27489a645e71a56d2953a3402cb7bd15c` |
+| Git main | Current admin HEAD before this STATE commit daab3e2; changes after prior developer checkpoint are limited to coordination/, plans/DEVELOPER_STATE.md and qa/; no game files | [HEAD commit](https://github.com/Vskurilov/goblin-survivors/commit/daab3e263f47e1f1fe75d77f6f66605475520aec) |
+| Git compare | Game SHA → HEAD: 105 ahead / 0 behind; changed paths only coordination/, plans/DEVELOPER_STATE.md, qa/ | [Compare](https://github.com/Vskurilov/goblin-survivors/compare/bbe494e7ba127b560aba87d233551e53f1ab78de...daab3e263f47e1f1fe75d77f6f66605475520aec) |
 | Candidate / handoff | Draft-02.4c archive, patch and handoff; runtime evidence exact hash | [Candidate ZIP](https://drive.google.com/file/d/1tIQInTzSwnDQDgHh3nrB6vWg_OVJn3-Q/view); [handoff](https://docs.google.com/document/d/1vLlGVluvIsylQnl0HoouK8guN3vAm4ln/edit); runtime evidence SHA in §3 |
 
 **Непроверенные:** performance/endurance/full, Release runtime, independent QA, full strict parity and QA acceptance. No claim is made for these.
