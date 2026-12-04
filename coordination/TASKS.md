@@ -216,4 +216,4 @@ Manifest revision 02 raw bytes independently hash to the registered Drive SHA-25
 
 **Контрольная точка:** pre-change HEAD 3e08f06c48220d24ad9bcfa1ee64dc9ec03b4e6d; game SHA bbe494e7ba127b560aba87d233551e53f1ab78de; compare 93 ahead / 0 behind, игровые файлы не изменены. Draft-02.4b ZIP/patch помечены в Developer STATE как chat-local, не Drive; координатор не загружает их вместо разработчика. Upload/readback, CT-09, Windows/Godot runtime и новые измерения в этой сессии не выполнялись.
 
-**ADM-013:** OPEN — документы опубликованы; role acknowledgement, сохранение файлов и CT-09 pending.
+**Историческая контрольная точка при первоначальной публикации DEC-014:** ADM-013 была OPEN — документы опубликованы, role acknowledgement, сохранение файлов и CT-09 pending. Этот статус superseded; текущий итог — ЗАКРЫТА / PASS WITH RISKS в строке ADM-013 выше и в DEV_LOG closeout 04.12.2026.
