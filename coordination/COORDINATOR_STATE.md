@@ -357,6 +357,8 @@ No gameplay tests, builds, runtime tests, uploads, duplicate creation, permissio
 
 ## 19. ADM-013 scope correction — administrative continuity only (04.12.2026)
 
+**Historical interim checkpoint:** the Developer status and next action recorded in this section were current before owner commit 6a3379d. They are superseded by the final verification and closure in §20; use §20 as the current ADM-013 result.
+
 **Причина:** руководитель указал, что ADM-013 проверяет административные нововведения и что координатор ошибочно связал её закрытие с технической приёмкой C8.1b. Признаю ошибку; формулировки предыдущего §18 и синхронизированных записей исправляются этим разделом.
 
 ### 19.1. Правильная граница задач
