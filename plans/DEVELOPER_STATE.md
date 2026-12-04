@@ -1,28 +1,28 @@
 # DEVELOPER_STATE — рабочее состояние разработчика
 
-**Дата checkpoint:** 2026-12-04 (Draft-02.4e runtime evidence reviewed; Draft-02.4f Runner report fix prepared)  
+**Дата checkpoint:** 2026-12-05 (Draft-02.4f Windows Endurance-Density runtime reviewed; aggregate-duration Runner defect identified, correction pending)  
 **Роль:** разработчик и соавтор  
 **Владелец:** разработчик  
-**Последний проверенный main HEAD до STATE-коммита:** `09842b4f2ad538574f662ec99eb08ab0283a26dd`  
+**Последний проверенный main HEAD до STATE-коммита:** `a06a05d16c13948ebb6f622e325cb9ca1f26259e`  
 **Базовый SHA игрового кода C8.1b:** `bbe494e7ba127b560aba87d233551e53f1ab78de`  
-**Игровой кандидат:** неизменённый game patch Draft-02.4e, не интегрирован; текущий Runner kit Draft-02.4f `DRAFT-02.4f-HIGH-DENSITY-REPORT-FIX`. Candidate blob `scripts/debug/stress_test.gd`: `ad5e90f99f0b12c32ca0416bacce043ce51e05c1`. Source SHA-256: `1330729aff564ca68a8a21e6662ca1ea14d9f34fa09d66a66deb6ed0f8ce7f72`. Game patch SHA-256: `67dcb4b0a759ddf4c5c47a485ccb38b3e62a14a8489bd6485e41ee054d8198f0`. Единственный patch target — `scripts/debug/stress_test.gd`.
+**Игровой кандидат:** game patch Draft-02.4e/2.4f без изменений, не интегрирован; текущий внешний Runner kit Draft-02.4f `DRAFT-02.4f-HIGH-DENSITY-REPORT-FIX`. Candidate blob `scripts/debug/stress_test.gd`: `ad5e90f99f0b12c32ca0416bacce043ce51e05c1`. Source SHA-256: `1330729aff564ca68a8a21e6662ca1ea14d9f34fa09d66a66deb6ed0f8ce7f72`. Game patch SHA-256: `67dcb4b0a759ddf4c5c47a485ccb38b3e62a14a8489bd6485e41ee054d8198f0`. Единственный patch target — `scripts/debug/stress_test.gd`. Candidate blob `scripts/debug/stress_test.gd`: `ad5e90f99f0b12c32ca0416bacce043ce51e05c1`. Source SHA-256: `1330729aff564ca68a8a21e6662ca1ea14d9f34fa09d66a66deb6ed0f8ce7f72`. Game patch SHA-256: `67dcb4b0a759ddf4c5c47a485ccb38b3e62a14a8489bd6485e41ee054d8198f0`. Единственный patch target — `scripts/debug/stress_test.gd`.
 
 > Это краткий технический снимок. Предыдущий checkpoint до runtime сохранён в Git history: [STATE commit 56c9e89](https://github.com/Vskurilov/goblin-survivors/commit/56c9e89a4bd8aa55f172071463f261478ae4360b). Исторические ревизии Draft-02.4a/b/c не перезаписываются.
 
 ## 1. Текущая позиция
 
 - **Активный срез:** DEV-C8.1b / P1, согласованный вариант B по DEC-013.
-- **Стадия:** Draft-02.4e Windows runtime evidence получено по трём suite: Extended PASS_EXTENDED_INTERACTIVE_SMOKE_ONLY; Full FAIL_STRICT (same-backend PASS, strict cross-backend parity FAIL по известному DEBT-QA-003); Endurance bundle PASS_ENDURANCE_BUNDLE_ONLY, включая exact-1000 High-Density PASS. Исправлен Runner-only дефект 2.4e: report summary выдавал 1,800 вместо 18,000 expected samples/profile; Draft-02.4f теперь вычисляет это как rows × samples/row, regression добавлен. Offline 2.4f: 59/59 PASS; 2.4f Windows runtime ещё NOT RUN. Orc в 5/6 Natural Endurance GDScript boundary snapshots не является pool defect: user уточнил, что Orc спавнится вне заданного интервала замеров; отчёт фиксирует только sampled window boundaries, не полную историю Spawner. High-Density round-robin подтвердил все 6 Historical типов. DEBUG editor only; при 1000 GDScript имеет серьёзную frame-time деградацию (Historical mean 48.338 ms, P99 54.691, 100% >16.67 ms; Current mean 31.549 ms, P99 34.662, 92.25% >16.67 ms); это descriptive evidence, не performance verdict и не Release proof. Performance-mode, Release runtime и independent QA остаются NOT RUN. Кандидат не QA READY, не интегрирован, не принят.
+- **Стадия:** Draft-02.4e Windows evidence: Extended `PASS_EXTENDED_INTERACTIVE_SMOKE_ONLY`; Full `FAIL_STRICT` по известному `DEBT-QA-003` (same-backend PASS); Natural Endurance `PASS_ENDURANCE_SMOKE_ONLY`; High-Density 1000 population PASS. Draft-02.4f offline: `59/59 PASS`. Draft-02.4f Windows Endurance-Density evidence получено, но общий Runner status `BLOCKED_OR_FAILED` из-за противоречия между допустимым per-window tick bound и aggregate game-duration guard. Все четыре Godot stress processes independently emitted `STRESS_RESULT PASS rows=30`; все четыре CSV имеют 30 complete rows, `config_changed=0`, ровно 1000 alive на каждом записанном physics tick, min=max=avg=1000, 0 violations, 100% hold. Current GDScript: 18,005 samples / 300.085 game sec (25 окон × 600 тиков, 5 × 601); остальные профили — 18,000 / 300 sec. Metadata и report suite contract declare 18,000 expected samples/profile; top-level `report.high_density_endurance` отсутствует, так как Runner aborts before summary builder. Это Runner validation defect, не подтверждённая потеря врагов. Orc в 5/6 Natural Endurance GDScript boundary snapshots не является pool defect: Orc спавнится вне измерительного интервала. High-Density round-robin подтвердил все шесть Historical типов. DEBUG editor sidecars при 1000: Historical Native mean/P99/max 5.104/10.771/16.384 ms; Historical GDScript 47.733/54.124/61.102 ms (100% >16.67 ms); Current Native 4.825/5.802/7.858 ms; Current GDScript 23.162/34.110/37.514 ms (82.30% >16.67 ms; 7.56% >33.33 ms). Это descriptive DEBUG evidence, не performance verdict и не Release proof. Draft-02.4f clean runtime, Release runtime, dedicated Performance suite, independent QA и integration/acceptance пока не подтверждены. Кандидат не QA READY, не интегрирован, не принят.
 - **Scope:** debug stress infrastructure + внешний воспроизводимый A/B harness; Historical / Current / Custom без фиксированного лимита типов; Inspector/CLI; Interactive/Benchmark; функциональные проверки, строгие сравнения, CSV/traces и sensitivity controls.
 - **Non-scope:** production gameplay, Main.tscn, игровые ресурсы/формулы/контракты, C++, Debug/Release DLL, QA assertions. GDScript fallback сохраняется.
-- **Следующий gate:** выполнить на Draft-02.4f отдельный Windows/Godot endurance-density 5-minute runtime и подтвердить, что metadata.suite_contract, report.suite_contract и report.high_density_endurance одновременно содержат expected_samples_per_profile=18000. 2.4e Extended/Full evidence уже получены; они используют тот же неизменённый game source, но Runner 2.4e. Если QA требует единую Runner revision для полного пакета, повторить Extended и Full на 2.4f. Full FAIL_STRICT по DEBT-QA-003 не маскировать. Performance остаётся measurement без автоматического PASS/FAIL. Runner correction и smoke PASS не означают приёмку C8.1b.
+- **Следующий gate:** исправить обе aggregate duration guards в `tools/validate_extended.py` и `tools/run_ab.py` (`summarize_long_fight`), согласовав их с per-window допустимым пределом: 600/601 тиков на 10-секундное окно допустимы при `active_max_steps=2`; 602, missing samples и incomplete rows должны FAIL. Сохранить nominal expected samples/profile = 18,000, а фактические samples (в т.ч. 18,005) учитывать отдельно; не ослаблять проверку пропусков. Добавить offline regression для 600/601 PASS, 602 FAIL, missing/incomplete FAIL, CSV/report mismatch FAIL. Затем выпустить следующую immutable Runner revision без изменения game patch и повторить 5-minute `endurance-density`; подтвердить 18,000 в metadata contract, report suite contract и top-level summary, четыре профиля, 30 полных окон, точные 1000 alive per physics tick. Extended/Full 2.4e evidence уже есть; Full FAIL_STRICT по DEBT-QA-003 не маскировать. Release, dedicated Performance, independent QA и integration остаются отдельными gates.
 
 ## 2. Активная задача
 
 - **ID:** DEV-C8.1b из [TASKS.md](../coordination/TASKS.md); TASKS v3.5 и RESOURCE_INDEX RES-009 ещё не зарегистрировали новый Draft-02.4e candidate/runtime. Координатор синхронизирует coordination/.
 - **Цель/критерии:** согласованный вариант B; debug stress infrastructure + внешний воспроизводимый A/B harness; сохранить строгую функциональную проверку, Native/GDScript и GDScript fallback; получить Extended/Full/Performance/Endurance evidence; обязательный High-Density Endurance-1000; передать точный кандидат/evidence независимому QA.
 - **Согласование:** руководитель, 03.12.2026, DEC-013, вариант B; обязательный 1000-alive endurance дополнительно подтверждён руководителем в текущем чате.
-- **Текущий кандидат:** Draft-02.4e; game base `bbe494e7ba127b560aba87d233551e53f1ab78de`; only patch target `scripts/debug/stress_test.gd`.
+- **Текущий кандидат:** внешний Runner kit Draft-02.4f; game patch/source byte-identical к Draft-02.4e; game base `bbe494e7ba127b560aba87d233551e53f1ab78de`; only patch target `scripts/debug/stress_test.gd`. 2.4f runtime `BLOCKED_OR_FAILED` по aggregate-duration validation.
 - **Зависимости:** Windows/Godot runtime на ПК руководителя; после evidence — независимый QA на точных SHA кандидата/evidence; интеграция исключительно руководителем.
 
 ## 3. Последняя завершённая контрольная точка
@@ -114,18 +114,21 @@
 
 | Артефакт | Полный SHA / версия | Статус | Ссылка / расположение |
 |---|---|---|---|
-| Git main | `3d5de28d40ca1c76ec155d15074ef4d1b3b90a1e` | Проверен непосредственно перед CT-09 archive-follow-up STATE-коммитом | [main commit](https://github.com/Vskurilov/goblin-survivors/commit/3d5de28d40ca1c76ec155d15074ef4d1b3b90a1e) |
-| Game base | `bbe494e7ba127b560aba87d233551e53f1ab78de` | База кандидата; 116 ahead / 0 behind на HEAD 3d5de28; compare показывает только coordination/, plans/ и qa/, без игровых файлов | [game commit](https://github.com/Vskurilov/goblin-survivors/commit/bbe494e7ba127b560aba87d233551e53f1ab78de) |
+| Git main | `a06a05d16c13948ebb6f622e325cb9ca1f26259e` | Последний проверенный административный HEAD перед этим Developer STATE commit; с предыдущего Developer commit `ad827e1` — 6 commits только в coordination/ | [main commit](https://github.com/Vskurilov/goblin-survivors/commit/a06a05d16c13948ebb6f622e325cb9ca1f26259e) |
+| Game base | `bbe494e7ba127b560aba87d233551e53f1ab78de` | База кандидата; 171 ahead / 0 behind на HEAD `a06a05d`; compare paths ограничены coordination/, plans/ и qa/, игровых исходников нет | [game commit](https://github.com/Vskurilov/goblin-survivors/commit/bbe494e7ba127b560aba87d233551e53f1ab78de) |
 | Base stress blob | `bb498b066460372f720a61d1509d71d62459d6b9` | Проверен | Git base |
-| Candidate stress blob | `3d15f182ad03b9b3763fa3f517bbceff67519a43` | Локальный Draft-02.4c | В ZIP |
-| Candidate source | 75,449 B; SHA-256 `eeac51f742771eacba35c36b35b6506e2160b4a911d8e46feb8d3354405e8048` | Byte-exact | `reference/stress_test.gd` |
-| Patch | 46,465 B; SHA-256 `39043cedcb666f3186059ec4095b4fc41cb5a6e367826aeb36bb2c8a9cbbfbfb` | Apply/reverse PASS; не интегрирован | В Draft-02.4c ZIP |
+| Candidate stress blob | `ad5e90f99f0b12c32ca0416bacce043ce51e05c1` | Draft-02.4e/2.4f; unchanged game candidate | В ZIP |
+| Candidate source | 75,449 B; SHA-256 `1330729aff564ca68a8a21e6662ca1ea14d9f34fa09d66a66deb6ed0f8ce7f72` | Byte-exact для Draft-02.4f reference | `reference/stress_test.gd` |
+| Patch | 51,681 B; SHA-256 `67dcb4b0a759ddf4c5c47a485ccb38b3e62a14a8489bd6485e41ee054d8198f0` | Apply/reverse PASS; только `scripts/debug/stress_test.gd`; не интегрирован | В Draft-02.4f ZIP |
 | Candidate ZIP | 4,685,096 B; SHA-256 `b1320bea9ce1039f2c37abfdc902e307b9744f9729822302a6ce765cf9279937` | Integrity PASS | [Drive Handoffs](https://drive.google.com/file/d/1tIQInTzSwnDQDgHh3nrB6vWg_OVJn3-Q/view) |
 | Handoff | SHA-256 `f67a3b108c55d02af9ce39c2493398fd017a3f2c3c1ad078210fff183634dcfd` | Сохранён | [Drive Handoff](https://docs.google.com/document/d/1vLlGVluvIsylQnl0HoouK8guN3vAm4ln/edit) |
 | Extended evidence | 198,700 B; SHA-256 `992625084928a3e07b14e8a685c5c34b68f067e41e159cd0532f9cda1ac1269b` | Uploaded bytes read back from Drive; SHA-256 exact match; ZIP CRC PASS; SHA256SUMS 166/166 PASS | [Drive ID `1mmD9HcQ6TUOk_PugnzMrMOv3-iL72EA9`](https://drive.google.com/file/d/1mmD9HcQ6TUOk_PugnzMrMOv3-iL72EA9/view); Run 20261204-133751-065 |
 | Performance evidence | 234,209 B; SHA-256 `6fe067790d17f6b212954ea747965c281a85df2c1fb549d2014c806581e2a503` | Uploaded bytes read back from Drive; SHA-256 exact match; ZIP CRC PASS; SHA256SUMS 137/137 PASS | [Drive ID `1fIEaal6dkJSLAYTL_wQ3u2SzbeCjP8sq`](https://drive.google.com/file/d/1fIEaal6dkJSLAYTL_wQ3u2SzbeCjP8sq/view); Run 20261204-140328-230 |
 | Endurance evidence | 463,772 B; SHA-256 `46cc1628cb7b3549a6fe8c86ed0ef7bcb4128a9a968fe8a5b61d2cf8f3a9cab7` | ZIP CRC PASS; SHA256SUMS 61/61 PASS; `PASS_ENDURANCE_SMOKE_ONLY`; 4/4 endurance processes exit 0 | CHAT-LOCAL / NOT ARCHIVED; Run 20261204-180723-772; Drive ID N/A |
 | Debug / Release DLL | N/A new build | Не пересобирались и не изменялись | C8.1b non-scope |
+
+| Draft-02.4f Runner kit | 4,719,583 B; SHA-256 `bc7235a2425cb41be2974841706732e23bb452ab87442f87586b47a75c307461` | Offline 59/59 PASS; game patch unchanged; Windows runtime currently BLOCKED_OR_FAILED pending Runner correction | [Drive ID `1GN75CR3moilcqkSUoSakBMg0U7D9m3Xs`](https://drive.google.com/file/d/1GN75CR3moilcqkSUoSakBMg0U7D9m3Xs/view) |
+| Draft-02.4f Endurance-Density evidence | 410,349 B; SHA-256 `80c3f3bfcc1db481a782ca9e47828350331718fa56fc5caab853f4bf85cbe99f` | ZIP CRC PASS (62 entries); SHA256SUMS 61/61 PASS; per-profile population PASS, aggregate Runner validation BLOCKED; RES-011 | [Drive ID `1k4OpZX7qVqtGfvJ7r1tMTITn_Jcg50R-`](https://drive.google.com/file/d/1k4OpZX7qVqtGfvJ7r1tMTITn_Jcg50R-/view); Run `20261204-233110-239` |
 
 ## 6. Проверки и измерения
 
@@ -1115,3 +1118,91 @@ Recomputed from raw tick-frame sidecars; milliseconds:
 - Current main HEAD before this STATE update: 09842b4f2ad538574f662ec99eb08ab0283a26dd; Game base bbe494e7ba127b560aba87d233551e53f1ab78de; compare was 164 ahead / 0 behind. Only plans/DEVELOPER_STATE.md is written by Developer; coordination/ and qa/ remain coordinator/QA scope.
 - Open debts remain open: DEBT-QA-003, QA-NATIVE-001, QA-LIFECYCLE-001, PERF-C8.1a. PERF-PRE-GAMEPLAY-001 remains mandatory; C8.2 remains deferred. No candidate integration or acceptance.
 
+
+## 26. Draft-02.4f Windows Endurance-Density runtime — aggregate tick-duration validation defect (05.12.2026)
+
+### 26.1. Candidate, environment and evidence integrity
+
+- Runner revision: `DRAFT-02.4f-HIGH-DENSITY-REPORT-FIX`; suite `endurance-density`.
+- Run ID: `20261204-233110-239`; metadata timestamp `2026-12-04T20:31:12.744553+00:00`.
+- Evidence: `C8.1b-draft02-evidence(20261204-205521).zip`, 410,349 bytes; SHA-256 `80c3f3bfcc1db481a782ca9e47828350331718fa56fc5caab853f4bf85cbe99f`.
+- ZIP: 62 entries, CRC PASS; `SHA256SUMS.txt`: 61/61 PASS. Canonical Drive object RES-011, ID `1k4OpZX7qVqtGfvJ7r1tMTITn_Jcg50R-`; [Drive evidence](https://drive.google.com/file/d/1k4OpZX7qVqtGfvJ7r1tMTITn_Jcg50R-/view). Coordinator verified Drive metadata: `application/zip`, exact size/SHA-256 and Handoffs parent.
+- Game base: `bbe494e7ba127b560aba87d233551e53f1ab78de`. Godot `4.6.3.stable.steam.7d41c59c4`; Windows 11 build 22631; DEBUG editor executable. No Release proof.
+- Candidate reference `scripts/debug/stress_test.gd` is byte-exact; source SHA-256 `1330729aff564ca68a8a21e6662ca1ea14d9f34fa09d66a66deb6ed0f8ce7f72`; only game-source inventory difference is this one path (255 Base / 255 Candidate). Game patch SHA-256 remains `67dcb4b0a759ddf4c5c47a485ccb38b3e62a14a8489bd6485e41ee054d8198f0`.
+- Offline checks: 59/59 PASS (selftest 12, extended 8, analysis 6, interactive 16, Runner contract 17). Eight process records exit 0; no timeouts. Godot logs contain no `ERROR`, `SCRIPT ERROR`, `Parse Error` or `WARNING`.
+
+### 26.2. Runtime outcome — distinguish per-profile game result from suite verdict
+
+- Top-level Runner report: `BLOCKED_OR_FAILED`; error `long-fight total game duration mismatch`.
+- All four Godot stress processes independently emitted `C8.1b STRESS_RESULT status=PASS rows=30`. All four CSVs have 30/30 `window_complete=1`, `config_changed=0`, exact `alive_min=alive_max=alive_avg=1000`, zero `alive_target_violations`, and `alive_target_hold_pct=100`.
+- Historical Native: 18,000 alive samples / 300.000 game seconds. Historical GDScript: 18,000 / 300.000. Current Native: 18,000 / 300.000. Current GDScript: 18,005 / 300.085.
+- Current GDScript window distribution: 25 windows × 600 ticks and 5 windows × 601 ticks. Every captured alive sample is 1000. The other three profiles have 30 windows × 600 ticks.
+- Thus the raw population evidence is PASS for all four profiles, but the complete Runner suite is **not PASS**: the aggregate validator blocks Current GDScript after its process/CSV has completed.
+
+### 26.3. Report-summary fix not yet runtime-confirmed
+
+- `metadata.suite_contract.high_density_endurance.expected_samples_per_profile=18000`.
+- `report.suite_contract.high_density_endurance.expected_samples_per_profile=18000`.
+- Top-level `report.high_density_endurance` is absent because validation aborts before the report-summary builder. Therefore Draft-02.4f runtime has **not** yet confirmed that the 2.4e `1800` → 2.4f `18000` summary fix is present in a completed report.
+- Keep nominal expected samples/profile = 18,000. Record actual observed samples separately (18,005 for Current GDScript); do not change the contract to expect a larger nominal value just to absorb the overshoot.
+
+### 26.4. Root cause — inconsistent per-window and aggregate bounds
+
+- The per-window validator in `validate_extended.py` accepts 600–601 ticks for a 10-second row when `active_max_steps=2`; its upper bound is `expected_ticks + max_steps - 1`.
+- The aggregate duration check allows only `0.002 × 30 = 0.06` seconds of drift.
+- Five additional physics ticks equal `5/60 = 0.08333` seconds. Consequently, five individually permitted 601-tick windows pass their local checks but fail the stricter aggregate duration guard.
+- `summarize_long_fight()` in `run_ab.py` repeats the same aggregate-duration check. Both checks must be reviewed and corrected consistently.
+- Classification: Runner validation inconsistency, not evidence of population loss or a production gameplay defect. Do not edit the received evidence or game patch.
+
+### 26.5. Required Runner correction and regression matrix
+
+- Inspect and correct both aggregate guards in `tools/validate_extended.py` and `tools/run_ab.py` (`summarize_long_fight`). Derive the aggregate allowance from the same declared per-window tick bound (e.g. sum of per-window tick limits or `rows × (max_steps - 1) / physics_tps` plus a small floating-point tolerance). Avoid an arbitrary broad tolerance.
+- Keep strict rejection for missing samples, missing/short rows, incomplete windows, CSV/report disagreement and population violations.
+- Add offline regression coverage:
+
+| Scenario | Expected result |
+|---|---|
+| Every 10-second window has 600 ticks | PASS |
+| A window has 601 ticks with `active_max_steps=2` | PASS |
+| A window has 602 ticks | FAIL |
+| Missing alive samples / missing ticks | FAIL |
+| Incomplete or missing window | FAIL |
+| CSV and report disagree | FAIL |
+
+- Also verify that any other aggregate-duration validator uses the same contract; do not fix only the first surfaced call site.
+- Prepare a new immutable Runner kit revision; keep `scripts/debug/stress_test.gd`, candidate source SHA and game patch byte-identical unless the owner explicitly approves a separate game-source change.
+- Re-run full offline regression, package manifest/checksums, `--help`, compile and patch apply/reverse. Then owner reruns 5-minute Windows/Godot `endurance-density`.
+- Runtime acceptance after correction requires: all four profiles complete 30 rows; exact 1000 alive on every captured physics tick; zero violations; metadata contract, report suite contract and top-level high-density summary all show nominal `expected_samples_per_profile=18000`; actual samples and observed duration are separately reported; no unexpected runtime errors.
+
+### 26.6. Descriptive DEBUG frame measurements (not a verdict)
+
+| Profile | Mean ms | P99 ms | Max ms | Tick samples >16.67 ms | Tick samples >33.33 ms |
+|---|---:|---:|---:|---:|---:|
+| Historical Native | 5.104 | 10.771 | 16.384 | 0.00% | 0.00% |
+| Historical GDScript | 47.733 | 54.124 | 61.102 | 100.00% | 100.00% |
+| Current Native | 4.825 | 5.802 | 7.858 | 0.00% | 0.00% |
+| Current GDScript | 23.162 | 34.110 | 37.514 | 82.30% | 7.56% |
+
+- These are DEBUG/editor tick-frame sidecar observations for this 1000-alive workload. They are descriptive measurements only, not a performance verdict, not Release evidence and not a 60-FPS guarantee.
+
+### 26.7. Current gate status and boundaries
+
+| Gate | Status |
+|---|---|
+| Draft-02.4e Extended | `PASS_EXTENDED_INTERACTIVE_SMOKE_ONLY` |
+| Draft-02.4e Full | `FAIL_STRICT` by `DEBT-QA-003`; same-backend PASS |
+| Draft-02.4e Natural Endurance | `PASS_ENDURANCE_SMOKE_ONLY` |
+| Draft-02.4e High-Density population | Raw evidence PASS: exact 1000 in all four profiles |
+| Draft-02.4f offline | 59/59 PASS |
+| Draft-02.4f Windows Endurance-Density | `BLOCKED_OR_FAILED` — aggregate duration guard |
+| Draft-02.4f top-level report-summary runtime confirmation | NOT CONFIRMED (summary absent) |
+| Release runtime | NOT RUN |
+| Dedicated Performance suite | NOT RUN |
+| Independent QA | NOT RUN |
+| Integration / owner acceptance | NOT DONE |
+
+- Open debts remain open: `DEBT-QA-003`, `QA-NATIVE-001`, `QA-LIFECYCLE-001`, `PERF-C8.1a`. `PERF-PRE-GAMEPLAY-001` remains mandatory; C8.2 remains deferred. No assertions are suppressed, no production gameplay mechanics are changed, no candidate integration is authorized.
+- Runner preflight recorded last-known Windows checkout dirty paths: `M scenes/Main.tscn`, `M scenes/debug/stress_test.tscn`, `?? C8.1-profiling.patch`. These are last-known, not a fresh current `git status`; do not reset, clean or revert them.
+- Since prior Developer checkpoint commit `ad827e1a816f6e212fa9a3f66c772197b00bc73f`, main advanced by six coordinator commits, all limited to `coordination/` paths. Developer read those coordination records but did not modify them. Developer write scope remains only `plans/DEVELOPER_STATE.md`.
+- Administrative HEAD before this STATE update: `a06a05d16c13948ebb6f622e325cb9ca1f26259e`. Compare from game base `bbe494e7ba127b560aba87d233551e53f1ab78de`: 171 ahead / 0 behind; changed paths are coordination/, plans/ and qa/ only, with no game source changes. Compare from previous Developer commit: 6 ahead / 0 behind, all five changed paths are coordination/.
+- Candidate remains not QA READY, not integrated and not accepted. Integration is owner-only.
