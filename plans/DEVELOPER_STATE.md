@@ -1,9 +1,9 @@
 # DEVELOPER_STATE — рабочее состояние разработчика
 
-**Дата checkpoint:** 2026-12-04T19:25:36+03:00 (Developer CT-09 round-trip / CHECKPOINT NOW / EMERGENCY HANDOFF)  
+**Дата checkpoint:** 2026-12-04T19:36:51+03:00 (Developer CT-09 evidence archive follow-up)  
 **Роль:** разработчик и соавтор  
 **Владелец:** разработчик  
-**Последний проверенный main HEAD до STATE-коммита:** `ed08cb8a5e1940321f8a6b9d4e48b9ffc05ad1b3`  
+**Последний проверенный main HEAD до STATE-коммита:** `8cb9f1f2fe81ab7c79a2fd984936b0cc41d383c7`  
 **Базовый SHA игрового кода C8.1b:** `bbe494e7ba127b560aba87d233551e53f1ab78de`  
 **Кандидат:** Draft-02.4c, не интегрирован. Candidate blob `scripts/debug/stress_test.gd`: `3d15f182ad03b9b3763fa3f517bbceff67519a43`. Source SHA-256: `eeac51f742771eacba35c36b35b6506e2160b4a911d8e46feb8d3354405e8048`. Patch SHA-256: `39043cedcb666f3186059ec4095b4fc41cb5a6e367826aeb36bb2c8a9cbbfbfb`.
 
@@ -522,12 +522,12 @@ Mapping:
 | Developer handoff | 4,719 B | `f67a3b108c55d02af9ce39c2493398fd017a3f2c3c1ad078210fff183634dcfd` | Drive ID `1vLlGVluvIsylQnl0HoouK8guN3vAm4ln`; metadata freshly checked, text/markdown, Handoffs parent; hash/readback previously recorded |
 | Extended evidence, run `20261204-133751-065` | 198,700 B | `992625084928a3e07b14e8a685c5c34b68f067e41e159cd0532f9cda1ac1269b` | Drive ID `1mmD9HcQ6TUOk_PugnzMrMOv3-iL72EA9`; metadata freshly checked; prior raw readback / ZIP CRC / SHA256SUMS 166/166 PASS |
 | Performance evidence, run `20261204-140328-230` | 234,209 B | `6fe067790d17f6b212954ea747965c281a85df2c1fb549d2014c806581e2a503` | Drive ID `1fIEaal6dkJSLAYTL_wQ3u2SzbeCjP8sq`; metadata freshly checked; prior raw readback / ZIP CRC / SHA256SUMS 137/137 PASS |
-| Endurance evidence, run `20261204-180723-772` | 463,772 B | `46cc1628cb7b3549a6fe8e86ed0ef7bcb4128a9a968fe8a5b61d2cf8f3a9cab7` | **CHAT-LOCAL / NOT ARCHIVED**; ZIP CRC and SHA256SUMS 61/61 PASS per prior local verification; no Drive ID |
-| Full evidence, run `20261204-190205-762` | 9,525,239 B | `988dd62041ee5981805e7fae1416cfaae752cc9578af03b8d90dc45c537484da` | **CHAT-LOCAL / NOT ARCHIVED**; ZIP CRC PASS and SHA256SUMS 250/250 PASS per §16; no Drive ID |
+| Endurance evidence, run `20261204-180723-772` | 463,772 B | `46cc1628cb7b3549a6fe8e86ed0ef7bcb4128a9a968fe8a5b61d2cf8f3a9cab7` | [Drive archive](https://drive.google.com/file/d/1juELPBhgUnMPh6bI_FKwCgwVxGfPvKHz/view); ID `1juELPBhgUnMPh6bI_FKwCgwVxGfPvKHz`; metadata SHA-256 and size match source; Handoffs parent |
+| Full evidence, run `20261204-190205-762` | 9,525,239 B | `988dd62041ee5981805e7fae1416cfaae752cc9578af03b8d90dc45c537484da` | [Drive archive](https://drive.google.com/file/d/1DgD8jnL1wpXuED6z2W6lnU99ZRadwK53/view); ID `1DgD8jnL1wpXuED6z2W6lnU99ZRadwK53`; metadata SHA-256 and size match source; Handoffs parent |
 
-- Candidate ZIP, handoff, Extended and Performance file metadata were freshly checked in Drive: exact IDs, titles, MIME types, sizes and parent folder `03_DEVELOPMENT/Handoffs` were returned. Metadata check does not substitute for byte-level readback; previous raw readback results are cited above and in §§3/15.
-- Endurance and Full raw ZIP bytes are not available in the current working session and have no registered Drive IDs. They must not be described as archived or accessible to a future QA chat. Do not create placeholders or duplicate files; archive only the original bytes after they are available.
-- Candidate ZIP contains the approved patch; source/patch hashes remain as recorded above. No new build, DLL or unique binary was created during this checkpoint.
+- Candidate ZIP, handoff, Extended, Performance, Endurance and Full files are now in `03_DEVELOPMENT/Handoffs`. Endurance and Full were uploaded from the exact user-provided raw ZIPs; Drive metadata readback returns exact source size and SHA-256 for both. Their internal ZIP CRC and SHA256SUMS were independently rechecked in this session. Full details are in §18.
+- All six candidate/handoff/evidence resources in this table are canonical Drive resources; no Endurance/Full chat-local evidence blocker remains. Metadata readback is not a second byte download, but Drive's stored SHA-256 checksums match the source byte hashes exactly.
+- Candidate ZIP contains the approved patch; source/patch hashes remain as recorded above. No new build, DLL or runtime test was created/performed during this archive follow-up.
 
 ### 17.4. Runtime and test status at this checkpoint
 
@@ -550,20 +550,20 @@ Full run details, environment, trace matrix, expected failures and discrepancy r
 | Check | Result | Reason |
 |---|---|---|
 | Developer clean-chat round-trip | **PASS WITH RISKS** | Separate-chat report received and source-checked; share URL itself not independently opened; later Full result was refreshed from current STATE |
-| CHECKPOINT NOW | **PARTIAL** | STATE is being published with current HEAD/base SHA and artifact inventory; Windows working tree cannot be rechecked; Endurance and Full ZIP remain chat-local |
-| EMERGENCY HANDOFF | **PARTIAL** | Current bootstrap/handoff information and next-step prompt are prepared below; exact original platform incident evidence remains NOT CAPTURED |
-| Developer CT-09 overall | **PARTIAL / NOT READY TO CLOSE ADM-013** | Two evidence ZIPs are not in canonical Drive; local dirty tree is inaccessible; incident evidence is incomplete |
+| CHECKPOINT NOW | **PARTIAL** | Current STATE, HEAD/base SHA and all evidence archives are published/read back; the Windows working tree's current `git status` and full diff remain unverified |
+| EMERGENCY HANDOFF | **PARTIAL** | Bootstrap and next-step prompt are prepared; exact original platform incident evidence remains NOT CAPTURED / UNKNOWN where applicable, and current local-tree state is unavailable |
+| Developer CT-09 overall | **PARTIAL / NOT READY TO CLOSE ADM-013** | Evidence archive blocker is resolved; local working-tree verification remains open; historical incident details remain an explicit unknown, not reconstructed |
 
 Platform incident fields: exact system notification text, screenshot, original incident chat ID/URL, exact incident time/timezone, browser console/HAR and Support case are **NOT CAPTURED**. The supplied shared-chat URL identifies the BOOTSTRAP REPORT, not necessarily the original incident chat. Whether the original incident chat accepted messages or offered Branch in new chat is **UNKNOWN**. This current checkpoint chat accepted the user's message; that does not establish the state of the earlier incident chat. The exact context meter, hidden threshold, guaranteed warning and background monitoring are unavailable; warnings remain heuristic only.
 
-No reset/clean/revert was performed. No Drive upload, duplicate creation, permission change, gameplay edit, build or runtime test was performed during this checkpoint. The two chat-local archives remain explicit blockers rather than being silently omitted.
+No reset/clean/revert was performed. In the 19:25 checkpoint no Drive upload was performed; this follow-up subsequently uploaded the two exact user-provided ZIPs, without duplicate creation or permission changes. No gameplay edit, build or runtime test was performed. Current local dirty-tree preservation still awaits user-side status verification.
 
 ### 17.6. Next action
 
 **Executor:** developer, with the project leader supplying the original raw evidence if it is not recoverable from the originating Windows session.
 
-1. Obtain the original Endurance and Full ZIP bytes and archive them to `03_DEVELOPMENT/Handoffs`; verify exact byte size, SHA-256, ZIP CRC, internal SHA256SUMS and Drive readback. Do not repackage or alter the evidence.
-2. Prepare/refresh the exact Draft-02.4c handoff for independent QA, including candidate ZIP/patch, all four runtime evidence runs, `FAIL_STRICT`, DEBT-QA-003 and the Full Long metadata discrepancy. Do not describe QA as passed.
+1. Obtain a fresh local Windows `git rev-parse HEAD`, `git status --short`, `git diff --stat` and inspect the complete diff/untracked files. Confirm the last-known dirty paths remain preserved; do not reset/clean/revert.
+2. With local state confirmed, refresh the exact Draft-02.4c handoff for independent QA, including candidate ZIP/patch, all four runtime evidence runs, `FAIL_STRICT`, DEBT-QA-003 and the Full Long metadata discrepancy. Do not describe QA as passed.
 3. Hand the package to independent QA. Release runtime, independent QA, integration and manager acceptance remain separate NOT RUN / NOT DONE gates.
 
 **Coordination-source mismatch (outside developer write authority):** current TASKS v3.0 / PROJECT_ENTRYPOINT v1.2 still say Full NOT RUN and describe Full as the next gate, while this STATE §16 records the completed `FAIL_STRICT` run. RESOURCE_INDEX RES-009 registers Candidate/Extended/Performance but not Endurance/Full; DEV_LOG must also be checked for the Full result. Developer does not edit coordination/. Coordinator should reconcile these sources after this STATE commit.
@@ -578,6 +578,48 @@ No reset/clean/revert was performed. No Drive upload, duplicate creation, permis
 >
 > Активная задача — DEV-C8.1b / P1, Draft-02.4c. Full run `20261204-190205-762` завершился `FAIL_STRICT`: same-backend parity PASS, strict Native/GDScript cross-backend parity FAIL по DEBT-QA-003. Не ослабляй assertions. Performance — measurement без verdict; Endurance — smoke-only, cap 1000 не достигнут. Release runtime и independent QA NOT RUN.
 >
-> Проверь Drive RES-009: Candidate ZIP, handoff, Extended и Performance evidence. Endurance и Full ZIP остаются CHAT-LOCAL / NOT ARCHIVED; не считай их доступными без исходных байтов. Сохраняй последние известные dirty paths `scenes/Main.tscn`, `scenes/debug/stress_test.tscn`, `C8.1-profiling.patch`; не выполняй reset/clean/revert.
+> Проверь Drive RES-009: Candidate ZIP, handoff, Extended, Performance, Endurance и Full evidence. Endurance Drive ID `1juELPBhgUnMPh6bI_FKwCgwVxGfPvKHz`; Full Drive ID `1DgD8jnL1wpXuED6z2W6lnU99ZRadwK53`. Сверь метаданные с §18. Сохраняй последние известные dirty paths `scenes/Main.tscn`, `scenes/debug/stress_test.tscn`, `C8.1-profiling.patch`; не выполняй reset/clean/revert.
 >
 > Перед продолжением сообщи актуальные HEAD/base SHA, статус задачи, расхождения coordination-документов, доступность всех evidence, блокеры и один точный следующий шаг. Не запускай тесты, не меняй код и не загружай дубликаты без отдельного основания/разрешения.
+
+
+## 18. Follow-up после получения оригинальных Endurance и Full ZIP
+
+**Дата/время:** 2026-12-04T19:36:51+03:00.  
+**Триггер:** руководитель передал два исходных evidence ZIP в этот чат.  
+**Main HEAD перед STATE follow-up:** `8cb9f1f2fe81ab7c79a2fd984936b0cc41d383c7`; игровой/base SHA остаётся `bbe494e7ba127b560aba87d233551e53f1ab78de`.  
+**Scope:** проверка двух архивов и сохранение оригинальных байтов в существующей папке `03_DEVELOPMENT/Handoffs`. Никакие игровые файлы, coordination/, qa/, настройки доступа или runtime-тесты не менялись.
+
+### 18.1. Source archive verification
+
+| Suite / run | User attachment name | Size | Source SHA-256 | ZIP entries / CRC | Internal SHA256SUMS |
+|---|---|---:|---|---|---|
+| Full / `20261204-190205-762` | `C8.1b-draft02-evidence(10).zip` | 9,525,239 B | `988dd62041ee5981805e7fae1416cfaae752cc9578af03b8d90dc45c537484da` | 251 entries; ZIP test PASS | 250/250 PASS |
+| Endurance / `20261204-180723-772` | `C8.1b-draft02-evidence(20261204-163419).zip` | 463,772 B | `46cc1628cb7b3549a6fe8e86ed0ef7bcb4128a9a968fe8a5b61d2cf8f3a9cab7` | 62 entries; ZIP test PASS | 61/61 PASS |
+
+- Both archives contain `metadata.json`, `reference-check.json`, `report.json`, `source-inventory.json` and `SHA256SUMS.txt`. Every listed internal file hash was recalculated against the archive bytes; no missing files or hash mismatches.
+- Both metadata files identify base `bbe494e7ba127b560aba87d233551e53f1ab78de`, runner `DRAFT-02.4c-INTERACTIVE-CONTEXT-SEED-FIX`, Godot `4.6.3.stable.steam.7d41c59c4`, Windows 11 and DEBUG editor executable; neither archive is Release proof.
+- Full `report.json`: `status=FAIL_STRICT`, `same_backend=PASS`, `strict_cross_backend=FAIL`, `known_baseline_exact=true`; accepted QA-003 parity remains red and strict assertions were not suppressed.
+- Endurance `report.json`: `status=PASS_ENDURANCE_SMOKE_ONLY`; `same_backend`, `strict_cross_backend` and `known_baseline_exact` are `NOT_RUN`. This remains smoke-only, not a Full parity result or acceptance verdict.
+
+### 18.2. Canonical Drive upload and readback
+
+Both exact source ZIPs were uploaded to the already-existing folder `03_DEVELOPMENT/Handoffs` (parent ID `1vH3jaedfSMX-PEI-yc-ecx2y0nC2KV6d`). No duplicate was present before upload. After upload, Drive metadata readback returned matching file size, MIME and SHA-256 checksum:
+
+| Suite | Canonical Drive title | Drive ID | Readback size | Readback SHA-256 | Status |
+|---|---|---|---:|---|---|
+| Full | `C8.1b-draft02-evidence(20261204-190205-762).zip` | `1DgD8jnL1wpXuED6z2W6lnU99ZRadwK53` | 9,525,239 B | `988dd62041ee5981805e7fae1416cfaae752cc9578af03b8d90dc45c537484da` | VERIFIED |
+| Endurance | `C8.1b-draft02-evidence(20261204-180723-772).zip` | `1juELPBhgUnMPh6bI_FKwCgwVxGfPvKHz` | 463,772 B | `46cc1628cb7b3549a6fe8e86ed0ef7bcb4128a9a968fe8a5b61d2cf8f3a9cab7` | VERIFIED |
+
+- [Full evidence ZIP](https://drive.google.com/file/d/1DgD8jnL1wpXuED6z2W6lnU99ZRadwK53/view)
+- [Endurance evidence ZIP](https://drive.google.com/file/d/1juELPBhgUnMPh6bI_FKwCgwVxGfPvKHz/view)
+- Drive reports `application/zip`, the expected Handoffs parent ID, and SHA-256 values exactly equal to the source files. This is metadata checksum readback; the archive bytes were locally validated before upload. No repackage or modification was performed.
+
+### 18.3. Updated status and remaining developer-side input
+
+- **Evidence preservation:** PASS. The two previously CHAT-LOCAL archives are now canonical Drive resources and are available to the next QA chat.
+- **CHECKPOINT NOW:** still PARTIAL until the current Windows working copy's `git status --short`, local HEAD and full diff/untracked-file state are confirmed. The last-known dirty paths remain `scenes/Main.tscn`, `scenes/debug/stress_test.tscn`, `C8.1-profiling.patch`; they have not been touched by this session.
+- **EMERGENCY HANDOFF:** procedural handoff and evidence preservation are complete; original platform-incident details remain NOT CAPTURED / UNKNOWN where applicable. Do not invent notification text, time, screenshot or old-chat behavior.
+- **C8.1b result is unchanged:** Full remains `FAIL_STRICT`; Endurance remains smoke-only; candidate is not QA READY, not integrated and not accepted. Independent QA, Release runtime, integration and manager acceptance remain NOT RUN / NOT DONE.
+- **Next required user-side datum:** run the local Git status/HEAD/diff check in the Windows repository and provide its output. No additional evidence ZIP is required for the current Developer checkpoint.
+- Developer still does not edit `coordination/` or `qa/`; the coordinator must reconcile TASKS, RESOURCE_INDEX and DEV_LOG with these newly archived evidence IDs and the Full `FAIL_STRICT` result.
