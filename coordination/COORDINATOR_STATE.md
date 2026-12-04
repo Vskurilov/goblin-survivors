@@ -421,7 +421,7 @@ No owner STATE, QA file, gameplay file, or Drive permission was changed by coord
 
 | Role | Verified owner commit / readback | CT-09 result |
 |---|---|---|
-| Coordinator | [fd98a584](https://github.com/Vskurilov/goblin-survivors/commit/fd98a58471cf6f0201ff987197cab6ecd3bf5165), only coordination/COORDINATOR_STATE.md; blob 6642c18b36de4d1dbd8d2ce1c83bf6875adf0067 | PASS |
+| Coordinator | [ed08cb8](https://github.com/Vskurilov/goblin-survivors/commit/ed08cb8a5e1940321f8a6b9d4e48b9ffc05ad1b3), CT-09 role checkpoint; only coordination/COORDINATOR_STATE.md. Later archive/readback update [fd98a584](https://github.com/Vskurilov/goblin-survivors/commit/fd98a58471cf6f0201ff987197cab6ecd3bf5165) also changed only that path. | PASS |
 | QA | [cd54ae3](https://github.com/Vskurilov/goblin-survivors/commit/cd54ae34142119474d2a7b9aa61bcd39b563731d), only qa/QA_STATE.md; blob d4d4233fbc6db9546a23d09c0dea373aeb5961ba | PASS WITH RISKS |
 | Developer | [6a3379d](https://github.com/Vskurilov/goblin-survivors/commit/6a3379d288f5b2ab9985bfcaa8050cddc6df0542), only plans/DEVELOPER_STATE.md; blob 810643994beb54c6d41a605dd58afc967f7436e6 | PASS WITH RISKS |
 
