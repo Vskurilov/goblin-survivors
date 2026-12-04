@@ -1,9 +1,9 @@
 # DEVELOPER_STATE — рабочее состояние разработчика
 
-**Дата checkpoint:** 2026-12-04 (CT-09 / ADM-013 archive follow-up after Drive readback of Extended + Performance)  
+**Дата checkpoint:** 2026-12-04 (Draft-02.4c Full evidence checkpoint)  
 **Роль:** разработчик и соавтор  
 **Владелец:** разработчик  
-**Последний проверенный main HEAD до STATE-коммита:** `3d5de28d40ca1c76ec155d15074ef4d1b3b90a1e`  
+**Последний проверенный main HEAD до STATE-коммита:** `a24c1c340f78a13b0d4e293eedcccbe9cda7ae17`  
 **Базовый SHA игрового кода C8.1b:** `bbe494e7ba127b560aba87d233551e53f1ab78de`  
 **Кандидат:** Draft-02.4c, не интегрирован. Candidate blob `scripts/debug/stress_test.gd`: `3d15f182ad03b9b3763fa3f517bbceff67519a43`. Source SHA-256: `eeac51f742771eacba35c36b35b6506e2160b4a911d8e46feb8d3354405e8048`. Patch SHA-256: `39043cedcb666f3186059ec4095b4fc41cb5a6e367826aeb36bb2c8a9cbbfbfb`.
 
@@ -12,15 +12,15 @@
 ## 1. Текущая позиция
 
 - **Активный срез:** DEV-C8.1b / P1, согласованный вариант B по DEC-013.
-- **Стадия:** Draft-02.4c прошёл Extended Interactive smoke, Performance measurement (`MEASURED_NOT_A_PERFORMANCE_VERDICT`) и Endurance smoke (`PASS_ENDURANCE_SMOKE_ONLY`). Extended и Performance evidence теперь архивированы и проверены в 03_DEVELOPMENT/Handoffs; Endurance evidence остаётся CHAT-LOCAL / NOT ARCHIVED. Full и независимый QA pending. Не QA READY, не интегрирован, не принят.
+- **Стадия:** Draft-02.4c прошёл Extended Interactive smoke, Performance measurement (`MEASURED_NOT_A_PERFORMANCE_VERDICT`) и Endurance smoke (`PASS_ENDURANCE_SMOKE_ONLY`). Full запущен и завершился `FAIL_STRICT`: same-backend Base/Candidate parity PASS, strict Native/GDScript parity FAIL по воспроизводимому известному DEBT-QA-003. Full evidence проверен локально, CHAT-LOCAL / NOT ARCHIVED. Независимый QA pending. Не QA READY, не интегрирован, не принят.
 - **Scope:** debug stress infrastructure + внешний воспроизводимый A/B harness; Historical / Current / Custom без фиксированного лимита типов; Inspector/CLI; Interactive/Benchmark; функциональные проверки, строгие сравнения, CSV/traces и sensitivity controls.
 - **Non-scope:** production gameplay, Main.tscn, игровые ресурсы/формулы/контракты, C++, Debug/Release DLL, QA assertions. GDScript fallback сохраняется.
-- **Следующий gate:** отдельный Full suite → точный handoff → независимый QA. Performance остаётся measurement без автоматического PASS/FAIL; Endurance — smoke-only. Каждый прогон — отдельный timestamped WorkRoot и evidence ZIP.
+- **Следующий gate:** точный handoff кандидата и всех evidence → независимый QA; явно передать `FAIL_STRICT` и открытый DEBT-QA-003. Performance остаётся measurement без автоматического PASS/FAIL; Endurance — smoke-only. Full не объявлять PASS. Отдельно разобрать несоответствие long-fight metadata vs фактических 0.5 min аргументов.
 
 ## 2. Активная задача
 
 - **ID:** DEV-C8.1b из [TASKS.md](../coordination/TASKS.md); реестр ещё не обновлён координатором после последнего runtime.
-- **Цель/критерии:** выполнить вариант B; сохранить строгую функциональную проверку и reproducibility; пройти Native/GDScript runtime; получить отдельные performance/endurance/full evidence (Performance и Endurance получены, Full pending); передать точный кандидат и результаты независимому QA.
+- **Цель/критерии:** выполнить вариант B; сохранить строгую функциональную проверку и reproducibility; пройти Native/GDScript runtime; получить отдельные performance/endurance/full evidence (все получены; Full завершился FAIL_STRICT из-за известного cross-backend parity mismatch); передать точный кандидат и результаты независимому QA.
 - **Согласование:** руководитель, 03.12.2026, DEC-013, вариант B.
 - **Зависимости:** performance/endurance/full запускаются на Windows/Godot ПК руководителя; после них — независимый QA на точных SHA кандидата/evidence; интеграция только руководителем.
 
@@ -389,4 +389,97 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 2. После независимого BOOTSTRAP REPORT разработчик фиксирует только результат round-trip в plans/DEVELOPER_STATE.md отдельным STATE-only commit.
 3. Координатор проверяет Drive IDs/links/hash, developer commit/diff/readback и синхронизирует свою зону.
 4. Технический gate остаётся Full на точном Draft-02.4c только после решения владельца задачи; в этом административном follow-up Full не запускался.
+
+
+
+## 16. Draft-02.4c — Full evidence checkpoint (04.12.2026)
+
+### 16.1. Идентификация и целостность
+
+- **Run ID:** `20261204-190205-762`; metadata timestamp `2026-12-04T16:02:07.040513Z` (19:02:07 +03).
+- **Evidence:** `C8.1b-draft02-evidence(9).zip`, 9,525,239 bytes; SHA-256 `988dd62041ee5981805e7fae1416cfaae752cc9578af03b8d90dc45c537484da`.
+- ZIP: 251 entries; CRC PASS; `SHA256SUMS.txt`: 250/250 payload files PASS. Contents include report.json, metadata.json, reference-check.json, source-inventory.json, CSVs, traces, logs and interactive frame sidecars.
+- Runner revision: `DRAFT-02.4c-INTERACTIVE-CONTEXT-SEED-FIX`; suite `full`; report status `FAIL_STRICT`.
+- Game base: `bbe494e7ba127b560aba87d233551e53f1ab78de`. Candidate source SHA-256 `eeac51f742771eacba35c36b35b6506e2160b4a911d8e46feb8d3354405e8048`; reference check `PASS_BYTE_EXACT`.
+- Environment: Windows 11 build 22631; Godot `4.6.3.stable.steam.7d41c59c4`; DEBUG editor executable; Intel Core i5-9400F / 6 cores; NVIDIA RTX 4060; Mobile renderer / D3D12; 1280×720 window, 640×360 view, VSync off; physics TPS 60. No Release proof.
+- **Processes:** 49 Godot process records; 43 exit code 0; 6 expected nonzero; zero timeouts. The two exit-1 processes are intentional Base/Candidate lifecycle negative tests (`EXPECTED_FAIL`); four exit-2 processes are intentional invalid setup/CLI tests (`EXPECTED_FAIL_CLEAN`). All other recorded Godot processes exit 0.
+- **Logs:** 49 Godot logs scanned. No unexpected `SCRIPT ERROR` or parse error. Logged ERROR lines are confined to the two intentional lifecycle negative probes and four intentional invalid-setup probes. The two Interactive logs each contain the expected warning rejecting live scenario/backend/seed edits that require a new run.
+- Offline tests: selftest 12/12, extended 6/6, analysis 6/6, interactive 15/15 — **39/39 PASS**.
+- Source inventory Base/Candidate differs in exactly one tracked path: `scripts/debug/stress_test.gd`. No C++, DLL, Main.tscn, stress_test.tscn, resources or production gameplay changes. Checkout dirty state was recorded and preserved: `M scenes/Main.tscn`, `M scenes/debug/stress_test.tscn`, `?? C8.1-profiling.patch`.
+
+### 16.2. Functional and lifecycle checks
+
+- Base and Candidate lifecycle positive: PASS.
+- Base and Candidate lifecycle restored: PASS.
+- Base and Candidate lifecycle negative injection: EXPECTED_FAIL (the assertions were deliberately triggered; not a runtime regression).
+- RAMP Historical Native/GDScript, Current Native, Custom weighted: PASS; Extended checks PASS.
+- Projectiles Historical Native/GDScript, Current Native, Custom weighted: PASS.
+- Death Historical Native/GDScript, Current Native, Custom weighted: PASS.
+- Low-FPS Historical Native/GDScript, Current Native, Custom weighted: PASS.
+- Long-fight Historical Native/GDScript, Current Native, Custom weighted: PASS (see effective-duration discrepancy in §16.5).
+- Invalid pool, invalid CLI, invalid death count and invalid low-FPS overload: EXPECTED_FAIL_CLEAN.
+- Extended restored: PASS.
+- Interactive Native and Interactive GDScript: PASS; each has 10 CSV rows and 298 tick-frame sidecar samples. Sidecars use seed 7 and correct backend labels. Interactive analysis is descriptive only, not a performance verdict.
+- Report summary: `same_backend=PASS`; `strict_cross_backend=FAIL`; `known_baseline_exact=true`.
+
+### 16.3. Full A/B trace matrix — strict result
+
+Mapping:
+- **A:** Base Native.
+- **B:** Candidate Native.
+- **C:** Candidate GDScript.
+- **D:** Base GDScript.
+- **AB:** Base vs Candidate Native (same backend).
+- **DC:** Candidate vs Base GDScript (same backend).
+- **AD:** Base Native vs Base GDScript (cross backend).
+- **BC:** Candidate Native vs Candidate GDScript (cross backend).
+
+| Scenario | Steps | AB same-backend | DC same-backend | AD cross-backend | BC cross-backend | First cross-backend divergence |
+|---|---:|---|---|---|---|---|
+| Mixed | 3600 | PASS exact | PASS exact | FAIL strict | FAIL strict | trace line 286 / step 72 / byte offset 87,688 |
+| Pack | 1200 | PASS exact | PASS exact | FAIL strict | FAIL strict | trace line 1522 / step 601 / byte offset 5,013,785 |
+| Mortal | 355 | PASS exact | PASS exact | FAIL strict | FAIL strict | trace line 298 / step 75 / byte offset 111,811 |
+
+- **Critical conclusion:** Base Native and Candidate Native traces match byte-for-byte in all three scenarios; Base GDScript and Candidate GDScript traces also match byte-for-byte in all three scenarios. The cross-backend mismatch appears in both Base (AD) and Candidate (BC), while `known_baseline_exact=true` and per-scenario historical exact checks for A/D are true. This evidence does not show a new cross-backend mismatch introduced by Draft-02.4c; it reproduces the existing baseline parity debt.
+- Mixed: first mismatch at step 72 is in event-array ordering; subsequent event/shot trace lines diverge. Pack: first mismatch is in the `ev` digest on the `extra` line; body/state hashes match at that checkpoint and no non-`extra` trace lines differ in the compared files. Mortal: first mismatch at step 75 is in event-array ordering; subsequent event trace lines diverge.
+- Aggregate scenario summaries are identical across A/B/C/D:
+  - Mixed: 3600 steps, 8150 fires, 1808 enemy fires, 4222 hits, 164 deaths, 6 kinds, player_death=-1.
+  - Pack: 1200 steps, 7676 fires, 476 enemy fires, 1741 hits, 1400 deaths, 6 kinds, player_death=-1.
+  - Mortal: 355 steps, 358 fires, 37 enemy fires, 42 hits, 1 death, 2 kinds, player_death=235.
+- The strict comparator/assertions remain enabled. Do not suppress AD/BC, normalize the mismatch away, reorder production events, or claim Full PASS. Result is consistent with known **DEBT-QA-003 — strict cross-backend parity FAIL**.
+
+### 16.4. Interpretation / scope
+
+- Full confirms the debug candidate preserves exact same-backend behavior relative to Base for Native and GDScript separately across Mixed, Pack and Mortal traces.
+- Full does **not** establish strict Native/GDScript parity; it explicitly fails that matrix in both Base and Candidate. This is a known existing debt, not grounds to weaken assertions.
+- Full does not provide Release runtime evidence. It does not complete `PERF-PRE-GAMEPLAY-001` (which separately requires comparable RAMP 1000/2000/3000, Mixed Horde, synthetic projectile stress and Mass Death measurements with raw CSV, Mean/P99/Max and frame-budget shares).
+- Previous separate Performance remains `MEASURED_NOT_A_PERFORMANCE_VERDICT`; previous separate Endurance remains `PASS_ENDURANCE_SMOKE_ONLY` with its documented 252–269 peak enemy coverage limitation.
+- Full run does not accept or integrate Draft-02.4c. Independent QA has not yet run.
+
+### 16.5. Open Full-run metadata discrepancy
+
+- Top-level `metadata.json` and `report.json` both record `long_fight_minutes=5.0`.
+- However, all four Full long-profile process argv entries use `minutes=0.5`; the corresponding CSV `c81b_config` also records `long_fight_minutes=0.5`, with three 10-second rows per profile.
+- Therefore, the Full suite's embedded Long smoke actually ran 0.5 game minutes (30 seconds) per profile, not 5 minutes. The separate Endurance run is the only evidence for four 5-minute profiles.
+- Treat this as a Runner/report metadata inconsistency requiring review; do not describe the Full long subtests as five-minute endurance and do not silently amend evidence. No code change or rerun was performed during analysis.
+
+### 16.6. Current status, archive and next action
+
+| Gate | Current result |
+|---|---|
+| Offline | 39/39 PASS |
+| Extended Interactive | PASS |
+| Performance | MEASURED_NOT_A_PERFORMANCE_VERDICT |
+| Endurance | PASS_ENDURANCE_SMOKE_ONLY (5 min/profile; peak enemy cap limitation remains) |
+| Full | FAIL_STRICT — same-backend PASS; cross-backend FAIL in known DEBT-QA-003 |
+| Release runtime | NOT RUN |
+| Independent QA | NOT RUN |
+| Integration | NOT performed; candidate remains non-integrated |
+
+- Full evidence is a received chat attachment, locally verified as above; Drive upload/readback and archive registration are **NOT RUN / NOT ARCHIVED**. No Drive ID is claimed.
+- Extended and Performance evidence are archived/read back in 03_DEVELOPMENT/Handoffs per §15; Endurance remains CHAT-LOCAL / NOT ARCHIVED per §14–15.
+- Current main HEAD before this STATE update: `a24c1c340f78a13b0d4e293eedcccbe9cda7ae17`; Game base: `bbe494e7ba127b560aba87d233551e53f1ab78de`; compare: 117 ahead / 0 behind; changed paths are coordination/, plans/ and qa/, no game source paths.
+- Current TASKS v2.9 still says Endurance and Full NOT RUN; DEV_LOG and RESOURCE_INDEX also predate this Full run. Coordinator must update TASKS/DEV_LOG/RESOURCE_INDEX in coordination/ scope. Developer does not edit coordination/.
+- **Next action:** prepare exact candidate + patch + all four runtime evidence archives/links/hashes and explicit FAIL_STRICT/DEBT-QA-003 + metadata discrepancy for independent QA. QA must assess the known strict parity failure independently; no candidate integration or automatic debt closure. If the owner requests a Runner metadata fix, prepare it as a separate harness revision without changing production gameplay or masking strict assertions.
+- Open debts remain open: DEBT-QA-003, QA-NATIVE-001, QA-LIFECYCLE-001, PERF-C8.1a. `PERF-PRE-GAMEPLAY-001` remains mandatory; C8.2 remains deferred.
 
