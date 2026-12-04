@@ -266,7 +266,8 @@ QA-RELEASE-001 remains **ACCEPTED — PASS WITH RISKS** on game SHA bbe494e7ba12
 - **Recovery path:** если чат больше не принимает сообщения, не отправлять туда handoff; открыть новый пустой чат и восстановить состояние по GitHub/Drive/собственному STATE. Branch in new chat содержит историю только до выбранного ответа; более поздние сообщения сверять отдельно.
 - **Tests/builds:** coordinator не запускал Godot, игровые тесты, сборки, native rebuild или новые performance measurements.
 - **Unique artifacts:** новых уникальных raw coordinator artifacts не создано; все административные результаты публикуются в GitHub coordination/. Existing RES-009 resources checked; no duplicates uploaded.
-- **Result:** CHECKPOINT NOW and EMERGENCY HANDOFF prepared. Incident details remain PARTIAL / NOT CAPTURED. Final coordinator PASS depends on post-publication commit/diff/readback.
+- **Result:** CHECKPOINT NOW PASS; EMERGENCY HANDOFF procedural PASS. Incident details remain PARTIAL / NOT CAPTURED.
+- **Post-publication verification:** TASKS, RESOURCE_INDEX, PROJECT_ENTRYPOINT, DEV_LOG and the initial COORDINATOR_STATE checkpoint commits were each verified to change exactly their intended single coordination path. DEV_LOG post-publication readback update: `c715c9577b911299ccff7246709669f300aee389` (only `coordination/DEV_LOG.md`). Main HEAD immediately before this final STATE verification commit: `c715c9577b911299ccff7246709669f300aee389`. The following readback was confirmed: TASKS v2.9, RESOURCE_INDEX v1.7, PROJECT_ENTRYPOINT v1.1, DEV_LOG v1.3, COORDINATOR_STATE §16; no developer/QA STATE or game files were changed.
 
 ### 16.6. Следующий шаг
 
