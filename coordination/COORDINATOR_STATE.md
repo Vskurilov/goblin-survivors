@@ -1,10 +1,10 @@
 # COORDINATOR_STATE — рабочее состояние координатора
 
-**Дата checkpoint:** 2026-12-05 (Draft-02.4h five-minute High-Density Endurance evidence verification and C8.1b closure-readiness review; main HEAD at review start: `28b62c2534ea300c062033ccb442652944243347`).  
+**Дата checkpoint:** 2026-12-05 (Draft-02.4h five-minute High-Density Endurance verification, QA evidence verdict and C8.1b closure-readiness review; QA review start HEAD: `018748966123efef3a7d99f252ad333fb77e358e`).  
 **Роль / владелец:** координатор.  
-**Последний проверенный административный HEAD до checkpoint:** `92c528381a0255a15960ebc823189c49a847a5d9`.  
+**Последний проверенный административный HEAD до checkpoint:** `ba17dec411c69e174915f58c60c44b5d44ffe8b9`.  
 **Последний подтверждённый игровой SHA:** bbe494e7ba127b560aba87d233551e53f1ab78de.  
-**Предыдущий blob STATE:** `40ed90a514c66f676d56003bfa86e608fc40a054`.  
+**Предыдущий blob STATE:** `da1a17ef22058d78c1d5261db9973c53139f56ce`.  
 **Разрешённый путь:** coordination/COORDINATOR_STATE.md — единственный STATE, который обновляет координатор.
 
 > Навигационный снимок. GitHub main — источник фактического состояния; TASKS.md — канонический реестр; DEV_LOG.md — журнал решений. Исторический STATE до DEC-014 доступен в [родительском коммите](https://github.com/Vskurilov/goblin-survivors/blob/3e08f06c48220d24ad9bcfa1ee64dc9ec03b4e6d/coordination/COORDINATOR_STATE.md).
@@ -538,3 +538,26 @@ TASKS, RESOURCE_INDEX and PROJECT_ENTRYPOINT are synchronized. No game code, QA 
 - **Decision:** confirm `PASS` for the Draft-02.4h five-minute High-Density Endurance subgate only. Do **not** close DEV-C8.1b, QA-C8.1b-FINAL or the milestone. No independent QA verdict, Release/performance verdict, owner integration or manager acceptance exists.
 - Next: Developer refreshes the 2.4h handoff and preserves/uploads the exact prior Extended/Full raw evidence plus Performance evidence required by current TASKS, or owner explicitly changes the Performance gate boundary. Then independent QA audits the exact candidate/evidence and publishes its own report in `qa/`. Final integration/acceptance remains owner-only.
 - Open debts remain `DEBT-QA-003`, `QA-NATIVE-001`, `QA-LIFECYCLE-001`, `PERF-C8.1a`; `PERF-PRE-GAMEPLAY-001` remains mandatory; C8.2 remains deferred. No game code, QA STATE/verdict, Drive sharing, ownership or retention changed.
+## 24. QA-C8.1b-EVIDENCE-001 — independent evidence verdict and coordinator registration — 05.12.2026
+
+### 24.1. New QA result
+
+- QA published [QA-C8.1b-EVIDENCE-001](https://github.com/Vskurilov/goblin-survivors/blob/main/qa/reports/C8.1/QA-C8.1b-EVIDENCE-001.md), commit `018748966123efef3a7d99f252ad333fb77e358e`; QA_STATE §17 records the checkpoint. Verdict: **PASS WITH RISKS**; QA evidence-check **CLOSED**. Exact scope: five-minute Windows high-density endurance evidence archive RES-014 and game/base SHA `bbe494e7ba127b560aba87d233551e53f1ab78de`.
+- QA confirms ZIP CRC/internal SHA256SUMS, base/candidate import and parse, reference byte-exact check, offline runner tests, 4/4 runtime process exits, four profiles × 30 windows, five minutes, exact 1,000 alive, zero violations, 100% target hold and no runtime error markers. Evidence SHA-256 `941c565678f8c9cec64e3caea5a753cca6c19431c8eb2bafd571262d3acc3b20`.
+- QA report explicitly limits verdict to DEBUG-editor high-density endurance. It does not certify Release runtime, natural-spawner endurance or performance. It notes the stale one-minute runner revision label and high Current GDScript load without a performance threshold.
+
+### 24.2. Evidence/report discrepancies and remaining gates
+
+- QA report identifies runtime environment as Windows 10 / Intel i5-9400F / RTX 4060. Developer STATE §30 and previous coordinator evidence record identify Windows 11 build 22631. This is a report/environment-description discrepancy; coordinator records it for QA/owner reconciliation rather than silently choosing one.
+- Draft-02.4e Full remains `FAIL_STRICT` under `DEBT-QA-003`; assertions must not be weakened. Draft-02.4h `same_backend`, `strict_cross_backend`, `known_baseline_exact` remain NOT RUN.
+- Developer STATE §31 records Developer closeout for agreed scope. This is not owner integration or milestone acceptance. QA-C8.1b-EVIDENCE-001 closes only the evidence-check for RES-014; full QA-C8.1b-FINAL remains PARTIAL / PENDING / BLOCKED under current TASKS criteria.
+- Full QA still needs the stale embedded `HANDOFF-DRAFT-02-4H-RU.md` refreshed by Developer and exact raw Draft-02.4e Extended/Full archives made available. Current TASKS requires Performance evidence; Developer suggests separate post-QA Performance gate. The criterion remains active until the owner explicitly decides. Release, natural-spawner and performance certification are not provided by the new report.
+- `qa/README.md` has not yet been updated to index QA-C8.1b-EVIDENCE-001; this is QA-owned documentation and coordinator does not edit it.
+
+### 24.3. Coordinator registration and decision
+
+- RESOURCE_INDEX v2.7 registers RES-015 as the GitHub QA report and updates RES-014 with its scoped verdict. TASKS v3.9 adds QA-C8.1b-EVIDENCE-001 as CLOSED / PASS WITH RISKS and records full QA-C8.1b-FINAL as PARTIAL / PENDING / BLOCKED. DEV_LOG v1.14 records the event. PROJECT_ENTRYPOINT v2.1 is synchronized.
+- **Decision:** accept the QA result only for the five-minute High-Density Endurance evidence-check. Developer closeout is recorded. Do **not** close the full DEV-C8.1b milestone or QA-C8.1b-FINAL yet; no owner integration or explicit final acceptance is present.
+- Project owner decisions needed: (1) whether Performance evidence remains a prerequisite for full QA or becomes a separate post-QA gate; (2) whether the environment label discrepancy is a documentation error and should be corrected by QA. Developer must refresh the stale handoff and preserve the missing raw archives; QA owns any correction to its report/README.
+- Current administrative HEAD at the start of this coordinator checkpoint: `018748966123efef3a7d99f252ad333fb77e358e`; game/base SHA remains `bbe494e7ba127b560aba87d233551e53f1ab78de`. Compare from game base at QA review start: 200 ahead / 0 behind; all changed paths limited to coordination/, plans/DEVELOPER_STATE.md and qa/, no game source changes.
+- Open debts remain `DEBT-QA-003`, `QA-NATIVE-001`, `QA-LIFECYCLE-001`, `PERF-C8.1a`; `PERF-PRE-GAMEPLAY-001` remains mandatory; C8.2 remains deferred. No game code, QA-owned files, Developer STATE, Drive sharing, ownership or retention was changed by coordinator.
