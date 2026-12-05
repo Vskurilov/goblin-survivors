@@ -1322,3 +1322,63 @@ All four CSVs have 30 complete rows. Every row has window_complete=1, config_cha
 - Existing open debts remain open: DEBT-QA-003, QA-NATIVE-001, QA-LIFECYCLE-001, PERF-C8.1a. PERF-PRE-GAMEPLAY-001 remains mandatory; C8.2 remains deferred. No production code change, integration or acceptance is authorized.
 - Developer did not modify the uploaded evidence archive or game source. Next step is Runner-only 2.4h correction after owner approval.
 
+## 28. Draft-02.4h — one-minute High-Density report smoke (05.12.2026)
+
+### 28.1. Identity and immutable game candidate
+
+- Runner revision: `DRAFT-02.4h-ONE-MINUTE-HIGH-DENSITY-SMOKE`.
+- Main HEAD at preparation: `f748c8b52ba2f720d50762f930e46ed706901f4a`.
+- Game base: `bbe494e7ba127b560aba87d233551e53f1ab78de`.
+- Candidate source path: `scripts/debug/stress_test.gd`; SHA-256 `1330729aff564ca68a8a21e6662ca1ea14d9f34fa09d66a66deb6ed0f8ce7f72`.
+- Game patch SHA-256: `67dcb4b0a759ddf4c5c47a485ccb38b3e62a14a8489bd6485e41ee054d8198f0`.
+- Game source, production gameplay, C++, DLLs, scenes, resources and QA assertions are unchanged from 2.4g.
+
+### 28.2. Code review findings and corrections
+
+- Draft-02.4g Windows evidence: all four profile validators passed at exact 1000 alive, but report assembly failed because caller keys included the `endurance-density-` artifact prefix while the builder required canonical profile IDs.
+- The previous main flow had no explicit terminal status for a future smoke-only suite; without a dedicated branch, a successful smoke would fall through into Full parity aggregation and fail due missing scenario matrices.
+- `run_high_density_suite()` now stores summaries under canonical profile IDs while keeping descriptive CSV/analysis filenames unchanged.
+- New `endurance-density-smoke` suite is fixed at 1 measured minute per profile, 10 seconds stabilization, six 10-second rows, 3,600 nominal samples/profile and four separate processes. It rejects `--long-fight-minutes`.
+- Metadata and report mark this suite `SMOKE_ONLY`; nested and top-level status are `PASS_HIGH_DENSITY_SMOKE_ONLY`. It is not an Endurance PASS and does not replace the five-minute gate.
+- Terminal status mapping prevents single-suite modes from falling through to Full parity aggregation.
+- Report builder now checks exact four-profile set, requested duration, row count, 60 TPS, nominal and maximum aggregate tick bounds derived from active_max_steps, tick/sample equality, observed duration consistency, exact 1000 population, zero violations, 100% hold and target/cap semantics.
+- Additional code review found float truncation in `int(extra * tps)` for fractional final windows: 5.01 minutes could truncate a 0.6-second tail to 35 instead of 36 nominal ticks. Validator now rounds to the nearest nominal physics tick; regression tests prove 36 and one allowed extra tick pass, while two extra ticks fail.
+- `verify_kit()` now checks that SHA256SUMS covers the complete package, rejects missing/modified/unlisted/symlinked files and ignores generated Python `__pycache__` / `.pyc` files.
+
+### 28.3. Offline verification and package
+
+- selftest: 12/12 PASS.
+- extended: 10/10 PASS.
+- analysis: 6/6 PASS.
+- interactive: 16/16 PASS.
+- Runner contract: 26/26 PASS.
+- Total: 70/70 PASS.
+- Python AST and compile: PASS; Runner `--help` exposes the new smoke mode.
+- Freshly extracted archive `verify_kit()`: 54/54 inventory entries PASS.
+- Freshly extracted archive: all five offline suites rerun successfully.
+- ZIP: 55 entries; 4,740,226 bytes; CRC PASS; SHA256SUMS 54/54; manifest payload inventory 53/53.
+- Archive SHA-256: `8d8efcff2505052f6e5ee72177389cef5296c31d141209ed6b029c79eef373d0`.
+- Google Drive package: [Draft-02.4h](https://drive.google.com/file/d/1lJx6pz-o79_UJKZodXgNqqTwPZWqOvk8/view); metadata readback confirms size and SHA-256 match.
+- Local package: `C8.1b-Developer-Draft-02-4h-ONE-MINUTE-HIGH-DENSITY-SMOKE.zip`.
+
+### 28.4. Runtime and next action
+
+| Gate | Draft-02.4h status |
+|---|---|
+| Offline regression | 70/70 PASS |
+| Package integrity / fresh extraction | PASS |
+| Windows PowerShell smoke | NOT RUN |
+| Godot 4.6.3 one-minute smoke | NOT RUN |
+| Five-minute High-Density Endurance | NOT RUN |
+| Release runtime | NOT RUN |
+| Dedicated Performance suite | NOT RUN |
+| Independent QA | NOT RUN |
+| Integration / owner acceptance | NOT DONE |
+
+- Owner next runs a fresh extraction using `Run-C8.1b-Draft.ps1 -Mode endurance-density-smoke`; do not pass `-LongFightMinutes`.
+- Expected: four profile processes; six complete rows/profile; 3,600 nominal samples/profile; 600–601 ticks/window at active_max_steps=2; exact 1000 alive on every captured tick; zero violations; canonical report keys; top-level `PASS_HIGH_DENSITY_SMOKE_ONLY`.
+- A successful one-minute smoke confirms report assembly and short population hold only. Run a separate five-minute `endurance-density` suite afterward for the full High-Density Endurance gate.
+- Windows/PowerShell/Godot runtime was not executed by Developer in this environment.
+- Existing debts remain open: `DEBT-QA-003`, `QA-NATIVE-001`, `QA-LIFECYCLE-001`, `PERF-C8.1a`. `PERF-PRE-GAMEPLAY-001` remains mandatory; C8.2 remains deferred. No game integration or QA acceptance is authorized.
+- Developer changed only `plans/DEVELOPER_STATE.md` on GitHub; no `coordination/` or `qa/` files were edited.
+
