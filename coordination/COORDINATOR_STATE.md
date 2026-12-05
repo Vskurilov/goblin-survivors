@@ -2,7 +2,7 @@
 
 **Дата checkpoint:** 2026-12-05 (Draft-02.4h five-minute High-Density Endurance verification, QA evidence verdict and C8.1b closure-readiness review; QA review start HEAD: `018748966123efef3a7d99f252ad333fb77e358e`).  
 **Роль / владелец:** координатор.  
-**Последний проверенный административный HEAD до checkpoint:** `ba17dec411c69e174915f58c60c44b5d44ffe8b9`.  
+**Последний проверенный административный HEAD до checkpoint:** `018748966123efef3a7d99f252ad333fb77e358e`.  
 **Последний подтверждённый игровой SHA:** bbe494e7ba127b560aba87d233551e53f1ab78de.  
 **Предыдущий blob STATE:** `da1a17ef22058d78c1d5261db9973c53139f56ce`.  
 **Разрешённый путь:** coordination/COORDINATOR_STATE.md — единственный STATE, который обновляет координатор.
