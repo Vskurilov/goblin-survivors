@@ -1,24 +1,25 @@
 # QA_STATE — рабочее состояние QA
 
-**Статус:** CT-09 QA-role checkpoint — **PASS WITH RISKS**; clean-chat round-trip **PASS**; CHECKPOINT NOW **PASS**; EMERGENCY HANDOFF **PASS (procedural)**. **DEV-C8.1b evidence QA-check RES-014 — CLOSED / PASS WITH RISKS** по отчётам QA-C8.1b-EVIDENCE-001 и follow-up QA-C8.1b-EVIDENCE-002. **Полный QA-C8.1b-FINAL остаётся PARTIAL / PENDING / BLOCKED; DEV-C8.1b остаётся OPEN** до разрешения full-scope criteria и решения руководителя. ADM-013 закрыта координатором 04.12.2026; это отдельный workstream.
-**Дата checkpoint:** 2026-12-05T15:41+03:00
+**Статус:** CT-09 QA-role checkpoint — **PASS WITH RISKS**; clean-chat round-trip **PASS**; CHECKPOINT NOW **PASS**; EMERGENCY HANDOFF **PASS (procedural)**. **DEV-C8.1b evidence QA-check RES-014 — CLOSED / PASS WITH RISKS** по отчётам QA-C8.1b-EVIDENCE-001 и follow-up QA-C8.1b-EVIDENCE-002. **QA-C8.1b-RUNNER-AUDIT-001 — завершён; FAIL для Runner как единственного автоматического gate; 18/18 контрпримеров. Полный QA-C8.1b-FINAL остаётся PARTIAL / PENDING / BLOCKED; DEV-C8.1b остаётся OPEN** до согласования Runner hardening, full-scope criteria и решения руководителя. ADM-013 закрыта координатором 04.12.2026; это отдельный workstream.
+**Дата checkpoint:** 2026-12-05
 **Роль:** независимый QA  
 **Владелец:** QA-инженер  
-**Последний проверенный административный HEAD до STATE-коммита:** 849534b1039978dbbb375c3243f8466d70a56f87
+**Последний проверенный административный HEAD до STATE-коммита:** b978419c81b636c6a8367b200c4d597efb60dfe5
 **Последний QA-проверенный и текущий игровой SHA:** bbe494e7ba127b560aba87d233551e53f1ab78de  
 **HEAD предыдущего clean-chat round-trip:** cdeff7458b2acab59b356f5f3115d5db8b3d31d5  
 **Game SHA предыдущего clean-chat round-trip:** bbe494e7ba127b560aba87d233551e53f1ab78de  
-**Blob QA_STATE до этого checkpoint:** b572ae119a7ec8d16c2c26814feff8cf5a32fb14  
+**Blob QA_STATE до этого checkpoint:** 17d1df1a6d695118064d8153a9d0b6c380e7093f  
 **Предыдущий QA STATE commit:** 1029d16cca1df1bb49e36c1207a7175fdf087ebf
 
-> Навигационный снимок, не новый игровой QA-отчёт и не новая приёмка среза. Этот checkpoint закрывает только QA-role часть CT-09; SHA нового STATE-коммита передаётся координатору отдельно после публикации и readback.
+> Навигационный снимок; исторический CT-09 сохранён. Новое заключение по Runner — отдельный отчёт RUNNER-AUDIT-001, не приёмка игрового среза.
 
 ## 1. Текущая позиция
 
 - **Техническая приёмка QA-RELEASE-001:** руководитель одобрил, координатор зарегистрировал **ACCEPTED — PASS WITH RISKS**. Игровой SHA: bbe494e7ba127b560aba87d233551e53f1ab78de. Этот verdict не пересматривается архивной проверкой.
-- **Текущая QA-работа:** повторный независимый аудит RES-014 опубликован как [QA-C8.1b-EVIDENCE-002](reports/C8.1/QA-C8.1b-EVIDENCE-002.md), verdict **PASS WITH RISKS** только для пяти­минутного DEBUG High-Density Endurance evidence. Raw ZIP, ZIP CRC, SHA256SUMS, source inventory, byte-exact candidate, 4 профиля × 30 окон и 70/70 offline tests проверены. Полный QA-C8.1b-FINAL остаётся PARTIAL / PENDING / BLOCKED; Release, Performance, 2.4e Extended/Full raw evidence, strict/backend proof и owner acceptance не закрыты. ADM-013 закрыта координатором 04.12.2026 и не связана с техническим QA C8.1b.
+- **Актуальный QA-аудит Runner:** [QA-C8.1b-RUNNER-AUDIT-001](reports/C8.1/QA-C8.1b-RUNNER-AUDIT-001.md), 05.12.2026, FAIL для надёжности Runner как sole gate, исследование завершено. Новые exact-current-candidate Draft-02.4h Extended/Full из Developer STATE §32 перепроверены; AB/DC byte-identical; Full FAIL_STRICT известного DEBT-QA-003. Предыдущий scoped RES-014 PASS WITH RISKS сохранён. Актуальный handoff — §19 ниже; прежний §18 исторический.
+- **Предыдущая QA-работа:** повторный независимый аудит RES-014 опубликован как [QA-C8.1b-EVIDENCE-002](reports/C8.1/QA-C8.1b-EVIDENCE-002.md), verdict **PASS WITH RISKS** только для пяти­минутного DEBUG High-Density Endurance evidence. Raw ZIP, ZIP CRC, SHA256SUMS, source inventory, byte-exact candidate, 4 профиля × 30 окон и 70/70 offline tests проверены. Полный QA-C8.1b-FINAL остаётся PARTIAL / PENDING / BLOCKED; Release, Performance, 2.4e Extended/Full raw evidence, strict/backend proof и owner acceptance не закрыты. ADM-013 закрыта координатором 04.12.2026 и не связана с техническим QA C8.1b.
 - **Последний QA-отчёт:** [QA-RELEASE-001-003 — независимый readback исправленного Runner Kit v4](reports/RELEASE/QA-RELEASE-001-003.md), 03.12.2026. Предыдущий технический verdict остаётся в [QA-RELEASE-001-002](reports/RELEASE/QA-RELEASE-001-002.md).
-- **Последний QA-отчёт по C8.1b:** [QA-C8.1b-EVIDENCE-002](reports/C8.1/QA-C8.1b-EVIDENCE-002.md), 05.12.2026; PASS WITH RISKS только для RES-014; уточняет среду как Windows 11 build 22631 и фиксирует full-scope blockers.
+- **Предыдущий QA-отчёт по C8.1b evidence:** [QA-C8.1b-EVIDENCE-002](reports/C8.1/QA-C8.1b-EVIDENCE-002.md), 05.12.2026; PASS WITH RISKS только для RES-014; уточняет среду как Windows 11 build 22631 и фиксирует full-scope blockers.
 - **Release DLL:** опубликованный файл на bbe494e независимо захеширован; 401 920 bytes, SHA-256 038884967a6c975d0195cc2ca51292a14d0c79e1411300aef9cb0acf39b478d2. Шесть trace-процессов и два Release lifecycle-процесса подтверждают загрузку ожидаемого Release-модуля.
 - **Release traces:** 6/6 полных последовательных трассировок; каждая побайтно совпадает с соответствующим историческим Debug baseline. Same-backend Release/Debug: 6/6 PASS.
 - **Strict parity:** Native/GDScript остаётся FAIL во всех трёх сценариях, известное семейство QA-003; технический долг остаётся OPEN.
@@ -512,3 +513,12 @@ Full QA-C8.1b-FINAL remains **PARTIAL / PENDING / BLOCKED**:
 4. **Project owner:** explicitly decide whether dedicated Performance remains a C8.1b QA criterion or a separate post-QA gate. Only the owner accepts/integrates the milestone.
 
 QA did not change game code, coordination/, plans/DEVELOPER_STATE.md, Drive sharing/ownership/retention or other roles' STATE.
+
+## 19. QA-C8.1b-RUNNER-AUDIT-001 — углублённый аудит (05.12.2026)
+
+- Report: [QA-C8.1b-RUNNER-AUDIT-001](reports/C8.1/QA-C8.1b-RUNNER-AUDIT-001.md), commit `b9d0fe484bbd0abfe4af1db33e70903d7342cf43`, report blob `ba28932f3f95c94757090df0b5a0beeac1a88ec6` matches local file. Index commit `b978419c81b636c6a8367b200c4d597efb60dfe5`.
+- Administrative HEAD at audit start `acaec3e3e04b9c9787942784a1ce0e898de061a1`; game/base `bbe494e7ba127b560aba87d233551e53f1ab78de`; exact uploaded Draft-02.4h kit SHA-256 `8d8efcff2505052f6e5ee72177389cef5296c31d141209ed6b029c79eef373d0`; candidate source SHA-256 `1330729aff564ca68a8a21e6662ca1ea14d9f34fa09d66a66deb6ed0f8ce7f72`; patch SHA-256 `67dcb4b0a759ddf4c5c47a485ccb38b3e62a14a8489bd6485e41ee054d8198f0`.
+- **Audit complete / FAIL for Runner as sole automated gate.** Stock Python 70/70; independent counterexamples 18/18 reproduced (proposed P1=9, P2=8, P3=1); nine additional static observations. R05 is producer arithmetic mismatch and real Python validator rejection, not executed Godot failure. No game code changed. Godot/PowerShell execution NOT RUN in audit environment. Full report provides exact source locations and repair/regression proposals.
+- Evidence: RES-014 scoped PASS WITH RISKS remains. New exact Draft-02.4h Extended run 20261205-163827-409 and Full run 20261205-164414-288 independently inspected, CRC/internal hashes/46 positive CSV runs/8 expected setup failures/6 lifecycle cases/12 Full traces. AB/DC byte identical; Full FAIL_STRICT remains known historical DEBT-QA-003. Developer §32 is current runtime supplement to historical kit handoff. No new runtime run, no current-candidate Performance/Release/natural-spawner certification. FINAL summary archive not separately downloaded. Full C8.1b-FINAL remains PARTIAL/PENDING/BLOCKED; owner approval of replacement evidence and scope decisions not implied.
+- Reproduction archive: [QA-C8.1b-RUNNER-AUDIT-001-repro.zip](https://drive.google.com/file/d/1q1i_Z6Vb-_PkWwzUxCLaNzNlTwwYRB-U/view?usp=drivesdk), Drive ID `1q1i_Z6Vb-_PkWwzUxCLaNzNlTwwYRB-U`, parent `1zPmJN5fIhotya3ALGVcF9QSi8nmH2vBj` (02_QA/Reports/C8.1b), 38,067 bytes, SHA-256 `cb77fe33927ab6c75f87aee3c71c8038f0ecef5964d37a1ba0b645f5c2d9d4fb`. Local ZIP CRC PASS, 10/10 manifest hashes PASS; Drive metadata size/SHA/parent match. Includes report, reproduction scripts, outputs, stock-test logs, checksum manifest; no developer raw archives duplicated. No sharing/ownership change.
+- Coordinator handoff: register report and QA archive in canonical records, classify proposed local findings R01–R18/S01–S09, reconcile Developer §32 fresh exact candidate evidence with historical missing 2.4e. Agree repair scope (external Runner first; R05 producer change separately), required regression gates and owner Performance/Release decisions. Preserve prior evidence scoped verdict, known parity debt and owner-only acceptance. QA does not edit coordination/, developer STATE or game code. No independent new milestone acceptance.
