@@ -1,9 +1,9 @@
 # DEVELOPER_STATE — рабочее состояние разработчика
 
-**Дата checkpoint:** 2026-12-05 (Draft-02.4h five-minute High-Density Endurance verified; archive and report reconciliation PASS)  
+**Дата checkpoint:** 2026-12-05 (Draft-02.4h final Extended/Full evidence verified and archived; Developer handoff §32)  
 **Роль:** разработчик и соавтор  
 **Владелец:** разработчик  
-**Последний проверенный main HEAD до STATE-коммита:** `cf3613c90b7a5624e91d3253eac874782dac50de`  
+**Последний проверенный main HEAD до STATE-коммита:** `4ecd41ca21e87c3b0289fb8a0ac1ea38b94f46ad`  
 **Базовый SHA игрового кода C8.1b:** `bbe494e7ba127b560aba87d233551e53f1ab78de`  
 **Игровой кандидат:** game patch Draft-02.4h остаётся byte-identical и не интегрирован. Runner kit revision `DRAFT-02.4h-ONE-MINUTE-HIGH-DENSITY-SMOKE`. Source SHA-256 `1330729aff564ca68a8a21e6662ca1ea14d9f34fa09d66a66deb6ed0f8ce7f72`. Game patch SHA-256 `67dcb4b0a759ddf4c5c47a485ccb38b3e62a14a8489bd6485e41ee054d8198f0`. Единственный patch target — `scripts/debug/stress_test.gd`.
 
@@ -12,18 +12,18 @@
 ## 1. Текущая позиция
 
 - **Активный срез:** DEV-C8.1b / P1, согласованный вариант B по DEC-013.
-- **Стадия:** Draft-02.4h five-minute High-Density Endurance completed. The four profiles produced 30 complete windows each. Every physics tick held exactly 1,000 alive enemies with zero target violations. Top-level report status is PASS_HIGH_DENSITY_ENDURANCE_ONLY. This is DEBUG evidence only. Release runtime, dedicated Performance suite, independent QA and integration or acceptance remain open.
+- **Стадия:** реализация и Developer runtime review согласованного debug scope COMPLETE WITH RISKS. Draft-02.4h: Extended `PASS_EXTENDED_INTERACTIVE_SMOKE_ONLY`; Full `FAIL_STRICT` (same-backend PASS; strict cross-backend FAIL; known_baseline_exact=true); five-minute High-Density Endurance `PASS_HIGH_DENSITY_ENDURANCE_ONLY` (4 × 30 окон, exact 1000 alive, zero violations). Это DEBUG evidence, не общий PASS, не принятие среза. Актуальный handoff и manifest — §32.
 - **Historical controls:** Draft-02.4e Full remains FAIL_STRICT under DEBT-QA-003. Draft-02.4f and Draft-02.4g aggregate-duration and report-assembly defects are historical findings covered by later Runner corrections. The one-minute Draft-02.4h smoke remains a separate smoke result and is not substituted for the five-minute result.
 - **Scope:** debug stress infrastructure plus the external reproducible A/B harness. Production gameplay, Main.tscn, resources, formulas, contracts, C++, DLLs and QA assertions are outside scope. GDScript fallback remains.
-- **Current evidence:** archive CRC and SHA256SUMS pass. CSV, samples, ticks, analysis JSON and report JSON reconcile for all four profiles. Process records and Godot logs pass. Full details are in §30.
-- **Next gate:** independent QA reviews the exact evidence and the coordinator registers it. Release and dedicated Performance remain separate gates. The owner alone decides integration and acceptance.
+- **Current evidence:** RES-014 (§30), новые архивы Extended/Full и FINAL (§32). ZIP CRC и внутренние SHA256SUMS PASS; новые архивы сохранены в Developer Handoffs, Drive metadata size/SHA-256/parent сверены. Full raw traces AB/DC byte-identical; AD/BC FAIL. Не смешивать с историческими Draft-02.4e evidence.
+- **Next gate:** передать §32 и новые Drive artifacts координатору и независимому QA для регистрации и полного аудита актуального Draft-02.4h. Замена исторических 2.4e архивов свежими 2.4h evidence рекомендуется, но не утверждена разработчиком. Performance остаётся требованием TASKS либо отдельным gate по явному решению руководителя. Release, integration и acceptance не выполнены; только руководитель утверждает scope и принимает срез.
 
 ## 2. Активная задача
 
 - **ID:** DEV-C8.1b из TASKS.md. Координатор владеет coordination/ и обновляет административный реестр. Разработчик изменяет только plans/DEVELOPER_STATE.md.
 - **Цель и критерии:** согласованный вариант B, debug stress infrastructure и внешний воспроизводимый A/B harness. Пятиминутный High-Density Endurance-1000 на Draft-02.4h проверен в §30.
 - **Точный кандидат:** game base bbe494e7ba127b560aba87d233551e53f1ab78de. Единственный game patch target scripts/debug/stress_test.gd. Candidate source SHA-256 1330729aff564ca68a8a21e6662ca1ea14d9f34fa09d66a66deb6ed0f8ce7f72. Patch SHA-256 67dcb4b0a759ddf4c5c47a485ccb38b3e62a14a8489bd6485e41ee054d8198f0. Candidate remains unintegrated.
-- **Зависимости:** independent QA on the exact candidate and evidence, coordinator registry update, then owner-controlled Release and Performance gates.
+- **Зависимости:** full independent QA on exact candidate/evidence, coordinator registration, explicit owner decision on Performance gate boundary under current TASKS, Release and owner integration/acceptance as applicable. §32 supersedes the stale runtime NOT RUN in the embedded 2.4h handoff/manifest without rewriting the historical kit.
 
 ## 3. Последняя завершённая контрольная точка
 
@@ -1489,3 +1489,56 @@ All four CSVs have 30 complete rows. Every row has window_complete=1, config_cha
 - **Deliverables:** evidence archive сохранён и передан координатору и QA. Developer STATE обновлён. Game patch не интегрирован. Production gameplay, C++, DLL и игровые ресурсы не изменялись.
 - **DEV action required:** дополнительные Developer-тесты для этого gate не требуются.
 - **Передача:** следующий владелец действия — независимый QA и координатор. Release, dedicated Performance и owner acceptance остаются отдельными gate. Открытые долги не закрываются этим Developer closeout.
+
+
+## 32. Draft-02.4h — финальный Developer handoff и evidence manifest (05.12.2026)
+
+**Owner:** Developer. **Developer verdict:** COMPLETE WITH RISKS для реализации и developer-проверок согласованной debug-инфраструктуры. Это инженерное заключение, не независимый QA verdict и не принятие milestone. Текущий общий DEV-C8.1b остаётся OPEN / NOT ACCEPTED согласно TASKS; QA-C8.1b-FINAL остаётся отдельным gate. §32 является актуальным runtime-дополнением к `HANDOFF-DRAFT-02-4H-RU.md` и manifest в RES-013, где на момент упаковки было NOT RUN. Исторический ZIP/runner не перепаковывался и его SHA не менялся.
+
+### 32.1. Provenance / scope / rollback
+
+- GitHub main на проверке: `4ecd41ca21e87c3b0289fb8a0ac1ea38b94f46ad`. Game/base: `bbe494e7ba127b560aba87d233551e53f1ab78de`. Проверенный compare на HEAD 4ecd41ca21e87c3b0289fb8a0ac1ea38b94f46ad: 214 ahead / 0 behind, полученный список diff не содержит изменений вне coordination/, plans/, qa/. Candidate остаётся внешним, не integrated.
+- RES-013: [точный Draft-02.4h kit](https://drive.google.com/file/d/1lJx6pz-o79_UJKZodXgNqqTwPZWqOvk8/view); `runner_revision=DRAFT-02.4h-ONE-MINUTE-HIGH-DENSITY-SMOKE` — историческая метка, не описание длительности каждого suite. Source SHA-256 `1330729aff564ca68a8a21e6662ca1ea14d9f34fa09d66a66deb6ed0f8ce7f72`, 78,826 bytes, 0 CRLF; reference-check byte_exact=true в обоих новых архивах. Patch SHA-256 `67dcb4b0a759ddf4c5c47a485ccb38b3e62a14a8489bd6485e41ee054d8198f0` пересчитан в обоих ZIP. Оба source inventory: 255/255 paths; единственный Base/Candidate diff `scripts/debug/stress_test.gd`. Production gameplay, C++, DLL, Main.tscn, ресурсы и fallback не изменены в проверяемом кандидате.
+- Runtime записан на ПК руководителя: Windows-11-10.0.22631-SP0, Godot 4.6.3.stable.steam.7d41c59c4, exe SHA-256 `9e6d7adfc840d96a0f5e009066c6515fe3456bf07be85c634ee8df06e396c9aa`, DEBUG editor (не Release); parity seed=7. Developer в текущем чате проверил предоставленные артефакты, Godot/PowerShell повторно не запускал.
+- Checkout на момент обоих запусков: HEAD game/base; modified scenes/Main.tscn, scenes/debug/stress_test.tscn; untracked C8.1-profiling.patch. Не считать этот исторический снимок состоянием текущей рабочей копии. Для интеграции руководитель сверяет чистую копию, не затирает локальные изменения, применяет точный patch; rollback — исходный game/base и восстановление только изменения stress_test.gd, без смены DLL. Интеграция и rollback runtime в этой сессии NOT RUN.
+
+### 32.2. Manifest — оригинальные evidence в Developer Handoffs
+
+Папка [03_DEVELOPMENT/Handoffs](https://drive.google.com/drive/folders/1vH3jaedfSMX-PEI-yc-ecx2y0nC2KV6d). Оригинальные вложения загружены без переупаковки, имена evidence в Drive уточнены фактическими run ID. ZIP CRC всех трёх PASS. SHA-256 локальных bytes пересчитан; metadata readback Drive подтвердил size, SHA-256, application/zip, parent для всех трёх. Независимый повторный download raw Drive bytes в этой сессии NOT RUN.
+
+| Artifact / run ID | Size B | SHA-256 | Drive / local input |
+|---|---:|---|---|
+| FINAL 20261205-163826 | 2324 | 40e06ea9ba872e00ce42ded0ff23ee0c10b1bd03b3e0e91e5108c56b1901f772 | [1dPLzGWnddFHA2BSG70wtR3TmEDrpJH6V](https://drive.google.com/file/d/1dPLzGWnddFHA2BSG70wtR3TmEDrpJH6V/view) / C8.1b-FINAL-20261205-163826.zip |
+| Extended 20261205-163827-409 | 205212 | f490d861ac1be7d05135259a499306d487cc5ec0760936d0f2e055f0f309045a | [1zMYVM16LG86cfTIRezcXzTuPX4zZt7GO](https://drive.google.com/file/d/1zMYVM16LG86cfTIRezcXzTuPX4zZt7GO/view) / C8.1b-draft02-evidence(20261205-142704).zip |
+| Full 20261205-164414-288 | 9532071 | 67eeef1c60913fbf1d53d5f5cfdee37f74612ec9998d648d2f929a061f9c0fec | [1ZiUCe_-6BYQtjAdwf7-BinAv-2J3iBoL](https://drive.google.com/file/d/1ZiUCe_-6BYQtjAdwf7-BinAv-2J3iBoL/view) / C8.1b-draft02-evidence(20261205-142701).zip |
+| RES-014 five-minute high density 20261205-111338-747 | 403926 | 941c565678f8c9cec64e3caea5a753cca6c19431c8eb2bafd571262d3acc3b20 | [1RJKW429xOJ_NcR7K6roSAdRqK4w6Ef7f](https://drive.google.com/file/d/1RJKW429xOJ_NcR7K6roSAdRqK4w6Ef7f/view) / previously registered §30 |
+
+FINAL contains summary.csv, extended.log, full.log, evidence-hashes.txt. Both listed evidence hashes match exact local attachment bytes; internal SHA256SUMS Extended 168/168 and Full 252/252 PASS. RES-014 not re-uploaded; earlier independent QA-C8.1b-EVIDENCE-001/002 PASS WITH RISKS covers only RES-014.
+
+### 32.3. Verified results
+
+| Suite | Runtime recorded in FINAL summary | Process records | Runner status |
+|---|---|---|---|
+| Extended | 16:38:26–16:44:14, exit 0 | 31 total: 27 exit 0, 4 expected exit 2, 0 timeout | PASS_EXTENDED_INTERACTIVE_SMOKE_ONLY |
+| Full | 16:44:14–16:51:24, exit 1 | 49 total: 43 exit 0, 4 expected exit 2, 2 expected exit 1, 0 timeout | FAIL_STRICT |
+
+- Offline logs both runs: 12 strict selftests + 10 extended + 6 analysis + 16 interactive + 26 runner contract = 70/70 each, all OK (archived runs, not newly executed here).
+- report.json: ramp/projectiles/death/lowfps/long-smoke four profiles each PASS; interactive native/gdscript PASS; invalid pool, CLI, death count, overload EXPECTED_FAIL_CLEAN; extended-restored PASS. Full base and candidate lifecycle positive PASS, negative EXPECTED_FAIL, restored PASS. Full Long smoke 0.5 min = 30 seconds, 3 × 10-second rows per profile, cap=24 upper bound, not endurance or sustained population target.
+- Full: raw 12 trace files independently compared byte-for-byte; report trace digests matched recomputed SHA-256. AB and DC identical in all three scenarios; AD and BC differ in both Base and Candidate, same first line and byte offset. Historical controls report exact A/D in each scenario.
+
+| Scenario | AB | DC | AD | BC | first line (1-based), byte offset (0-based) |
+|---|---|---|---|---|---|
+| Mixed | PASS | PASS | FAIL | FAIL | 286, 87688 |
+| Pack | PASS | PASS | FAIL | FAIL | 1522, 5013785 |
+| Mortal | PASS | PASS | FAIL | FAIL | 298 (offset: see report.json) |
+
+- Full report: same_backend=PASS, strict_cross_backend=FAIL, known_baseline_exact=true. Extended explicitly NOT_RUN for these three parity fields; no promotion of Extended to Full PASS. Full strict red is consistent with known DEBT-QA-003, not a new same-backend regression in these scenarios. No assertion suppression. DEBT-QA-003 remains OPEN; historical Draft-02.4e Full result remains FAIL_STRICT.
+- RES-014 §30 separate five-minute exact-density: four profiles × 30 complete windows, 18,000 nominal samples per profile (Current GDScript 18,007), exact 1000 alive at captured physics ticks, zero violations. This validates fixed-density direct-spawn test, not natural-spawner endurance, not Performance, not Release.
+
+### 32.4. Developer conclusion and remaining gates
+
+Developer implementation and requested runtime evidence review COMPLETE WITH RISKS; no further code change or rerun of already executed suites recommended on unchanged candidate solely because of the known strict parity debt. New Draft-02.4h Extended and Full evidence are newer, exact-current-candidate alternatives to the unavailable historical Draft-02.4e raw ZIPs. Request coordinator/QA review of substitution; no unilateral waiver of TASKS criteria. The current-candidate handoff runtime status and manifest are refreshed in this §32; embedded historic kit remains unchanged (stale label and NOT RUN are provenance, not current runtime status).
+
+NOT RUN/NOT DONE: dedicated current-candidate Performance suite; Release runtime; full independent QA; current owner checkout reinspection; integration; owner acceptance. Historical natural-spawner endurance is not evidence of the exact 2.4h candidate; whether needed at this milestone is a scope decision. Performance remains required in current TASKS unless owner explicitly moves it to separate post-QA gate. No performance certification, 60 FPS guarantee, or new acceptance/waiver is claimed. Open DEBT-QA-003, QA-NATIVE-001, QA-LIFECYCLE-001, PERF-C8.1a; PERF-PRE-GAMEPLAY-001 mandatory; C8.2 deferred.
+
+**Handoff:** coordinator registers the three new Drive artifacts, reconciles TASKS/RESOURCE_INDEX with §32 and owner gate decision; independent QA audits exact Draft-02.4h including raw traces, negative/restored cases and RES-014. Owner alone authorizes integration and final acceptance. Developer writes only plans/DEVELOPER_STATE.md; no coordination/, qa/ or game code changes; no permissions/sharing changes.
