@@ -1480,3 +1480,12 @@ All four CSVs have 30 complete rows. Every row has window_complete=1, config_cha
 - Developer verdict is **PASS for the requested five-minute DEBUG High-Density Endurance evidence**. The report is internally consistent across ZIP integrity, checksums, four profiles, all 30 windows per profile, physics ticks, population samples, CSV, analysis JSON, report JSON, logs and process exit records.
 - This result does not provide a Release or performance verdict and does not close the listed technical debts.
 - Next step is independent QA review of this exact evidence and coordinator registration of the new archive. After that, the owner decides whether to run the separate Release and dedicated Performance gates. No gameplay patch integration is authorized by this result.
+
+## 31. DEV-C8.1b — Developer closeout (05.12.2026)
+
+- **Статус работы разработчика:** DEV-C8.1b по согласованному scope завершена.
+- **Подтверждённый результат:** Draft-02.4h five-minute High-Density Endurance проверен как PASS. Все четыре профиля имеют по 30 завершённых окон. Проверены ZIP CRC, SHA256SUMS, CSV, physics ticks, alive samples, report.json, analysis JSON, Godot logs и process exit codes.
+- **Итоговый Runner status:** PASS_HIGH_DENSITY_ENDURANCE_ONLY.
+- **Deliverables:** evidence archive сохранён и передан координатору и QA. Developer STATE обновлён. Game patch не интегрирован. Production gameplay, C++, DLL и игровые ресурсы не изменялись.
+- **DEV action required:** дополнительные Developer-тесты для этого gate не требуются.
+- **Передача:** следующий владелец действия — независимый QA и координатор. Release, dedicated Performance и owner acceptance остаются отдельными gate. Открытые долги не закрываются этим Developer closeout.
