@@ -1,10 +1,10 @@
 # Beard ’n’ Horde — журнал разработки и решений
 
-Версия 1.11 | 04.12.2026 | Ответственный: координатор. Журнал добавляется по событиям, а не переписывается задним числом.
+Версия 1.12 | 05.12.2026 | Ответственный: координатор. Журнал добавляется по событиям, а не переписывается задним числом.
 
 ## Источники и достоверность
 
-A — историческая документация/артефакты из `project_files_2026-10-25 (2).zip`: корневая README-сводка, `godot_mentor_instruction.md` v15 §0, `beard_n_horde_design_doc.md` v1.11, `work/stage3/README.md`, `plans/`, `work/stage3/stress/results/`. B — GitHub: https://github.com/Vskurilov/goblin-survivors, чтение коммитов/diff и Compare 02.12.2026. C — решения руководителя в переписке текущего проекта. Исторические результаты не были повторно воспроизведены. Даты и статусы ниже отражают соответствующий источник.
+A — историческая документация/артефакты из `project_files_2026-10-25 (2).zip`: корневая README-сводка, `godot_mentor_instruction.md` v15 §0, `beard_n_horde_design_doc.md` v1.11, `work/stage3/README.md`, `plans/`, `work/stage3/stress/results/`. B — GitHub: https://github.com/Vskurilov/goblin-survivors, чтение коммитов/diff и Compare по датам соответствующих событий (последняя сверка 05.12.2026). C — решения руководителя в переписке текущего проекта. Исторические результаты не были повторно воспроизведены. Даты и статусы ниже отражают соответствующий источник.
 
 ## 1. Восстановленная история (A)
 
@@ -773,3 +773,28 @@ The checkout status recorded by the Runner at preflight was M scenes/Main.tscn, 
 ### Next gate
 
 Developer corrects the two aggregate duration checks, adds offline regression coverage, reruns Draft-02.4f endurance-density and supplies the new evidence. Acceptance requires metadata contract, report suite contract and top-level high-density summary all to report expected_samples_per_profile=18000, with actual per-profile samples, 30 complete rows and exact 1000 alive per recorded physics tick. Release runtime, dedicated Performance suite, independent QA, integration and manager acceptance remain separate NOT RUN / NOT DONE gates. Full remains FAIL_STRICT by DEBT-QA-003; no assertions are suppressed. Existing debts remain open and C8.2 remains deferred.
+
+## 05.12.2026 — Draft-02.4g / Draft-02.4h High-Density Runner review
+
+### Draft-02.4g — five-minute Endurance-Density runtime
+
+- Run ID `20261205-093216-913`; archive `C8.1b-draft02-evidence(20261205-065926).zip`, 406,065 bytes, SHA-256 `6be63ef17a53eda4d1ee36bb3f1776454f03f0cda0512d5f90ed2f9b968063d8`. Developer STATE reports ZIP CRC PASS (64 entries), SHA256SUMS 63/63, reference `PASS_BYTE_EXACT`; no Drive ID is recorded for this run archive in the owner STATE, so it is not registered as a Drive resource here.
+- Environment: Windows 11 build 22631, Godot 4.6.3.stable.steam.7d41c59c4, DEBUG editor (no Release proof), Intel i5-9400F, NVIDIA GeForce RTX 4060. All four profile processes exit 0; offline suites 62/62 PASS.
+- All four profiles: 30 complete rows, window_complete=1, config_changed=0, exact 1000 alive, zero target violations, alive_samples=window_ticks. Historical Native/GDScript and Current Native: 18,000 samples each. Current GDScript: 18,011 samples (19×600 + 11×601). All per-profile validations PASS.
+- Overall report remains `BLOCKED_OR_FAILED`: `run_high_density_endurance_suite()` supplies artifact keys with `endurance-density-` prefix, while `build_high_density_report()` requires canonical keys `historical-native`, `historical-gdscript`, `current-native`, `current-gdscript`. Existing offline tests exercised the builder with canonical keys directly and missed the orchestration mapping. This is a Runner report-assembly defect, not a population or production gameplay failure; do not weaken assertions.
+- DEBUG frame-sidecar observations are descriptive only. Historical/Current pools differ; no cross-generation performance conclusion, Release claim or 60-FPS guarantee is made.
+
+### Draft-02.4h — one-minute High-Density smoke
+
+- Runner revision `DRAFT-02.4h-ONE-MINUTE-HIGH-DENSITY-SMOKE`; game base `bbe494e7ba127b560aba87d233551e53f1ab78de`; candidate source SHA-256 `1330729aff564ca68a8a21e6662ca1ea14d9f34fa09d66a66deb6ed0f8ce7f72`; game patch SHA-256 `67dcb4b0a759ddf4c5c47a485ccb38b3e62a14a8489bd6485e41ee054d8198f0`; no game source change.
+- Kit ZIP: 4,740,226 bytes, SHA-256 `8d8efcff2505052f6e5ee72177389cef5296c31d141209ed6b029c79eef373d0`; Drive ID `1lJx6pz-o79_UJKZodXgNqqTwPZWqOvk8`, parent Handoffs. Coordinator metadata readback confirms MIME, size, SHA and parent. Developer reports ZIP CRC PASS, SHA256SUMS 54/54, manifest inventory 53/53, fresh extraction verification PASS and offline suites 70/70 PASS.
+- Windows run ID `20261205-103628-048`; evidence ZIP 153,611 bytes, SHA-256 `fa5dc27653c60dd4a385331f877e84b89afe560ce0464cc352fda49907d4c196`; Developer marks it CHAT-LOCAL / NOT ARCHIVED. ZIP CRC PASS; SHA256SUMS 63/63. Coordinator did not upload or move this owner-supplied evidence.
+- Top-level report `PASS_HIGH_DENSITY_SMOKE_ONLY`; all four canonical profile keys present. Four profiles × six complete rows; all rows exact 1000 alive, zero violations, 100% hold, and alive_samples=window_ticks. Current GDScript has 3,603 observed samples (600,600,601,601,601,600) versus 3,600 nominal, within the per-window 600–601 allowance. Independent CSV validator 4/4 PASS; report reconstruction reproduces smoke status.
+- Scope limitation: one minute/profile, pre-spawned immortal population, normal spawner stopped. This validates report assembly and short fixed-density hold only; it is not five-minute Endurance or natural-spawner evidence. Historical six-resource round-robin vs Current `goblin.tres` pool is not workload-equivalent. DEBUG sidecars are not a performance verdict.
+
+### Coordination decision and next gate
+
+- Register Draft-02.4g kit as RES-012 and Draft-02.4h kit as RES-013; Drive metadata readback matches MIME, size and SHA for both. The 2.4h runtime evidence archive remains CHAT-LOCAL / NOT ARCHIVED.
+- Next technical gate: a separate fresh five-minute `endurance-density` run on Draft-02.4h. The one-minute smoke must not be relabelled as Endurance. After that, obtain the complete developer handoff and independent QA; Release runtime, dedicated Performance suite, integration and owner acceptance remain separate NOT RUN / NOT DONE gates.
+- `DEBT-QA-003`, `QA-NATIVE-001`, `QA-LIFECYCLE-001` and `PERF-C8.1a` remain OPEN; `PERF-PRE-GAMEPLAY-001` remains mandatory; C8.2 remains deferred. Draft-02.4e Full remains `FAIL_STRICT` by `DEBT-QA-003`.
+- ADM-013 remains CLOSED 04.12.2026 — PASS WITH RISKS. It is not reopened by C8.1b technical status. No game code, Developer STATE, QA STATE/verdict, Drive permissions, ownership or retention was changed by coordinator.
