@@ -2,9 +2,9 @@
 
 **Дата checkpoint:** 2026-12-05 (Draft-02.4h five-minute High-Density Endurance evidence verification and C8.1b closure-readiness review; main HEAD at review start: `28b62c2534ea300c062033ccb442652944243347`).  
 **Роль / владелец:** координатор.  
-**Последний проверенный административный HEAD до checkpoint:** `92b7de8cf2c2fe72c47739e12de160274d40d8ff`.  
+**Последний проверенный административный HEAD до checkpoint:** `92c528381a0255a15960ebc823189c49a847a5d9`.  
 **Последний подтверждённый игровой SHA:** bbe494e7ba127b560aba87d233551e53f1ab78de.  
-**Предыдущий blob STATE:** `23c3c38b1524ba44995636d9778fe59fc87074cb`.  
+**Предыдущий blob STATE:** `40ed90a514c66f676d56003bfa86e608fc40a054`.  
 **Разрешённый путь:** coordination/COORDINATOR_STATE.md — единственный STATE, который обновляет координатор.
 
 > Навигационный снимок. GitHub main — источник фактического состояния; TASKS.md — канонический реестр; DEV_LOG.md — журнал решений. Исторический STATE до DEC-014 доступен в [родительском коммите](https://github.com/Vskurilov/goblin-survivors/blob/3e08f06c48220d24ad9bcfa1ee64dc9ec03b4e6d/coordination/COORDINATOR_STATE.md).
@@ -534,7 +534,7 @@ TASKS, RESOURCE_INDEX and PROJECT_ENTRYPOINT are synchronized. No game code, QA 
 
 ### 23.4. Coordination updates and decision
 
-- RESOURCE_INDEX v2.6 registers RES-014 after metadata and raw-byte verification. TASKS v3.8 and DEV_LOG v1.13 record the verified Endurance result and retain DEV-C8.1b OPEN / NOT QA READY / NOT ACCEPTED.
+- RESOURCE_INDEX v2.6 registers RES-014 after metadata and raw-byte verification. TASKS v3.8, DEV_LOG v1.13 and PROJECT_ENTRYPOINT v2.0 record the verified Endurance result and retain DEV-C8.1b OPEN / NOT QA READY / NOT ACCEPTED. The Project Files mirror remains static at v1.9 and requires manual replacement by the project lead.
 - **Decision:** confirm `PASS` for the Draft-02.4h five-minute High-Density Endurance subgate only. Do **not** close DEV-C8.1b, QA-C8.1b-FINAL or the milestone. No independent QA verdict, Release/performance verdict, owner integration or manager acceptance exists.
 - Next: Developer refreshes the 2.4h handoff and preserves/uploads the exact prior Extended/Full raw evidence plus Performance evidence required by current TASKS, or owner explicitly changes the Performance gate boundary. Then independent QA audits the exact candidate/evidence and publishes its own report in `qa/`. Final integration/acceptance remains owner-only.
 - Open debts remain `DEBT-QA-003`, `QA-NATIVE-001`, `QA-LIFECYCLE-001`, `PERF-C8.1a`; `PERF-PRE-GAMEPLAY-001` remains mandatory; C8.2 remains deferred. No game code, QA STATE/verdict, Drive sharing, ownership or retention changed.
