@@ -1,6 +1,6 @@
 # Beard ’n’ Horde — независимая проверка качества
 
-Версия 1.0 | 02.12.2026 | Владелец: QA-инженер.
+Версия 1.1 | 05.12.2026 | Владелец: QA-инженер.
 
 Площадка утверждена руководителем. Здесь хранятся методики и независимые заключения, привязанные к проверенному SHA. Единый реестр задач и дефектов — [coordination/TASKS.md](../coordination/TASKS.md); общие правила — [PROJECT_RULES.md](../coordination/PROJECT_RULES.md), роли — [ROLES.md](../coordination/ROLES.md).
 
@@ -20,10 +20,12 @@ QA создаёт `reports/<slice>/QA-<slice>-<NNN>.md` или `reports/audits/Q
 | QA-C8.1AB | [QA-C8.1AB-001](reports/C8.1/QA-C8.1AB-001.md), 02.12.2026; код `e832a45`, локальный кандидат C8.1a | FAIL: a — строгая parity; b — BLOCKED |
 | QA-C8.1AB | [QA-C8.1AB-002](reports/C8.1/QA-C8.1AB-002.md), 02.12.2026; база кода `e832a45`, локальный кандидат C8.1a | PASS WITH RISKS: функциональный срез a; Release/публикация pending; b не оценён |
 | QA-DOC-C8.1a-FINAL | [QA-C8.1a-FINAL](reports/C8.1/QA-C8.1a-FINAL.md), 02.12.2026; опубликованный код `bbe494e7ba127b560aba87d233551e53f1ab78de` | PASS WITH RISKS: C8.1a принят и закрыт руководителем; остаточные задачи Release/runtime, C++ mutation, performance и lifecycle ведутся отдельно; C8.1b не оценён |
+| QA-C8.1b-EVIDENCE-001 | [QA-C8.1b-EVIDENCE-001](reports/C8.1/QA-C8.1b-EVIDENCE-001.md), 05.12.2026; game/base SHA `bbe494e7ba127b560aba87d233551e53f1ab78de`; RES-014 | PASS WITH RISKS: scoped verdict for five-minute DEBUG High-Density Endurance evidence only; follow-up 002 corrects the OS description and expands the independent audit |
+| QA-C8.1b-EVIDENCE-002 | [QA-C8.1b-EVIDENCE-002](reports/C8.1/QA-C8.1b-EVIDENCE-002.md), 05.12.2026; game/base SHA `bbe494e7ba127b560aba87d233551e53f1ab78de`; RES-014 | PASS WITH RISKS: repeat independent audit, ZIP/SHA/CSV/log/process checks and 70/70 offline rerun; environment corrected to Windows 11 build 22631; full QA-C8.1b-FINAL remains PARTIAL / PENDING / BLOCKED |
 | QA-RELEASE-001 | [QA-RELEASE-001-001 — Mixed Native Release](reports/RELEASE/QA-RELEASE-001-001.md), 03.12.2026; игровой SHA `bbe494e7ba127b560aba87d233551e53f1ab78de` | PASS WITH RISKS: только Mixed Native Release trace; остальные пять Release traces и строгие comparisons не выполнены; общая задача OPEN |
 | QA-RELEASE-001 | [QA-RELEASE-001-002 — финальный аудит Runner v4](reports/RELEASE/QA-RELEASE-001-002.md), 03.12.2026; игровой SHA `bbe494e7ba127b560aba87d233551e53f1ab78de` | ACCEPTED — PASS WITH RISKS: 6/6 Release traces same-backend byte-identical; Release DLL load and lifecycle confirmed; strict Native/GDScript FAIL = known QA-003; Runner v4 CRLF count defect documented. Архив впоследствии закрыт координатором: ARC ARCHIVE PASS, 04.12.2026 (см. RESOURCE_INDEX/TASKS и QA-RELEASE-001-003) |
 
-Исторические отчёты 001/002 сохранены. Финальный аудит опубликованного C8.1a — [QA-C8.1a-FINAL](reports/C8.1/QA-C8.1a-FINAL.md), verdict PASS WITH RISKS; руководитель принял и закрыл C8.1a 02.12.2026. C8.1b не оценён.
+Исторические отчёты 001/002 сохранены. Финальный аудит опубликованного C8.1a — [QA-C8.1a-FINAL](reports/C8.1/QA-C8.1a-FINAL.md), verdict PASS WITH RISKS; руководитель принял и закрыл C8.1a 02.12.2026. По C8.1b закрыт только evidence-check RES-014 с PASS WITH RISKS; полный QA-C8.1b-FINAL остаётся PARTIAL / PENDING / BLOCKED до разрешения недостающих Draft-02.4e Extended/Full raw evidence, backend/strict checks и Performance gate decision.
 
 Репозиторий публичный. Публиковать только разрешённые к раскрытию сведения; крупные/закрытые артефакты хранить отдельно, в отчёте — безопасный идентификатор, хеш и условия доступа без секретов.
 | QA-RELEASE-001 | [QA-RELEASE-001-003 — независимый readback исправленного Runner Kit v4](reports/RELEASE/QA-RELEASE-001-003.md), 03.12.2026; игровой SHA `bbe494e7ba127b560aba87d233551e53f1ab78de` | PASS (archive-only): ARCHIVE-FIX-01 ZIP CRC 20 entries; SHA256SUMS 19/19; root manifest 18/18; baseline 6/6; Runner sources 5/5 unchanged. Original archive path-qualified SHA256SUMS 17/17; previous 18/18 QA statement corrected. QA role READY; coordinator validation PASS; ARC ARCHIVE PASS confirmed 04.12.2026 |
