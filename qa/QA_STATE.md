@@ -1,10 +1,10 @@
 # QA_STATE — рабочее состояние QA
 
-**Статус:** CT-09 QA-role checkpoint — **PASS WITH RISKS**. Отдельный clean-chat round-trip **PASS**; CHECKPOINT NOW **PASS**; EMERGENCY HANDOFF **PASS (procedural)**. **DEV-C8.1b evidence QA-check — CLOSED / PASS WITH RISKS** по пяти­минутному high-density endurance evidence. Полное принятие milestone DEV-C8.1b остаётся за руководителем проекта. Ранее принятые игровые QA verdict не менялись.
-**Дата checkpoint:** 2026-12-05T14:00+03:00  
+**Статус:** CT-09 QA-role checkpoint — **PASS WITH RISKS**; clean-chat round-trip **PASS**; CHECKPOINT NOW **PASS**; EMERGENCY HANDOFF **PASS (procedural)**. **DEV-C8.1b evidence QA-check RES-014 — CLOSED / PASS WITH RISKS** по отчётам QA-C8.1b-EVIDENCE-001 и follow-up QA-C8.1b-EVIDENCE-002. **Полный QA-C8.1b-FINAL остаётся PARTIAL / PENDING / BLOCKED; DEV-C8.1b остаётся OPEN** до разрешения full-scope criteria и решения руководителя. ADM-013 закрыта координатором 04.12.2026; это отдельный workstream.
+**Дата checkpoint:** 2026-12-05T15:41+03:00
 **Роль:** независимый QA  
 **Владелец:** QA-инженер  
-**Последний проверенный административный HEAD до STATE-коммита:** 9a578e24cb33b8dcf19d6c161bccd5b4acc0815f  
+**Последний проверенный административный HEAD до STATE-коммита:** 849534b1039978dbbb375c3243f8466d70a56f87
 **Последний QA-проверенный и текущий игровой SHA:** bbe494e7ba127b560aba87d233551e53f1ab78de  
 **HEAD предыдущего clean-chat round-trip:** cdeff7458b2acab59b356f5f3115d5db8b3d31d5  
 **Game SHA предыдущего clean-chat round-trip:** bbe494e7ba127b560aba87d233551e53f1ab78de  
@@ -16,8 +16,9 @@
 ## 1. Текущая позиция
 
 - **Техническая приёмка QA-RELEASE-001:** руководитель одобрил, координатор зарегистрировал **ACCEPTED — PASS WITH RISKS**. Игровой SHA: bbe494e7ba127b560aba87d233551e53f1ab78de. Этот verdict не пересматривается архивной проверкой.
-- **Текущая QA-работа:** CT-09 QA-role validation — **PASS WITH RISKS**. Отдельный чистый QA-чат выполнил BOOTSTRAP без истории/summary прежней переписки; восстановлены роль, единственный write path qa/, ADM-013/CT-09, HEAD/game SHA, QA-артефакты, риски и следующий шаг. CHECKPOINT NOW и процедурный EMERGENCY HANDOFF зафиксированы новым owner STATE checkpoint. Новых уникальных raw QA-артефактов нет. ADM-013 остаётся OPEN до developer owner STATE update и финальной проверки координатором.
+- **Текущая QA-работа:** повторный независимый аудит RES-014 опубликован как [QA-C8.1b-EVIDENCE-002](reports/C8.1/QA-C8.1b-EVIDENCE-002.md), verdict **PASS WITH RISKS** только для пяти­минутного DEBUG High-Density Endurance evidence. Raw ZIP, ZIP CRC, SHA256SUMS, source inventory, byte-exact candidate, 4 профиля × 30 окон и 70/70 offline tests проверены. Полный QA-C8.1b-FINAL остаётся PARTIAL / PENDING / BLOCKED; Release, Performance, 2.4e Extended/Full raw evidence, strict/backend proof и owner acceptance не закрыты. ADM-013 закрыта координатором 04.12.2026 и не связана с техническим QA C8.1b.
 - **Последний QA-отчёт:** [QA-RELEASE-001-003 — независимый readback исправленного Runner Kit v4](reports/RELEASE/QA-RELEASE-001-003.md), 03.12.2026. Предыдущий технический verdict остаётся в [QA-RELEASE-001-002](reports/RELEASE/QA-RELEASE-001-002.md).
+- **Последний QA-отчёт по C8.1b:** [QA-C8.1b-EVIDENCE-002](reports/C8.1/QA-C8.1b-EVIDENCE-002.md), 05.12.2026; PASS WITH RISKS только для RES-014; уточняет среду как Windows 11 build 22631 и фиксирует full-scope blockers.
 - **Release DLL:** опубликованный файл на bbe494e независимо захеширован; 401 920 bytes, SHA-256 038884967a6c975d0195cc2ca51292a14d0c79e1411300aef9cb0acf39b478d2. Шесть trace-процессов и два Release lifecycle-процесса подтверждают загрузку ожидаемого Release-модуля.
 - **Release traces:** 6/6 полных последовательных трассировок; каждая побайтно совпадает с соответствующим историческим Debug baseline. Same-backend Release/Debug: 6/6 PASS.
 - **Strict parity:** Native/GDScript остаётся FAIL во всех трёх сценариях, известное семейство QA-003; технический долг остаётся OPEN.
@@ -466,3 +467,48 @@
 - **Ограничения verdict:** архив не является доказательством Release runtime, отдельной natural-spawner endurance и performance certification. Runner metadata содержит устаревшую маркировку one-minute revision. Эти ограничения не отменяют закрытие данного evidence-check.
 - **Authority boundary:** запись не принимает milestone вместо руководителя и не изменяет `coordination/`, developer STATE или игровой код.
 - **Следующий владелец:** координатор регистрирует этот QA-результат в `coordination/TASKS.md`, `coordination/RESOURCE_INDEX.md` и `coordination/DEV_LOG.md`, если это требуется текущим workflow.
+
+
+
+## 18. DEV-C8.1b — повторный независимый аудит RES-014 и handoff (05.12.2026)
+
+### 18.1. Идентификация
+
+- **Scope:** повторная независимая проверка пяти­минутного Draft-02.4h High-Density Endurance evidence RES-014 и уточнение окружения в QA-C8.1b-EVIDENCE-001.
+- **Administrative HEAD at review start:** 6de5875dd8983fe1747aada9657849ed86882aac.
+- **Game/base SHA:** bbe494e7ba127b560aba87d233551e53f1ab78de.
+- **Candidate source SHA-256:** 1330729aff564ca68a8a21e6662ca1ea14d9f34fa09d66a66deb6ed0f8ce7f72.
+- **Patch SHA-256:** 67dcb4b0a759ddf4c5c47a485ccb38b3e62a14a8489bd6485e41ee054d8198f0; only target scripts/debug/stress_test.gd; not integrated.
+- **QA report:** [QA-C8.1b-EVIDENCE-002](reports/C8.1/QA-C8.1b-EVIDENCE-002.md), report commit 5497a1940c79599876523d93cabd6891354aa4df.
+- **QA-owned documentation:** qa/README.md updated in commit 849534b1039978dbbb375c3243f8466d70a56f87; this STATE is the subsequent QA-owned checkpoint. No files outside qa/ were changed by QA.
+
+### 18.2. Независимая проверка RES-014
+
+- Drive file ID 1RJKW429xOJ_NcR7K6roSAdRqK4w6Ef7f; 403,926 bytes; SHA-256 941c565678f8c9cec64e3caea5a753cca6c19431c8eb2bafd571262d3acc3b20. Raw Drive bytes were fetched and SHA matched.
+- ZIP CRC: PASS, 64 entries. Internal SHA256SUMS: 63/63 PASS.
+- Source inventory: 255 Base / 255 Candidate paths; only changed path scripts/debug/stress_test.gd. Candidate source hash and patch hash match the recorded values. Reference check PASS_BYTE_EXACT.
+- Base/candidate import and parse: 4 process records, exit code 0, timeout=false. Four High-Density runtime processes: exit code 0, timeout=false; four Godot logs contain C8.1b STRESS_RESULT status=PASS rows=30; no runtime error markers found.
+- All four CSVs have 30 complete rows. Historical Native, Historical GDScript and Current Native each have 18,000 ticks/samples; Current GDScript has 18,007 (23 × 600 + 7 × 601). All rows have exact alive min/max/avg=1000, alive_samples=window_ticks, zero target violations, 100% hold, 60 TPS, config_changed=0 and window_complete=1.
+- report.json top-level status PASS_HIGH_DENSITY_ENDURANCE_ONLY; high_density_endurance PASS, 5 minutes, 30 rows/profile. same_backend, strict_cross_backend and known_baseline_exact are NOT_RUN.
+- Offline suites independently rerun from the RES-013 kit in the QA audit environment: selftest 12/12, extended 10/10, analysis 6/6, interactive 16/16, runner contract 26/26; total 70/70 PASS. QA did not rerun Godot or PowerShell.
+- Correct environment: Windows 11 build 22631, Godot 4.6.3.stable.steam.7d41c59c4, DEBUG editor, Intel i5-9400F, NVIDIA RTX 4060. Earlier QA-C8.1b-EVIDENCE-001 Windows 10 description is corrected by report 002.
+
+### 18.3. Verdict and boundaries
+
+**QA-C8.1b-EVIDENCE-002: PASS WITH RISKS — CLOSED for RES-014 only.** The five-minute DEBUG High-Density Endurance evidence is independently verified. This is not a full C8.1b QA verdict, not Release or Performance certification, not natural-spawner endurance, not code integration and not owner acceptance.
+
+Full QA-C8.1b-FINAL remains **PARTIAL / PENDING / BLOCKED**:
+- Draft-02.4h embedded HANDOFF-DRAFT-02-4H-RU.md and manifest still say Windows runtime NOT RUN / smoke required; Developer STATE §§30–31 and RES-014 show the five-minute run was completed. Developer must refresh the stale handoff/manifest.
+- Draft-02.4e Runner Kit exists, but its embedded verification says Extended/Full/Endurance/Performance runtime NOT RUN. Exact Draft-02.4e Extended/Full raw run archives were not present in the canonical Handoffs listing.
+- Draft-02.4c Performance archive RES-009 has candidate source SHA eeac51f742771eacba35c36b35b6506e2160b4a911d8e46feb8d3354405e8048, not the current 2.4h candidate SHA 1330729aff564ca68a8a21e6662ca1ea14d9f34fa09d66a66deb6ed0f8ce7f72; its status is MEASURED_NOT_A_PERFORMANCE_VERDICT. It cannot certify current-candidate Performance.
+- report.json same_backend, strict_cross_backend and known_baseline_exact remain NOT_RUN; Release runtime and natural-spawner endurance are not covered. Draft-02.4e Full FAIL_STRICT / DEBT-QA-003 remains a known open debt and must not be weakened or relabeled PASS.
+- TASKS requires Performance evidence or an explicit owner decision to treat Performance as a separate gate. QA has not made that decision.
+
+### 18.4. Передача и ownership
+
+1. **QA:** report 002, README index and this QA_STATE checkpoint are published only under qa/. No new raw QA archive was created or uploaded.
+2. **Coordinator:** register report 002 in coordination/TASKS.md, RESOURCE_INDEX.md, DEV_LOG.md and PROJECT_ENTRYPOINT.md; update RES-015/QA-C8.1b-EVIDENCE-001 environment note to Windows 11 build 22631 and link this correction.
+3. **Developer:** refresh the embedded Draft-02.4h handoff/manifest and provide exact Draft-02.4e Extended/Full raw evidence if available.
+4. **Project owner:** explicitly decide whether dedicated Performance remains a C8.1b QA criterion or a separate post-QA gate. Only the owner accepts/integrates the milestone.
+
+QA did not change game code, coordination/, plans/DEVELOPER_STATE.md, Drive sharing/ownership/retention or other roles' STATE.
