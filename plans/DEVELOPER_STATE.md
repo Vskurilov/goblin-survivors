@@ -1653,3 +1653,13 @@ Rename misleading aggregate tick bounds via schema version, preserve legacy inte
 #### Сообщение 3 — если выбирается ограниченный контракт вместо RH-B (альтернатива 2, не отправлять оба)
 
 Роль Developer. Для R05 утверждаю ограниченный контракт длительностей вместо общей поддержки дробных хвостов: согласуй и документируй конкретное поддерживаемое множество/план, отклоняй неподдерживаемые значения до запуска, проверь совместимость всех утверждённых сценариев 1/5/30 min и границ. Не маскируй producer mismatch расширением tolerance. Если путь Inspector требует отдельного producer изменения, вынеси его на согласование. Произвольные дробные длительности остаются deferred. Подготовь evidence и QA handoff по §5.
+
+
+## 34. C8.1b-RH execution checkpoint — 05.12.2026
+
+- Exact RES-013 Runner Kit and QA repro were downloaded from the pinned Drive IDs and SHA-256 verified before modification. Stock QA repro reproduced R01–R18 (18/18). Stock offline suites passed 70/70 on the unmodified kit.
+- An isolated working copy was created for RH-A. External Runner changes were made in `hardening.py`, `validate_extended.py`, `validate_stress.py`, `analyze_csv.py`, `compare_ab.py`, `run_ab.py`, and the offline regression fixtures. The game source, patch, C++, DLLs, resources, Main.tscn and historical traces were not edited.
+- Implemented locally before the executor disconnected: strict integer/finite parsing, pinned TPS/step checks, exact-density zero-death invariant, projectile bounds, derived FPS/game-speed checks, abort/schema/quantile checks, raw tick-budget recomputation, identity/backend compatibility checks, strict interactive/completion markers, ANSI/FATAL detection, profile metric validation, executed-test count checks, and trace raw-array grammar checks. R05 producer support remained deferred as required.
+- Existing stock suites were restored to PASS after their synthetic fixtures were corrected to satisfy the newly enforced contracts. The new RH regression file and final kit packaging were interrupted by executor loss and require a fresh connected environment to verify.
+- Windows/Godot runtime was NOT RUN. Legacy Extended/Full/RES-014 replay was NOT completed with the revised Runner. No new Runner Kit ZIP, manifest/hash archive, Drive handoff, or runtime evidence is claimed here.
+- **Status:** RH-A PARTIAL / BLOCKED by executor disconnect. Independent QA, integration and acceptance remain open. This checkpoint does not close C8.1b or DEBT-QA-003.
