@@ -1,7 +1,7 @@
 # QA_STATE — рабочее состояние QA
 
-**Статус:** CT-09 QA-role checkpoint — **PASS WITH RISKS**. Отдельный clean-chat round-trip **PASS**; CHECKPOINT NOW **PASS** после публикации и readback этого STATE-коммита; EMERGENCY HANDOFF **PASS (procedural)**. ADM-013 остаётся **OPEN** до завершения checkpoint разработчика и финальной проверки координатором. Прежние игровые QA verdict не менялись.  
-**Дата checkpoint:** 2026-12-04T18:06+03:00  
+**Статус:** CT-09 QA-role checkpoint — **PASS WITH RISKS**. Отдельный clean-chat round-trip **PASS**; CHECKPOINT NOW **PASS**; EMERGENCY HANDOFF **PASS (procedural)**. **DEV-C8.1b evidence QA-check — CLOSED / PASS WITH RISKS** по пяти­минутному high-density endurance evidence. Полное принятие milestone DEV-C8.1b остаётся за руководителем проекта. Ранее принятые игровые QA verdict не менялись.
+**Дата checkpoint:** 2026-12-05T14:00+03:00  
 **Роль:** независимый QA  
 **Владелец:** QA-инженер  
 **Последний проверенный административный HEAD до STATE-коммита:** 9a578e24cb33b8dcf19d6c161bccd5b4acc0815f  
@@ -451,3 +451,18 @@
 
 Если потребуется новая QA-сессия, начать с coordination/PROJECT_ENTRYPOINT.md, затем прочитать актуальные PROJECT_RULES, ROLES, CONTINUITY_PROTOCOL, CONTINUITY_ACCEPTANCE_TEST, RESOURCE_INDEX, TASKS, DEV_LOG, QA_RULES, TEST_PLAN, REGRESSION, qa/README, qa/QA_STATE и профильный QA report. Повторно получить свежий main HEAD и отдельно игровой SHA; проверить IDs из RESOURCE_INDEX. Следующий игровой QA gate — отдельный handoff/candidate/evidence C8.1b; не начинать аудит до получения точного набора. Не запускать игровые тесты в рамках ADM-013.
 
+
+
+## 17. DEV-C8.1b — evidence QA checkpoint (05.12.2026)
+
+- **Scope:** независимая проверка последнего evidence-архива пяти­минутного Windows high-density endurance run.
+- **Game/base SHA:** `bbe494e7ba127b560aba87d233551e53f1ab78de`.
+- **Evidence:** `C8.1b-draft02-evidence.zip`, путь на машине разработчика `E:\\godot\\QA-Results\\C8.1b\\20261205-111338-747\\C8.1b-draft02-evidence.zip`.
+- **Evidence SHA-256:** `941c565678f8c9cec64e3caea5a753cca6c19431c8eb2bafd571262d3acc3b20`.
+- **Archive integrity:** ZIP CRC PASS; внутренний `SHA256SUMS.txt` PASS.
+- **Runtime coverage:** 4 профиля, 30 окон по 10 секунд, 5 минут измерения, exact 1000 alive, zero target violations, 100% target hold.
+- **Supporting checks:** base/candidate import PASS, parse PASS, reference byte-exact PASS, offline checks PASS, runtime processes exit code 0, no runtime error markers found.
+- **Verdict:** **PASS WITH RISKS**. QA evidence-check закрыт в указанной области.
+- **Ограничения verdict:** архив не является доказательством Release runtime, отдельной natural-spawner endurance и performance certification. Runner metadata содержит устаревшую маркировку one-minute revision. Эти ограничения не отменяют закрытие данного evidence-check.
+- **Authority boundary:** запись не принимает milestone вместо руководителя и не изменяет `coordination/`, developer STATE или игровой код.
+- **Следующий владелец:** координатор регистрирует этот QA-результат в `coordination/TASKS.md`, `coordination/RESOURCE_INDEX.md` и `coordination/DEV_LOG.md`, если это требуется текущим workflow.
