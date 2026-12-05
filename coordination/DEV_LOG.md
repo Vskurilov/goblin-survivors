@@ -1,6 +1,6 @@
 # Beard ’n’ Horde — журнал разработки и решений
 
-Версия 1.13 | 05.12.2026 | Ответственный: координатор. Журнал добавляется по событиям, а не переписывается задним числом.
+Версия 1.14 | 05.12.2026 | Ответственный: координатор. Журнал добавляется по событиям, а не переписывается задним числом.
 
 ## Источники и достоверность
 
@@ -823,3 +823,11 @@ Developer corrects the two aggregate duration checks, adds offline regression co
 - QA must independently inspect the exact candidate and evidence, including the actual `FAIL_STRICT` Full result and known `DEBT-QA-003`; assertions remain enabled. Only QA may publish a QA verdict in `qa/`; only the project owner accepts/integrates.
 - Release runtime, dedicated Performance, integration and manager acceptance remain separate NOT RUN / NOT DONE gates unless the owner explicitly revises the task criteria. No game code or QA verdict was changed.
 - Open debts remain `DEBT-QA-003`, `QA-NATIVE-001`, `QA-LIFECYCLE-001`, `PERF-C8.1a`; `PERF-PRE-GAMEPLAY-001` remains mandatory; C8.2 remains deferred.
+## 05.12.2026 — QA-C8.1b-EVIDENCE-001: independent High-Density Endurance evidence verdict
+
+- QA published [QA-C8.1b-EVIDENCE-001](../qa/reports/C8.1/QA-C8.1b-EVIDENCE-001.md), commit `018748966123efef3a7d99f252ad333fb77e358e`; QA_STATE §17 records the same checkpoint. Verdict: **PASS WITH RISKS**; QA evidence-check **CLOSED**. Scope is only the five-minute Windows high-density endurance archive RES-014 and game/base SHA `bbe494e7ba127b560aba87d233551e53f1ab78de`.
+- QA confirms ZIP CRC/internal SHA256SUMS, base/candidate import and parse, reference byte-exact check, offline runner tests, 4/4 runtime process exits, four profiles × 30 windows, five minutes, exact 1,000 alive, zero violations, 100% target hold and no runtime error markers. Evidence SHA-256 `941c565678f8c9cec64e3caea5a753cca6c19431c8eb2bafd571262d3acc3b20`.
+- Explicit report limitations: DEBUG-editor evidence only; not Release runtime, natural-spawner endurance or performance certification. Runner metadata retains a one-minute revision label. Current GDScript high load is noted without a PASS/FAIL performance threshold. QA report identifies Windows 10 / Intel i5-9400F / RTX 4060; Developer/Coordinator runtime record identifies Windows 11 build 22631. This environment-description discrepancy is recorded for reconciliation, not silently resolved.
+- This QA evidence-check does not close full QA-C8.1b-FINAL or accept the milestone. Draft-02.4e Full remains `FAIL_STRICT` by `DEBT-QA-003`; 2.4h `same_backend`, `strict_cross_backend`, `known_baseline_exact` remain NOT RUN; Release, Performance, natural-spawner endurance, integration and owner acceptance are outside this evidence verdict.
+- Coordinator registered the QA report as RES-015, updated TASKS v3.9 (separate closed evidence-check row; full QA remains PARTIAL/PENDING/BLOCKED), and kept DEV-C8.1b open pending the owner's final decision. RESOURCE_INDEX v2.7 records RES-014's scoped QA verdict and RES-015. Project entrypoint and coordinator STATE are being synchronized separately.
+- Authority: QA report is not edited by coordinator; no game code, QA STATE, Developer STATE, QA README, Drive sharing, ownership or retention was changed by coordinator. Only `coordination/` records are updated.
