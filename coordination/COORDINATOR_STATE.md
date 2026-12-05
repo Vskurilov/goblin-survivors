@@ -1,10 +1,10 @@
 # COORDINATOR_STATE — рабочее состояние координатора
 
-**Дата checkpoint:** 2026-12-04 (Draft-02.4f High-Density runtime review; main HEAD at review start: ad827e1a816f6e212fa9a3f66c772197b00bc73f).  
+**Дата checkpoint:** 2026-12-05 (Draft-02.4g/2.4h High-Density runtime review; main HEAD at review start: 76da8a7c483745fdaad1a1c899bce5002e9ec261).  
 **Роль / владелец:** координатор.  
-**Последний проверенный административный HEAD до checkpoint:** ad827e1a816f6e212fa9a3f66c772197b00bc73f.  
+**Последний проверенный административный HEAD до checkpoint:** `76da8a7c483745fdaad1a1c899bce5002e9ec261`.  
 **Последний подтверждённый игровой SHA:** bbe494e7ba127b560aba87d233551e53f1ab78de.  
-**Предыдущий blob STATE:** 95abd4a3843645a8d60d4d6e87ce0b7be8001faf.  
+**Предыдущий blob STATE:** `c6ce3774cb73a8f25b3d53f907e5241c85b0bff2`.  
 **Разрешённый путь:** coordination/COORDINATOR_STATE.md — единственный STATE, который обновляет координатор.
 
 > Навигационный снимок. GitHub main — источник фактического состояния; TASKS.md — канонический реестр; DEV_LOG.md — журнал решений. Исторический STATE до DEC-014 доступен в [родительском коммите](https://github.com/Vskurilov/goblin-survivors/blob/3e08f06c48220d24ad9bcfa1ee64dc9ec03b4e6d/coordination/COORDINATOR_STATE.md).
@@ -479,3 +479,31 @@ TASKS, RESOURCE_INDEX and PROJECT_ENTRYPOINT are synchronized. No game code, QA 
 - DEV_LOG v1.11 records the runtime findings and correction required.
 - PROJECT_ENTRYPOINT v1.8 refreshes the current project snapshot; its ChatGPT Project Files mirror remains static and requires manual replacement by the project lead.
 - Developer and QA STATE files were not edited; their owners retain their write paths.
+
+## 22. Draft-02.4g / Draft-02.4h runtime review and coordination sync — 05.12.2026
+
+### 22.1. Git and authority boundary
+
+- Review start main HEAD: `76da8a7c483745fdaad1a1c899bce5002e9ec261`; game/base SHA: `bbe494e7ba127b560aba87d233551e53f1ab78de`; compare 179 ahead / 0 behind. Changed paths are limited to coordination/, plans/DEVELOPER_STATE.md and qa/; no game source files changed.
+- Developer STATE §27–29 supplies the latest Draft-02.4g/2.4h technical evidence. Its top-level header and §1 still describe Draft-02.4g runtime pending; §29 contains the newer 2.4h smoke result. This owner STATE summary inconsistency is recorded for Developer to reconcile; coordinator did not edit it.
+- QA_STATE remains owner-maintained and was not edited. Its ADM-013 OPEN statement reflects its earlier checkpoint and is superseded by this coordinator's §20.4 closeout; ADM-013 remains CLOSED / PASS WITH RISKS.
+
+### 22.2. Draft-02.4g Endurance-Density runtime
+
+- Run `20261205-093216-913`; evidence archive 406,065 bytes, SHA-256 `6be63ef17a53eda4d1ee36bb3f1776454f03f0cda0512d5f90ed2f9b968063d8`; Developer reports ZIP CRC PASS and SHA256SUMS 63/63. No Drive ID is recorded for the run archive in DEVELOPER_STATE.
+- All four profile processes exit 0; offline suites 62/62 PASS. Every profile has 30 complete rows, exact 1000 alive, zero violations, and alive_samples=window_ticks. Current GDScript records 18,011 samples (19×600 + 11×601); all per-profile validators PASS.
+- Overall Runner report is `BLOCKED_OR_FAILED` due a profile-key mismatch between orchestration (`endurance-density-{label}`) and canonical report-builder keys. This is a Runner report-assembly defect; it is not evidence of population loss or a production gameplay defect.
+
+### 22.3. Draft-02.4h one-minute smoke
+
+- Kit Drive ID `1lJx6pz-o79_UJKZodXgNqqTwPZWqOvk8`; 4,740,226 bytes; SHA-256 `8d8efcff2505052f6e5ee72177389cef5296c31d141209ed6b029c79eef373d0`. Coordinator metadata readback confirms `application/zip`, exact size/SHA and Handoffs parent. Developer reports CRC PASS, SHA256SUMS 54/54, manifest inventory 53/53 and offline 70/70 PASS.
+- Run `20261205-103628-048`; evidence archive 153,611 bytes, SHA-256 `fa5dc27653c60dd4a385331f877e84b89afe560ce0464cc352fda49907d4c196`; explicitly CHAT-LOCAL / NOT ARCHIVED. Coordinator did not upload or move it.
+- Top-level report `PASS_HIGH_DENSITY_SMOKE_ONLY`; four profiles × six complete rows, exact 1000 alive, zero violations. Current GDScript has 3,603 observed samples within the 600–601 per-window allowance. This is one-minute fixed-density smoke only, not five-minute Endurance; the population is pre-spawned/immortal and the normal spawner is stopped.
+- Historical and Current resource pools differ; DEBUG sidecars are descriptive only, not comparable performance evidence, Release proof or a 60-FPS verdict.
+
+### 22.4. Coordination updates and next gate
+
+- RESOURCE_INDEX v2.5 registers Draft-02.4g as RES-012 and Draft-02.4h kit as RES-013; Drive metadata matches MIME, size and SHA. TASKS v3.7, DEV_LOG v1.12 and PROJECT_ENTRYPOINT v1.9 record the current status. Project Files mirror is static and requires manual replacement by the project lead.
+- Next gate: fresh five-minute `endurance-density` on Draft-02.4h; verify all four profiles, 30 complete rows/profile, per-window 600–601 ticks, exact 1000 population, zero violations and CSV/report reconciliation. Do not treat one-minute smoke as Endurance.
+- Release runtime, dedicated Performance suite, independent QA, integration and owner acceptance remain NOT RUN / NOT DONE. `DEBT-QA-003`, `QA-NATIVE-001`, `QA-LIFECYCLE-001`, `PERF-C8.1a` remain OPEN; `PERF-PRE-GAMEPLAY-001` remains mandatory; C8.2 remains deferred.
+- ADM-013 remains CLOSED 04.12.2026 — PASS WITH RISKS. No game code, Developer STATE, QA STATE/verdict, Drive sharing, ownership or retention changed.
