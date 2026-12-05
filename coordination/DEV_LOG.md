@@ -1,6 +1,6 @@
 # Beard ’n’ Horde — журнал разработки и решений
 
-Версия 1.14 | 05.12.2026 | Ответственный: координатор. Журнал добавляется по событиям, а не переписывается задним числом.
+Версия 1.15 | 05.12.2026 | Ответственный: координатор. Журнал добавляется по событиям, а не переписывается задним числом.
 
 ## Источники и достоверность
 
@@ -829,5 +829,5 @@ Developer corrects the two aggregate duration checks, adds offline regression co
 - QA confirms ZIP CRC/internal SHA256SUMS, base/candidate import and parse, reference byte-exact check, offline runner tests, 4/4 runtime process exits, four profiles × 30 windows, five minutes, exact 1,000 alive, zero violations, 100% target hold and no runtime error markers. Evidence SHA-256 `941c565678f8c9cec64e3caea5a753cca6c19431c8eb2bafd571262d3acc3b20`.
 - Explicit report limitations: DEBUG-editor evidence only; not Release runtime, natural-spawner endurance or performance certification. Runner metadata retains a one-minute revision label. Current GDScript high load is noted without a PASS/FAIL performance threshold. QA report identifies Windows 10 / Intel i5-9400F / RTX 4060; Developer/Coordinator runtime record identifies Windows 11 build 22631. This environment-description discrepancy is recorded for reconciliation, not silently resolved.
 - This QA evidence-check does not close full QA-C8.1b-FINAL or accept the milestone. Draft-02.4e Full remains `FAIL_STRICT` by `DEBT-QA-003`; 2.4h `same_backend`, `strict_cross_backend`, `known_baseline_exact` remain NOT RUN; Release, Performance, natural-spawner endurance, integration and owner acceptance are outside this evidence verdict.
-- Coordinator registered the QA report as RES-015, updated TASKS v3.9 (separate closed evidence-check row; full QA remains PARTIAL/PENDING/BLOCKED), and kept DEV-C8.1b open pending the owner's final decision. RESOURCE_INDEX v2.7 records RES-014's scoped QA verdict and RES-015. Project entrypoint and coordinator STATE are being synchronized separately.
+- Coordinator registered the QA report as RES-015, updated TASKS v3.9 (separate closed evidence-check row; full QA remains PARTIAL/PENDING/BLOCKED), and kept DEV-C8.1b open pending the owner's final decision. RESOURCE_INDEX v2.7 records RES-014's scoped QA verdict and RES-015. Project entrypoint v2.1 and COORDINATOR_STATE §24 have now been synchronized; TASKS v3.9 and RESOURCE_INDEX v2.7 are readback-verified.
 - Authority: QA report is not edited by coordinator; no game code, QA STATE, Developer STATE, QA README, Drive sharing, ownership or retention was changed by coordinator. Only `coordination/` records are updated.
