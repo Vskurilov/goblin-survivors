@@ -1,11 +1,11 @@
 # DEVELOPER_STATE — рабочее состояние разработчика
 
-**Дата checkpoint:** 2026-12-05 (Draft-02.4g Runner tick-accounting correction prepared; offline 62/62 PASS; Windows/Godot runtime pending)  
+**Дата checkpoint:** 2026-12-05 (Draft-02.4h five-minute High-Density Endurance verified; archive and report reconciliation PASS)  
 **Роль:** разработчик и соавтор  
 **Владелец:** разработчик  
-**Последний проверенный main HEAD до STATE-коммита:** `3e8b2b9bed4606dba5556287a47f491c632b3d84`  
+**Последний проверенный main HEAD до STATE-коммита:** `cf3613c90b7a5624e91d3253eac874782dac50de`  
 **Базовый SHA игрового кода C8.1b:** `bbe494e7ba127b560aba87d233551e53f1ab78de`  
-**Игровой кандидат:** game patch Draft-02.4e/2.4f/2.4g остаётся byte-identical, не интегрирован; текущий внешний Runner kit Draft-02.4g `DRAFT-02.4g-LONG-FIGHT-TICK-ACCOUNTING`. Candidate blob `scripts/debug/stress_test.gd`: `ad5e90f99f0b12c32ca0416bacce043ce51e05c1`. Source SHA-256: `1330729aff564ca68a8a21e6662ca1ea14d9f34fa09d66a66deb6ed0f8ce7f72`. Game patch SHA-256: `67dcb4b0a759ddf4c5c47a485ccb38b3e62a14a8489bd6485e41ee054d8198f0`. Единственный patch target — `scripts/debug/stress_test.gd`.
+**Игровой кандидат:** game patch Draft-02.4h остаётся byte-identical и не интегрирован. Runner kit revision `DRAFT-02.4h-ONE-MINUTE-HIGH-DENSITY-SMOKE`. Source SHA-256 `1330729aff564ca68a8a21e6662ca1ea14d9f34fa09d66a66deb6ed0f8ce7f72`. Game patch SHA-256 `67dcb4b0a759ddf4c5c47a485ccb38b3e62a14a8489bd6485e41ee054d8198f0`. Единственный patch target — `scripts/debug/stress_test.gd`.
 
 > Это краткий технический снимок. Предыдущий checkpoint до runtime сохранён в Git history: [STATE commit 56c9e89](https://github.com/Vskurilov/goblin-survivors/commit/56c9e89a4bd8aa55f172071463f261478ae4360b). Исторические ревизии Draft-02.4a/b/c не перезаписываются.
 
@@ -1451,3 +1451,32 @@ All four CSVs have 30 complete rows. Every row has window_complete=1, config_cha
 - Current TASKS v3.6 and RESOURCE_INDEX v2.4 still describe Draft-02.4f / RES-011 as the latest registered C8.1b evidence. This is a coordination registry synchronization item for the coordinator; Developer does not edit coordination/ or QA-owned files.
 - Developer updates only `plans/DEVELOPER_STATE.md`; no game integration, QA verdict, release/performance claim or owner acceptance is made.
 
+
+## 30. Draft-02.4h five-minute High-Density Endurance evidence (05.12.2026)
+
+- **Evidence input:** archive requested as C8.1b-draft02-evidence(20261205-084302).zip. The available attachment named C8.1b-draft02-evidence(20261205-085452).zip is byte-identical. Size is 403,926 bytes. ZIP SHA-256 is 941c565678f8c9cec64e3caea5a753cca6c19431c8eb2bafd571262d3acc3b20. ZIP CRC test passed. Internal SHA256SUMS.txt has 63 entries for 63 payload files and every digest matches. The archive was uploaded to Developer Handoffs as Drive file 1RJKW429xOJ_NcR7K6roSAdRqK4w6Ef7f, size 403,926 bytes.
+
+- **Runtime identity:** base bbe494e7ba127b560aba87d233551e53f1ab78de. Godot 4.6.3.stable.steam.7d41c59c4. Windows 10.0.22631. Executable mode is DEBUG editor. The report explicitly contains no Release proof. Candidate reference check is PASS_BYTE_EXACT. Scope is limited to debug stress infrastructure. Production gameplay, C++, DLL, Main.tscn and resources were not changed.
+
+| Profile | Complete windows | Physics ticks per window | Total ticks and alive samples | Exact 1,000 alive | Violations |
+|---|---:|---|---:|---:|---:|
+| Historical Native | 30 | 600 each | 18,000 | PASS | 0 |
+| Historical GDScript | 30 | 600 each | 18,000 | PASS | 0 |
+| Current Native | 30 | 600 each | 18,000 | PASS | 0 |
+| Current GDScript | 30 | 23 × 600 and 7 × 601 | 18,007 | PASS | 0 |
+
+- Every profile has 30 complete CSV rows. Every row has window_ticks in the allowed range 600–601. Every row has alive_samples == window_ticks, alive_min == alive_max == alive_avg == 1000, zero target violations and 100% target hold. The report totals, CSV totals and analysis JSON agree. The current GDScript profile is the only one with allowed 601-tick windows.
+
+- The four frame sidecars are present and reconcile with their analysis JSON. Their counts are Historical Native 18,000, Historical GDScript 9,000, Current Native 18,000 and Current GDScript 9,682. These are rendered frames containing physics work, not physics-tick counts, so the different counts do not contradict the CSV totals.
+
+- Base import and parse, candidate import and parse, and all four runtime processes exited with code 0. Runtime process records have timeout=false. Runtime stderr files are empty. Each Godot log contains C8.1b STRESS_RESULT status=PASS rows=30. No script error, fatal error, crash, timeout or failed marker was found in the inspected Godot logs. Offline tests recorded PASS for every packaged test, with the full package contract at 70/70 PASS.
+
+- **Full Runner result:** top-level report.json.status = PASS_HIGH_DENSITY_ENDURANCE_ONLY. The high_density_endurance section is PASS_HIGH_DENSITY_ENDURANCE with classification ENDURANCE, five minutes, 30 rows per profile, 18,000 nominal samples per profile and exact-target semantics. This is a successful five-minute High-Density Endurance suite result. It is not an all-suite Runner pass. Same-backend parity, strict cross-backend parity and known-baseline exact checks are NOT_RUN.
+
+- **Gates still open:** Release runtime, dedicated Performance suite, independent QA and owner integration or acceptance remain NOT RUN or NOT DONE. Draft-02.4e Full remains FAIL_STRICT under DEBT-QA-003. Open debts remain DEBT-QA-003, QA-NATIVE-001, QA-LIFECYCLE-001 and PERF-C8.1a. PERF-PRE-GAMEPLAY-001 remains mandatory and C8.2 remains deferred.
+
+### 30.1. Developer verdict and next gate
+
+- Developer verdict is **PASS for the requested five-minute DEBUG High-Density Endurance evidence**. The report is internally consistent across ZIP integrity, checksums, four profiles, all 30 windows per profile, physics ticks, population samples, CSV, analysis JSON, report JSON, logs and process exit records.
+- This result does not provide a Release or performance verdict and does not close the listed technical debts.
+- Next step is independent QA review of this exact evidence and coordinator registration of the new archive. After that, the owner decides whether to run the separate Release and dedicated Performance gates. No gameplay patch integration is authorized by this result.
