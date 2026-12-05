@@ -1,6 +1,6 @@
 # Beard ’n’ Horde — журнал разработки и решений
 
-Версия 1.12 | 05.12.2026 | Ответственный: координатор. Журнал добавляется по событиям, а не переписывается задним числом.
+Версия 1.13 | 05.12.2026 | Ответственный: координатор. Журнал добавляется по событиям, а не переписывается задним числом.
 
 ## Источники и достоверность
 
@@ -798,3 +798,28 @@ Developer corrects the two aggregate duration checks, adds offline regression co
 - Next technical gate: a separate fresh five-minute `endurance-density` run on Draft-02.4h. The one-minute smoke must not be relabelled as Endurance. After that, obtain the complete developer handoff and independent QA; Release runtime, dedicated Performance suite, integration and owner acceptance remain separate NOT RUN / NOT DONE gates.
 - `DEBT-QA-003`, `QA-NATIVE-001`, `QA-LIFECYCLE-001` and `PERF-C8.1a` remain OPEN; `PERF-PRE-GAMEPLAY-001` remains mandatory; C8.2 remains deferred. Draft-02.4e Full remains `FAIL_STRICT` by `DEBT-QA-003`.
 - ADM-013 remains CLOSED 04.12.2026 — PASS WITH RISKS. It is not reopened by C8.1b technical status. No game code, Developer STATE, QA STATE/verdict, Drive permissions, ownership or retention was changed by coordinator.
+## 05.12.2026 — Draft-02.4h five-minute High-Density Endurance coordinator verification
+
+### Evidence and integrity
+
+- Developer STATE §30 reports run `20261205-111338-747`, suite `endurance-density`, top-level `PASS_HIGH_DENSITY_ENDURANCE_ONLY`, classification `ENDURANCE`, 5.0 minutes/profile. Runtime: Windows 11 build 22631, Godot 4.6.3, DEBUG editor; no Release proof.
+- Evidence ZIP in `03_DEVELOPMENT/Handoffs`: `C8.1b-draft02-evidence(20261205-084302).zip`; Drive ID `1RJKW429xOJ_NcR7K6roSAdRqK4w6Ef7f`; 403,926 bytes; SHA-256 `941c565678f8c9cec64e3caea5a753cca6c19431c8eb2bafd571262d3acc3b20`. Coordinator downloaded the raw Drive bytes; actual size and SHA match metadata. ZIP CRC PASS (64 entries); `SHA256SUMS.txt` 63/63 PASS.
+- Candidate identity: game base `bbe494e7ba127b560aba87d233551e53f1ab78de`; candidate source SHA-256 `1330729aff564ca68a8a21e6662ca1ea14d9f34fa09d66a66deb6ed0f8ce7f72`; patch SHA-256 `67dcb4b0a759ddf4c5c47a485ccb38b3e62a14a8489bd6485e41ee054d8198f0`. Source inventory has 255 Base / 255 Candidate paths; no additions/removals; only changed tracked path is `scripts/debug/stress_test.gd`; reference check is byte-exact.
+- All four CSVs independently checked: 30 rows/profile; all rows complete; `config_changed=0`; `window_ticks` 600–601; `alive_samples=window_ticks`; `alive_min=alive_max=alive_avg=1000`; `alive_target_violations=0`; `alive_target_hold_pct=100`. Profile totals: Historical Native 18,000; Historical GDScript 18,000; Current Native 18,000; Current GDScript 18,007 (23×600 + 7×601). Four runtime process records exit 0 with no timeout. Four Endurance Godot logs contain no ERROR/SCRIPT ERROR/Parse Error/WARNING markers. Offline package suites report 70/70 PASS.
+
+### Gate interpretation
+
+- Confirmed: the five-minute High-Density Endurance subgate is PASS. This does not close DEV-C8.1b as a whole.
+- `report.json` explicitly records `same_backend=NOT_RUN`, `strict_cross_backend=NOT_RUN`, `known_baseline_exact=NOT_RUN`; mode is DEBUG editor. The result is not a Full suite verdict, Release proof or performance verdict.
+- Draft-02.4e Extended is reported `PASS_EXTENDED_INTERACTIVE_SMOKE_ONLY`; Draft-02.4e Full remains `FAIL_STRICT` (same-backend PASS; strict cross-backend parity FAIL in Mixed/Pack/Mortal AD/BC by known `DEBT-QA-003`). Do not suppress or relabel this result.
+- The 2.4h kit's embedded `HANDOFF-DRAFT-02-4H-RU.md` is stale: it says Windows/Godot smoke and five-minute Endurance are NOT RUN. The newer Developer STATE §30 supersedes that status, but the owner handoff artifact still requires a refreshed version.
+- Google Drive searches for Draft-02.4e Extended run `20261204-211448-237`, Full run `20261204-212142-064` and Endurance bundle `20261204-221530-593` returned no matches. Their raw archives are not available in canonical Drive for independent QA readback. The 2.4h evidence archive contains the five-minute Endurance package and patch, not these earlier raw archives.
+- The 2.4h report's `runner_revision` string is `DRAFT-02.4h-ONE-MINUTE-HIGH-DENSITY-SMOKE`, while `metadata.suite`, `report.suite` and the high-density contract identify a five-minute `endurance-density` suite. Runtime content supports the 5-minute contract, but QA must review and explicitly document this provenance/label mismatch.
+
+### Coordination decision / next gate
+
+- Registered the new evidence as RES-014 in RESOURCE_INDEX v2.6 after metadata and raw-byte verification. TASKS v3.8 records the High-Density Endurance subgate PASS and keeps DEV-C8.1b OPEN / NOT QA READY / NOT ACCEPTED.
+- QA-C8.1b-FINAL remains PENDING / NOT STARTED: no independent C8.1b report or verdict exists in `qa/`. Before QA, Developer must refresh the stale handoff and preserve/upload the exact 2.4e Extended/Full raw evidence. Current TASKS also requires Performance evidence; Developer STATE §30 frames Performance as a separate owner decision after QA. This requirement mismatch is left explicit for the project owner; coordinator does not silently waive it.
+- QA must independently inspect the exact candidate and evidence, including the actual `FAIL_STRICT` Full result and known `DEBT-QA-003`; assertions remain enabled. Only QA may publish a QA verdict in `qa/`; only the project owner accepts/integrates.
+- Release runtime, dedicated Performance, integration and manager acceptance remain separate NOT RUN / NOT DONE gates unless the owner explicitly revises the task criteria. No game code or QA verdict was changed.
+- Open debts remain `DEBT-QA-003`, `QA-NATIVE-001`, `QA-LIFECYCLE-001`, `PERF-C8.1a`; `PERF-PRE-GAMEPLAY-001` remains mandatory; C8.2 remains deferred.
