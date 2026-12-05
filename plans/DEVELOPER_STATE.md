@@ -12,18 +12,18 @@
 ## 1. Текущая позиция
 
 - **Активный срез:** DEV-C8.1b / P1, согласованный вариант B по DEC-013.
-- **Стадия:** Draft-02.4e Windows evidence: Extended `PASS_EXTENDED_INTERACTIVE_SMOKE_ONLY`; Full `FAIL_STRICT` по известному `DEBT-QA-003` (same-backend PASS); Natural Endurance `PASS_ENDURANCE_SMOKE_ONLY`; High-Density 1000 population PASS. Draft-02.4f Windows Endurance-Density завершился `BLOCKED_OR_FAILED` на aggregate duration guard, хотя все четыре stress processes выдали `STRESS_RESULT PASS rows=30`, все CSV содержат 30 complete rows и ровно 1000 alive на каждом записанном physics tick; Current GDScript имеет 18,005 samples / 300.085 sec (25 окон × 600, 5 × 601), остальные профили — 18,000 / 300 sec. Metadata и report suite contract содержат nominal 18,000; top-level summary отсутствует из-за раннего abort. Root cause и корректировка зафиксированы в §26. Draft-02.4g — Runner-only исправление: aggregate duration проверяется по сумме per-window tick bounds; 600/601 PASS, 602/missing/incomplete/CSV-report mismatch FAIL. Offline 2.4g: `62/62 PASS`; Windows/Godot runtime — `NOT RUN`. Game patch/source остаётся неизменным. Orc в 5/6 Natural Endurance GDScript boundary snapshots не является pool defect: Orc спавнится вне измерительного интервала; High-Density round-robin подтвердил все шесть Historical типов. Последние DEBUG sidecars при 1000: Historical Native mean/P99/max 5.104/10.771/16.384 ms; Historical GDScript 47.733/54.124/61.102 ms (100% >16.67 ms); Current Native 4.825/5.802/7.858 ms; Current GDScript 23.162/34.110/37.514 ms (82.30% >16.67 ms; 7.56% >33.33 ms). Это descriptive DEBUG evidence, не performance verdict и не Release proof. Release runtime, dedicated Performance suite, independent QA и integration/acceptance не подтверждены. Кандидат не QA READY, не интегрирован, не принят.
-- **Scope:** debug stress infrastructure + внешний воспроизводимый A/B harness; Historical / Current / Custom без фиксированного лимита типов; Inspector/CLI; Interactive/Benchmark; функциональные проверки, строгие сравнения, CSV/traces и sensitivity controls.
-- **Non-scope:** production gameplay, Main.tscn, игровые ресурсы/формулы/контракты, C++, Debug/Release DLL, QA assertions. GDScript fallback сохраняется.
-- **Следующий gate:** руководитель запускает свежий Draft-02.4g `endurance-density` на Windows/Godot. Проверить четыре профиля, 30 complete windows/profile, per-row `alive_samples == window_ticks`, exact 1000 alive на каждом physics tick, согласованность CSV/report и nominal expected samples: 18,000 для 5.0 минут; 18,036 для 5.01 минут / 31 окна. Передать новый evidence ZIP + SHA-256 разработчику для анализа. До runtime не объявлять исправление проверенным. Draft-02.4e Full `FAIL_STRICT` по DEBT-QA-003 не маскировать. Release, dedicated Performance, independent QA и integration остаются отдельными gates.
+- **Стадия:** Draft-02.4h five-minute High-Density Endurance completed. The four profiles produced 30 complete windows each. Every physics tick held exactly 1,000 alive enemies with zero target violations. Top-level report status is PASS_HIGH_DENSITY_ENDURANCE_ONLY. This is DEBUG evidence only. Release runtime, dedicated Performance suite, independent QA and integration or acceptance remain open.
+- **Historical controls:** Draft-02.4e Full remains FAIL_STRICT under DEBT-QA-003. Draft-02.4f and Draft-02.4g aggregate-duration and report-assembly defects are historical findings covered by later Runner corrections. The one-minute Draft-02.4h smoke remains a separate smoke result and is not substituted for the five-minute result.
+- **Scope:** debug stress infrastructure plus the external reproducible A/B harness. Production gameplay, Main.tscn, resources, formulas, contracts, C++, DLLs and QA assertions are outside scope. GDScript fallback remains.
+- **Current evidence:** archive CRC and SHA256SUMS pass. CSV, samples, ticks, analysis JSON and report JSON reconcile for all four profiles. Process records and Godot logs pass. Full details are in §30.
+- **Next gate:** independent QA reviews the exact evidence and the coordinator registers it. Release and dedicated Performance remain separate gates. The owner alone decides integration and acceptance.
 
 ## 2. Активная задача
 
-- **ID:** DEV-C8.1b из [TASKS.md](../coordination/TASKS.md); актуальные административные записи — TASKS v3.6 и RESOURCE_INDEX v2.4 (RES-011 регистрирует Draft-02.4f runtime evidence). Координатор владеет coordination/; разработчик их не изменяет.
-- **Цель/критерии:** согласованный вариант B; debug stress infrastructure + внешний воспроизводимый A/B harness; сохранить строгую функциональную проверку, Native/GDScript и GDScript fallback; получить Extended/Full/Performance/Endurance evidence; обязательный High-Density Endurance-1000; передать точный кандидат/evidence независимому QA.
-- **Согласование:** руководитель, 03.12.2026, DEC-013, вариант B; обязательный 1000-alive endurance дополнительно подтверждён руководителем в текущем чате.
-- **Текущий кандидат:** внешний Runner kit Draft-02.4g `DRAFT-02.4g-LONG-FIGHT-TICK-ACCOUNTING`; game patch/source byte-identical к Draft-02.4e/2.4f; game base `bbe494e7ba127b560aba87d233551e53f1ab78de`; only patch target `scripts/debug/stress_test.gd`. Offline 62/62 PASS; 2.4g Windows/Godot runtime NOT RUN. Предыдущий 2.4f runtime BLOCKED_OR_FAILED по aggregate-duration validation.
-- **Зависимости:** Windows/Godot runtime на ПК руководителя; после evidence — независимый QA на точных SHA кандидата/evidence; интеграция исключительно руководителем.
+- **ID:** DEV-C8.1b из TASKS.md. Координатор владеет coordination/ и обновляет административный реестр. Разработчик изменяет только plans/DEVELOPER_STATE.md.
+- **Цель и критерии:** согласованный вариант B, debug stress infrastructure и внешний воспроизводимый A/B harness. Пятиминутный High-Density Endurance-1000 на Draft-02.4h проверен в §30.
+- **Точный кандидат:** game base bbe494e7ba127b560aba87d233551e53f1ab78de. Единственный game patch target scripts/debug/stress_test.gd. Candidate source SHA-256 1330729aff564ca68a8a21e6662ca1ea14d9f34fa09d66a66deb6ed0f8ce7f72. Patch SHA-256 67dcb4b0a759ddf4c5c47a485ccb38b3e62a14a8489bd6485e41ee054d8198f0. Candidate remains unintegrated.
+- **Зависимости:** independent QA on the exact candidate and evidence, coordinator registry update, then owner-controlled Release and Performance gates.
 
 ## 3. Последняя завершённая контрольная точка
 
@@ -1369,7 +1369,7 @@ All four CSVs have 30 complete rows. Every row has window_complete=1, config_cha
 | Package integrity / fresh extraction | PASS |
 | Windows PowerShell smoke | NOT RUN |
 | Godot 4.6.3 one-minute smoke | NOT RUN |
-| Five-minute High-Density Endurance | NOT RUN |
+| Five-minute High-Density Endurance | PASS_HIGH_DENSITY_ENDURANCE_ONLY |
 | Release runtime | NOT RUN |
 | Dedicated Performance suite | NOT RUN |
 | Independent QA | NOT RUN |
@@ -1444,10 +1444,10 @@ All four CSVs have 30 complete rows. Every row has window_complete=1, config_cha
 | Independent QA | NOT RUN |
 | Integration / owner acceptance | NOT DONE |
 
-- Next technical gate: separate fresh `endurance-density` run for 5 minutes/profile on Draft-02.4h; this is required before claiming High-Density Endurance. Do not pass `LongFightMinutes` to the one-minute smoke mode.
+- The five-minute `endurance-density` run is complete in §30. The next technical gates are independent QA, Release runtime and dedicated Performance. Do not treat the one-minute smoke as the five-minute result.
 - Draft-02.4e Full remains `FAIL_STRICT` by `DEBT-QA-003`; do not mask or relax assertions.
 - Existing debts remain open: `DEBT-QA-003`, `QA-NATIVE-001`, `QA-LIFECYCLE-001`, `PERF-C8.1a`. `PERF-PRE-GAMEPLAY-001` remains mandatory; C8.2 remains deferred.
-- Current GitHub main HEAD before this STATE update: `d5e195ede6b1f48fa83b41d49fb9218cf24f34bc`; game/base SHA remains `bbe494e7ba127b560aba87d233551e53f1ab78de`. Compare game SHA → HEAD: 178 ahead / 0 behind; changed paths are coordination/, plans/DEVELOPER_STATE.md and qa/ only, with no gameplay source changes.
+- Current GitHub main HEAD before this STATE update: `cf3613c90b7a5624e91d3253eac874782dac50de`; game/base SHA remains `bbe494e7ba127b560aba87d233551e53f1ab78de`. The preceding administrative diff had no gameplay source changes.
 - Current TASKS v3.6 and RESOURCE_INDEX v2.4 still describe Draft-02.4f / RES-011 as the latest registered C8.1b evidence. This is a coordination registry synchronization item for the coordinator; Developer does not edit coordination/ or QA-owned files.
 - Developer updates only `plans/DEVELOPER_STATE.md`; no game integration, QA verdict, release/performance claim or owner acceptance is made.
 
@@ -1456,7 +1456,7 @@ All four CSVs have 30 complete rows. Every row has window_complete=1, config_cha
 
 - **Evidence input:** archive requested as C8.1b-draft02-evidence(20261205-084302).zip. The available attachment named C8.1b-draft02-evidence(20261205-085452).zip is byte-identical. Size is 403,926 bytes. ZIP SHA-256 is 941c565678f8c9cec64e3caea5a753cca6c19431c8eb2bafd571262d3acc3b20. ZIP CRC test passed. Internal SHA256SUMS.txt has 63 entries for 63 payload files and every digest matches. The archive was uploaded to Developer Handoffs as Drive file 1RJKW429xOJ_NcR7K6roSAdRqK4w6Ef7f, size 403,926 bytes.
 
-- **Runtime identity:** base bbe494e7ba127b560aba87d233551e53f1ab78de. Godot 4.6.3.stable.steam.7d41c59c4. Windows 10.0.22631. Executable mode is DEBUG editor. The report explicitly contains no Release proof. Candidate reference check is PASS_BYTE_EXACT. Scope is limited to debug stress infrastructure. Production gameplay, C++, DLL, Main.tscn and resources were not changed.
+- **Runtime identity:** base bbe494e7ba127b560aba87d233551e53f1ab78de. Godot 4.6.3.stable.steam.7d41c59c4. Windows-11-10.0.22631-SP0. Executable mode is DEBUG editor. The report explicitly contains no Release proof. Candidate reference check is PASS_BYTE_EXACT. Scope is limited to debug stress infrastructure. Production gameplay, C++, DLL, Main.tscn and resources were not changed.
 
 | Profile | Complete windows | Physics ticks per window | Total ticks and alive samples | Exact 1,000 alive | Violations |
 |---|---:|---|---:|---:|---:|
