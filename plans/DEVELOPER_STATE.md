@@ -1255,3 +1255,70 @@ Recomputed from raw tick-frame sidecars; milliseconds:
 - Next action: owner runs fresh Draft-02.4g `endurance-density` on Windows/Godot, verifies all four profiles, complete windows, per-row tick/sample equality, and report/CSV reconciliation; send new evidence ZIP + SHA-256 for review.
 - Draft-02.4g is a Runner-only correction, not a runtime verdict, not QA READY, not integrated and not accepted. Developer does not edit coordination/ or qa/.
 
+## 27. Draft-02.4g Windows Endurance-Density runtime evidence (05.12.2026)
+
+### 27.1. Evidence identity and integrity
+
+- Run ID: 20261205-093216-913; metadata timestamp 2026-12-05T06:32:19.419881+00:00.
+- Archive: C8.1b-draft02-evidence(20261205-065926).zip; 406,065 bytes; SHA-256 6be63ef17a53eda4d1ee36bb3f1776454f03f0cda0512d5f90ed2f9b968063d8.
+- ZIP CRC PASS; 64 entries. SHA256SUMS 63/63 matched; the only non-listed entry is SHA256SUMS.txt itself.
+- Reference check PASS_BYTE_EXACT. Candidate scripts/debug/stress_test.gd SHA-256 1330729aff564ca68a8a21e6662ca1ea14d9f34fa09d66a66deb6ed0f8ce7f72, byte-identical to expected reference.
+- Base bbe494e7ba127b560aba87d233551e53f1ab78de; Godot 4.6.3.stable.steam.7d41c59c4; Windows 11 build 22631; DEBUG editor executable (no Release proof). CPU Intel i5-9400F; GPU NVIDIA GeForce RTX 4060.
+- Base/candidate import and parse process records all exit 0 without timeout. All four endurance-density process records exit 0 without timeout. Godot logs contain no ERROR, SCRIPT ERROR, Parse Error or WARNING.
+- Offline logs: selftest 12/12, extended 9/9, analysis 6/6, interactive 16/16, Runner contract 19/19; total 62/62 PASS.
+
+### 27.2. High-density per-profile evidence
+
+All four CSVs have 30 complete rows. Every row has window_complete=1, config_changed=0, alive_min=alive_max=1000, zero target violations, and alive_samples=window_ticks.
+
+| Profile | Per-row physics ticks | Total ticks / alive samples | Population violations |
+|---|---|---:|---:|
+| Historical Native | 600 × 30 | 18,000 | 0 |
+| Historical GDScript | 600 × 30 | 18,000 | 0 |
+| Current Native | 600 × 30 | 18,000 | 0 |
+| Current GDScript | 600 × 19; 601 × 11 | 18,011 | 0 |
+
+- The 11 additional Current GDScript ticks are within the explicitly permitted 600–601 per 10-second window. They are counted in both window_ticks and alive_samples; the 601-tick allowance is therefore confirmed on actual Windows runtime data.
+- Every profile validation JSON reports status=PASS, rows=30, target_violations=0, target_hold_pct=100.0, and min/max/average alive population exactly 1000.
+- This is profile-level runtime evidence only. The complete Runner report did not pass; see 27.3.
+
+### 27.3. Runner integration defect — report blocked after all profiles completed
+
+- Top-level report.json: status=BLOCKED_OR_FAILED; error high-density report profile set mismatch.
+- All four Godot profile processes and per-profile validation completed successfully before report assembly failed.
+- Confirmed code-level cause in Draft-02.4g tools/run_ab.py: run_high_density_endurance_suite() constructs artifact name endurance-density-{label} and stores checks[name]; build_high_density_report() requires canonical keys historical-native, historical-gdscript, current-native, current-gdscript. The caller supplies prefixed keys, so strict set equality fails deterministically.
+- Existing offline tests exercise build_high_density_report() using canonical keys directly and do not exercise the orchestration caller's prefixed-key mapping. This is a missing integration regression test.
+- This is a Runner report-assembly defect, not a population/tick-accounting failure and not a production gameplay defect. No assertions should be weakened or suppressed.
+- Next developer action, after owner approval: prepare Runner-only Draft-02.4h; pass canonical profile labels to report assembly (or normalize them strictly), add a regression test covering the actual orchestration key mapping, rerun full offline regression, verify archive manifest/SHA256SUMS/patch apply-reverse, and request a fresh Windows endurance-density runtime run. Keep game patch and candidate source byte-identical.
+
+### 27.4. Descriptive DEBUG frame-sidecar observations (not a verdict)
+
+| Profile | Tick-frame weighted mean ms | Max-window P99 ms | Max frame ms | Tick-frame samples >16.67 ms | >33.33 ms |
+|---|---:|---:|---:|---:|---:|
+| Historical Native | 5.209 | 11.431 | 15.866 | 0.00% | 0.00% |
+| Historical GDScript | 48.093 | 58.676 | 64.579 | 100.00% | 100.00% |
+| Current Native | 4.841 | 6.116 | 7.647 | 0.00% | 0.00% |
+| Current GDScript | 26.932 | 35.989 | 36.998 | 89.48% | 18.62% |
+
+- Current GDScript frame sidecar has 11,131 tick-frames while physics-tick population samples are 18,011; Historical GDScript has 9,000 tick-frames and 18,000 physics-tick population samples. A tick-frame is a rendered frame containing physics work, not one physics tick; do not compare these counts as if they were the same sampling unit.
+- Measurements are one DEBUG/editor Endurance-Density run on the supplied Windows machine. They are descriptive, not a dedicated performance-suite verdict, not Release evidence and not a 60-FPS guarantee.
+
+### 27.5. Gate status and boundaries
+
+| Gate | Draft-02.4g status |
+|---|---|
+| ZIP integrity / reference check | PASS |
+| Base/candidate import and parse | PASS |
+| Four profile process exits | PASS |
+| Four per-profile 1000-population validations | PASS |
+| Per-window 600–601 tick accounting | PASS |
+| Top-level high-density report assembly | FAIL — profile key mismatch |
+| Overall Endurance-Density Runner status | BLOCKED_OR_FAILED |
+| Release runtime | NOT RUN |
+| Dedicated Performance suite | NOT RUN |
+| Independent QA | NOT RUN |
+| Integration / owner acceptance | NOT DONE |
+
+- Existing open debts remain open: DEBT-QA-003, QA-NATIVE-001, QA-LIFECYCLE-001, PERF-C8.1a. PERF-PRE-GAMEPLAY-001 remains mandatory; C8.2 remains deferred. No production code change, integration or acceptance is authorized.
+- Developer did not modify the uploaded evidence archive or game source. Next step is Runner-only 2.4h correction after owner approval.
+
