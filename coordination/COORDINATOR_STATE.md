@@ -1,10 +1,10 @@
 # COORDINATOR_STATE — рабочее состояние координатора
 
-**Дата checkpoint:** 2026-12-05 (Draft-02.4g/2.4h High-Density runtime review; main HEAD at review start: 76da8a7c483745fdaad1a1c899bce5002e9ec261).  
+**Дата checkpoint:** 2026-12-05 (Draft-02.4h five-minute High-Density Endurance evidence verification and C8.1b closure-readiness review; main HEAD at review start: `28b62c2534ea300c062033ccb442652944243347`).  
 **Роль / владелец:** координатор.  
-**Последний проверенный административный HEAD до checkpoint:** `76da8a7c483745fdaad1a1c899bce5002e9ec261`.  
+**Последний проверенный административный HEAD до checkpoint:** `92b7de8cf2c2fe72c47739e12de160274d40d8ff`.  
 **Последний подтверждённый игровой SHA:** bbe494e7ba127b560aba87d233551e53f1ab78de.  
-**Предыдущий blob STATE:** `c6ce3774cb73a8f25b3d53f907e5241c85b0bff2`.  
+**Предыдущий blob STATE:** `23c3c38b1524ba44995636d9778fe59fc87074cb`.  
 **Разрешённый путь:** coordination/COORDINATOR_STATE.md — единственный STATE, который обновляет координатор.
 
 > Навигационный снимок. GitHub main — источник фактического состояния; TASKS.md — канонический реестр; DEV_LOG.md — журнал решений. Исторический STATE до DEC-014 доступен в [родительском коммите](https://github.com/Vskurilov/goblin-survivors/blob/3e08f06c48220d24ad9bcfa1ee64dc9ec03b4e6d/coordination/COORDINATOR_STATE.md).
@@ -507,3 +507,34 @@ TASKS, RESOURCE_INDEX and PROJECT_ENTRYPOINT are synchronized. No game code, QA 
 - Next gate: fresh five-minute `endurance-density` on Draft-02.4h; verify all four profiles, 30 complete rows/profile, per-window 600–601 ticks, exact 1000 population, zero violations and CSV/report reconciliation. Do not treat one-minute smoke as Endurance.
 - Release runtime, dedicated Performance suite, independent QA, integration and owner acceptance remain NOT RUN / NOT DONE. `DEBT-QA-003`, `QA-NATIVE-001`, `QA-LIFECYCLE-001`, `PERF-C8.1a` remain OPEN; `PERF-PRE-GAMEPLAY-001` remains mandatory; C8.2 remains deferred.
 - ADM-013 remains CLOSED 04.12.2026 — PASS WITH RISKS. No game code, Developer STATE, QA STATE/verdict, Drive sharing, ownership or retention changed.
+## 23. Draft-02.4h five-minute High-Density Endurance and C8.1b closure-readiness review — 05.12.2026
+
+### 23.1. Git and authority boundary
+
+- Review began at main HEAD `28b62c2534ea300c062033ccb442652944243347`; game/base SHA remains `bbe494e7ba127b560aba87d233551e53f1ab78de`. Compare after coordinator sync: `189 ahead / 0 behind`; changed paths are coordination/, plans/DEVELOPER_STATE.md and qa/ only, with no game source changes.
+- Latest Developer owner STATE commit `28b62c2534ea300c062033ccb442652944243347` changes only `plans/DEVELOPER_STATE.md`; §30 records the five-minute result. QA_STATE and QA reports have no C8.1b verdict/update. Coordinator did not edit Developer STATE, QA_STATE or QA reports.
+- Developer Kit 2.4h contains an embedded `HANDOFF-DRAFT-02-4H-RU.md` that still states Windows runtime and five-minute Endurance are NOT RUN. The newer Developer STATE §30 supersedes this status, but the owner handoff artifact is stale and must be refreshed by Developer before QA.
+
+### 23.2. Five-minute Endurance evidence — verified PASS
+
+- Drive evidence: RES-014, ID `1RJKW429xOJ_NcR7K6roSAdRqK4w6Ef7f`, title `C8.1b-draft02-evidence(20261205-084302).zip`, `application/zip`, 403,926 bytes, SHA-256 `941c565678f8c9cec64e3caea5a753cca6c19431c8eb2bafd571262d3acc3b20`, parent `03_DEVELOPMENT/Handoffs` (`1vH3jaedfSMX-PEI-yc-ecx2y0nC2KV6d`). Coordinator downloaded raw Drive bytes; actual size/SHA match metadata; ZIP CRC PASS (64 entries); SHA256SUMS 63/63 PASS.
+- Internal run ID from metadata/CSV paths: `20261205-111338-747`; suite `endurance-density`; report top-level `PASS_HIGH_DENSITY_ENDURANCE_ONLY`; high-density section `PASS_HIGH_DENSITY_ENDURANCE`, classification ENDURANCE, 5.0 minutes/profile. Runtime: Windows 11 build 22631, Godot 4.6.3, DEBUG editor; no Release proof.
+- Candidate base `bbe494e7ba127b560aba87d233551e53f1ab78de`; candidate source SHA-256 `1330729aff564ca68a8a21e6662ca1ea14d9f34fa09d66a66deb6ed0f8ce7f72`; patch SHA-256 `67dcb4b0a759ddf4c5c47a485ccb38b3e62a14a8489bd6485e41ee054d8198f0`. Source inventory: 255 Base / 255 Candidate paths; no additions/removals; only changed tracked path `scripts/debug/stress_test.gd`; reference byte-exact PASS.
+- All four profiles × 30 complete CSV rows; per-row 600–601 ticks; `alive_samples=window_ticks`; exact `alive_min=alive_max=alive_avg=1000`; zero violations; 100% hold. Profile samples: Historical Native 18,000; Historical GDScript 18,000; Current Native 18,000; Current GDScript 18,007 (23×600 + 7×601). Four runtime process records exit 0, no timeout. Endurance Godot logs contain no ERROR/SCRIPT ERROR/Parse Error/WARNING markers. Offline package suites 70/70 PASS.
+- This closes only the five-minute High-Density Endurance subgate. The report's `same_backend`, `strict_cross_backend` and `known_baseline_exact` fields are NOT RUN; mode is DEBUG. Draft-02.4e Full remains `FAIL_STRICT` by `DEBT-QA-003`.
+- Provenance note: `report.json.runner_revision` retains `DRAFT-02.4h-ONE-MINUTE-HIGH-DENSITY-SMOKE`, while metadata/report suite and high-density contract identify the five-minute `endurance-density` suite. Runtime content supports the 5-minute contract; QA must review and document the revision-label discrepancy.
+
+### 23.3. QA readiness and remaining blockers
+
+- QA_STATE has no C8.1b audit/report/verdict; `qa/README.md` still says C8.1b has not been evaluated. `QA-C8.1b-FINAL` remains PENDING / NOT STARTED.
+- The embedded 2.4h handoff is stale. Developer must publish a current handoff superseding it; coordinator does not edit Developer-owned artifacts.
+- Drive searches for Draft-02.4e Extended run `20261204-211448-237`, Full run `20261204-212142-064` and Endurance bundle `20261204-221530-593` returned no results. Their raw archives are not in canonical Drive for independent QA readback. The 2.4h Endurance archive is registered as RES-014 and contains its own patch/source inventory/CSV/logs.
+- Current TASKS QA-C8.1b-FINAL criteria require Extended/Full/Endurance/Performance evidence, strict traces, backend proof, CSV and positive/negative/restored checks. The 2.4h report only runs `endurance-density`; same-backend/strict-cross-backend/known-baseline exact are NOT RUN, and Performance evidence is absent. Developer STATE §30 frames Performance as a separate owner decision after QA. This requirement mismatch is left explicit; coordinator does not silently waive TASKS criteria. Owner decision is required if Performance is to become a separate post-QA gate.
+- Draft-02.4e Full `FAIL_STRICT` remains an explicit result, not a new untriaged defect or PASS. QA must independently review it with strict assertions enabled and known debt `DEBT-QA-003` disclosed.
+
+### 23.4. Coordination updates and decision
+
+- RESOURCE_INDEX v2.6 registers RES-014 after metadata and raw-byte verification. TASKS v3.8 and DEV_LOG v1.13 record the verified Endurance result and retain DEV-C8.1b OPEN / NOT QA READY / NOT ACCEPTED.
+- **Decision:** confirm `PASS` for the Draft-02.4h five-minute High-Density Endurance subgate only. Do **not** close DEV-C8.1b, QA-C8.1b-FINAL or the milestone. No independent QA verdict, Release/performance verdict, owner integration or manager acceptance exists.
+- Next: Developer refreshes the 2.4h handoff and preserves/uploads the exact prior Extended/Full raw evidence plus Performance evidence required by current TASKS, or owner explicitly changes the Performance gate boundary. Then independent QA audits the exact candidate/evidence and publishes its own report in `qa/`. Final integration/acceptance remains owner-only.
+- Open debts remain `DEBT-QA-003`, `QA-NATIVE-001`, `QA-LIFECYCLE-001`, `PERF-C8.1a`; `PERF-PRE-GAMEPLAY-001` remains mandatory; C8.2 remains deferred. No game code, QA STATE/verdict, Drive sharing, ownership or retention changed.
