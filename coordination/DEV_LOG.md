@@ -1,6 +1,6 @@
 # Beard ’n’ Horde — журнал разработки и решений
 
-Версия 1.15 | 05.12.2026 | Ответственный: координатор. Журнал добавляется по событиям, а не переписывается задним числом.
+Версия 1.16 | 05.12.2026 | Ответственный: координатор. Журнал добавляется по событиям, а не переписывается задним числом.
 
 ## Источники и достоверность
 
@@ -831,3 +831,13 @@ Developer corrects the two aggregate duration checks, adds offline regression co
 - This QA evidence-check does not close full QA-C8.1b-FINAL or accept the milestone. Draft-02.4e Full remains `FAIL_STRICT` by `DEBT-QA-003`; 2.4h `same_backend`, `strict_cross_backend`, `known_baseline_exact` remain NOT RUN; Release, Performance, natural-spawner endurance, integration and owner acceptance are outside this evidence verdict.
 - Coordinator registered the QA report as RES-015, updated TASKS v3.9 (separate closed evidence-check row; full QA remains PARTIAL/PENDING/BLOCKED), and kept DEV-C8.1b open pending the owner's final decision. RESOURCE_INDEX v2.7 records RES-014's scoped QA verdict and RES-015. Project entrypoint v2.1 and COORDINATOR_STATE §24 have now been synchronized; TASKS v3.9 and RESOURCE_INDEX v2.7 are readback-verified.
 - Authority: QA report is not edited by coordinator; no game code, QA STATE, Developer STATE, QA README, Drive sharing, ownership or retention was changed by coordinator. Only `coordination/` records are updated.
+
+## 05.12.2026 — QA-C8.1b-EVIDENCE-002: повторный аудит RES-014 и уточнение среды
+
+- QA опубликовала [QA-C8.1b-EVIDENCE-002](../qa/reports/C8.1/QA-C8.1b-EVIDENCE-002.md), report commit `5497a1940c79599876523d93cabd6891354aa4df`; QA_STATE §18 и QA README обновлены QA-владельцем. Verdict **PASS WITH RISKS**, только для RES-014. Повторно проверены raw Drive bytes/SHA, ZIP CRC 64 entries, internal SHA256SUMS 63/63, source inventory 255/255, единственное отличие `scripts/debug/stress_test.gd`, byte-exact candidate, четыре профиля × 30 окон, exact 1000 alive, zero violations, 4/4 runtime exits, логи и offline suites 70/70.
+- QA follow-up уточняет runtime environment: **Windows 11 build 22631**, Godot 4.6.3, DEBUG editor, Intel i5-9400F, NVIDIA RTX 4060. Предыдущая запись Windows 10 в EVIDENCE-001 исправлена; это больше не открытый вопрос.
+- QA подтверждает, что Godot/PowerShell workload не запускался повторно в QA-среде: QA независимо проверила архивированные CSV/JSON/process records/logs и повторила offline Python suites. RES-014 остаётся DEBUG fixed-density direct-spawn test, а не Release, natural-spawner или Performance verdict. `same_backend`, `strict_cross_backend`, `known_baseline_exact` — NOT RUN.
+- Остатки для полного QA: embedded Draft-02.4h `HANDOFF-DRAFT-02-4H-RU.md` и manifest устарели (runtime NOT RUN); Developer должен обновить их. Точные Draft-02.4e Extended/Full raw ZIPs не найдены в каноническом Drive; QA нужна их доступность для аудита. Full сохраняет `FAIL_STRICT` по `DEBT-QA-003`; assertions не ослаблять. Current-candidate Performance не подтверждён: RES-009 Draft-02.4c относится к другому candidate SHA и имеет `MEASURED_NOT_A_PERFORMANCE_VERDICT`. Руководитель должен решить, остаётся ли Performance обязательным критерием C8.1b или становится отдельным post-QA gate.
+- Runner metadata всё ещё содержит stale `ONE-MINUTE-HIGH-DENSITY-SMOKE` revision label при фактическом пяти­минутном `endurance-density`; исправить в следующей Developer revision, не переписывать исторический архив. Release runtime и natural-spawner endurance не покрыты RES-014; scope/необходимость этих отдельных gates требует явного решения, если они предполагаются условием C8.1b.
+- Координатор зарегистрировал EVIDENCE-002 как RES-016, обновил RES-014/RES-015 notes, TASKS v3.10, RESOURCE_INDEX v2.8, DEV_LOG v1.16 и далее синхронизирует PROJECT_ENTRYPOINT/COORDINATOR_STATE. Full QA-C8.1b-FINAL и DEV-C8.1b остаются OPEN / PARTIAL / NOT ACCEPTED; никакой game patch не интегрирован.
+- Владелец: Developer — handoff/manifest и доступные raw archives; QA — полный аудит после handoff; руководитель — Performance gate boundary, scope decisions и final integration/acceptance. Coordinator не изменял QA-owned files, Developer STATE, игровой код, Drive sharing, ownership или retention.
