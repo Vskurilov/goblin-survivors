@@ -1382,3 +1382,72 @@ All four CSVs have 30 complete rows. Every row has window_complete=1, config_cha
 - Existing debts remain open: `DEBT-QA-003`, `QA-NATIVE-001`, `QA-LIFECYCLE-001`, `PERF-C8.1a`. `PERF-PRE-GAMEPLAY-001` remains mandatory; C8.2 remains deferred. No game integration or QA acceptance is authorized.
 - Developer changed only `plans/DEVELOPER_STATE.md` on GitHub; no `coordination/` or `qa/` files were edited.
 
+## 29. Draft-02.4h Windows one-minute High-Density smoke evidence (05.12.2026)
+
+### 29.1. Evidence identity and integrity
+
+- Runner revision: `DRAFT-02.4h-ONE-MINUTE-HIGH-DENSITY-SMOKE`.
+- Run ID from artifact paths: `20261205-103628-048`; metadata timestamp `2026-12-05T07:36:29.694371+00:00`.
+- Received owner evidence attachment: `C8.1b-draft02-evidence(20261205-074220).zip`; 153,611 bytes; SHA-256 `fa5dc27653c60dd4a385331f877e84b89afe560ce0464cc352fda49907d4c196`. Evidence remains CHAT-LOCAL; Developer did not upload or move the owner-supplied archive.
+- ZIP CRC PASS; 64 entries. SHA256SUMS covers all 63 payload entries exactly; 63/63 match, with no missing, modified or unlisted payload files.
+- Base `bbe494e7ba127b560aba87d233551e53f1ab78de`; candidate source `scripts/debug/stress_test.gd` SHA-256 `1330729aff564ca68a8a21e6662ca1ea14d9f34fa09d66a66deb6ed0f8ce7f72`; game patch SHA-256 `67dcb4b0a759ddf4c5c47a485ccb38b3e62a14a8489bd6485e41ee054d8198f0`.
+- Source inventory base/candidate diff contains only `scripts/debug/stress_test.gd`. Reference check is `PASS_BYTE_EXACT`. No production gameplay, C++, DLL, production scene/resource or QA assertion changes.
+- Environment: Windows 11 build 22631; Godot `4.6.3.stable.steam.7d41c59c4`; DEBUG editor executable (no Release proof); Intel i5-9400F; NVIDIA GeForce RTX 4060.
+- Base/candidate import and parse plus all four Godot profiles: 8/8 process records exit 0, no timeout. Each profile log contains `C8.1b STRESS_RESULT status=PASS rows=6`. No ERROR, WARNING, SCRIPT ERROR, Parse Error, CRITICAL or assertion-failure lines found in logs.
+
+### 29.2. One-minute smoke result
+
+- Metadata and report identify suite `endurance-density-smoke`, classification `SMOKE_ONLY`, `endurance_claim=false`, 1 minute measured per profile, 10 seconds stabilization, six 10-second rows, 60 TPS, 3,600 nominal samples/profile, target/cap exactly 1,000.
+- Top-level report: `PASS_HIGH_DENSITY_SMOKE_ONLY`. All four canonical profile keys are present.
+- Independent re-run of packaged `validate_extended.py` against all four evidence CSVs: 4/4 PASS. Independent re-run of `summarize_long_fight()` and `build_high_density_report()` from CSV-derived summaries reproduces `PASS_HIGH_DENSITY_SMOKE_ONLY`.
+- All 24 rows have `window_complete=1`, `config_changed=0`, `alive_min=alive_max=alive_avg=1000`, zero target violations, 100% hold, and per-row `alive_samples=window_ticks`.
+
+| Profile | Per-row physics ticks | Total ticks / alive samples | Duration game seconds |
+|---|---|---:|---:|
+| Historical Native | 600 × 6 | 3,600 | 60.000 |
+| Historical GDScript | 600 × 6 | 3,600 | 60.000 |
+| Current Native | 600 × 6 | 3,600 | 60.000 |
+| Current GDScript | 600, 600, 601, 601, 601, 600 | 3,603 | 60.051 |
+
+- Current GDScript's three additional ticks are within the per-window 600–601 allowance. The report's 3,600 expected samples is nominal; 3,603 observed samples are valid under the allowed per-window overshoot.
+- Tick-frame sidecar counts match analysis JSON: Historical Native 3,593; Historical GDScript 1,800; Current Native 3,600; Current GDScript 2,534. Tick-frame samples are rendered frames containing physics work, not physics ticks; do not compare those counts as equivalent units.
+
+### 29.3. Independent offline and package verification
+
+- Evidence offline logs: selftest 12/12, extended 10/10, analysis 6/6, interactive 16/16, Runner contract 26/26; total 70/70 PASS.
+- Developer independently reran all five test suites from the freshly extracted Draft-02.4h kit: 70/70 PASS.
+- Developer independently ran `verify_kit()` after extraction: PASS.
+- ZIP and kit SHA-256 / internal manifests match their previously recorded values. Kit archive SHA-256 remains `8d8efcff2505052f6e5ee72177389cef5296c31d141209ed6b029c79eef373d0`.
+- Packaged PowerShell wrapper includes the fixed `endurance-density-smoke` mode and its contract test passes. Evidence contains Godot process records; a separate PowerShell transcript/version record is not included.
+
+### 29.4. Review caveats (non-blocking for this report smoke)
+
+- Report/validation fields `window_ticks_min` and `window_ticks_max` contain aggregate allowed bounds (3,600 and 3,606), not the observed minimum/maximum of individual windows. Actual per-window observations are 600–601. This is internally consistent but the field names are ambiguous; consider explicit names such as `aggregate_ticks_min_allowed` / `aggregate_ticks_max_allowed` and separate observed per-window min/max fields in a future Runner revision.
+- Historical profiles use a six-resource round-robin pool; Current profiles use only `goblin.tres`. This does not invalidate the smoke's report-assembly/population purpose, but cross-generation timing comparisons are not workload-equivalent and must not be used as a performance conclusion.
+- The smoke population is directly pre-spawned, immortal, and the normal spawner is stopped during measurement. It validates fixed-density sampling/report plumbing, not natural-spawner behavior or five-minute endurance.
+- Current GDScript DEBUG tick-frame weighted mean is 23.517 ms; Historical GDScript is 47.425 ms; Current Native is 4.753 ms; Historical Native is 5.272 ms. These are one-minute DEBUG observations only, not a performance verdict; cross-generation comparison is additionally confounded by pool composition.
+
+### 29.5. Gate status and next action
+
+| Gate | Draft-02.4h status |
+|---|---|
+| ZIP integrity / SHA256SUMS | PASS |
+| Base/candidate import and parse | PASS |
+| Four one-minute profile process exits | PASS |
+| Four per-profile CSV validations | PASS |
+| Exact 1,000 population / zero violations | PASS |
+| Canonical four-profile report assembly | PASS |
+| Overall one-minute smoke | PASS_HIGH_DENSITY_SMOKE_ONLY |
+| Five-minute High-Density Endurance | NOT RUN |
+| Release runtime | NOT RUN |
+| Dedicated Performance suite | NOT RUN |
+| Independent QA | NOT RUN |
+| Integration / owner acceptance | NOT DONE |
+
+- Next technical gate: separate fresh `endurance-density` run for 5 minutes/profile on Draft-02.4h; this is required before claiming High-Density Endurance. Do not pass `LongFightMinutes` to the one-minute smoke mode.
+- Draft-02.4e Full remains `FAIL_STRICT` by `DEBT-QA-003`; do not mask or relax assertions.
+- Existing debts remain open: `DEBT-QA-003`, `QA-NATIVE-001`, `QA-LIFECYCLE-001`, `PERF-C8.1a`. `PERF-PRE-GAMEPLAY-001` remains mandatory; C8.2 remains deferred.
+- Current GitHub main HEAD before this STATE update: `d5e195ede6b1f48fa83b41d49fb9218cf24f34bc`; game/base SHA remains `bbe494e7ba127b560aba87d233551e53f1ab78de`. Compare game SHA → HEAD: 178 ahead / 0 behind; changed paths are coordination/, plans/DEVELOPER_STATE.md and qa/ only, with no gameplay source changes.
+- Current TASKS v3.6 and RESOURCE_INDEX v2.4 still describe Draft-02.4f / RES-011 as the latest registered C8.1b evidence. This is a coordination registry synchronization item for the coordinator; Developer does not edit coordination/ or QA-owned files.
+- Developer updates only `plans/DEVELOPER_STATE.md`; no game integration, QA verdict, release/performance claim or owner acceptance is made.
+
