@@ -4,12 +4,12 @@
 **Дата checkpoint:** 2026-12-07
 **Роль:** независимый QA  
 **Владелец:** QA-инженер  
-**Последний проверенный административный HEAD до STATE-коммита:** b407d85640f5095d03e8f7d6b6e71c4d3de389b1
+**Последний проверенный административный HEAD до STATE-коммита:** 6ee923414f43b7f05f9db917511d2c9a249d1810
 **Последний QA-проверенный и текущий игровой SHA:** bbe494e7ba127b560aba87d233551e53f1ab78de  
 **HEAD предыдущего clean-chat round-trip:** cdeff7458b2acab59b356f5f3115d5db8b3d31d5  
 **Game SHA предыдущего clean-chat round-trip:** bbe494e7ba127b560aba87d233551e53f1ab78de  
-**Blob QA_STATE до этого checkpoint:** 0a13d3d63ac95892a9ad99250da60e4fe5ecfc08  
-**QA STATE commit at earlier 2026-12-05 checkpoint:** 1029d16cca1df1bb49e36c1207a7175fdf087ebf
+**Blob QA_STATE до этого checkpoint:** 66c01ee6d02d34ae1a6b1957be7b720a961ff25a  
+**QA STATE commit before this update:** ef7206f6ceed02e1b726d0ea18cc75e3a801c6fd. Earlier 2026-12-05 checkpoint commit: 1029d16cca1df1bb49e36c1207a7175fdf087ebf
 
 > Навигационный снимок; исторический CT-09 сохранён. Новое заключение по Runner — отдельный отчёт RUNNER-AUDIT-001, не приёмка игрового среза.
 
@@ -535,7 +535,7 @@ QA did not change game code, coordination/, plans/DEVELOPER_STATE.md, Drive shar
 
 ## 21. QA-C8.1b-RH-A-002 — независимый follow-up RH-A (07.12.2026)
 
-- **Report:** [QA-C8.1b-RH-A-002](reports/C8.1/QA-C8.1b-RH-A-002.md), report commit `0028703b672161806b5faa1e007ece65aac55016`, report blob `dbf21bcf86d5c188c6f4c396f9e3a8e41085368f`. README index commit `b407d85640f5095d03e8f7d6b6e71c4d3de389b1`, README blob `f2813b1d92452e2b5e265cdaa77a76d324e6aca1`.
+- **Report:** [QA-C8.1b-RH-A-002](reports/C8.1/QA-C8.1b-RH-A-002.md), report commit `6ee923414f43b7f05f9db917511d2c9a249d1810`, report blob `5b623ffd9712c9eb720bd146d9fcdcd5c24393da`. README index commit `b407d85640f5095d03e8f7d6b6e71c4d3de389b1`, README blob `f2813b1d92452e2b5e265cdaa77a76d324e6aca1`.
 - **Bootstrap:** administrative HEAD at audit start `ca3bbbe265da5aab67aad1ef0ebc2d4888dc459c`; game/base SHA `bbe494e7ba127b560aba87d233551e53f1ab78de`. Git compare base → start HEAD: 252 ahead / 0 behind; only coordination/plans/qa administrative paths changed.
 - **Exact candidate:** Runner `DRAFT-02.4x-RH-A-S09-RESTORE-E2E`, ZIP SHA-256 `70da764df383bab8d3fcf15bb0c0856292df59470d6bc26733ac5fd521d53aaf`; S07 verifier SHA-256 `46bb897c9307827aa9e7e38ecf6077fb00a8219ded4a9b8a31f98cc3b8635b1b`; game patch remains unintegrated and targets only `scripts/debug/stress_test.gd`.
 - **Verdict: BLOCKED / RH-A OPEN.** S09.1–S09.5 synthetic E2E PASS; 17/17 restore sequences, 51 child launches, 654 inventory hash records. Linux and owner Windows offline launcher evidence each report 21/21 modules and 185/185 tests PASS; S07 548 hashes PASS. No Godot Runtime, Performance, Release, integration or owner acceptance is claimed.
