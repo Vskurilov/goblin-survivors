@@ -1663,3 +1663,15 @@ Rename misleading aggregate tick bounds via schema version, preserve legacy inte
 - Existing stock suites were restored to PASS after their synthetic fixtures were corrected to satisfy the newly enforced contracts. The new RH regression file and final kit packaging were interrupted by executor loss and require a fresh connected environment to verify.
 - Windows/Godot runtime was NOT RUN. Legacy Extended/Full/RES-014 replay was NOT completed with the revised Runner. No new Runner Kit ZIP, manifest/hash archive, Drive handoff, or runtime evidence is claimed here.
 - **Status:** RH-A PARTIAL / BLOCKED by executor disconnect. Independent QA, integration and acceptance remain open. This checkpoint does not close C8.1b or DEBT-QA-003.
+
+
+## 35. C8.1b-RH-A package checkpoint — 06.12.2026
+
+- Executor recovered after the previous disconnect. RH-A package was completed in an isolated external Runner copy.
+- Stock offline suites: 70/70 PASS. Added RH regression suite: 5/5 PASS. Combined executed offline cases: 75/75 PASS.
+- QA counterexamples on stock kit: R01–R18 reproduced 18/18. Revised validators reject the mutation cases. R05 producer contract remains deferred to RH-B.
+- Kit verification: 65 payload files, internal SHA256SUMS 65/65 PASS, ZIP CRC PASS. Runner revision DRAFT-02.4i-RUNNER-HARDENING, package SHA-256 79a3bfa544855aaccbe6d4c0e593b03668164ce49e609d61fa252df8a6bdc119.
+- Drive artifacts in Developer Handoffs: kit 1qEoF7Slh0Spw6yAYd6C5mKZ6xTE69u5B, Russian handoff 16siAQhmwYdUQL4QhU89e9OmWK3rI44Yz, patch 1c-rW9pmeJ-g_huRXLyY7mqXPSg482zMq.
+- Production gameplay, C++, DLLs, resources, Main.tscn and historical traces remain unchanged. Strict parity remains enabled and DEBT-QA-003 remains open.
+- Windows/Godot runtime and revised replay of Extended, Full and RES-014 remain NOT RUN in this environment. Independent QA, integration and final acceptance remain open.
+- Status: RH-A package ready for owner-machine runtime and independent QA. C8.1b is not accepted or closed.
