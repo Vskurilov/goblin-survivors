@@ -98,7 +98,7 @@ QA-run архив фиксирует, что собственный aggregate-pr
 S09.5 детализация:
 
 - 8 data mutation cases, 4 process failure cases, 5 archive conflict cases.
-- 51 реальный дочерний запуск; 51 уникальный PID/process record.
+- 51 реальный дочерний запуск и 51 process record; отдельное утверждение о 51 уникальном PID не делается.
 - 654 записи SHA-256 по positive/mutation/restored file inventories: 221 + 212 + 221; расхождений в проверенных инвентарях нет.
 - Все 17 sequence records подтверждают previous_evidence_unchanged и restored_payload_matches.
 - 59 canonical published synthetic ZIP outputs и 615 внутренних SHA entries; 10 намеренных collision targets — файлы/каталоги, а не корректные ZIP. В QA-run архиве присутствуют ещё 8 дополнительных прямых S09.5 raw rerun ZIPs; они не считаются новыми логическими тест-кейсами.
