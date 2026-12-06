@@ -1,29 +1,29 @@
 # DEVELOPER_STATE — рабочее состояние разработчика
 
-**Дата checkpoint:** 2026-12-06 (RH-A 02.4r3 S08/R10 scoped Developer runtime proof; continuity §54; next S09)  
+**Дата checkpoint:** 2026-12-06 (RH-A 02.4s S09.1 Positive E2E; next S09.2)  
 **Роль:** разработчик и соавтор  
 **Владелец:** разработчик  
-**Последний проверенный main HEAD до STATE-коммита:** `b44e19abf0c9f8e6239d867de55b2f2b20558939`  
+**Последний проверенный main HEAD до STATE-коммита:** `4b55e2014a9646d26451c89d25a752d48be4442f`  
 **Базовый SHA игрового кода C8.1b:** `bbe494e7ba127b560aba87d233551e53f1ab78de`  
-**Игровой кандидат:** единственный patch target `scripts/debug/stress_test.gd`; owner-approved frame-accounting change 02.4r2 (§50), byte-identical in 02.4r3. Source SHA-256 `39c019644b71b9a4b3d89894609fd815cfd4ee43696ad5184df7577052575403`, game patch SHA-256 `13ee1baf92b068ad3cc9a675aa4414cce36f3a58fc8c980186cfed03914c0b90`; не интегрирован. Runner revision `DRAFT-02.4r3-RH-A-S08-WINDOWS-IDENTITY-PATH-FIX`, kit SHA-256 `cf55e434fdd4d863459e28bacba136fbfae6b4d628416eb8d083cb70df8b6eb3`.
+**Игровой кандидат:** единственный patch target `scripts/debug/stress_test.gd`; owner-approved frame-accounting change 02.4r2 (§50), byte-identical in 02.4r3. Source SHA-256 `39c019644b71b9a4b3d89894609fd815cfd4ee43696ad5184df7577052575403`, game patch SHA-256 `13ee1baf92b068ad3cc9a675aa4414cce36f3a58fc8c980186cfed03914c0b90`; не интегрирован. Runner revision `DRAFT-02.4s-RH-A-S09-POSITIVE-E2E`, kit SHA-256 `415fdd607b457d6358417c25f7cdf028840cae9fd829e3bcace96c0f38aee095` (5,266,104 B).
 
-> Актуальный технический снимок — §§1–2, 50–54. Исторические checkpoints §§3–53 и raw ZIP не перезаписываются. Предыдущий STATE до обновления заголовка сохранён в [commit b44e19a](https://github.com/Vskurilov/goblin-survivors/blob/b44e19abf0c9f8e6239d867de55b2f2b20558939/plans/DEVELOPER_STATE.md).
+> Актуальный технический снимок — §§1–2, 50–56. Исторические checkpoints §§3–55 и raw ZIP не перезаписываются. Предыдущий STATE до обновления сохранён в [commit 4b55e20](https://github.com/Vskurilov/goblin-survivors/blob/4b55e2014a9646d26451c89d25a752d48be4442f/plans/DEVELOPER_STATE.md).
 
 ## 1. Текущая позиция
 
 - **Активный срез:** DEV-C8.1b / RH-A / P1, согласованный вариант B по DEC-013 и hardening по §33 с точечным owner-approved producer amendment §50.
-- **Стадия:** S01–S07 scoped Developer offline PASS; R01–R04, R06–R09, R11–R18 обработаны в согласованных границах. S08/R10 Developer proof подтверждён (§51 02.4r2 Extended, §53 02.4r3 Performance). 163/163 offline baseline на 02.4r3. S09 synthetic executable E2E и финальная регрессия NOT RUN; independent QA pending. RH-A/C8.1b OPEN / NOT ACCEPTED.
-- **Current evidence:** 02.4r2 Extended 160823 PASS_EXTENDED_INTERACTIVE_SMOKE_ONLY, 21 identity captures, 74 benchmark windows zero gaps; 02.4r2 Performance 162016 BLOCKED_ENVIRONMENT_IDENTITY (точный raw статус; §52 использует общий пересказ); 02.4r3 Performance 163621 MEASURED_NOT_A_PERFORMANCE_VERDICT, 4 measured processes, 2 VERIFIED_BOUND_RUNTIME pairs, 12x300 physics ticks. DEBUG one-repeat, не performance certification. §54 continuity содержит точные оригиналы, включая failures.
+- **Стадия:** S01–S08 scoped Developer work complete в согласованных границах; S08/R10 Developer proof подтверждён (§51 02.4r2 Extended, §53 02.4r3 Performance). S09.1 Positive Synthetic E2E реализован и PASS на 02.4s; 165/165 pinned offline tests (17 modules), 0 failed/skipped. S09.2–S09.5 и final regression NOT STARTED; independent QA pending. RH-A/C8.1b OPEN / NOT ACCEPTED.
+- **Current evidence:** 02.4r2 Extended 160823 PASS_EXTENDED_INTERACTIVE_SMOKE_ONLY, 21 identity captures, 74 benchmark windows zero gaps; 02.4r2 Performance 162016 BLOCKED_ENVIRONMENT_IDENTITY (точный raw статус); 02.4r3 Performance 163621 MEASURED_NOT_A_PERFORMANCE_VERDICT, 4 measured processes, 2 VERIFIED_BOUND_RUNTIME pairs, 12×300 physics ticks. DEBUG one-repeat, не performance certification. 02.4s S09.1: fresh S07 extraction `PASS_ARCHIVE_TRUST: 535 hashes`; 165/165 offline PASS; positive synthetic child PID 3889, 2 rows / 240 tick frames, independent synthetic evidence CRC + 11/11 SHA PASS. §§54–55 preserve continuity and prior evidence.
 - **Historical controls:** RES-014 five-minute exact-density scoped QA PASS WITH RISKS; historical Full FAIL_STRICT (same-backend PASS, strict cross-backend FAIL; DEBT-QA-003 OPEN). §47 151343 remains BLOCKED_OR_FAILED; DIAG-A demonstrates mechanism, not historical trigger. R05 producer / RH-B deferred. R14/R15 documented limitations retained. Real controlled render-off negative/restored of amended producer NOT RUN.
 - **Scope:** debug stress infrastructure and external reproducible A/B harness; no gameplay, C++, DLLs, Main.tscn, resources, frozen traces, weakened QA assertions or owner checkout modifications. Further producer changes require separate authorization.
-- **Next gate:** start S09 from exact 02.4r3 with real subprocess synthetic E2E and honest provenance, final offline/legacy regression, new versioned kit/coverage/handoff, then independent QA. No automatic repeat Full/5-minute Endurance/Extended/Performance solely for this checkpoint. No additional owner Windows runs requested now. Release/integration/acceptance NOT RUN/NOT DONE; no 60 FPS claim.
+- **Next gate:** S09.2 negative validation; then S09.3 child non-zero/timeout and partial-evidence retention, S09.4 archive-failure preservation, S09.5 restored positive and final regression. After exact handoff, independent QA re-audit. No automatic repeat Full/5-minute Endurance/Extended/Performance solely for S09.1. Windows/Godot runtime NOT RUN. Release/integration/acceptance NOT RUN/NOT DONE; no 60 FPS claim.
 
 ## 2. Активная задача
 
 - **ID:** DEV-C8.1b / RH-A; Developer owns implementation and `plans/DEVELOPER_STATE.md` only. Coordinator owns coordination/; QA owns QA documents/verdict; owner integrates and accepts.
-- **Точный кандидат:** game base `bbe494e7ba127b560aba87d233551e53f1ab78de`; only patch target scripts/debug/stress_test.gd; source/patch hashes above. Runner kit 02.4r3 SHA above, 5,244,034 B, 530/530 SHA256SUMS, 163/163 tests; S07 verifier SHA `46bb897c9307827aa9e7e38ecf6077fb00a8219ded4a9b8a31f98cc3b8635b1b`.
-- **Зависимости:** S09 executable synthetic E2E, final regression and exact independent QA; canonical Drive registration and coordinator records pending. Existing TASKS Performance criterion has Developer measurement/identity evidence, not threshold certification or owner acceptance. Formal decision on any legacy evidence substitution/Release scope remains with owner/QA. Exact historical evidence is immutable.
-- **Continuity:** see §54, attached `RH-A-S08-02.4r3-CONTINUITY-20261206.zip` and `RH-A-S09-NEW-CHAT-PROMPT-RU.md`. Original older source/patch values below refer to historical revisions only.
+- **Точный кандидат:** game base `bbe494e7ba127b560aba87d233551e53f1ab78de`; only patch target `scripts/debug/stress_test.gd`; game source/patch hashes above unchanged. Runner kit 02.4s SHA `415fdd607b457d6358417c25f7cdf028840cae9fd829e3bcace96c0f38aee095`, 5,266,104 B, 536 ZIP members, 535 SHA256SUMS entries, 534 manifest payload entries; unchanged S07 verifier SHA `46bb897c9307827aa9e7e38ecf6077fb00a8219ded4a9b8a31f98cc3b8635b1b` verifies fresh extraction (`PASS_ARCHIVE_TRUST: 535 hashes`). Incremental RH-A S09 patch: 34,723 B, SHA-256 `26197f07ad9a5dafb5054ac4c05eb13532f404bc384c927e575c04ec941a87e7`; apply/check/reverse PASS against exact 02.4r3.
+- **Зависимости:** S09.1 complete; S09.2–S09.5 and final regression pending. Independent QA re-audit and owner acceptance remain separate. S09.1 persistent synthetic evidence ZIP: 8,639 B, SHA-256 `6a948b3c821de5bf894042870ad3f9d16b6e04dc6ff9cd19ab63bf3f7847db3c`, `PASS_SYNTHETIC_E2E_ONLY`, 12 members, CRC PASS, 11/11 SHA entries. Outer handoff/evidence bundle is locally prepared; canonical Drive registration/readback NOT DONE. Existing Performance/legacy evidence and all historical ZIPs remain immutable.
+- **Continuity:** see §§54–56 and current `HANDOFF-DRAFT-02-4S-S09-POSITIVE-E2E-RU.md` inside the 02.4s Runner kit. Original older source/patch values below refer to historical revisions only.
 
 ## 3. Последняя завершённая контрольная точка
 
@@ -150,7 +150,7 @@
 
 | ID | Состояние | Факт / ограничение | Требуемое действие |
 |---|---|---|---|
-| DEV-C8.1b | IN PROGRESS | Extended PASS; Performance measured (no verdict); Endurance `PASS_ENDURANCE_SMOKE_ONLY`; candidate not integrated/accepted | Full → exact handoff → independent QA |
+| DEV-C8.1b | Debug-инфраструктура / P1 | Реализовать согласованный вариант B: debug stress-инфраструктура + внешний воспроизводимый A/B harness | Программист; интеграция — руководитель; независимый QA | **OPEN / NOT ACCEPTED. S01–S08 Developer scoped work complete; S09.1 PASS (`PASS_SYNTHETIC_E2E_ONLY`), 165/165 offline; S09.2–S09.5 + final regression pending.** | Game/base `bbe494e7ba127b560aba87d233551e53f1ab78de`; game candidate/patch unchanged; Runner 02.4s SHA-256 `415fdd607b457d6358417c25f7cdf028840cae9fd829e3bcace96c0f38aee095`; S09.1 synthetic evidence SHA-256 `6a948b3c821de5bf894042870ad3f9d16b6e04dc6ff9cd19ab63bf3f7847db3c`. Synthetic result is not runtime/Performance/parity evidence. QA-C8.1b-RH-A-001 remains FAIL until residual scope and independent re-audit; Full historical remains FAIL_STRICT by DEBT-QA-003. No Windows/Godot runtime, Release, integration or owner acceptance claimed. |
 | QA-C8.1b-FINAL | PENDING | Independent audit not started | QA audits exact candidate and evidence |
 | DEBT-QA-003 | OPEN / strict parity FAIL | Extended smoke does not test strict cross-backend parity | Keep assertions; full suite must report actual mismatch |
 | QA-NATIVE-001 | OPEN | Native mutation/rebuild task remains separate | Do not close via this smoke |
@@ -161,48 +161,18 @@
 
 ## 8. Зависимости и передача
 
-- **От руководителя:** Endurance получен и проверен (Run `20261204-180723-772`, `PASS_ENDURANCE_SMOKE_ONLY`). Следующий gate — Full на том же Draft-02.4c отдельным прогоном и отдельным evidence ZIP.
-- **От координатора:** TASKS v2.9 / RESOURCE_INDEX v1.7 / DEV_LOG v1.3 на main HEAD `bc551876eedf36a5476ab702e964e8273efd87b3` ещё не отражают Endurance evidence: TASKS DEV-C8.1b по-прежнему говорит Endurance и Full NOT RUN. Обновить coordination/ в своей зоне; разработчик не редактирует coordination/.
-- **От QA:** после Full и формирования точного handoff выполнить независимый аудит; не считать Extended/Endurance smoke полным QA.
-- **От координатора:** обновить TASKS/DEV_LOG/RESOURCE_INDEX в своей зоне после получения developer checkpoint; developer не редактирует coordination/.
-- **Передано:** Draft-02.4c ZIP, handoff, Extended evidence и Performance evidence сохранены в 03_DEVELOPMENT/Handoffs; Extended/Performance прошли Drive readback. Endurance evidence остаётся CHAT-LOCAL / NOT ARCHIVED; его анализ/архивация — отдельное действие владельца.
-- **Блокер:** Full и независимый QA требуют Windows/Godot ПК руководителя и точных evidence.
-
+- **От руководителя:** архитектура S09.1 одобрена; S09.1 выполнен в test-only границах. Не требуется повторное согласование каждого небольшого этапа в пределах §33; архитектурные/producer изменения и критерии приёмки остаются за руководителем.
+- **От разработчика:** следующий этап S09.2 — negative validation через тот же test-only harness и настоящий дочерний процесс. Сохранить production CLI fail-closed, synthetic classification и неизменность historical evidence.
+- **От координатора:** зарегистрировать опубликованный QA report `QA-C8.1b-RH-A-001`, его archive и новые Developer handoff/evidence в coordination реестрах; обновление coordination/ не входит в полномочия Developer.
+- **От QA:** после S09.5 и final regression выполнить независимый повторный аудит точной ревизии Runner и evidence. S09.1 PASS не отменяет QA verdict FAIL и не закрывает RH-A.
+- **Окружение:** S09.1 и 165/165 offline проверены на Linux/Python 3.13.5. Windows/Godot runtime NOT RUN; S09.1 не заявляется как Windows/Godot evidence.
+- **Архивирование:** Runner kit, incremental patch, handoff, outer evidence bundle и synthetic evidence созданы локально и checksum-verified. Google Drive upload/readback и coordinator registration NOT DONE; не присваивать ARCHIVE PASS.
+- **Исторические ограничения:** Full остаётся FAIL_STRICT по DEBT-QA-003; R05 deferred RH-B; Release/integration/final acceptance NOT RUN. No automatic repeat Full/Extended/5-minute Endurance/Performance solely for S09.1.
 ## 9. Точный следующий шаг
 
-**Действие:** проверить Draft-02.4e на Windows/Godot. Использовать новую папку; не запускать старые 2.4c/2.4d kits. Передавать отдельные evidence ZIP и SHA-256.
+**Действие:** начать S09.2 — negative validation. Добавить ограниченные fixture mutations для отсутствующей/повреждённой config/CSV и неверного completion contract. Каждый сценарий должен запускать настоящий child process, проходить через production validators и завершаться ожидаемым non-PASS с сохранённым первичным failure evidence. Не ослаблять валидаторы, не добавлять synthetic suite в production CLI и не переклассифицировать synthetic output как runtime. После negative сценариев — S09.3/S09.4 failure/timeout/archive retention, затем S09.5 restored positive + final regression.
 
-Сначала Extended:
-
-```powershell
-cd E:\godot\C8.1b-Developer-Draft-02-4e-HIGH-DENSITY-ENDURANCE
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-$env:PYTHONDONTWRITEBYTECODE = "1"
-.\Run-C8.1b-Draft.ps1 -Repository 'C:\Users\Виталий\Documents\goblin-survivors-main-(2)' -GodotExe 'E:\SteamLibrary\steamapps\common\Godot Engine\godot.windows.opt.tools.64.exe' -Mode extended
-```
-
-Затем Full отдельно:
-
-```powershell
-.\Run-C8.1b-Draft.ps1 -Repository 'C:\Users\Виталий\Documents\goblin-survivors-main-(2)' -GodotExe 'E:\SteamLibrary\steamapps\common\Godot Engine\godot.windows.opt.tools.64.exe' -Mode full
-```
-
-Затем обязательный Endurance bundle (естественный спавн + High-Density 1000):
-
-```powershell
-.\Run-C8.1b-Draft.ps1 -Repository 'C:\Users\Виталий\Documents\goblin-survivors-main-(2)' -GodotExe 'E:\SteamLibrary\steamapps\common\Godot Engine\godot.windows.opt.tools.64.exe' -Mode endurance -LongFightMinutes 5 -TimeoutSeconds 3600
-```
-
-Изолированный запуск только нового gate:
-
-```powershell
-.\Run-C8.1b-Draft.ps1 -Repository 'C:\Users\Виталий\Documents\goblin-survivors-main-(2)' -GodotExe 'E:\SteamLibrary\steamapps\common\Godot Engine\godot.windows.opt.tools.64.exe' -Mode endurance-density -LongFightMinutes 5 -TimeoutSeconds 3600
-```
-
-High-Density PASS требует на каждом профиле: 5 min / 30 полных окон / 600 tick samples per row / 18,000 samples per profile / alive_target=alive_min=alive_max=alive_avg=1000 / 0 violations / 100% hold / exact round-robin type distribution / Spawner timer stopped. Любой провал сохранить; не повторять до анализа.
-
-Full может завершиться FAIL_STRICT из-за известного DEBT-QA-003; это не ошибка Runner и не PASS. Не запускать all до анализа отдельных прогонов.
-
+**Текущая контрольная точка:** Runner `DRAFT-02.4s-RH-A-S09-POSITIVE-E2E`; 165/165 offline PASS; S09.1 `PASS_SYNTHETIC_E2E_ONLY`. RH-A/C8.1b остаётся OPEN / NOT ACCEPTED до остаточных этапов, независимого QA и решения руководителя.
 ## 10. Границы полномочий и предупреждения
 
 - Единственный GitHub write path разработчика: `plans/DEVELOPER_STATE.md`.
@@ -1874,3 +1844,16 @@ Rename misleading aggregate tick bounds via schema version, preserve legacy inte
 - Library saved and exact paths verified: compact libfile_b0c2cd6272e48191972ed9dd50d97b13, prompt libfile_d7279d9c96a4819197b05cca8596605f, handoff libfile_8a268f59578c8191b36ddbefcb51fbf6 in `/Beardnhorde/RH-A-Handoffs`. Full historical archive remains libfile_6ef6ed69ad548191ac597e9e3fd6f9ac. Canonical Google Drive registration still not done (folder ambiguity from §54).
 - No Runner/game/QA changes, no runtime tests or S09 implementation in this packaging operation. Current status remains S09 NOT RUN, final regression and independent QA pending; next chat starts from exact 02.4r3 per compact prompt. Only Developer STATE updated.
 
+
+## 56. RH-A 02.4s — S09.1 Synthetic Positive E2E — 06.12.2026
+
+- Owner approved the proposed test-only harness architecture. Implemented only in a disposable copy of exact Runner 02.4r3; no owner checkout was touched. Current pre-STATE main HEAD `4b55e2014a9646d26451c89d25a752d48be4442f`; game/base `bbe494e7ba127b560aba87d233551e53f1ab78de`.
+- New Runner revision `DRAFT-02.4s-RH-A-S09-POSITIVE-E2E`, ZIP 5,266,104 B, SHA-256 `415fdd607b457d6358417c25f7cdf028840cae9fd829e3bcace96c0f38aee095`. ZIP CRC PASS, 536 members, 535/535 SHA256SUMS entries, 534 manifest payload entries. Unchanged external S07 verifier SHA `46bb897c9307827aa9e7e38ecf6077fb00a8219ded4a9b8a31f98cc3b8635b1b`; fresh extraction `PASS_ARCHIVE_TRUST: 535 hashes`.
+- Incremental patch `RH-A-S09-POSITIVE-E2E.patch`, 34,723 B, SHA-256 `26197f07ad9a5dafb5054ac4c05eb13532f404bc384c927e575c04ec941a87e7`. `git apply --check`, apply and reverse-check PASS against independently re-extracted exact 02.4r3. Patch changes Runner/tools/docs only; package manifest and SHA256SUMS are regenerated during packaging and intentionally not part of incremental source patch.
+- Implementation: `tools/run_ab.py` adds private `_managed_run(a, executor, report_overrides=...)`; production `managed_run(a)` still always calls `execute_run()` and CLI has no synthetic suite/flag. `run_process()` retains original Godot defaults; test-only kwargs allow real fixture child execution without Godot log injection and with a separately named process log. Added `s09_fixture_executable.py`, `s09_e2e.py`, `test_synthetic_e2e.py`; `OFFLINE_COUNTS` pins the new suite at 2 tests.
+- S09.1 tests: 2/2 PASS. One test proves the production CLI help does not expose a synthetic mode. Positive test launches actual child process PID 3889 (exit0, timeout false), creates two RAMP rows and 240 tick-frame samples, uses production `validate_benchmark_contract`, `validate_extended`, `validate_profile_capture`, `analyze`, and shared `finish_evidence`/atomic ZIP lifecycle. Synthetic report carries `SYNTHETIC_NOT_RUNTIME`, runtime identity `NOT_APPLICABLE_SYNTHETIC`, Godot/Performance NOT_RUN, FPS NOT_APPLICABLE, parity NOT_RUN.
+- Persistent synthetic evidence `C8.1b-draft02-evidence.zip`, 8,639 B, SHA-256 `6a948b3c821de5bf894042870ad3f9d16b6e04dc6ff9cd19ab63bf3f7847db3c`; 12 members, CRC PASS, 11/11 SHA256SUMS verified. Terminal `PASS_SYNTHETIC_E2E_ONLY`. This is a measurement-instrument fixture only, not runtime/Godot/Performance/parity evidence.
+- Full offline regression from the final S07-verified fresh extraction: 17 modules, 165/165 discovered and executed, 0 failed, 0 skipped. Environment Linux x86_64 / Python 3.13.5. Offline stdout/stderr/process logs and summary are included in the outer evidence package. Windows/Godot runtime NOT RUN.
+- Outer evidence bundle `C8.1b-RH-A-S09.1-POSITIVE-E2E-EVIDENCE-20261206.zip`, 5,168,245 B, SHA-256 `ff4bd87157a2f383e097bfbc72a27127a9d51d85a761d725cc95177e6f1156fd`; 59 members, CRC PASS, 58/58 outer SHA entries verified. Contains Runner ZIP, unchanged S07 verifier, patch, Russian report, persistent synthetic evidence, all 17 offline test process/stdout/stderr records and provenance. Local only; Google Drive upload/readback and coordinator registration NOT DONE.
+- Game patch target/source remain unchanged: `scripts/debug/stress_test.gd`, source SHA `39c019644b71b9a4b3d89894609fd815cfd4ee43696ad5184df7577052575403`, game patch SHA `13ee1baf92b068ad3cc9a675aa4414cce36f3a58fc8c980186cfed03914c0b90`. No gameplay, C++, DLL, scenes, resources, frozen traces, historical evidence, QA documents or coordination files changed. Only Developer STATE is updated in GitHub.
+- Next: S09.2 negative validation; S09.3 child non-zero/timeout/partial stream retention; S09.4 archive failure preservation; S09.5 restored positive + final regression. Then independent QA re-audit and owner decision. R05 deferred RH-B; `DEBT-QA-003` OPEN; historical Full remains `FAIL_STRICT`. No Release, integration, final acceptance or 60 FPS claim.
