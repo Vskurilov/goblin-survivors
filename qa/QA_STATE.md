@@ -4,7 +4,7 @@
 **Дата checkpoint:** 2026-12-07
 **Роль:** независимый QA  
 **Владелец:** QA-инженер  
-**Последний проверенный административный HEAD до STATE-коммита:** b978419c81b636c6a8367b200c4d597efb60dfe5
+**Последний проверенный административный HEAD до STATE-коммита:** b407d85640f5095d03e8f7d6b6e71c4d3de389b1
 **Последний QA-проверенный и текущий игровой SHA:** bbe494e7ba127b560aba87d233551e53f1ab78de  
 **HEAD предыдущего clean-chat round-trip:** cdeff7458b2acab59b356f5f3115d5db8b3d31d5  
 **Game SHA предыдущего clean-chat round-trip:** bbe494e7ba127b560aba87d233551e53f1ab78de  
