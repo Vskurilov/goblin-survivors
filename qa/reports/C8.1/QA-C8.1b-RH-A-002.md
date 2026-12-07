@@ -179,3 +179,27 @@ Replay завершился PASS_LEGACY_REPLAY. Это повторная про
 - **QA:** повторить только затронутые обязательные проверки после получения exact evidence; не требовать повторного Full/5-minute Endurance без причины изменения соответствующих путей.
 
 QA не интегрирует game patch, не закрывает milestone вместо руководителя и не изменяет документы других ролей.
+
+## 9. Уточнение критериев закрытия RH-A (07.12.2026)
+
+Это уточнение разграничивает обязательные условия закрытия RH-A, ограничения отдельных gates и более широкий scope QA-C8.1b-FINAL. Оно **не является новым запуском тестов и не меняет verdict этого отчёта**.
+
+### 9.1. Что необходимо для закрытия RH-A
+
+1. **S09.6 — обязательный runtime evidence.** Выполнить на точной паре game/base SHA `bbe494e7ba127b560aba87d233551e53f1ab78de` + Runner `DRAFT-02.4x-RH-A-S09-RESTORE-E2E` контролируемый Godot Runtime probe: positive → controlled negative → restored. Developer предоставляет точную актуальную PowerShell/Godot-команду и ожидаемые артефакты; QA проверяет фактические логи/результаты. До получения evidence S09.6 остаётся NOT RUN, RH-A — BLOCKED.
+2. **R14 — закрыть или формально отложить.** Для закрытия исправлением нужен producer-backed per-metric sample count/denominator и positive/negative regression. Альтернатива — явное owner-approved defer; соответствующий Performance gate при этом остаётся disabled/BLOCKED. Сейчас R14 = PARTIAL.
+3. **R15 — закрыть или формально отложить.** Зафиксировать доказуемую границу trace contract так, чтобы проверка не претендовала на восстановление binary shot-state hash из lossy text и не ослабляла byte-exact strict comparison. Если контракт не может быть реализован в текущем scope, требуется явный owner-approved defer с блокировкой соответствующего gate. Сейчас R15 = PARTIAL; исторический DEBT-QA-003 / Full FAIL_STRICT не меняется.
+4. Сохранить уже подтверждённые RH-A результаты: R01–R13 и R16–R18 — PASS в пределах описанных targeted/source checks; S09.1–S09.5 — synthetic PASS; S07 — 548 hashes PASS; offline — 185/185. Повторять весь набор или 5-minute Endurance без изменения затронутого пути не требуется.
+
+### 9.2. Что остаётся ограничением, но не превращается автоматически в новый широкий rerun
+
+- **S03 / S04 / S05 / S08** сохраняют ровно статусы и ограничения из матрицы §6: S03 — PARTIAL (live-edit runtime negative/restored не выполнен); S04 — PARTIAL (Inspector, live `user://` aliases/junctions и полный producer scope не подтверждены); S05 — PARTIAL (реальные disk-full/mid-write failures не запускались); S08 — PARTIAL / Performance BLOCKED (свежая Godot runtime identity attestation отсутствует). Эти пункты нельзя переименовывать в runtime PASS. Они требуют отдельного расширения проверки только если соответствующий live/Performance gate включается в согласованный scope; до этого такой gate не считается доказанным.
+- **R05** относится к отдельному RH-B и не входит в RH-A closeout. Его нельзя считать исправленным, но он не должен смешиваться с RH-A.
+- **Performance, Release, natural-spawner endurance, integration и owner acceptance** — отдельные решения/gates полного C8.1b, а не утверждения этого RH-A follow-up. Performance остаётся BLOCKED до достаточной identity/coverage evidence и решения Owner о месте этого gate.
+
+### 9.3. Граница закрытия
+
+RH-A может быть повторно оценён QA после S09.6 и закрытия R14/R15 либо явного owner-approved defer с соответствующими gates disabled/BLOCKED. Это **не закрывает автоматически QA-C8.1b-FINAL или DEV-C8.1b**. Для полного milestone остаются отдельные вопросы: принятие/замена исторических Extended/Full evidence, сохранение Full FAIL_STRICT / DEBT-QA-003, решение по Performance и Release/natural-spawner scope, интеграция и финальная owner acceptance.
+
+Координатор регистрирует RH-A-002 и остаточные действия в coordination-реестрах; QA обновляет только `qa/` и не меняет чужие документы. Текущий verdict остаётся **BLOCKED — RH-A OPEN**.
+
