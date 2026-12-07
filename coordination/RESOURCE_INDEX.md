@@ -29,9 +29,9 @@ This index is the navigation point for shared project resources. GitHub remains 
   - [DLL](https://drive.google.com/drive/folders/1ZlsJcDb7JgU4O4wcdam5u4KPO0EPWz6H)
   - [Handoffs](https://drive.google.com/drive/folders/1vH3jaedfSMX-PEI-yc-ecx2y0nC2KV6d)
 - [04_BACKUPS](https://drive.google.com/drive/folders/1lr6k035ne0HnrYfJFYuTyNQpVYb7lg5M) — full and incremental backups.
-- [05_DESIGN](https://drive.google.com/drive/folders/1Wriw3babpsT6ZMCLmFzmLhKfOLrDFUfv) — designer-owned unique design artifacts; no subfolder structure is currently approved.
   - [Full](https://drive.google.com/drive/folders/1F8qRk4Yn4HWt5Axm8iHg_X-WzJuDEqGT)
   - [Incremental](https://drive.google.com/drive/folders/1gtnq6sp-c_OwwjAJotSOxLSGEiK-WwHY)
+- [05_DESIGN](https://drive.google.com/drive/folders/1Wriw3babpsT6ZMCLmFzmLhKfOLrDFUfv) — designer-owned unique design artifacts; no subfolder structure is currently approved.
 
 ## Registered resources
 
