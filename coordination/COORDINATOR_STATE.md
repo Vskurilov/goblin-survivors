@@ -588,3 +588,15 @@ TASKS, RESOURCE_INDEX and PROJECT_ENTRYPOINT are synchronized. No game code, QA 
 - Next owners: Developer — refresh 2.4h handoff/manifest and locate/preserve exact 2.4e Extended/Full raw evidence if it exists; QA — complete full audit after handoff; project owner — decide Performance gate boundary and whether Release/natural-spawner are in-scope, disposition DEBT-QA-003, and perform final integration/acceptance.
 - Main HEAD at review start `cc47d5d277341532d2be59b63527796118873225`; game/base SHA remains `bbe494e7ba127b560aba87d233551e53f1ab78de`. Compare from game base: 207 ahead / 0 behind; all changed paths limited to coordination/, plans/ and qa/, no game source files.
 - Open debts remain `DEBT-QA-003`, `QA-NATIVE-001`, `QA-LIFECYCLE-001`, `PERF-C8.1a`; `PERF-PRE-GAMEPLAY-001` remains mandatory; C8.2 remains deferred. No Drive sharing, ownership or retention changes.
+
+
+## 26. DEC-015 / ADM-015 — административная подготовка геймдизайнера (07.12.2026)
+
+- **Решение руководителя:** утверждены ровно четыре положения — GitHub `design/`; постоянная запись геймдизайнера только в `design/`; Drive `05_DESIGN`; BOOTSTRAP/STATE/CT-01—09/owner-based archive.
+- **Исходная точка проверки:** main HEAD `8d86ed58d06430b1ca23411ab85bdbd0a9ffa5fe`; game/base SHA `bbe494e7ba127b560aba87d233551e53f1ab78de`; compare 265 ahead / 0 behind, без игрового кода в diff.
+- **Уже опубликовано в исходном HEAD:** role/write-boundary additions in PROJECT_RULES/ROLES, designer section in PROJECT_ENTRYPOINT, designer bootstrap/round-trip and CT additions in CONTINUITY_PROTOCOL/CONTINUITY_ACCEPTANCE_TEST, plus design/README.md and design/DESIGN_RULES.md.
+- **Завершено в этом административном checkpoint:** исправлена неполная связка ADM-015/RES-017; создан шаблон DESIGNER_STATE; дополнён MILESTONE_ARCHIVE_PROTOCOL; зарегистрированы RES-017 (Drive 05_DESIGN) и RES-018 (GitHub design/); синхронизированы TASKS, DEV_LOG, PROJECT_ENTRYPOINT, RESOURCE_INDEX и данный STATE.
+- **Drive readback:** 05_DESIGN ID `1Wriw3babpsT6ZMCLmFzmLhKfOLrDFUfv`, parent Beardnhorde root `1JpnUg3d332bwSVJeX0Bc5a016KB1pbOO`, MIME folder, empty, `shared=false`; sharing/ownership/retention unchanged.
+- **Границы:** не утверждены GDD migration, дополнительные Drive subfolders, новые статусы или gameplay workflow/roadmap changes. DEC-013, DESIGN-001/002, C8.1b, PERF-PRE-GAMEPLAY-001 и все технические gates не изменялись. Не создан живой designer STATE.
+- **NOT RUN:** owner BOOTSTRAP, CT-01—09, отрицательный тест, second-chat round-trip, owner archive manifest/readback и финальная приёмка роли.
+- **Следующий шаг:** руководитель запускает первый чистый чат по CONTINUITY_ACCEPTANCE_TEST.md §4.3a; геймдизайнер самостоятельно создаёт только design/DESIGNER_STATE.md. После CHECKPOINT — второй чистый чат §5.4; координатор проводит readback/metadata audit; руководитель принимает подключение.

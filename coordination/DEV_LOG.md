@@ -1,6 +1,6 @@
 # Beard ’n’ Horde — журнал разработки и решений
 
-Версия 1.17 | 05.12.2026 | Ответственный: координатор. Журнал добавляется по событиям, а не переписывается задним числом.
+Версия 1.18 | 07.12.2026 | Ответственный: координатор. Журнал добавляется по событиям, а не переписывается задним числом.
 
 ## Источники и достоверность
 
@@ -841,3 +841,24 @@ Developer corrects the two aggregate duration checks, adds offline regression co
 - Runner metadata всё ещё содержит stale `ONE-MINUTE-HIGH-DENSITY-SMOKE` revision label при фактическом пяти­минутном `endurance-density`; исправить в следующей Developer revision, не переписывать исторический архив. Release runtime и natural-spawner endurance не покрыты RES-014; scope/необходимость этих отдельных gates требует явного решения, если они предполагаются условием C8.1b.
 - Координатор зарегистрировал EVIDENCE-002 как RES-016, обновил RES-014/RES-015 notes и синхронизировал TASKS v3.10, RESOURCE_INDEX v2.8, DEV_LOG v1.17, PROJECT_ENTRYPOINT v2.2 и COORDINATOR_STATE §25. Full QA-C8.1b-FINAL и DEV-C8.1b остаются OPEN / PARTIAL / NOT ACCEPTED; никакой game patch не интегрирован.
 - Владелец: Developer — handoff/manifest и доступные raw archives; QA — полный аудит после handoff; руководитель — Performance gate boundary, scope decisions и final integration/acceptance. Coordinator не изменял QA-owned files, Developer STATE, игровой код, Drive sharing, ownership или retention.
+
+
+## 07.12.2026 — DEC-015 / ADM-015: подключение самостоятельной роли геймдизайнера
+
+Руководитель проекта явно утвердил ровно четыре положения:
+1. отдельная площадка GitHub `design/`;
+2. постоянное организационное право геймдизайнера создавать и редактировать документацию только в `design/`;
+3. отдельная папка Google Drive `05_DESIGN`;
+4. подключение геймдизайнера к BOOTSTRAP, собственному STATE, испытаниям CT-01—09 и owner-based архивированию.
+
+**Граница решения:** остальные положения первоначального проекта подключения не утверждены. Не утверждены миграция GDD, дополнительные Drive-подпапки, новые статусы, новые игровые механики или изменения roadmap/баланса/контента/приоритетов. DEC-013 и текущие игровые gates остаются без изменений.
+
+**Проверенная исходная точка:** main HEAD до завершения административной синхронизации `8d86ed58d06430b1ca23411ab85bdbd0a9ffa5fe`; game/base SHA `bbe494e7ba127b560aba87d233551e53f1ab78de`; compare 265 ahead / 0 behind, игровых исходников в diff нет. Этот HEAD уже содержал начальную часть DEC-015: право записи, роль в ROLES, entrypoint и continuity bootstrap. Координатор проверил и дополнил неполную регистрацию.
+
+**GitHub:** `design/README.md` и `design/DESIGN_RULES.md` опубликованы; добавлен coordinator-owned шаблон `coordination/templates/DESIGNER_STATE_TEMPLATE.md`. Живой `design/DESIGNER_STATE.md` намеренно не создан координатором: его должен создать сам геймдизайнер при первом BOOTSTRAP. `PROJECT_RULES`, `ROLES`, `PROJECT_ENTRYPOINT`, `TASKS`, `RESOURCE_INDEX`, `MILESTONE_ARCHIVE_PROTOCOL`, `CONTINUITY_ACCEPTANCE_TEST` и собственный STATE координатора синхронизированы в пределах разрешённых путей.
+
+**Google Drive:** папка `05_DESIGN` найдена в корне Beardnhorde, Drive ID `1Wriw3babpsT6ZMCLmFzmLhKfOLrDFUfv`, parent `1JpnUg3d332bwSVJeX0Bc5a016KB1pbOO`, MIME `application/vnd.google-apps.folder`, создана 2026-12-07, пустая на момент readback, `shared=false`. Зарегистрирована как RES-017. GitHub workspace `design/` зарегистрирован как RES-018. Sharing, ownership, retention и parent не изменялись.
+
+**Статус ADM-015:** IN PROGRESS. Документы и каноническое хранилище подготовлены. Owner BOOTSTRAP, создание живого STATE, два чистых чата, CT-01—09, отрицательный тест полномочий, архивный checkpoint и итоговая приёмка руководителем — NOT RUN / PENDING.
+
+**Следующий шаг:** руководитель открывает первый чистый чат геймдизайнера и передаёт текст BOOTSTRAP из CONTINUITY_ACCEPTANCE_TEST.md §4.3a. Геймдизайнер сам создаёт только `design/DESIGNER_STATE.md`; затем второй чистый чат выполняет round-trip по §5.4. Координатор проверяет owner commit/diff/readback и Drive metadata, не редактируя STATE и не загружая артефакты вместо владельца.
