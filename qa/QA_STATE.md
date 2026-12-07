@@ -4,12 +4,12 @@
 **Дата checkpoint:** 2026-12-07
 **Роль:** независимый QA  
 **Владелец:** QA-инженер  
-**Последний проверенный административный HEAD до STATE-коммита:** 6ee923414f43b7f05f9db917511d2c9a249d1810
+**Последний проверенный административный HEAD до STATE-коммита:** a83380b3538b78e434c9efa23481b2ea0b7e4942
 **Последний QA-проверенный и текущий игровой SHA:** bbe494e7ba127b560aba87d233551e53f1ab78de  
 **HEAD предыдущего clean-chat round-trip:** cdeff7458b2acab59b356f5f3115d5db8b3d31d5  
 **Game SHA предыдущего clean-chat round-trip:** bbe494e7ba127b560aba87d233551e53f1ab78de  
-**Blob QA_STATE до этого checkpoint:** 66c01ee6d02d34ae1a6b1957be7b720a961ff25a  
-**QA STATE commit before this update:** ef7206f6ceed02e1b726d0ea18cc75e3a801c6fd. Earlier 2026-12-05 checkpoint commit: 1029d16cca1df1bb49e36c1207a7175fdf087ebf
+**Blob QA_STATE до этого checkpoint:** b6ff3a68a8f7c8c98da9b9b37ca65f6910281453  
+**QA STATE commit before this update:** b0ae70c2d01903d85d51f0ea3523d6c7f06471b4. Earlier 2026-12-05 checkpoint commit: 1029d16cca1df1bb49e36c1207a7175fdf087ebf
 
 > Навигационный снимок; исторический CT-09 сохранён. Новое заключение по Runner — отдельный отчёт RUNNER-AUDIT-001, не приёмка игрового среза.
 
@@ -535,7 +535,7 @@ QA did not change game code, coordination/, plans/DEVELOPER_STATE.md, Drive shar
 
 ## 21. QA-C8.1b-RH-A-002 — независимый follow-up RH-A (07.12.2026)
 
-- **Report:** [QA-C8.1b-RH-A-002](reports/C8.1/QA-C8.1b-RH-A-002.md), report commit `6ee923414f43b7f05f9db917511d2c9a249d1810`, report blob `5b623ffd9712c9eb720bd146d9fcdcd5c24393da`. README index commit `b407d85640f5095d03e8f7d6b6e71c4d3de389b1`, README blob `f2813b1d92452e2b5e265cdaa77a76d324e6aca1`.
+- **Report:** [QA-C8.1b-RH-A-002](reports/C8.1/QA-C8.1b-RH-A-002.md), report commit `e3118975c9c3aa124b4c12bd11d0cadc16c2724c`, report blob `eafe045a1aca49ad1b26db9d516695a315266131`. README index commit `a83380b3538b78e434c9efa23481b2ea0b7e4942`, README blob `ccaee0b35163496a2db59621442164dc19a250ad`.
 - **Bootstrap:** administrative HEAD at audit start `ca3bbbe265da5aab67aad1ef0ebc2d4888dc459c`; game/base SHA `bbe494e7ba127b560aba87d233551e53f1ab78de`. Git compare base → start HEAD: 252 ahead / 0 behind; only coordination/plans/qa administrative paths changed.
 - **Exact candidate:** Runner `DRAFT-02.4x-RH-A-S09-RESTORE-E2E`, ZIP SHA-256 `70da764df383bab8d3fcf15bb0c0856292df59470d6bc26733ac5fd521d53aaf`; S07 verifier SHA-256 `46bb897c9307827aa9e7e38ecf6077fb00a8219ded4a9b8a31f98cc3b8635b1b`; game patch remains unintegrated and targets only `scripts/debug/stress_test.gd`.
 - **Verdict: BLOCKED / RH-A OPEN.** S09.1–S09.5 synthetic E2E PASS; 17/17 restore sequences, 51 child launches, 654 inventory hash records. Linux and owner Windows offline launcher evidence each report 21/21 modules and 185/185 tests PASS; S07 548 hashes PASS. No Godot Runtime, Performance, Release, integration or owner acceptance is claimed.
@@ -545,3 +545,30 @@ QA did not change game code, coordination/, plans/DEVELOPER_STATE.md, Drive shar
 - **Residuals / handoff:** Developer must provide the exact current PowerShell/Godot S09.6 command and run positive → controlled negative → restored; resolve or explicitly defer R14/R15 with Performance gate blocked. Owner must decide whether Performance remains in C8.1b acceptance or becomes a separate post-QA gate. TASKS has no dedicated RH-A-002 entry; coordinator must register this report and residuals. QA did not edit TASKS/RESOURCE_INDEX/DEV_LOG/Developer STATE.
 - **Archive registration:** new raw QA/transfer archives were verified from current handoff attachments; canonical Drive registration/readback was NOT performed. Exact 02.4w predecessor bytes were not included in the transfer bundle; predecessor apply/reverse-check remains Developer-reported, not independently repeated by QA.
 - QA modified only `qa/QA_STATE.md`, `qa/README.md`, and the new QA report. Historical RH-A-001 FAIL remains attached to Runner 02.4i; this follow-up assesses 02.4x only.
+
+## 22. RH-A closeout clarification — 07.12.2026
+
+**Текущий verdict не изменён: QA-C8.1b-RH-A-002 = BLOCKED / RH-A OPEN.** Это уточнение переводит вывод отчёта в конкретный closeout checklist; новые тесты в этом checkpoint не запускались.
+
+### Обязательные условия повторной оценки RH-A
+
+1. **S09.6:** Developer предоставляет точную актуальную PowerShell/Godot-команду; выполнить на exact game/base SHA `bbe494e7ba127b560aba87d233551e53f1ab78de` и Runner `DRAFT-02.4x-RH-A-S09-RESTORE-E2E` реальный controlled positive → negative → restored probe. QA проверяет фактические runtime evidence. До этого S09.6 = NOT RUN.
+2. **R14:** producer-backed per-metric sample counts/denominators + regression либо явный owner-approved defer; при defer соответствующий Performance gate остаётся disabled/BLOCKED.
+3. **R15:** определить проверяемую границу trace contract без восстановления binary digest из lossy text и без ослабления byte-exact strict comparisons; либо явный owner-approved defer с соответствующим gate disabled/BLOCKED.
+4. После получения evidence QA повторяет только затронутые проверки. Не требовать повторных 185/185, RES-014 five-minute Endurance или Full replay без изменения соответствующего пути.
+
+### Явно сохраняемые границы
+
+- R01–R13 и R16–R18 остаются PASS только в объёме targeted/source checks отчёта; R05 — отдельный RH-B, не считать закрытым.
+- S03/S04/S05/S08 остаются PARTIAL с ограничениями из QA-C8.1b-RH-A-002 §6/§9. Они не повышаются до runtime PASS; дополнительные live/Performance проверки нужны только для соответствующих включённых gates.
+- Performance, Release, natural-spawner endurance, integration, owner acceptance и полный QA-C8.1b-FINAL не закрыты этим RH-A follow-up. Full FAIL_STRICT / DEBT-QA-003 сохраняется.
+
+### Разделение ответственности
+
+- **Developer:** exact S09.6 command/evidence и техническое решение по R14/R15 в согласованных границах.
+- **Owner:** явное решение о defer R14/R15 и о размещении Performance gate.
+- **QA:** независимая проверка новых доказательств и обновление только `qa/`.
+- **Coordinator:** регистрация RH-A-002 и residuals в TASKS/RESOURCE_INDEX/DEV_LOG/PROJECT_ENTRYPOINT.
+
+Подробная формулировка критериев и границ: [QA-C8.1b-RH-A-002 §9](reports/C8.1/QA-C8.1b-RH-A-002.md#9-уточнение-критериев-закрытия-rh-a-07122026). Координаторские документы QA не изменял.
+
