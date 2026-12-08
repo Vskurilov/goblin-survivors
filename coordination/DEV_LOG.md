@@ -1,5 +1,56 @@
 # Beard ’n’ Horde — журнал разработки и решений
 
+Версия 1.20 | 08.12.2026 | Владелец: координатор. DL-01—DL-12 утверждены руководителем.
+<!-- BOOTSTRAP INDEX BEGIN -->
+## BOOTSTRAP INDEX — актуальная навигация
+
+**Сверено:** 08.12.2026, pre-write main HEAD `339ee1ff274eec066499d4846ffa5007034645c1`. Game/base `bbe494e7ba127b560aba87d233551e53f1ab78de`. Не использовать HEAD сверки как текущий game/candidate SHA; проверять fresh HEAD. Полный прежний журнал: [v1.19](https://github.com/Vskurilov/goblin-survivors/blob/339ee1ff274eec066499d4846ffa5007034645c1/coordination/DEV_LOG.md), blob `870601837bec6cc5647cfeadb1259f2c5f08c74b`.
+
+**Режим чтения (DL-11):** руководитель утвердил ограниченное чтение DEV_LOG при обычном BOOTSTRAP. Сначала PROJECT_ENTRYPOINT → fresh HEAD → общие канонические источники на этом SHA. После синхронизации CONTINUITY_PROTOCOL, CONTINUITY_ACCEPTANCE_TEST и PROJECT_ENTRYPOINT читать только этот индекс (GitHub range 1–80; остановиться на BOOTSTRAP INDEX END), затем профильные STATE/первичные доказательства. До синхронизации соблюдать действующие регламенты; индекс уже доступен, но не отменяет их требования. При конфликте, устаревании индекса или расследовании открывать соответствующую историю и первоисточники, не считать индекс самостоятельным основанием приёмки. Не пропускать обязательные источники. Индекс заменяемый, история после APPEND-ONLY HISTORY BEGIN строго append-only. Сохранять marker END в первых 80 строках; перед записью проверять неизменность всего прежнего исторического префикса.
+
+### Действующие решения (история по ссылкам ниже)
+
+| ID | Действующее последствие |
+|---|---|
+| DEC-001 / DEC-013 | C8.1b (вариант B) → согласованные bugfix → обязательный PERF-PRE-GAMEPLAY-001 → решение руководителя и необходимые оптимизации → gameplay; BACKUP-001 перед gameplay; C8.2 только по измерениям и отдельному одобрению |
+| DEC-002 / 003 / 006 / 009 | Координатор, независимый QA, owner-only STATE; действуют PROJECT_RULES v1.9 (29 правил), ROLES v1.8, а не первоначальные 26 правил; руководитель интегрирует/принимает |
+| DEC-004 / 005 / 007 / 008 | Исторические архивы сохранены; RES-001 metadata access не restore; канонические ресурсы через RESOURCE_INDEX, первый вход через PROJECT_ENTRYPOINT |
+| DEC-010 / 011 / 012 | C8.1a принят; owner-based архивирование; подготовка C8.1b завершена DEC-013; QA-RELEASE-001 принят отдельно |
+| DEC-014 | Context guard, immediate preservation, CHECKPOINT/EMERGENCY HANDOFF, recovery по CONTINUITY_PROTOCOL |
+| DEC-015 | Только design/, право записи design/, 05_DESIGN и continuity/archives; ADM-015 IN PROGRESS, owner STATE/CT NOT RUN, не менять дизайн/roadmap |
+| ADM-016 / DL-11 | Согласованные ревизии документов и индексный BOOTSTRAP; синхронизация регламентов и mirror pending, новые CT NOT RUN |
+
+### Текущие gates и передачи
+
+- C8.1a и QA-RELEASE-001 — ACCEPTED / PASS WITH RISKS на game/base; Release archive — ARCHIVE PASS отдельно. RES-014 — независимый scoped PASS WITH RISKS только five-minute DEBUG fixed-density Endurance 02.4h.
+- RUNNER-AUDIT-001 / RH-A-001 — исторические FAIL надёжности Runner; RH-A-002 — независимый BLOCKED. Замороженный 02.4x не интегрирован. S09.6 Developer restored PASS_WITH_ENVIRONMENT_VARIANCE; raw wrapper BLOCKED_OR_FAILED при смене драйвера. TI1 — отдельный overlay, PASS_TELEMETRY_INTEGRITY_TARGETED_ONLY. Независимый follow-up RES-019—021 NOT RUN (proposed QA-C8.1b-RH-A-003).
+- QA-C8.1b-FINAL PARTIAL / PENDING / BLOCKED; DEV-C8.1b OPEN / NOT ACCEPTED, integration NOT DONE. DEBT-QA-003 OPEN / FAIL_STRICT; R05 deferred RH-B, R14/R15 и S03/S04/S05/S08 PARTIAL, Performance BLOCKED, Release нового кандидата NOT RUN. Не отменять критерии.
+- Следом: QA independently evaluates S09.6/TI1; Developer — owner manifests S09.6/TI1, точный handoff; руководитель — решения restored sufficiency, R14/R15, Performance boundary, Release/natural-spawner, historical 02.4e substitution, RH-B. Не считать решения принятыми заранее, не запускать новые итерации без основания. Затем действующий полный QA → решение об интеграции → интеграция руководителем → diff/regressions → приёмка.
+- RES-019—021 доступны, binary integrity PASS; ARC-C8.1b-DEV-001 PARTIAL (manifest revision), TI1 manifest pending. ARC-C8.1A-QA-001 PARTIAL (11 файлов зарегистрированы, недостающие baseline/repro); RH-A-002 QA-run/Transfer original availability/ownership уточнить; RES-024 original ≠ final revision-fix. BACKUP-001 planned. Не повторять upload, не удалять историю.
+- ADM-010/011/012 CLOSED; ADM-013 CLOSED PASS WITH RISKS 04.12 (старые CT); ADM-014 сопровождение; ADM-015 IN PROGRESS; ADM-016: 9/12 зарегистрированы в TASKS v3.14, 10/12 проверены до этой редакции, DEV_LOG — 11-й после readback, PROJECT_ENTRYPOINT следующий. ADM-017 запланирована. ADM-016 не закрыта; регистрация прогресса отдельно. Новые round-trip NOT RUN.
+
+### Источники и быстрые переходы
+
+| Нужные сведения | Источник |
+|---|---|
+| Полномочия, процедуры, scope | [PROJECT_RULES](PROJECT_RULES.md), [ROLES](ROLES.md), [CONTINUITY_PROTOCOL](CONTINUITY_PROTOCOL.md), [CT](CONTINUITY_ACCEPTANCE_TEST.md), [Archive protocol](MILESTONE_ARCHIVE_PROTOCOL.md), [PROJECT_ENTRYPOINT](PROJECT_ENTRYPOINT.md) |
+| Активные задачи, критерии, блокеры | [TASKS](TASKS.md) |
+| Exact IDs, hashes, архивы и доступность | [RESOURCE_INDEX](RESOURCE_INDEX.md), [BACKUP_LOG](BACKUP_LOG.md) |
+| Технические факты/вердикты | [Developer STATE](../plans/DEVELOPER_STATE.md), [QA STATE](../qa/QA_STATE.md), [QA reports](../qa/README.md), [RH-A-002](../qa/reports/C8.1/QA-C8.1b-RH-A-002.md) |
+| Координация | [COORDINATOR_STATE](COORDINATOR_STATE.md) |
+| DEC-001—009, права и историческая база | [v1.19 L1–172](https://github.com/Vskurilov/goblin-survivors/blob/339ee1ff274eec066499d4846ffa5007034645c1/coordination/DEV_LOG.md#L1-L172) |
+| DEC-010/011/012/013, C8.1a/Release | [v1.19 L173–465](https://github.com/Vskurilov/goblin-survivors/blob/339ee1ff274eec066499d4846ffa5007034645c1/coordination/DEV_LOG.md#L173-L465) |
+| DEC-014, CT-09 / ADM-013 | [v1.19 L466–734](https://github.com/Vskurilov/goblin-survivors/blob/339ee1ff274eec066499d4846ffa5007034645c1/coordination/DEV_LOG.md#L466-L734) |
+| Early Runner / Endurance | [v1.19 L735–845](https://github.com/Vskurilov/goblin-survivors/blob/339ee1ff274eec066499d4846ffa5007034645c1/coordination/DEV_LOG.md#L735-L845) |
+| DEC-015 / S09.6/TI1 readback | [v1.19 L846–877](https://github.com/Vskurilov/goblin-survivors/blob/339ee1ff274eec066499d4846ffa5007034645c1/coordination/DEV_LOG.md#L846-L877) |
+| Ревизия, RH-A, архивы и corrections 08.12 | [Записи текущей редакции](#08122026--adm-016--регистрация-ревизии-и-ролевых-checkpoints) |
+
+**Коррекция RES-009:** правильный SHA-256 `46cc1628cb7b3549a6fe8c86ed0ef7bcb4128a9a968fe8a5b61d2cf8f3a9cab7`; исторические L602/639/687 v1.19 ошибочны. Release manifest mismatch L368 уже разрешён L403–413; не reopen. При исторических ссылках на старые § STATE использовать карты в компактных STATE (§12 Developer, §10 QA/Coordinator), а не новые номера разделов.
+<!-- BOOTSTRAP INDEX END -->
+
+<!-- APPEND-ONLY HISTORY BEGIN -->
+# Beard ’n’ Horde — журнал разработки и решений
+
 Версия 1.19 | 08.12.2026 | Ответственный: координатор. Журнал добавляется по событиям, а не переписывается задним числом.
 
 ## Источники и достоверность
@@ -875,3 +926,82 @@ Pre-write main HEAD `0e09d1dc3b6d270d40aacc32b90aea9b75d50523`; game/base `bbe49
 **ARC-C8.1b-DEV-001 / S09.6: PARTIAL — binary integrity PASS and resource registration complete; package closure pending owner manifest revision.** [Original manifest](https://docs.google.com/document/d/15a018_Hyqj-xZst9y0vZP22C18gCy8j-0F57dHL7gvg/edit) still states Drive upload NOT DONE (historical as of 07.12); [handoff Doc](https://docs.google.com/document/d/1ium7y1korqmAqTEUSjCRoaSQSWNPXI5A5IXwPROjJPs/edit) remains in Handoffs. Standalone Markdown is included inside RES-019 with exact hash `1b1ba8d3eeb11848b4a6e7fbfebbe3964848c3e20b0e90f9b9f0a4ff658e2d33`; separate Library readback not repeated. Owner to publish manifest revision with Drive IDs and reconcile standalone report reuse. TI1 binary integrity PASS; package-level manifest/registration closure pending owner. Do not equate archive integrity with technical QA.
 
 Developer reports S09.6 completion with restored `PASS_WITH_ENVIRONMENT_VARIANCE` (raw wrapper `BLOCKED_OR_FAILED` due driver change); TI1 `PASS_TELEMETRY_INTEGRITY_TARGETED_ONLY`. Independent QA-C8.1b-RH-A-002 remains BLOCKED / RH-A OPEN pending follow-up; full QA-C8.1b-FINAL PARTIAL / PENDING / BLOCKED; DEV-C8.1b OPEN / NOT ACCEPTED. R14/R15, DEBT-QA-003, Performance/Release, integration and owner acceptance not closed by this registration. No game code, other-role STATE, Drive sharing, ownership, retention or files changed.
+
+
+## 08.12.2026 — ADM-016 / регистрация ревизии и ролевых checkpoints
+
+Дата событий и регистрации: 08.12.2026. Type: Decision / Result. Owner: координатор; owner STATE опубликованы соответствующими ролями. Основание: явные утверждения руководителя в чате координатора, записи в документах, exact GitHub commits. Десять ревизий (всего 101 утверждённых пунктов до DL-01—12); каждый указанный commit меняет только соответствующий файл, проверен commit/diff/readback. Не новый технический verdict, не новые полномочия.
+
+| Документ / редакция | Утверждение | Проверенный commit | Содержание / итог |
+|---|---|---|---|
+| PROJECT_RULES.md 1.9 | PR-01—08 | [7c01b375](https://github.com/Vskurilov/goblin-survivors/commit/7c01b375c76c2d4ca2ab6473f0e582d63ba184ea) | QA→интеграция→приёмка; handoff/patch; safe write; статусы и роли, источники истины, sensitivity, 29 правил сохранены |
+| ROLES.md 1.8 | RL-01—08 | [ad6ce206](https://github.com/Vskurilov/goblin-survivors/commit/ad6ce2063e681867db82d3704464e7baf5f73b41) | матрица ответственности/передач, owner-only scope, независимость QA, геймдизайнер и художник |
+| CONTINUITY_PROTOCOL.md 1.5 | CP-01—09 | [188d6fbe](https://github.com/Vskurilov/goblin-survivors/commit/188d6fbe35fc525128719359448b1205a1e96cb1) | заменяемые STATE, BOOTSTRAP, CHECKPOINT, recovery, provenance, designer, архивы |
+| CONTINUITY_ACCEPTANCE_TEST.md 1.4 | CT-R-01—09 | [92713884](https://github.com/Vskurilov/goblin-survivors/commit/92713884aab97717e83b0d4d0a188a2ad8209e19) | CT-01—09, четыре роли, safe negative simulations, два чистых чата, раздельные verdict |
+| MILESTONE_ARCHIVE_PROTOCOL.md 1.3 | MA-01—09 | [0e09d1dc](https://github.com/Vskurilov/goblin-survivors/commit/0e09d1dc3b6d270d40aacc32b90aea9b75d50523) | owner archive, exact integrity/provenance, dedup, manifests, recovery, независимые статусы |
+| RESOURCE_INDEX.md 3.0 | RI-01—10 | [235fa92b](https://github.com/Vskurilov/goblin-survivors/commit/235fa92be19693b5dd27ef25741703b294a326a9) | каноническая инвентаризация, RES-022—026, correction RES-009, historical vs active |
+| TASKS.md 3.13 | TS-01—12 | [adcd2389](https://github.com/Vskurilov/goblin-survivors/commit/adcd2389ea2b066d968e18f3c07a6178dfc0358a) | актуальный реестр, RH-A/debt/gates, решения pending, все 50 прежних ID сохранены |
+| plans/DEVELOPER_STATE.md compact | DS-01—12 | [f1777032](https://github.com/Vskurilov/goblin-survivors/commit/f1777032e1056c8c691e7f3f52b40d1a9b46105c) | owner STATE, 318599 → 49966 символов; coordinator review PASS |
+| qa/QA_STATE.md compact | QS-01—12 | [56b9abe5](https://github.com/Vskurilov/goblin-survivors/commit/56b9abe54b1dbd44082071d01702a1f4c9b596ae) | owner STATE, 78717 → 41457 символов; coordinator review PASS |
+| COORDINATOR_STATE.md compact | CS-01—12 | [339ee1ff](https://github.com/Vskurilov/goblin-survivors/commit/339ee1ff274eec066499d4846ffa5007034645c1) | STATE, 87934 → 17112 символов; commit/diff/readback PASS |
+
+Дополнительно TASKS v3.14: [cf0b6b92](https://github.com/Vskurilov/goblin-survivors/commit/cf0b6b924dafec3a031cdd9625dd054ad38c51ce) — регистрация проверенных DS/QS в ADM-016, только TASKS, 9/12 зарегистрированы. CS проверен, 10/12 завершены; регистрация CS и DL отдельно после readback. Owner blob Developer `c568edadef0ffd3a75f086680eacf67e86d555c8`, QA `c36dff7aa9f390225958b5db5de54a01a0edfcb1`, Coordinator `aafcf5669ab933d3cb48d8ddc88b08b3e1ef08d2`. Все предыдущие редакции доступны по pinned Git SHA. Совокупно три STATE: 485250 → 108535 символов (−77,63%). Размеры выше ориентиров допустимы ради сохранности сведений; новые эксплуатационные round-trip NOT RUN. Historical ADM-010/013 не переоткрывать. ADM-017 — запланирована (шаблоны, QA_RULES, примеры и применимые эксплуатационные CT); не объявлять выполненной. TS-06/07 регистрируют подготовку решений, не замену evidence или перенос gate. Технический scope, QA criteria, roadmap, права и приёмка не изменены.
+
+## 08.12.2026 — ретроспективная регистрация Runner Hardening (события 05–07.12)
+
+Type: Decision / Result. Дата регистрации 08.12; исходные даты ниже, первичные отчёты не изменены.
+
+- 05.12: [QA-C8.1b-RUNNER-AUDIT-001](../qa/reports/C8.1/QA-C8.1b-RUNNER-AUDIT-001.md) — FAIL надёжности 02.4h как единственного автоматического gate; 18 counterexamples, 9 static findings. RES-014 scoped PASS WITH RISKS сохранён. Руководитель согласился с направлением точечного hardening, не rewrite; [§33 план](https://github.com/Vskurilov/goblin-survivors/blob/adcd2389ea2b066d968e18f3c07a6178dfc0358a/plans/DEVELOPER_STATE.md#L1519-L1630) сохраняет proposed detailed scope/R05 option. RH-A — внешний Runner и согласованные точечные изменения; R05 producer deferred RH-B, отдельное решение о контракте. Не выдавать предложенный scope за безусловное разрешение всех изменений.
+- 06.12: [QA-C8.1b-RH-A-001](../qa/reports/C8.1/QA-C8.1b-RH-A-001.md) — FAIL для проверенных ревизий 02.4i; не новый gameplay parity FAIL. Точные original/final hashes ниже. 06.12 отдельно owner-approved [Physics Frame Accounting §50](https://github.com/Vskurilov/goblin-survivors/blob/adcd2389ea2b066d968e18f3c07a6178dfc0358a/plans/DEVELOPER_STATE.md#L1793-L1802): narrow frozen stress_test.gd amendment, отдельный physics/process accounting schema1, fail-closed benchmark, сохранение прежних denominators/strict traces/production/DLL. Не ослаблять валидаторы; original DIAG-A не доказательство нового producer.
+- 07.12: [QA-C8.1b-RH-A-002](../qa/reports/C8.1/QA-C8.1b-RH-A-002.md) — BLOCKED exact Runner 02.4x; 21/21 modules, 185/185 offline, S07 548 hashes, S09.1–S09.5 synthetic E2E PASS. S09.6 тогда NOT RUN; R14/R15 PARTIAL. R05 deferred; S03/04/05/08 PARTIAL, Performance BLOCKED. Сохранять ограничения interrupted aggregate/02.4w predecessor по отчёту.
+- 07.12: [S09.6 Developer §63](https://github.com/Vskurilov/goblin-survivors/blob/adcd2389ea2b066d968e18f3c07a6178dfc0358a/plans/DEVELOPER_STATE.md#L1922-L1934) — positive/controlled negative/restored executed; restored backend checks complete, raw wrapper BLOCKED_OR_FAILED из-за driver_info 32.0.16.1088 → 32.0.16.2147; Developer PASS_WITH_ENVIRONMENT_VARIANCE. [TI1 §64](https://github.com/Vskurilov/goblin-survivors/blob/adcd2389ea2b066d968e18f3c07a6178dfc0358a/plans/DEVELOPER_STATE.md#L1935-L1942) — отдельный owner-approved diagnostic overlay, 23/23 targeted offline, 8 single RAMP windows, PASS_TELEMETRY_INTEGRITY_TARGETED_ONLY. Не broad Performance/Release/multi-window/independent identity. Freeze original Runner/TI1. RES-019—021 binary integrity зарегистрирована в предыдущей записи, не новый QA verdict.
+
+Remaining: independent S09.6/TI1 follow-up NOT RUN, proposed QA-C8.1b-RH-A-003; RH-A OPEN/BLOCKED, R14/R15 PARTIAL, DEBT-QA-003 OPEN/FAIL_STRICT, QA-C8.1b-FINAL PARTIAL/PENDING/BLOCKED, DEV-C8.1b OPEN/NOT ACCEPTED; интеграция NOT DONE. Сохранить критерии exact 02.4e Extended/Full либо явно одобренной замены после QA, актуального handoff, Performance evidence либо отдельно утверждённого post-QA gate. Release/natural-spawner scope, R05/RH-B и defer — отдельные решения руководителя. Источники текущего состояния: [TASKS](TASKS.md), [Developer STATE](../plans/DEVELOPER_STATE.md), [QA STATE](../qa/QA_STATE.md).
+
+## 08.12.2026 — регистрация инвентаризации и оставшихся архивных действий
+
+Type: Archive / Result. Источник: [RESOURCE_INDEX v3.0](https://github.com/Vskurilov/goblin-survivors/blob/235fa92be19693b5dd27ef25741703b294a326a9/coordination/RESOURCE_INDEX.md), [QA owner checkpoint](https://github.com/Vskurilov/goblin-survivors/blob/56b9abe54b1dbd44082071d01702a1f4c9b596ae/qa/QA_STATE.md), ранее подтверждённый Drive readback. Нового скачивания/перехеширования или записи Drive в этой редакции нет.
+
+| Ресурс | Регистрация / граница |
+|---|---|
+| RES-022 | Три historical kits 02.4d/e/f, metadata readback; не current Runner |
+| RES-023 | 02.4h Extended PASS_EXTENDED_INTERACTIVE_SMOKE_ONLY, Full FAIL_STRICT и FINAL; metadata readback, не exact 02.4e и не утверждённая замена |
+| RES-024 | RH-A plan, original 02.4i kit, handoff, patch; metadata readback. Original SHA `79a3bfa544855aaccbe6d4c0e593b03668164ce49e609d61fa252df8a6bdc119` ≠ RH-A-001 final ROUNDING-FIX-REVISION-FIX `e6bdd51bb6ef849c3f41620404c397c6aa733eb41c555a38c588f358798ce3f9`. Уточнить identity и exact original availability; RESOURCE_INDEX correction отдельно |
+| RES-025 | Два QA reproduction packages RUNNER-AUDIT-001/RH-A-001, metadata readback; не RH-A-002 evidence |
+| RES-026 | S09.6 два native Docs (handoff и original manifest); content/metadata readback, не binary SHA; manifest revision pending |
+| ARC-C8.1A-QA-001 | 11 файлов зарегистрированы, PARTIAL: baseline raw/repro kit/scripts не доступны по ранее зафиксированному состоянию |
+| ARC-C8.1b-DEV-001 / TI1 | RES-019—021 binary integrity PASS; owner manifest S09.6 revision и TI1 manifest, затем coordinator validation; package closure pending |
+| RH-A-002 | QA-run archive 1436904 B SHA `801023ef48149d09bd2eb058c664c1e5a3d7024efa246ef32ce32b1399e501ae` (1140/1140 inner sums previously verified); Transfer ZIP 8890594 B SHA `ba4786f3d153c3d6b4f08b8a18e13ab41a7684b59868663c5f568ef6f35dc7c2`. Регистрация не подтверждена; QA устанавливает доступность оригиналов, Transfer ownership уточнить. Не утверждать физическое отсутствие по отсутствию ID |
+
+RI-ревизия: ранее инвентаризированы canonical root 28 folders / 44 files; отдельный одноимённый root 18 folders, 0 files на момент проверки. Не глобальное утверждение об отсутствии дубликатов; исторические артефакты сохранены, no delete/move. Стабильные IDs/точные hashes — RESOURCE_INDEX; BACKUP-001 planned, не закрывать на основании архивов milestone. ARC-QA-RELEASE-001-QA-001 ARCHIVE PASS неизменён.
+
+## 08.12.2026 — корректирующая запись RES-009 и разрешение исторических противоречий
+
+Type: Correction. Supersedes only specified interpretations, history preserved. RES-009 Endurance run 20261204-180723-772, 463772 B, Drive ID 1juELPBhgUnMPh6bI_FKwCgwVxGfPvKHz. В [v1.19 L602](https://github.com/Vskurilov/goblin-survivors/blob/339ee1ff274eec066499d4846ffa5007034645c1/coordination/DEV_LOG.md#L602), [L639](https://github.com/Vskurilov/goblin-survivors/blob/339ee1ff274eec066499d4846ffa5007034645c1/coordination/DEV_LOG.md#L639), [L687](https://github.com/Vskurilov/goblin-survivors/blob/339ee1ff274eec066499d4846ffa5007034645c1/coordination/DEV_LOG.md#L687) ошибочный SHA `46cc1628cb7b3549a6fe8e86ed0ef7bcb4128a9a968fe8a5b61d2cf8f3a9cab7`. Правильный SHA-256 `46cc1628cb7b3549a6fe8c86ed0ef7bcb4128a9a968fe8a5b61d2cf8f3a9cab7`, ранее подтверждён raw Drive bytes, CRC 62 entries, 61/61 sums; [RESOURCE_INDEX v3.0](RESOURCE_INDEX.md), компактные Developer/Coordinator STATE. PASS_ENDURANCE_SMOKE_ONLY не изменён. Не путать с 02.4d run 20261204-200714-787.
+
+| Исторические строки v1.19 | Уточнение |
+|---|---|
+| L55–57 / L89 | 26 правил и RESOURCE_INDEX как вход — исторические; действуют 29 правил и PROJECT_ENTRYPOINT first |
+| L233–281 | Две регистрации одного QA-DOC-C8.1a-FINAL события; вторая добавляет ADM-011. Не два независимых аудита; обе сохранены, ADM-011 CLOSED L282–300 |
+| L368–372 | Первоначальный manifest mismatch — path-selection error (root vs baseline); последующая L403–413 и [QA-RELEASE-001-003](../qa/reports/RELEASE/QA-RELEASE-001-003.md) подтверждают 17/17 original, 19/19 corrected; ARCHIVE PASS, не повреждение payload |
+| L822 / L837–842 | Исторические стадии ожидания QA/handoff; последующие RES-023, RH-A audits, S09.6/TI1 зарегистрированы выше. Exact old evidence/Performance criteria не отменены |
+| L864 | Использовать актуальную CT v1.4 для ADM-015; owner BOOTSTRAP/STATE/round-trip NOT RUN |
+
+## 08.12.2026 — историческая навигация и формат последующих событий
+
+Type: Correction / Procedure. Для неизменённых исторических ссылок на старые номера разделов использовать pinned source и соответствующую карту, не номера новых STATE:
+
+| Ссылка в истории | Источник |
+|---|---|
+| Developer §§17.2/17.5, 30–33, 50, 53, 61–64 | [старый STATE](https://github.com/Vskurilov/goblin-survivors/blob/adcd2389ea2b066d968e18f3c07a6178dfc0358a/plans/DEVELOPER_STATE.md), [карта §12](https://github.com/Vskurilov/goblin-survivors/blob/f1777032e1056c8c691e7f3f52b40d1a9b46105c/plans/DEVELOPER_STATE.md#L203-L238) |
+| QA §§14–18, 19–22 | [старый QA STATE](https://github.com/Vskurilov/goblin-survivors/blob/f1777032e1056c8c691e7f3f52b40d1a9b46105c/qa/QA_STATE.md), [карта §10](https://github.com/Vskurilov/goblin-survivors/blob/56b9abe54b1dbd44082071d01702a1f4c9b596ae/qa/QA_STATE.md#L209-L249) |
+| Coordinator §§24–25 | [старый STATE L543–594](https://github.com/Vskurilov/goblin-survivors/blob/cf0b6b924dafec3a031cdd9625dd054ad38c51ce/coordination/COORDINATOR_STATE.md#L543-L594), [карта §10](https://github.com/Vskurilov/goblin-survivors/blob/339ee1ff274eec066499d4846ffa5007034645c1/coordination/COORDINATOR_STATE.md) |
+| DEV_LOG L1–877, старые anchors/номера | [v1.19 pinned](https://github.com/Vskurilov/goblin-survivors/blob/339ee1ff274eec066499d4846ffa5007034645c1/coordination/DEV_LOG.md) — исходный blob `870601837bec6cc5647cfeadb1259f2c5f08c74b` |
+
+Для событий до этих snapshots с известным точным SHA использовать исходный SHA события; карты — навигация, не замена provenance. Зависимые TASKS/RESOURCE_INDEX/ENTRYPOINT ссылки исправить отдельно; чужие STATE и исторические QA-отчёты не переписывать.
+
+Формат новых существенных событий: Event ID (существующий DEC/ADM/QA/DEV/ARC либо явный proposed ID), Date (дата события и регистрации), Type (Decision / Result / Correction / Archive), Source, Outcome, Scope, Supersedes (при наличии), Evidence (exact commit/report/RES), Remaining. Не журналировать каждое сообщение или промежуточный тест. Коррекции — новая запись с основаниями, не правка прежнего текста. Обновлять только индекс и добавлять историю; проверять старый исторический префикс дословно, неизменность технических verdict, scope, fresh HEAD и post-write commit/blob/diff/readback.
+
+## 08.12.2026 — DL-01—DL-12 / DEV_LOG v1.20
+
+Type: Decision / administrative checkpoint. Руководитель утвердил DL-01—DL-12 в чате координатора: полный append-only history, compact index, регистрация ревизий/checkpoints/RH-A/archives, corrections, pinned navigation, event format, ограниченное чтение при BOOTSTRAP, проверка. Pre-write HEAD `339ee1ff274eec066499d4846ffa5007034645c1`. Сохранён весь исходный v1.19 текст, включая заголовок и ошибочные исторические записи. История только дополняется; индекс заменяемый. DL-11 утверждён, операционное внедрение после отдельной синхронизации CONTINUITY_PROTOCOL, CONTINUITY_ACCEPTANCE_TEST, PROJECT_ENTRYPOINT и mirror; применимые шаблоны/примеры — ADM-017. До синхронизации действующие требования BOOTSTRAP сохранены. Новые runtime, rehash, round-trip NOT RUN. Scope только DEV_LOG.md, другие файлы и Drive не менять. ADM-016 не закрыта; после readback — аудит PROJECT_ENTRYPOINT и отдельная итоговая сверка/регистрация. Commit/blob/diff/readback результата фиксируются в handoff, не предсказываются в документе.
