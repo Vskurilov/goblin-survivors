@@ -1,6 +1,6 @@
 # Beardnhorde — Resource Index
 
-Updated: 2026-12-08. Version: 3.2 (ADM-016 acceptance). Owner: Project Coordinator.
+Updated: 2026-12-08. Version: 3.3 (S09.6/TI1/RH-A-003 registration). Owner: Project Coordinator.
 
 Current navigation and resource inventory. GitHub is canonical for published code and committed documents; Drive for unique binary/evidence packages. The index is not a second TASKS, DEV_LOG, QA report or STATE. Normative procedures: [PROJECT_RULES](PROJECT_RULES.md) v1.9, [ROLES](ROLES.md) v1.8, [CONTINUITY_PROTOCOL](CONTINUITY_PROTOCOL.md) v1.6, [CONTINUITY_ACCEPTANCE_TEST](CONTINUITY_ACCEPTANCE_TEST.md) v1.5, [MILESTONE_ARCHIVE_PROTOCOL](MILESTONE_ARCHIVE_PROTOCOL.md) v1.3. [Previous exact v2.10 record](https://github.com/Vskurilov/goblin-survivors/blob/eaea13245a467955393ebfb129d9019e2eb04e03/coordination/RESOURCE_INDEX.md) preserves historical source checkpoints and detailed verification. Re-read canonical versions at every BOOTSTRAP.
 
@@ -73,9 +73,11 @@ Owner Developer. Frozen diagnostic Runner 02.4x DRAFT-02.4x-RH-A-S09-RESTORE-E2E
 | ID | File | Drive ID | Parent ID | MIME | Bytes | SHA-256 | Verification |
 |---|---|---|---|---|---:|---|---|
 | RES-026 | [S09.6 handoff Doc](https://docs.google.com/document/d/1ium7y1korqmAqTEUSjCRoaSQSWNPXI5A5IXwPROjJPs/edit) | `1ium7y1korqmAqTEUSjCRoaSQSWNPXI5A5IXwPROjJPs` | `1vH3jaedfSMX-PEI-yc-ecx2y0nC2KV6d` | application/vnd.google-apps.document | 5000 | N/A native document | Content + metadata readback |
-| RES-026 | [S09.6 original manifest (historical, revision pending)](https://docs.google.com/document/d/15a018_Hyqj-xZst9y0vZP22C18gCy8j-0F57dHL7gvg/edit) | `15a018_Hyqj-xZst9y0vZP22C18gCy8j-0F57dHL7gvg` | `1vH3jaedfSMX-PEI-yc-ecx2y0nC2KV6d` | application/vnd.google-apps.document | 3649 | N/A native document | Content + metadata readback |
+| RES-026 | [S09.6 original manifest (historical REV-01, superseded in archive metadata only)](https://docs.google.com/document/d/15a018_Hyqj-xZst9y0vZP22C18gCy8j-0F57dHL7gvg/edit) | `15a018_Hyqj-xZst9y0vZP22C18gCy8j-0F57dHL7gvg` | `1vH3jaedfSMX-PEI-yc-ecx2y0nC2KV6d` | application/vnd.google-apps.document | 3649 | N/A native document | Content + metadata readback |
+| RES-026 | [S09.6 manifest REV-02](https://docs.google.com/document/d/1HpYTlgk8FRhq-KZ3W2rQE8FjiSOFXFkrdBZgj0HNGBg/edit) | `1HpYTlgk8FRhq-KZ3W2rQE8FjiSOFXFkrdBZgj0HNGBg` | `1vH3jaedfSMX-PEI-yc-ecx2y0nC2KV6d` | application/vnd.google-apps.document | 5017 | N/A native document | Coordinator content + metadata readback 08.12 |
+| RES-020/021 | [TI1 manifest REV-01](https://docs.google.com/document/d/1-ASY6iJ3YlHlk7_xAjAi7jupNXSQiGkNs52AchGrrWU/edit) | `1-ASY6iJ3YlHlk7_xAjAi7jupNXSQiGkNs52AchGrrWU` | `1vH3jaedfSMX-PEI-yc-ecx2y0nC2KV6d` | application/vnd.google-apps.document | 4611 | N/A native document | Coordinator content + metadata readback 08.12 |
 
-RES-026 owner Developer; native Docs revision at readback: handoff `AHj4eMQer9_1RvZ-__tZG3SwQcWEhW5pxdePztsWGQb22DQ82rGJzFMdYj6loioxrdHUO7YSaS1tgoBusOKTAGo2eJyb-wMh_cbHoN28oA`, original manifest `AHj4eMRD1uxHG-Lq1-AsHtsULTqdDXjT_7Xj8Y2TtdbcATItaQTNsOmfwOcYAhWBIteHmectUQQlMFacBlOBVrFb8ikR1RTv6o4NrQONdw`. Native Docs sizes provider-reported; binary checksum N/A. Original manifest upload NOT DONE historical, superseded by verified RES-019–021 binary availability; owner revision required. Standalone Markdown hash `1b1ba8d3eeb11848b4a6e7fbfebbe3964848c3e20b0e90f9b9f0a4ff658e2d33` included in RES-019, reuse instead of duplicating, reconcile manifest. No new Library verification.
+RES-026 owner Developer; native Docs revision at readback: handoff `AHj4eMQer9_1RvZ-__tZG3SwQcWEhW5pxdePztsWGQb22DQ82rGJzFMdYj6loioxrdHUO7YSaS1tgoBusOKTAGo2eJyb-wMh_cbHoN28oA`, original manifest `AHj4eMRD1uxHG-Lq1-AsHtsULTqdDXjT_7Xj8Y2TtdbcATItaQTNsOmfwOcYAhWBIteHmectUQQlMFacBlOBVrFb8ikR1RTv6o4NrQONdw`. Native Docs sizes provider-reported; binary checksum N/A. Original manifest upload NOT DONE historical, superseded by verified RES-019–021 binary availability; REV-02 now registered; REV-01 retained. Standalone Markdown hash `1b1ba8d3eeb11848b4a6e7fbfebbe3964848c3e20b0e90f9b9f0a4ff658e2d33` included in RES-019, reused in REV-02; no duplicate. No new Library verification.
 
 Developer reports S09.6 completed (restored PASS_WITH_ENVIRONMENT_VARIANCE; raw wrapper BLOCKED_OR_FAILED due driver change, preserved), TI1 PASS_TELEMETRY_INTEGRITY_TARGETED_ONLY. [historical Developer STATE §§63–64](https://github.com/Vskurilov/goblin-survivors/blob/adcd2389ea2b066d968e18f3c07a6178dfc0358a/plans/DEVELOPER_STATE.md#L1922-L1942). Independent [RH-A-002](../qa/reports/C8.1/QA-C8.1b-RH-A-002.md) BLOCKED / RH-A OPEN pending follow-up; full QA-C8.1b-FINAL PARTIAL / PENDING / BLOCKED; DEV-C8.1b OPEN / NOT ACCEPTED. No Performance/Release, R14/R15 closure, strict parity, DEBT-QA-003 closure, integration or owner acceptance inferred.
 
@@ -118,6 +120,7 @@ Owner Developer: RES-022 historical 02.4d–4f kits; RES-023 exact 02.4h runtime
 **RH-A-002 outstanding archive action (not new RES/ARC ID):** QA-run archive 1,436,904 B, SHA `801023ef48149d09bd2eb058c664c1e5a3d7024efa246ef32ce32b1399e501ae`, previously 1140/1140 inner sums; Transfer ZIP 8,890,594 B, SHA `ba4786f3d153c3d6b4f08b8a18e13ab41a7684b59868663c5f568ef6f35dc7c2`. Registration not confirmed; QA confirms exact original availability and QA ownership, Transfer ownership to be established. Absence of registration is not proof of absence from Drive. Owner manifest/verification and coordinator registration separately. No fresh Drive access in SYNC-01.
 | RES-025 | [QA-C8.1b-RUNNER-AUDIT-001-repro.zip](https://drive.google.com/file/d/1q1i_Z6Vb-_PkWwzUxCLaNzNlTwwYRB-U/view) | `1q1i_Z6Vb-_PkWwzUxCLaNzNlTwwYRB-U` | `1zPmJN5fIhotya3ALGVcF9QSi8nmH2vBj` | application/zip | 38067 | `cb77fe33927ab6c75f87aee3c71c8038f0ecef5964d37a1ba0b645f5c2d9d4fb` | Metadata readback |
 | RES-025 | [QA-C8.1b-RH-A-001-repro.zip](https://drive.google.com/file/d/10qyqwr2yRmv4zrwiHj2dnCqhpCsCX_JB/view) | `10qyqwr2yRmv4zrwiHj2dnCqhpCsCX_JB` | `1zPmJN5fIhotya3ALGVcF9QSi8nmH2vBj` | application/zip | 16854 | `3e6fbdcec5558cf010f00f0558b71b6d28d87a39ef66ed56abe01a8ba8d59560` | Metadata readback |
+| RES-025 | [QA-C8.1b-RH-A-003-reproduction.zip](https://drive.google.com/file/d/1pF6VXYv6JRlhFyU1GWpHBwVftUHjEdDd/view) | `1pF6VXYv6JRlhFyU1GWpHBwVftUHjEdDd` | `1zPmJN5fIhotya3ALGVcF9QSi8nmH2vBj` | application/zip | 15742 | `075fb853f51968efa12b3d5e64de918e8e4eeeb5f7f63f994f7c1d1c42565088` | Coordinator metadata SHA-256 match; QA source/readback CRC and 10/10 sums in RH-A-003 §7 |
 
 ### Existing-file metadata normalization and RES-009 checksum correction
 
@@ -148,8 +151,9 @@ Historical/current records retained above are supplemented by the following unif
 |---|---|---|
 | ARC-C8.1A-QA-001 | QA; 11 files below | PARTIAL — [historical QA_STATE §10](https://github.com/Vskurilov/goblin-survivors/blob/f1777032e1056c8c691e7f3f52b40d1a9b46105c/qa/QA_STATE.md#L149-L222) identifies unavailable baseline raw CSV and reproducibility kit/scripts; observed files registered, missing evidence retained |
 | ARC-QA-RELEASE-001-QA-001 | QA; corrected kit Developer-owned | PASS — historical coordinator readback and registration preserved; metadata agrees |
-| ARC-C8.1b-DEV-001 | Developer; RES-019/026 | PARTIAL — canonical binary available and integrity PASS; owner manifest revision/reconciliation pending, then coordinator validation/registration |
-| TI1 (RES-020/021) | Developer | Binary integrity PASS and registered; owner package manifest pending; no invented ARC ID or package PASS |
+| ARC-C8.1b-DEV-001 | Developer; RES-019/026; [REV-02](https://docs.google.com/document/d/1HpYTlgk8FRhq-KZ3W2rQE8FjiSOFXFkrdBZgj0HNGBg/edit) | PASS (archive only, subject to completed registry readback); 2 reused payload objects, 6630579 binary B + 5000 B native Doc provider size; original REV-01 preserved. Coordinator content/metadata readback, prior exact-byte CRC/sums, QA RH-A-003 rehash of RES-019. No new upload. |
+| ARC-C8.1b-TI1-DEV-001 | Developer; RES-020/021; [REV-01](https://docs.google.com/document/d/1-ASY6iJ3YlHlk7_xAjAi7jupNXSQiGkNs52AchGrrWU/edit) | PASS (archive only, subject to completed registry readback); ID assigned by coordinator after collision check per manifest; 2 reused ZIPs, 6400303 B; coordinator content/metadata readback and prior exact-byte checks, independent RH-A-003 rehash. No new upload. |
+| ARC-C8.1b-RH-A-003-QA-001 | QA; RES-025 RH-A-003 reproduction; [REV-01 canonical GitHub manifest](https://github.com/Vskurilov/goblin-survivors/blob/d089529457fd631296b7dd44f91c8de1b8cdee13/qa/reports/C8.1/QA-C8.1b-RH-A-003.md#7-qa-owned-archive-manifest--rev-01) | PASS (archive only, subject to completed registry readback); 1 ZIP 15742 B; proposed ID confirmed unique; coordinator metadata SHA-256 and canonical parent/readback, QA source/upload/readback CRC 11 entries / 10/10 sums; no fresh coordinator bytes rehash. Technical verdict BLOCKED. |
 
 | ID | File | Drive ID | Parent ID | MIME | Bytes | SHA-256 | Verification |
 |---|---|---|---|---|---:|---|---|
@@ -202,20 +206,22 @@ This ARC package is not a full/incremental project backup. `BACKUP_LOG.md` and B
 
 Current metadata rechecked on 08.12 for all five package files. Previous byte-level verification documented above; no new download for this package. The initial internal-hash issue was path selection, not corrupted payload. Manifest rev01 and original kit are historical proof, not current work inputs. No archive or technical result broadened.
 
+**08.12 coordinator validation — RH-A-003 / Developer manifests.** Both native manifests and handoff content opened via Drive fetch (Docs API 429 recovered); live metadata matches exact IDs, canonical parents, MIME, ZIP sizes/SHA-256 of RES-019—021 and QA reproduction (4/4). Parent chains to Beardnhorde root verified, Handoffs and QA C8.1b folder listings checked (no same-name duplicate in these folders). Native manifest current provider sizes 5017/4611 B, not the earlier 1024 B in Developer checkpoint; content and IDs checked, no binary SHA for Docs. QA report independently rehashed 22 unique nested ZIP identities and 1191/1191 deduplicated sums; earlier coordinator counts include duplicates and are not additive. QA reproduction CRC/sums verified by QA on exact SHA, coordinator reused reported checks plus fresh metadata SHA-256; no fresh coordinator download/rehash or runtime. Access through connected account; separate permissions not inferred; QA actually fetched RES-019—021 per published report. Historical RH-A-002 archive remains separate. Archive PASS does not change any technical verdict. All Drive objects unchanged.
+
 ## Open resource blockers and owner actions
 
 | Resource | Owner | Current condition / next step |
 |---|---|---|
-| S09.6 manifest | Developer | RES-019 and handoff available; revise manifest with canonical IDs, reuse standalone Markdown, coordinator verifies closure. No repeat upload |
-| TI1 manifest | Developer | RES-020/021 binary integrity PASS; owner manifest and registration closure pending |
+| S09.6 strict environment | Leader + QA | REV-02 archived; independent S09.6 functional PASS WITH RISKS, raw BLOCKED_OR_FAILED; explicit owner decision pending, no automatic rerun |
+| TI1 / R14/R15 | Leader + Developer + QA | REV-01 archived; targeted QA PASS, R14/R15 PARTIAL; owner decision on resolution or defer with affected gate BLOCKED |
 | Draft-02.4d Full 20261204-194837-110 / Endurance 20261204-200714-787 | Developer | No corresponding Drive objects; original hashes in RES-009. Confirm need, preserve exact originals where required |
 | Draft-02.4h one-minute smoke 20261205-103628-048 | Developer | Not in canonical Drive; historical local 153611 B and hash in RES-013; confirm requirement |
 | Draft-02.4e Extended 20261204-211448-237 / Full 20261204-212142-064 | Developer | Not found. RES-023 02.4h distinct; QA/leader evaluate explicit substitution; preserve FAIL_STRICT |
 | C8.1a baseline/reproducibility material | QA | ARC-C8.1A-QA-001 PARTIAL; exact required original bytes or documented accepted limitation |
 | BACKUP-001 | Coordinator + leader | Full/Incremental folders empty; no backup/restore test claimed. See BACKUP_LOG |
 | ADM-015 | Designer + coordinator + leader | 05_DESIGN empty; owner STATE/CT-01—09 and round-trip NOT RUN per TASKS |
-| RES-009 historical checksum error | Developer / coordinator | Index corrected by bytes; STATE owner corrects own file, DEV_LOG correction separately |
-| Static mirror and older templates | Coordinator / leader / owners | Current protocols govern; sync separately, leader replaces static mirror |
+| RES-009 historical checksum error | Developer / coordinator | Correction complete in index, Developer STATE and DEV_LOG; historical incorrect text retained |
+| Older templates | Coordinator / owners | ADM-017 open; static mirror v2.6 replacement verified (RES-010) |
 
 ## Operating rules — discovery, preservation and updates
 
