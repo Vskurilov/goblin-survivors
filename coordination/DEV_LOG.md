@@ -1,6 +1,6 @@
 # Beard ’n’ Horde — журнал разработки и решений
 
-Версия 1.18 | 07.12.2026 | Ответственный: координатор. Журнал добавляется по событиям, а не переписывается задним числом.
+Версия 1.19 | 08.12.2026 | Ответственный: координатор. Журнал добавляется по событиям, а не переписывается задним числом.
 
 ## Источники и достоверность
 
@@ -862,3 +862,16 @@ Developer corrects the two aggregate duration checks, adds offline regression co
 **Статус ADM-015:** IN PROGRESS. Документы и каноническое хранилище подготовлены. Owner BOOTSTRAP, создание живого STATE, два чистых чата, CT-01—09, отрицательный тест полномочий, архивный checkpoint и итоговая приёмка руководителем — NOT RUN / PENDING.
 
 **Следующий шаг:** руководитель открывает первый чистый чат геймдизайнера и передаёт текст BOOTSTRAP из CONTINUITY_ACCEPTANCE_TEST.md §4.3a. Геймдизайнер сам создаёт только `design/DESIGNER_STATE.md`; затем второй чистый чат выполняет round-trip по §5.4. Координатор проверяет owner commit/diff/readback и Drive metadata, не редактируя STATE и не загружая артефакты вместо владельца.
+
+
+## 08.12.2026 — S09.6 / TI1 canonical Drive readback
+
+Pre-write main HEAD `0e09d1dc3b6d270d40aacc32b90aea9b75d50523`; game/base `bbe494e7ba127b560aba87d233551e53f1ab78de` (compare 272 ahead / 0 behind, documentation only). Developer STATE §§63–64 and QA STATE checked. Owner-uploaded binaries now exist in canonical `03_DEVELOPMENT/Handoffs` (parent `1vH3jaedfSMX-PEI-yc-ecx2y0nC2KV6d`). All three downloaded raw ZIPs independently rehashed: exact size and SHA-256 match Developer STATE and Drive metadata; recursive ZIP CRC and SHA256SUMS verification PASS, no mismatches. Missing-binary blocker superseded. No new runtime tests.
+
+- RES-019 — [C8.1b-RH-A-S09-FINAL-DEVELOPER-HANDOFF.zip](https://drive.google.com/file/d/1M8jWHFjTikAxh-nzA5qI6lfpgK0ZlU6Q/view), 6,630,579 B, SHA-256 `9cf1df66386938658519451923c24b686213f87da815f63c449de866b5a6b5c8`; 10/10 outer; 1,147/1,147 nested checksum records (includes preserved copies).
+- RES-020 — [C8.1b-Telemetry-Integrity-TI1-Kit.zip](https://drive.google.com/file/d/1rBTVfiY8zA04mzspHfCYcEVlGcGX88Lp/view), 5,211,789 B, SHA-256 `d73a11dc6511da0019df9039e8ab6c7407145836fa0a7422921162bcccc00282`; 8/8 outer; 548/548 nested Runner.
+- RES-021 — [Telemetry-Integrity-TI1-Evidence.zip](https://drive.google.com/file/d/1SHvkGHiVgrE9ZvixU3jVP3Zd84VgS4py/view), 1,188,514 B, SHA-256 `765acdd68eff17769d7bb2bfa6447b0c86e168274bbdfc9de263f5061cd1612b`; 13/13 outer; 352/352 across eight nested evidence ZIPs.
+
+**ARC-C8.1b-DEV-001 / S09.6: PARTIAL — binary integrity PASS and resource registration complete; package closure pending owner manifest revision.** [Original manifest](https://docs.google.com/document/d/15a018_Hyqj-xZst9y0vZP22C18gCy8j-0F57dHL7gvg/edit) still states Drive upload NOT DONE (historical as of 07.12); [handoff Doc](https://docs.google.com/document/d/1ium7y1korqmAqTEUSjCRoaSQSWNPXI5A5IXwPROjJPs/edit) remains in Handoffs. Standalone Markdown is included inside RES-019 with exact hash `1b1ba8d3eeb11848b4a6e7fbfebbe3964848c3e20b0e90f9b9f0a4ff658e2d33`; separate Library readback not repeated. Owner to publish manifest revision with Drive IDs and reconcile standalone report reuse. TI1 binary integrity PASS; package-level manifest/registration closure pending owner. Do not equate archive integrity with technical QA.
+
+Developer reports S09.6 completion with restored `PASS_WITH_ENVIRONMENT_VARIANCE` (raw wrapper `BLOCKED_OR_FAILED` due driver change); TI1 `PASS_TELEMETRY_INTEGRITY_TARGETED_ONLY`. Independent QA-C8.1b-RH-A-002 remains BLOCKED / RH-A OPEN pending follow-up; full QA-C8.1b-FINAL PARTIAL / PENDING / BLOCKED; DEV-C8.1b OPEN / NOT ACCEPTED. R14/R15, DEBT-QA-003, Performance/Release, integration and owner acceptance not closed by this registration. No game code, other-role STATE, Drive sharing, ownership, retention or files changed.
