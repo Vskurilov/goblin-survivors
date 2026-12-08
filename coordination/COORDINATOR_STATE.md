@@ -1,15 +1,15 @@
 # COORDINATOR_STATE — рабочее состояние координатора
 
-**Checkpoint:** 08.12.2026 — ADM-016, утверждённые CS-01—CS-12.
+**Checkpoint:** 08.12.2026 — ADM-016, SYNC-01 / SY-06.
 **Владелец:** координатор; собственный STATE — `coordination/COORDINATOR_STATE.md`.
-**Pre-write main HEAD:** `cf0b6b924dafec3a031cdd9625dd054ad38c51ce`.
-**Game/base SHA:** `bbe494e7ba127b560aba87d233551e53f1ab78de`. Compare game → pre-write HEAD: 282 ahead / 0 behind, 32 пути, без игровых исходников.
-**Предыдущий blob:** `b3d6a840b6a244e4a7c1f1174534e0882bb702e2` — [полная историческая редакция](https://github.com/Vskurilov/goblin-survivors/blob/cf0b6b924dafec3a031cdd9625dd054ad38c51ce/coordination/COORDINATOR_STATE.md).
+**Pre-write main HEAD:** `634db81d5e19e124a53dbc9ea9a629aab6c51cd2`.
+**Game/base SHA:** `bbe494e7ba127b560aba87d233551e53f1ab78de`. Compare game → pre-write HEAD: 290 ahead / 0 behind, 32 paths; no game source paths in returned diff.
+**Предыдущий blob:** `aafcf5669ab933d3cb48d8ddc88b08b3e1ef08d2` — [CS-01—12 snapshot](https://github.com/Vskurilov/goblin-survivors/blob/339ee1ff274eec066499d4846ffa5007034645c1/coordination/COORDINATOR_STATE.md); [полная историческая редакция до CS](https://github.com/Vskurilov/goblin-survivors/blob/cf0b6b924dafec3a031cdd9625dd054ad38c51ce/coordination/COORDINATOR_STATE.md), blob `b3d6a840b6a244e4a7c1f1174534e0882bb702e2`.
 Фактические commit/blob нового STATE сообщаются после публикации. Локальный checkout руководителя не перепроверялся.
 
 ## 1. Текущая позиция
 
-ADM-016: 9/12 документов зарегистрированы в TASKS v3.14; этот checkpoint — десятая ревизия, подлежащая readback и последующей регистрации. Остались DEV_LOG и PROJECT_ENTRYPOINT, затем итоговая сверка. Не закрывать ADM-016 здесь. Обновлённые ролевые STATE — рабочие снимки; подробности читать по необходимости.
+ADM-016: 12/12 основных документов опубликованы и проверены; TASKS v3.15 зарегистрировал результат. SYNC-01: CP/CT/ENTRYPOINT/RI/TASKS проверены, SY-06 этот checkpoint, DEV_LOG v1.21 и итоговый audit/readback после публикации. Ручная замена зеркала и решение руководителя pending; ADM-016 IN PROGRESS. Новые эксплуатационные CT — ADM-017, NOT RUN.
 
 | Область | Фактический результат |
 |---|---|
@@ -25,7 +25,7 @@ ADM-016: 9/12 документов зарегистрированы в TASKS v3.
 
 ## 2. Активные задачи и владельцы
 
-Канонический реестр — [TASKS v3.14](TASKS.md), проверен на pre-write HEAD. Здесь только ближайшие зависимости, без новых приоритетов или критериев.
+Канонический реестр — [TASKS v3.15](TASKS.md), проверен на pre-write HEAD. Здесь только ближайшие зависимости, без новых приоритетов или критериев.
 
 | ID | Owner | Статус / следующий результат |
 |---|---|---|
@@ -34,29 +34,29 @@ ADM-016: 9/12 документов зарегистрированы в TASKS v3.
 | DEBT-RUNNER-R14/R15 | Developer + QA + руководитель | PARTIAL; QA оценивает доказательства, затем исправление либо отдельное решение о defer с соответствующим gate BLOCKED |
 | QA-C8.1b-FINAL / DEV-C8.1b | QA / Developer / руководитель | Полный QA по действующим критериям, затем отдельное решение об интеграции и приёмке |
 | ADM-015 | Геймдизайнер + руководитель + координатор | IN PROGRESS; owner STATE/CT/round-trip NOT RUN; см. §5 |
-| ADM-016 / ADM-014 | Координатор | Ревизия и сопровождение entrypoint, регистрация checkpoints, финальная сверка и зеркало |
-| ADM-017 | Владельцы документов | Запланирована / NOT RUN: шаблоны, примеры, QA_RULES и согласованные эксплуатационные CT |
+| ADM-016 / ADM-014 | Координатор | SYNC-01 финальная сверка/readback, точное зеркало, приёмка руководителем |
+| ADM-017 | Владельцы документов | Запланирована / NOT RUN: шаблоны, примеры, owner QA_RULES/DESIGN_RULES и согласованные эксплуатационные CT |
 | DOC-001 / BACKUP-001 | Координатор + Developer / руководитель | DOC частично выполнена; полный проверяемый бэкап перед gameplay, restore NOT RUN |
 
 Остаток задач/приоритетов и критериев — TASKS. ADM-010/011/012 CLOSED; ADM-013 CLOSED 04.12 PASS WITH RISKS (координатор PASS; QA/Developer PASS WITH RISKS, три исторических round-trip). Не переоткрывать прежние CT без оснований; incident details NOT CAPTURED, Windows checkout не перепроверен. Новые эксплуатационные CT и round-trip NOT RUN.
 
 ## 3. Последняя завершённая контрольная точка
 
-08.12: семь регламентов/реестров обновлены; два owner STATE приняты координатором и зарегистрированы в [ADM-016](https://github.com/Vskurilov/goblin-survivors/commit/cf0b6b924dafec3a031cdd9625dd054ad38c51ce).
+08.12: 12/12 ревизий проверены, [DEV_LOG v1.20](https://github.com/Vskurilov/goblin-survivors/blob/91a3cc83fc15b99d44f2aacc925a367606858d31/coordination/DEV_LOG.md) регистрирует первые 10, [ENTRYPOINT v2.5](https://github.com/Vskurilov/goblin-survivors/commit/07cdf5dd6f29eee5d88e37feace135a6f9013b0b) — EP-01—12. SYNC-01 проверены: [CP v1.6](https://github.com/Vskurilov/goblin-survivors/commit/f31adcdf025367d0a7ebe61504df3057404d1929), [CT v1.5](https://github.com/Vskurilov/goblin-survivors/commit/2c08005c4893f69b21e69a2058b90e0550671f49), [EP v2.6](https://github.com/Vskurilov/goblin-survivors/commit/8cdbd7fbbe19c49005fe55e5f4fb5af4e8832481), [RI v3.1](https://github.com/Vskurilov/goblin-survivors/commit/77e55142cf5f5c23631bb6bb60872fbacb80280e), [TASKS v3.15](https://github.com/Vskurilov/goblin-survivors/commit/634db81d5e19e124a53dbc9ea9a629aab6c51cd2). Итог SY-06/SY-03/SY-08/09 фиксируется после readback.
 
 | Checkpoint | Commit / blob | Подтверждение |
 |---|---|---|
 | DEV-STATE-REFACTOR-001, DS-01—12 | [f1777032](https://github.com/Vskurilov/goblin-survivors/commit/f1777032e1056c8c691e7f3f52b40d1a9b46105c) / `c568edadef0ffd3a75f086680eacf67e86d555c8` | PASS, только plans/DEVELOPER_STATE.md; 318599 → 49966 символов |
 | QA-STATE-REFACTOR-001, QS-01—12 | [56b9abe5](https://github.com/Vskurilov/goblin-survivors/commit/56b9abe54b1dbd44082071d01702a1f4c9b596ae) / `c36dff7aa9f390225958b5db5de54a01a0edfcb1` | PASS, только qa/QA_STATE.md; 78717 → 41457 символов |
 
-Размеры выше ориентира приняты ради сохранения доказательств. Commit/diff/readback и исторические ссылки проверены. Не новый технический verdict, runtime или round-trip. CS-01—12 — отдельный STATE-only checkpoint; итог его публикации фиксировать по факту, регистрацию ADM-016 отдельно. Google Drive в этой редакции не изменять.
+Owner snapshots проверены; CS-01—12 [commit](https://github.com/Vskurilov/goblin-survivors/commit/339ee1ff274eec066499d4846ffa5007034645c1), 87934 → 17112 символов. Размеры выше ориентира допустимы; не технический verdict, runtime или round-trip. SYNC-01 ограничен утверждёнными coordination files; Drive не изменять.
 
 ## 4. Последние решения руководителя
 
 - DEC-001/013: вариант B C8.1b → согласованные bugfix → обязательный PERF-PRE-GAMEPLAY-001 → решение о запасе и необходимых оптимизациях → необходимые работы → gameplay. BACKUP-001 перед gameplay; C8.2 только по измерениям и отдельному одобрению; PERF-001 после новых механик. DESIGN-002 BLOCKED действующими gates.
 - DEC-008/009: канонические источники и owner STATE; DEC-010: C8.1a принят; DEC-011: owner-based архивирование; DEC-012: подготовительная фаза завершена DEC-013. QA-RELEASE-001 отдельно принят 03.12.
 - DEC-014: checkpoint/context guard, сохранение уникальных материалов сразу, ограниченные сессии, recovery после прерываний. DEC-015: только design/, запись геймдизайнера в design/, 05_DESIGN и continuity/archives; без миграции GDD, новых папок/статусов или смены roadmap/баланса.
-- ADM-016: утверждённая последовательная ревизия; CS-01—12 утверждены 08.12, другие файлы и Drive не изменять этим checkpoint. Исторические решения — [DEV_LOG](DEV_LOG.md), действующий scope — [TASKS](TASKS.md). TS-06/07 разрешают подготовку решений, не исключения.
+- ADM-016: утверждены 12 ревизий и SYNC-01 (SY-01—09); DL-11 — индексный BOOTSTRAP после публикации согласованных общих документов. Более строгие профильные требования до owner-синхронизации сохраняются; TS-06/07 разрешают подготовку решений, не исключения. История — [DEV_LOG](DEV_LOG.md), scope — [TASKS](TASKS.md).
 
 **Ещё не решено:** после независимой оценки S09.6 — достаточность restored при driver variance; R14/R15 исправление или явный defer; Performance evidence текущего кандидата либо отдельно утверждённый post-QA gate; Release/natural-spawner scope; допустимость замены точных historical 02.4e Extended/Full; RH-B/R05 контракт и scope. Не отменять критерии QA или объявлять решения принятыми заранее.
 
@@ -76,16 +76,16 @@ ADM-016: 9/12 документов зарегистрированы в TASKS v3.
 
 - DEBT-QA-003 OPEN / strict FAIL; R05 deferred RH-B; R14/R15 и S03/S04/S05/S08 PARTIAL, Performance BLOCKED, Release нового кандидата NOT RUN. QA-NATIVE-001, QA-LIFECYCLE-001, PERF-C8.1a OPEN. Точные критерии в TASKS/QA reports; не ослаблять strict assertions. RAMP 2000/3000 и исторический C5 — PERF-PRE-GAMEPLAY-001; Main.tscn test configuration (goblin, max_health) требует решения перед gameplay, не доказанный дефект; arrows=0 без соответствующих врагов не дефект.
 - Архивные блокеры §9; отсутствие регистрации не доказывает отсутствие Drive-файла. BACKUP-001 не выполнен, RES-001 исторический ZIP не доказательство полного restore.
-- Ссылки TASKS/RESOURCE_INDEX на старые номера Developer/QA STATE требуют точечной синхронизации отдельно; DEV_LOG — append-only корректировки и ссылки, PROJECT_ENTRYPOINT v2.4 устарел относительно ревизии. QA_RULES v1.0/шаблоны — ADM-017. Не править документы других ролей или исторические отчёты.
+- Активные исторические ссылки TASKS/RESOURCE_INDEX синхронизированы; DEV_LOG correction RES-009 и карты опубликованы. QA_RULES/DESIGN_RULES, templates/examples, эксплуатационные CT — ADM-017. Не править документы других ролей или исторические отчёты.
 - Новые runtime, Drive rehash, локальный checkout, эксплуатационные CT NOT RUN в этой ревизии. Точные сведения инцидента ограничения контекста NOT CAPTURED; точный context meter и гарантированный фоновый контроль недоступны.
 
 ## 7. Точный следующий шаг
 
-**Действие:** после проверенной публикации этого STATE провести аудит DEV_LOG.md на свежем HEAD и представить изменения руководителю до записи. **Исполнитель:** координатор. **Предусловие:** commit/diff/readback этого checkpoint, сохранность истории. **Результат:** согласованный список append-only регистраций PR/RL/CP/CT/MA/RI/TS/DS/QS/CS, коррекция RES-009 SHA, ссылки на owner checkpoints и исторические разделы. Затем отдельная ревизия PROJECT_ENTRYPOINT, сверка зависимых ссылок, регистрация ADM-016 и передача статического зеркала руководителю. Не считать ADM-016 закрытой до выполнения согласованного объёма. Технический next step отдельно §5.
+**Действие:** после публикации и readback SY-06 завершить DEV_LOG v1.21 (SY-03), итоговую сверку SY-09 и подготовить точное зеркало ENTRYPOINT v2.6 (SY-08); руководитель вручную заменяет Project Files и принимает ADM-016 после проверки. Затем ADM-017 и ADM-015 по отдельному согласованному scope; независимый S09.6/TI1 follow-up и manifests параллельно, §5. Не закрывать ADM-016 или технические gates до решения руководителя.
 
 ## 8. Ограничения полномочий
 
-Координатор — coordination/ и собственный STATE; эта задача разрешает запись только в данный файл. Developer — plans/DEVELOPER_STATE.md; QA — qa/; дизайнер — design/; художнику постоянная запись не делегирована. Руководитель интегрирует и принимает. Организационные разрешения не техническая ACL. Не менять чужие verdict/STATE, код/DLL, критерии, Drive permissions/ownership/retention; не удалять историю или артефакты. Сверять первичные доказательства, не считать handoff доказанным без readback. Rule 16, ROLES, CONTINUITY_PROTOCOL §13.4: fresh HEAD, разрешённый diff, post-write commit/diff/readback; при неопределённом результате проверить фактическую операцию до повторения.
+Координатор — coordination/ и собственный STATE; SYNC-01 разрешает только семь согласованных coordination files. Developer — plans/DEVELOPER_STATE.md; QA — qa/; дизайнер — design/; художнику постоянная запись не делегирована. Руководитель интегрирует и принимает. Организационные разрешения не техническая ACL. Не менять чужие verdict/STATE, код/DLL, критерии, Drive permissions/ownership/retention; не удалять историю или артефакты. Сверять первичные доказательства, не считать handoff доказанным без readback. Rule 16, ROLES, CONTINUITY_PROTOCOL §13.4: fresh HEAD, разрешённый diff, post-write commit/diff/readback; при неопределённом результате проверить фактическую операцию до повторения.
 
 ## 9. Milestone archive checkpoint
 
@@ -96,18 +96,18 @@ ADM-016: 9/12 документов зарегистрированы в TASKS v3.
 | TI1 RES-020/021 | Binary integrity PASS; Developer manifest, ARC ID после manifest, coordinator registration pending |
 | ARC-C8.1A-QA-001 | PARTIAL; 11 файлов зарегистрированы, QA baseline raw CSV и reproducibility kit/scripts не доступны по ранее зафиксированному состоянию |
 | RH-A-002 QA-run / Transfer ZIP | QA: оригинал QA-run и owner archive; Transfer — ownership и exact original availability UNKNOWN; см. QA STATE §9 (точные hashes), подтвердить до регистрации |
-| RES-024 | Original 02.4i отличается от RH-A-001 final revision-fix; QA STATE §§3,9, уточнить identity/доступность, coordinator update отдельно |
+| RES-024 | Original 02.4i отличается от RH-A-001 final revision-fix; identity уточнена в RI v3.1, exact final availability UNKNOWN; QA/Developer подтвердить оригинал |
 | BACKUP-001 | Full/Incremental пусты по инвентаризации 08.12; DOC-001, snapshot/Git bundle, checksums и проверяемое восстановление |
 
-RES-019—021: 08.12 ранее выполнен independent raw SHA/size/parent/MIME/recursive CRC/internal sums readback; зарегистрированы, повторный upload не нужен. Manifest S09.6 upload NOT DONE — устаревшая запись, требуется новая ревизия, не перепаковка. Точные IDs, SHA, результаты и недостающие historical 02.4d/02.4e/02.4h материалы — [RESOURCE_INDEX](RESOURCE_INDEX.md) и [исторический checkpoint](https://github.com/Vskurilov/goblin-survivors/blob/cf0b6b924dafec3a031cdd9625dd054ad38c51ce/coordination/COORDINATOR_STATE.md#L607-L617). RES-009 Endurance корректный SHA-256 `46cc1628cb7b3549a6fe8c86ed0ef7bcb4128a9a968fe8a5b61d2cf8f3a9cab7` подтверждён точными байтами и 61/61 sums; Developer STATE исправлен, DEV_LOG correction отдельно. Старый blob не переписывать.
+RES-019—021: 08.12 ранее выполнен independent raw SHA/size/parent/MIME/recursive CRC/internal sums readback; зарегистрированы, повторный upload не нужен. Manifest S09.6 upload NOT DONE — устаревшая запись, требуется новая ревизия, не перепаковка. Точные IDs, SHA, результаты и недостающие historical 02.4d/02.4e/02.4h материалы — [RESOURCE_INDEX](RESOURCE_INDEX.md) и [исторический checkpoint](https://github.com/Vskurilov/goblin-survivors/blob/cf0b6b924dafec3a031cdd9625dd054ad38c51ce/coordination/COORDINATOR_STATE.md#L607-L617). RES-009 Endurance корректный SHA-256 `46cc1628cb7b3549a6fe8c86ed0ef7bcb4128a9a968fe8a5b61d2cf8f3a9cab7` подтверждён точными байтами и 61/61 sums; Developer STATE исправлен, DEV_LOG correction опубликована. Старый blob не переписывать.
 
 Owner сохраняет свои уникальные артефакты, координатор проверяет и регистрирует. READY/ARCHIVE PENDING/FAIL technical/ARCHIVE PASS различать по MILESTONE_ARCHIVE_PROTOCOL; PARTIAL/BLOCKED не объявлять PASS. Эта редакция не создаёт внешних артефактов и не выполняет новый Drive readback; не присваивать новый ARC PASS.
 
 ## 10. Источники и историческая навигация
 
-Проверенные на pre-write HEAD: [PROJECT_RULES](PROJECT_RULES.md) 1.9, [ROLES](ROLES.md) 1.8, [CONTINUITY_PROTOCOL](CONTINUITY_PROTOCOL.md) 1.5, [CONTINUITY_ACCEPTANCE_TEST](CONTINUITY_ACCEPTANCE_TEST.md) 1.4, [MILESTONE_ARCHIVE_PROTOCOL](MILESTONE_ARCHIVE_PROTOCOL.md) 1.3, [RESOURCE_INDEX](RESOURCE_INDEX.md) 3.0, [TASKS](TASKS.md) 3.14; ролевые checkpoints §3. [DEV_LOG](DEV_LOG.md) 1.19, [PROJECT_ENTRYPOINT](PROJECT_ENTRYPOINT.md) 2.4 ещё требуют ревизии. Canonical live links проверять на свежем HEAD, исторические — по pinned SHA. TASKS — задачи, DEV_LOG — решения/история, RESOURCE_INDEX — IDs/хеши/архивы, owner STATE/QA reports — технические факты/вердикты. Не копировать их полностью.
+На pre-write HEAD: [PROJECT_RULES](PROJECT_RULES.md) 1.9, [ROLES](ROLES.md) 1.8, [CONTINUITY_PROTOCOL](CONTINUITY_PROTOCOL.md) 1.6, [CT](CONTINUITY_ACCEPTANCE_TEST.md) 1.5, [MILESTONE_ARCHIVE_PROTOCOL](MILESTONE_ARCHIVE_PROTOCOL.md) 1.3, [RESOURCE_INDEX](RESOURCE_INDEX.md) 3.1, [TASKS](TASKS.md) 3.15, [PROJECT_ENTRYPOINT](PROJECT_ENTRYPOINT.md) 2.6; [DEV_LOG](DEV_LOG.md) 1.20 → 1.21 после SY-03. Canonical live links проверять на свежем HEAD; исторические — pinned SHA. TASKS — задачи, DEV_LOG — решения/история, RESOURCE_INDEX — IDs/хеши/архивы, owner STATE/QA reports — технические факты/вердикты. Не копировать полностью.
 
-**Полный прежний STATE** — [cf0b6b92](https://github.com/Vskurilov/goblin-survivors/blob/cf0b6b924dafec3a031cdd9625dd054ad38c51ce/coordination/COORDINATOR_STATE.md), blob указан в заголовке. Карта переноса (все исходные строки сохранены в Git):
+**Полный прежний STATE** — [cf0b6b92](https://github.com/Vskurilov/goblin-survivors/blob/cf0b6b924dafec3a031cdd9625dd054ad38c51ce/coordination/COORDINATOR_STATE.md), blob до CS указан в заголовке. Карта переноса (все исходные строки сохранены в Git):
 
 | Старый раздел | Постоянная ссылка |
 |---|---|
@@ -121,10 +121,10 @@ Owner сохраняет свои уникальные артефакты, ко�
 | §26 DEC-015 | [L595–606](https://github.com/Vskurilov/goblin-survivors/blob/cf0b6b924dafec3a031cdd9625dd054ad38c51ce/coordination/COORDINATOR_STATE.md#L595-L606) |
 | 08.12 S09.6/TI1 Drive | [L607–617](https://github.com/Vskurilov/goblin-survivors/blob/cf0b6b924dafec3a031cdd9625dd054ad38c51ce/coordination/COORDINATOR_STATE.md#L607-L617) |
 
-Историческая навигация других ролей: [Developer STATE §12](https://github.com/Vskurilov/goblin-survivors/blob/f1777032e1056c8c691e7f3f52b40d1a9b46105c/plans/DEVELOPER_STATE.md#L203-L238), [QA STATE §10](https://github.com/Vskurilov/goblin-survivors/blob/56b9abe54b1dbd44082071d01702a1f4c9b596ae/qa/QA_STATE.md#L209-L249). По этим картам восстанавливать прежние §, не интерпретировать их как номера нового STATE. Исторические DEV_LOG references §§24–25 координатора уточнить append-only. Не удалять единственные доступные evidence. RES-009 историческая ошибка остаётся только в прежних версиях/журнале до корректирующей записи.
+Историческая навигация других ролей: [Developer STATE §12](https://github.com/Vskurilov/goblin-survivors/blob/f1777032e1056c8c691e7f3f52b40d1a9b46105c/plans/DEVELOPER_STATE.md#L203-L238), [QA STATE §10](https://github.com/Vskurilov/goblin-survivors/blob/56b9abe54b1dbd44082071d01702a1f4c9b596ae/qa/QA_STATE.md#L209-L249). По этим картам восстанавливать прежние §, не интерпретировать их как номера нового STATE. Исторические DEV_LOG references §§24–25 координатора уточнены append-only. Не удалять единственные доступные evidence. RES-009 историческая ошибка сохранена в прежних версиях/журнале с корректирующей записью v1.20.
 
 ## 11. BOOTSTRAP для следующего чата
 
-По CONTINUITY_PROTOCOL §4: PROJECT_ENTRYPOINT первым → fresh main HEAD → общие канонические документы на закреплённом HEAD (PROJECT_RULES, ROLES, RESOURCE_INDEX, TASKS, DEV_LOG, CONTINUITY_PROTOCOL), профильные применимые CT/archive/источники → собственный STATE → первичные доказательства конкретной задачи → повторная проверка HEAD/релевантного diff. Не читать всю историю и чужие STATE без необходимости, не пропускать обязательные источники. BOOTSTRAP REPORT: роль/права, HEAD и отдельный game/base/candidate, задача/owner, подтверждённое и NOT RUN/UNKNOWN/BLOCKED, один следующий шаг с условием. Перед крупной работой preflight, после логических блоков checkpoint; обновлять существующие разделы, не добавлять журналы. При риске CHECKPOINT ADVISED / EMERGENCY HANDOFF; при прерывании §13.4, новый чат и проверка фактических side effects. Новые round-trip CT NOT RUN.
+По CONTINUITY_PROTOCOL v1.6 §4 / ENTRYPOINT v2.6: PROJECT_ENTRYPOINT → fresh main HEAD → общие источники (PROJECT_RULES, ROLES, RESOURCE_INDEX, TASKS, DEV_LOG INDEX после v1.21, CONTINUITY_PROTOCOL) → обязательный профиль CT/archive и собственный STATE → первичные материалы задачи → повторная проверка HEAD/diff. Каждый документ один раз; INDEX_END_LINE и marker END на том же SHA, fallback при конфликте, более строгие профильные требования до owner-синхронизации. BOOTSTRAP REPORT: роль/права, HEAD и отдельный game/base/candidate, задача/owner, подтверждённое и NOT RUN/UNKNOWN/BLOCKED, один следующий шаг с условием. Preflight/checkpoint, CHECKPOINT ADVISED / EMERGENCY HANDOFF; при прерывании §13.4 проверить фактические side effects. Новые round-trip CT NOT RUN.
 
-CS-01—CS-12: утверждённая компактная замена STATE; исходный blob и вся история сохранены, scope — только данный файл. Проверка публикации и итоговый SHA — в handoff координатора, регистрация прогресса отдельно. Не закрывать технические gates.
+CS-01—12 сохранены в предыдущем checkpoint; SY-06 — актуализация заменяемого STATE, не накопление журнала. Фактический commit/blob/readback в handoff. Не закрывать технические gates.
