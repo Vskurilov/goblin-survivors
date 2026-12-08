@@ -1,10 +1,10 @@
 # COORDINATOR_STATE — рабочее состояние координатора
 
-**Checkpoint:** 08.12.2026 — RH-A-003 and S09.6/TI1 archive registration; leader decisions pending.
+**Checkpoint:** 08.12.2026 — DEC-016, R14/R15 contract planning authorized; implementation pending approval.
 **Владелец:** координатор; собственный STATE — `coordination/COORDINATOR_STATE.md`.
-**Pre-write main HEAD:** `16b5fe9192d2b8b97241df376d6601b2b9042a40`.
+**Pre-write main HEAD:** `178e34793694124b82b4093ada285c686a15aa3c`.
 **Game/base SHA:** `bbe494e7ba127b560aba87d233551e53f1ab78de`. External 02.4x/TI1 candidates NOT INTEGRATED; no fresh local checkout or runtime verification.
-**Предыдущий blob:** `551f5eece27be720eaf082cbca048d9156bef323` — [ADM-016 acceptance snapshot](https://github.com/Vskurilov/goblin-survivors/blob/306868523cf7c17acdf97448df2e6ae520639a2a/coordination/COORDINATOR_STATE.md); [полная историческая редакция до CS](https://github.com/Vskurilov/goblin-survivors/blob/cf0b6b924dafec3a031cdd9625dd054ad38c51ce/coordination/COORDINATOR_STATE.md), blob `b3d6a840b6a244e4a7c1f1174534e0882bb702e2`.
+**Предыдущий blob:** `ad8b6e1a342288d81ca69ef87590ae659c25a5dd` — [RH-A-003 registration snapshot](https://github.com/Vskurilov/goblin-survivors/blob/d40f1bfb54eddc74845f638f12e6956c21127bbf/coordination/COORDINATOR_STATE.md); [полная историческая редакция до CS](https://github.com/Vskurilov/goblin-survivors/blob/cf0b6b924dafec3a031cdd9625dd054ad38c51ce/coordination/COORDINATOR_STATE.md), blob `b3d6a840b6a244e4a7c1f1174534e0882bb702e2`.
 Фактические commit/blob нового STATE сообщаются после публикации. Локальный checkout руководителя не перепроверялся.
 
 ## 1. Текущая позиция
@@ -16,22 +16,23 @@ ADM-016 CLOSED / ACCEPTED — PASS 08.12.2026: 12/12 основных докум
 | C8.1a / QA-RELEASE-001 | Приняты руководителем 02/03.12, PASS WITH RISKS на game SHA bbe494e; не приёмка C8.1b |
 | RES-014 / EVIDENCE-001/002 | Scoped independent PASS WITH RISKS: fixed-density DEBUG Endurance 02.4h; не Release, natural-spawner или Performance |
 | RUNNER-AUDIT-001 / RH-A-001 | Исторические независимые FAIL для точных проверенных ревизий 02.4h/02.4i |
-| RH-A Developer | Замороженный Runner 02.4x, S09.6 closeout; independent functional PASS WITH RISKS; strict environment not satisfied; raw wrapper BLOCKED_OR_FAILED при driver variance, Developer PASS_WITH_ENVIRONMENT_VARIANCE |
+| RH-A Developer | Замороженный Runner 02.4x, S09.6 closeout; independent functional PASS WITH RISKS; DEC-016: owner accepted functional sufficiency for exact evidence only; strict environment not satisfied; raw wrapper BLOCKED_OR_FAILED при driver variance, Developer PASS_WITH_ENVIRONMENT_VARIANCE |
 | TI1 | Отдельный debug overlay, Developer PASS_TELEMETRY_INTEGRITY_TARGETED_ONLY; independent targeted reconciliation PASS, не Performance PASS |
-| RH-A-003 | [DONE — BLOCKED / RH-A OPEN](../qa/reports/C8.1/QA-C8.1b-RH-A-003.md); RES-019—021 exact-byte integrity PASS; R14/R15 PARTIAL; решение руководителя требуется; новый независимый Godot runtime NOT RUN |
+| RH-A-003 | [DONE — BLOCKED / RH-A OPEN](../qa/reports/C8.1/QA-C8.1b-RH-A-003.md); RES-019—021 exact-byte integrity PASS; R14/R15 PARTIAL; DEC-016 принят, план R14/R15 и точная Performance boundary pending; новый независимый Godot runtime NOT RUN |
 | QA-C8.1b-FINAL / DEV-C8.1b | PARTIAL / PENDING / BLOCKED; OPEN / NOT ACCEPTED, интеграция NOT DONE; исторический Full FAIL_STRICT сохранён |
 
 Точный candidate/patch/Runner/DLL identity и результаты — [Developer STATE](../plans/DEVELOPER_STATE.md) §§3–7, [QA STATE](../qa/QA_STATE.md) §§2–5, [RH-A-003 §§2–6](../qa/reports/C8.1/QA-C8.1b-RH-A-003.md), исторический [RH-A-002 §9](../qa/reports/C8.1/QA-C8.1b-RH-A-002.md). Не смешивать административный HEAD, game/base, candidate и TI1.
 
 ## 2. Активные задачи и владельцы
 
-Канонический реестр — [TASKS v3.17](TASKS.md), проверен на pre-write HEAD. Здесь только ближайшие зависимости, без новых приоритетов или критериев.
+Канонический реестр — [TASKS v3.18](TASKS.md), проверен на pre-write HEAD. Здесь только ближайшие зависимости, без новых приоритетов или критериев.
 
 | ID | Owner | Статус / следующий результат |
 |---|---|---|
-| QA-C8.1b-RH-A-003 | QA | DONE — BLOCKED; отчёт/архив зарегистрированы, ждать решений руководителя; не повторять широкий QA |
-| DEV-C8.1b-RH-A / ARC-C8.1b-DEV-001 / TI1 | Developer | Closeout с ограничениями; manifests зарегистрированы, ARCHIVE PASS; сохранить frozen 02.4x/TI1, ждать согласованного scope |
-| DEBT-RUNNER-R14/R15 | Developer + QA + руководитель | PARTIAL; QA targeted TI1 PASS, R15 не закрыт; решение об исправлении/явном defer с gate BLOCKED |
+| QA-C8.1b-RH-A-003 | QA | DONE — BLOCKED; historical verdict unchanged; DEC-016 accepted functional sufficiency S09.6, no automatic broad repeat |
+| DEV-C8.1b-RH-A / ARC-C8.1b-DEV-001 / TI1 | Developer | Closeout с ограничениями; manifests зарегистрированы, ARCHIVE PASS; frozen 02.4x/TI1 не изменять до отдельного одобрения реализации |
+| DEBT-RUNNER-R14/R15 | Developer + QA + руководитель | PARTIAL; QA targeted TI1 PASS; DEC-016 утверждает подготовку исправления, не defer |
+| DEV-C8.1b-RH-A-R14R15-PLAN | Developer → QA → руководитель | AUTHORIZED — DESIGN ONLY / NOT RUN; два контракта, план, тест-матрица, проект границы Performance, независимое review, отдельное одобрение реализации |
 | QA-C8.1b-FINAL / DEV-C8.1b | QA / Developer / руководитель | Полный QA по действующим критериям, затем отдельное решение об интеграции и приёмке |
 | ADM-015 | Геймдизайнер + руководитель + координатор | IN PROGRESS; owner STATE/CT/round-trip NOT RUN; см. §5 |
 | ADM-016 / ADM-014 | Координатор | ADM-016 CLOSED; ADM-014 постоянное сопровождение, зеркало PASS |
@@ -51,15 +52,17 @@ ADM-016 CLOSED / ACCEPTED — PASS 08.12.2026: 12/12 основных докум
 - DEC-014: checkpoint/context guard, сохранение уникальных материалов сразу, ограниченные сессии, recovery после прерываний. DEC-015: только design/, запись геймдизайнера в design/, 05_DESIGN и continuity/archives; без миграции GDD, новых папок/статусов или смены roadmap/баланса.
 - ADM-016: утверждены 12 ревизий и SYNC-01 (SY-01—09); DL-11 — индексный BOOTSTRAP после публикации согласованных общих документов. Более строгие профильные требования до owner-синхронизации сохраняются; TS-06/07 разрешают подготовку решений, не исключения. История — [DEV_LOG](DEV_LOG.md), scope — [TASKS](TASKS.md).
 
-**Ещё не решено:** RH-A-003: S09.6 функциональная достаточность с документированной variance либо сохранение strict same-environment и утверждённый six-run triplet (не restored-only); R14/R15 исправление или явный defer с соответствующим gate BLOCKED; Performance current-candidate evidence либо отдельный post-QA gate; Release/natural-spawner scope, замена exact historical 02.4e Extended/Full, RH-B/R05. Решения руководителя ожидаются; критерии пока неизменны.
+**DEC-016 (08.12, 22:37 +03:00):** руководитель принимает S09.6 functional sufficiency с documented variance (не strict PASS), утверждает подготовку контрактов и плана R14/R15 без ослабления strict comparator, согласует направление отдельного обязательного post-QA Performance gate до gameplay. [TASKS](TASKS.md), §DEC-016 — точные границы. Не запускать повтор S09.6 только ради variance; применимость evidence при новом кандидате оценивает QA по правилу 8. R14/R15 PARTIAL, не defer. Точную редакцию Performance и реализацию ещё утверждать; до этого прежний критерий QA-C8.1b-FINAL сохраняется.
+
+**Ещё не решено:** точные контракты R14/R15 и план реализации, критерии/граница Performance, Release/natural-spawner scope, замена exact historical 02.4e Extended/Full, RH-B/R05. Остальные gates без изменений.
 
 ## 5. Межролевые зависимости
 
 | От кого | Что ожидается | Кому / условие |
 |---|---|---|
-| QA | RH-A-003 выполнен/зарегистрирован; owner STATE при следующем checkpoint | Руководителю: остаточные решения; только обоснованные targeted checks после утверждения |
-| Developer | S09.6 REV-02 / TI1 REV-01 зарегистрированы; owner STATE при следующем checkpoint | Ждать согласованного scope, freeze candidates; missing historical evidence — если доступно |
-| Руководитель | Решения §4 на основании QA | Ролям; затем только согласованные остаточные работы |
+| QA | RH-A-003 выполнен/зарегистрирован; независимо review проект R14/R15 и Performance boundary, матрицу sensitivity/evidence | Руководителю: замечания и рекомендация; runtime только после отдельного согласования |
+| Developer | S09.6 REV-02 / TI1 REV-01 зарегистрированы; подготовить DEV-C8.1b-RH-A-R14R15-PLAN, собственный STATE | QA + координатору; без реализации, freeze candidates; missing historical evidence — если доступно |
+| Руководитель | DEC-016 принято; утвердить конкретные контракты/план и точную редакцию Performance; оставшиеся отдельные решения §4 | Ролям; затем только согласованные остаточные работы |
 | Руководитель | Решение об интеграции после независимого QA, интеграция, diff/регрессии и окончательная приёмка | Координатору — регистрация, не принимать вместо владельца |
 | Геймдизайнер | Собственный BOOTSTRAP/STATE и два чистых чата, CT-01—09, negative test, archive PASS или подтверждённый NO ARCHIVE ARTIFACTS | ADM-015: руководитель запускает по CT §4.3a/§5.4/§11; координатор проверяет, руководитель принимает. Не создавать STATE за роль |
 
@@ -74,7 +77,7 @@ ADM-016 CLOSED / ACCEPTED — PASS 08.12.2026: 12/12 основных докум
 
 ## 7. Точный следующий шаг
 
-**Действие:** получить явные решения руководителя по S09.6 strict environment и R14/R15 по RH-A-003 §§5–6; затем согласовать минимальный технический пакет и критерии QA. Архивная регистрация завершена в RI/TASKS, итоговый readback и DEV_LOG по фактическим коммитам. Остальные gates/ADM-017/015 не закрывать; не повторять широкий QA автоматически.
+**Действие:** передать Developer DEV-C8.1b-RH-A-R14R15-PLAN по DEC-016 (контракты R14/R15 и минимальный план; без патча/изменения Runner), затем независимый QA review; координатор представляет руководителю точный scope и критерии на отдельное утверждение. Performance boundary проектируется параллельно, не считать действующий критерий отменённым. Не закрывать RH-A, QA-FINAL, C8.1b, Performance или ADM-017/015; не повторять широкий QA автоматически.
 
 ## 8. Ограничения полномочий
 
@@ -99,7 +102,7 @@ Owner сохраняет свои уникальные артефакты, ко�
 
 ## 10. Источники и историческая навигация
 
-На pre-write HEAD: PROJECT_RULES 1.9, ROLES 1.8, CONTINUITY_PROTOCOL 1.6, CT 1.5, MILESTONE_ARCHIVE_PROTOCOL 1.3, RESOURCE_INDEX 3.3, TASKS 3.17, PROJECT_ENTRYPOINT 2.6, DEV_LOG 1.22 (RH-A-003 registration follows append-only). Canonical live links проверять на свежем HEAD; исторические — pinned SHA. TASKS — задачи, DEV_LOG — решения/история, RESOURCE_INDEX — IDs/хеши/архивы, owner STATE/QA reports — технические факты/вердикты. Не копировать полностью.
+На pre-write HEAD: PROJECT_RULES 1.9, ROLES 1.8, CONTINUITY_PROTOCOL 1.6, CT 1.5, MILESTONE_ARCHIVE_PROTOCOL 1.3, RESOURCE_INDEX 3.3, TASKS 3.18, PROJECT_ENTRYPOINT 2.6, DEV_LOG 1.23 (DEC-016 registration follows append-only). Canonical live links проверять на свежем HEAD; исторические — pinned SHA. TASKS — задачи, DEV_LOG — решения/история, RESOURCE_INDEX — IDs/хеши/архивы, owner STATE/QA reports — технические факты/вердикты. Не копировать полностью.
 
 **Полный прежний STATE** — [cf0b6b92](https://github.com/Vskurilov/goblin-survivors/blob/cf0b6b924dafec3a031cdd9625dd054ad38c51ce/coordination/COORDINATOR_STATE.md), blob до CS указан в заголовке. Карта переноса (все исходные строки сохранены в Git):
 
