@@ -1,12 +1,12 @@
 # Beard ’n’ Horde — журнал разработки и решений
 
-Версия 1.20 | 08.12.2026 | Владелец: координатор. DL-01—DL-12 утверждены руководителем.
+Версия 1.21 | 08.12.2026 | Владелец: координатор. DL-01—DL-12, SYNC-01 утверждены руководителем. INDEX_END_LINE=49.
 <!-- BOOTSTRAP INDEX BEGIN -->
 ## BOOTSTRAP INDEX — актуальная навигация
 
-**Сверено:** 08.12.2026, pre-write main HEAD `339ee1ff274eec066499d4846ffa5007034645c1`. Game/base `bbe494e7ba127b560aba87d233551e53f1ab78de`. Не использовать HEAD сверки как текущий game/candidate SHA; проверять fresh HEAD. Полный прежний журнал: [v1.19](https://github.com/Vskurilov/goblin-survivors/blob/339ee1ff274eec066499d4846ffa5007034645c1/coordination/DEV_LOG.md), blob `870601837bec6cc5647cfeadb1259f2c5f08c74b`.
+**Сверено:** 08.12.2026, pre-write main HEAD `74b6ad886bc026b6b9742093160b9249e2f67dcd`. Game/base `bbe494e7ba127b560aba87d233551e53f1ab78de`. Проверяй fresh HEAD, не путай administrative/game/candidate. [v1.20](https://github.com/Vskurilov/goblin-survivors/blob/91a3cc83fc15b99d44f2aacc925a367606858d31/coordination/DEV_LOG.md), предыдущий blob `16ddda82da99aa0abc04ce3dc4057c8af14fe157`.
 
-**Режим чтения (DL-11):** руководитель утвердил ограниченное чтение DEV_LOG при обычном BOOTSTRAP. Сначала PROJECT_ENTRYPOINT → fresh HEAD → общие канонические источники на этом SHA. После синхронизации CONTINUITY_PROTOCOL, CONTINUITY_ACCEPTANCE_TEST и PROJECT_ENTRYPOINT читать только этот индекс (GitHub range 1–80; остановиться на BOOTSTRAP INDEX END), затем профильные STATE/первичные доказательства. До синхронизации соблюдать действующие регламенты; индекс уже доступен, но не отменяет их требования. При конфликте, устаревании индекса или расследовании открывать соответствующую историю и первоисточники, не считать индекс самостоятельным основанием приёмки. Не пропускать обязательные источники. Индекс заменяемый, история после APPEND-ONLY HISTORY BEGIN строго append-only. Сохранять marker END в первых 80 строках; перед записью проверять неизменность всего прежнего исторического префикса.
+**Режим чтения (DL-11 / SYNC-01):** общие регламенты CONTINUITY_PROTOCOL v1.6, CT v1.5, PROJECT_ENTRYPOINT v2.6 синхронизированы; после публикации этой v1.21 обычный BOOTSTRAP читает только индекс DEV_LOG. На закреплённом SHA прочитай заголовок с INDEX_END_LINE, затем диапазон до `<!-- BOOTSTRAP INDEX END -->` включительно (не более 80 строк); если поле отсутствует/неверно, найди marker ограниченными диапазонами. При устаревании, конфликте или расследовании открывай нужную историю и первоисточники; при невозможности подтвердить обязательное — BLOCKED. Более строгие профильные требования (DESIGN_RULES до owner-синхронизации) и согласованный CT scope сохраняются. Индекс не доказательство приёмки. Индекс заменяемый; после APPEND-ONLY HISTORY BEGIN — строго append-only, проверять прежний исторический префикс дословно.
 
 ### Действующие решения (история по ссылкам ниже)
 
@@ -18,7 +18,7 @@
 | DEC-010 / 011 / 012 | C8.1a принят; owner-based архивирование; подготовка C8.1b завершена DEC-013; QA-RELEASE-001 принят отдельно |
 | DEC-014 | Context guard, immediate preservation, CHECKPOINT/EMERGENCY HANDOFF, recovery по CONTINUITY_PROTOCOL |
 | DEC-015 | Только design/, право записи design/, 05_DESIGN и continuity/archives; ADM-015 IN PROGRESS, owner STATE/CT NOT RUN, не менять дизайн/roadmap |
-| ADM-016 / DL-11 | Согласованные ревизии документов и индексный BOOTSTRAP; синхронизация регламентов и mirror pending, новые CT NOT RUN |
+| ADM-016 / DL-11 | 12/12 основных ревизий; SYNC-01 общих регламентов, readback/итоговый аудит и mirror/owner acceptance pending; новые CT NOT RUN |
 
 ### Текущие gates и передачи
 
@@ -27,7 +27,7 @@
 - QA-C8.1b-FINAL PARTIAL / PENDING / BLOCKED; DEV-C8.1b OPEN / NOT ACCEPTED, integration NOT DONE. DEBT-QA-003 OPEN / FAIL_STRICT; R05 deferred RH-B, R14/R15 и S03/S04/S05/S08 PARTIAL, Performance BLOCKED, Release нового кандидата NOT RUN. Не отменять критерии.
 - Следом: QA independently evaluates S09.6/TI1; Developer — owner manifests S09.6/TI1, точный handoff; руководитель — решения restored sufficiency, R14/R15, Performance boundary, Release/natural-spawner, historical 02.4e substitution, RH-B. Не считать решения принятыми заранее, не запускать новые итерации без основания. Затем действующий полный QA → решение об интеграции → интеграция руководителем → diff/regressions → приёмка.
 - RES-019—021 доступны, binary integrity PASS; ARC-C8.1b-DEV-001 PARTIAL (manifest revision), TI1 manifest pending. ARC-C8.1A-QA-001 PARTIAL (11 файлов зарегистрированы, недостающие baseline/repro); RH-A-002 QA-run/Transfer original availability/ownership уточнить; RES-024 original ≠ final revision-fix. BACKUP-001 planned. Не повторять upload, не удалять историю.
-- ADM-010/011/012 CLOSED; ADM-013 CLOSED PASS WITH RISKS 04.12 (старые CT); ADM-014 сопровождение; ADM-015 IN PROGRESS; ADM-016: 9/12 зарегистрированы в TASKS v3.14, 10/12 проверены до этой редакции, DEV_LOG — 11-й после readback, PROJECT_ENTRYPOINT следующий. ADM-017 запланирована. ADM-016 не закрыта; регистрация прогресса отдельно. Новые round-trip NOT RUN.
+- ADM-010/011/012 CLOSED; ADM-013 CLOSED PASS WITH RISKS 04.12 (старые CT); ADM-014 сопровождение; ADM-015 IN PROGRESS; ADM-016: 12/12 зарегистрированы TASKS v3.15; SYNC-01 CP/CT/EP/RI/TASKS/CS проверены, SY-03 readback и итоговый аудит после публикации. ADM-017 запланирована (owner QA_RULES/DESIGN_RULES, templates/examples, эксплуатационные CT). ADM-016 IN PROGRESS до ручной замены mirror и решения руководителя. Новые round-trip NOT RUN.
 
 ### Источники и быстрые переходы
 
@@ -43,7 +43,7 @@
 | DEC-014, CT-09 / ADM-013 | [v1.19 L466–734](https://github.com/Vskurilov/goblin-survivors/blob/339ee1ff274eec066499d4846ffa5007034645c1/coordination/DEV_LOG.md#L466-L734) |
 | Early Runner / Endurance | [v1.19 L735–845](https://github.com/Vskurilov/goblin-survivors/blob/339ee1ff274eec066499d4846ffa5007034645c1/coordination/DEV_LOG.md#L735-L845) |
 | DEC-015 / S09.6/TI1 readback | [v1.19 L846–877](https://github.com/Vskurilov/goblin-survivors/blob/339ee1ff274eec066499d4846ffa5007034645c1/coordination/DEV_LOG.md#L846-L877) |
-| Ревизия, RH-A, архивы и corrections 08.12 | [Записи текущей редакции](#08122026--adm-016--регистрация-ревизии-и-ролевых-checkpoints) |
+| Ревизия, RH-A, архивы, corrections и SYNC-01 08.12 | [Записи текущей редакции](#08122026--adm-016--регистрация-ревизии-и-ролевых-checkpoints) |
 
 **Коррекция RES-009:** правильный SHA-256 `46cc1628cb7b3549a6fe8c86ed0ef7bcb4128a9a968fe8a5b61d2cf8f3a9cab7`; исторические L602/639/687 v1.19 ошибочны. Release manifest mismatch L368 уже разрешён L403–413; не reopen. При исторических ссылках на старые § STATE использовать карты в компактных STATE (§12 Developer, §10 QA/Coordinator), а не новые номера разделов.
 <!-- BOOTSTRAP INDEX END -->
@@ -1005,3 +1005,18 @@ Type: Correction / Procedure. Для неизменённых историчес
 ## 08.12.2026 — DL-01—DL-12 / DEV_LOG v1.20
 
 Type: Decision / administrative checkpoint. Руководитель утвердил DL-01—DL-12 в чате координатора: полный append-only history, compact index, регистрация ревизий/checkpoints/RH-A/archives, corrections, pinned navigation, event format, ограниченное чтение при BOOTSTRAP, проверка. Pre-write HEAD `339ee1ff274eec066499d4846ffa5007034645c1`. Сохранён весь исходный v1.19 текст, включая заголовок и ошибочные исторические записи. История только дополняется; индекс заменяемый. DL-11 утверждён, операционное внедрение после отдельной синхронизации CONTINUITY_PROTOCOL, CONTINUITY_ACCEPTANCE_TEST, PROJECT_ENTRYPOINT и mirror; применимые шаблоны/примеры — ADM-017. До синхронизации действующие требования BOOTSTRAP сохранены. Новые runtime, rehash, round-trip NOT RUN. Scope только DEV_LOG.md, другие файлы и Drive не менять. ADM-016 не закрыта; после readback — аудит PROJECT_ENTRYPOINT и отдельная итоговая сверка/регистрация. Commit/blob/diff/readback результата фиксируются в handoff, не предсказываются в документе.
+
+## 08.12.2026 — EP-01—EP-12 / SYNC-01 / ADM-016
+
+Type: Decision / Result. Event date and registration: 08.12.2026. Руководитель явно утвердил EP-01—12 и SY-01—09. [EP v2.5](https://github.com/Vskurilov/goblin-survivors/commit/07cdf5dd6f29eee5d88e37feace135a6f9013b0b) — только PROJECT_ENTRYPOINT.md, 19986 → 11559 символов, 215 → 77 строк, 15 → 7 разделов, 18 относительных ссылок проверены; commit/diff/readback PASS. Основная ревизия 12/12 завершена; ADM-016 IN PROGRESS до итоговой сверки, ручной замены зеркала и решения руководителя. DEV-STATE-REFACTOR-001 и QA-STATE-REFACTOR-001 owner checkpoints PASS, CS checkpoint PASS, прежняя регистрация TASKS v3.14 сохранена в Git. Всего 125 утверждённых пунктов основной ревизии (101 предыдущих десяти + DL-01—12 + EP-01—12); 9 SY отдельно.
+
+| SY | Документ | Проверенный commit |
+|---|---|---|
+| SY-01 | CONTINUITY_PROTOCOL v1.6 | [f31adcdf](https://github.com/Vskurilov/goblin-survivors/commit/f31adcdf025367d0a7ebe61504df3057404d1929) |
+| SY-02 | CT v1.5 | [2c08005c](https://github.com/Vskurilov/goblin-survivors/commit/2c08005c4893f69b21e69a2058b90e0550671f49) |
+| SY-07 | PROJECT_ENTRYPOINT v2.6 | [8cdbd7fb](https://github.com/Vskurilov/goblin-survivors/commit/8cdbd7fbbe19c49005fe55e5f4fb5af4e8832481) |
+| SY-04 | RESOURCE_INDEX v3.1 | [77e55142](https://github.com/Vskurilov/goblin-survivors/commit/77e55142cf5f5c23631bb6bb60872fbacb80280e) |
+| SY-05 | TASKS v3.15 | [634db81d](https://github.com/Vskurilov/goblin-survivors/commit/634db81d5e19e124a53dbc9ea9a629aab6c51cd2) |
+| SY-06 | COORDINATOR_STATE | [74b6ad88](https://github.com/Vskurilov/goblin-survivors/commit/74b6ad886bc026b6b9742093160b9249e2f67dcd) |
+
+Каждый перечисленный commit проверен: single allowed file, compare 1 ahead/0 behind, commit/blob/readback и fresh HEAD. SY-07 EP v2.6 blob `dbd7072b5de1f9550061c514b816066a79478169`; точное зеркало после final readback (SY-08), руководитель вручную заменяет Project Files. SY-03 — эта редакция: INDEX_END_LINE=49, прежняя append-only история сохраняется дословно; фактический commit/blob/readback фиксируется после публикации, SY-09 итоговая сверка отдельно. Общий DL-11 применяется после публикации v1.21; более строгие профильные требования не отменены (owner DESIGN_RULES/QA_RULES, templates/examples, CT — ADM-017). RI RES-024 original/final identity уточнена, RH-A-002 QA-run/Transfer registration pending; ни новых Drive IDs, ни нового archive PASS. TASKS 12/12 зарегистрированы, technical row statuses unchanged. QA verdict/gates/owner acceptance не менялись; RH-A BLOCKED/OPEN, DEV-C8.1b OPEN/NOT ACCEPTED, QA-C8.1b-FINAL PARTIAL/PENDING/BLOCKED. Новые runtime, rehash, CT/round-trip NOT RUN; Google Drive, чужие документы и игровой код не изменять. ADM-015 остаётся IN PROGRESS. Итоговый audit, mirror и решение о приёмке ADM-016 — отдельные фактические результаты, не предсказывать SHA и не объявлять закрытие заранее.
