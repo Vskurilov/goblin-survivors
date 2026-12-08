@@ -1,8 +1,8 @@
 # DEVELOPER_STATE — рабочее состояние разработчика
 
-**Дата checkpoint:** 08.12.2026 (DEV-STATE-REFACTOR-001, ADM-016, DS-01—DS-12; документационный снимок).
+**Дата checkpoint:** 08.12.2026 (S09.6/TI1 archive handoff; после ADM-016 CLOSED/ACCEPTED).
 **Роль / владелец:** разработчик и соавтор / Developer.
-**Последний проверенный main HEAD до STATE-коммита:** `adcd2389ea2b066d968e18f3c07a6178dfc0358a`.
+**Последний проверенный main HEAD до STATE-коммита:** `306868523cf7c17acdf97448df2e6ae520639a2a`.
 **Published game/base SHA:** `bbe494e7ba127b560aba87d233551e53f1ab78de`.
 **Статус:** DEV-C8.1b OPEN / NOT ACCEPTED; RH-A Developer closeout, independent QA BLOCKED / follow-up pending. TI1 targeted diagnostic only.
 **Правило ведения:** обновлять существующие 12 разделов; история и полные отчёты остаются в первоисточниках, не добавлять новые накопительные checkpoints. Этот STATE не заменяет TASKS, DEV_LOG, независимый QA verdict или manifest.
@@ -11,7 +11,7 @@
 
 - Активный инженерный срез DEV-C8.1b (P1), вариант B по DEC-013; внешний Runner hardening RH-A. Согласованная работа Developer S01–S08 и S09.1–S09.6 выполнена в ограниченном объёме. Заморозить 02.4x и TI1; не расширять Runner без конкретного дефекта или отдельного owner-approved scope.
 - Последний принятый игровой срез C8.1a (02.12.2026, PASS WITH RISKS); QA-RELEASE-001 принят 03.12.2026 с PASS WITH RISKS для опубликованной базы, не для C8.1b. ARC-QA-RELEASE-001-QA-001 — ARCHIVE PASS.
-- GitHub compare game/base → pre-write main: 279 ahead / 0 behind, изменения только в документации coordination/, plans/DEVELOPER_STATE.md, qa/, design/. Игровой patch не интегрирован. Административный HEAD не является game/candidate SHA.
+- GitHub compare game/base → pre-write main: 296 ahead / 0 behind, изменения только в документации coordination/, plans/DEVELOPER_STATE.md, qa/, design/. Игровой patch не интегрирован. Административный HEAD не является game/candidate SHA.
 - S09.6 завершён по Developer disposition, но raw wrapper BLOCKED_OR_FAILED; driver variance сохранён. TI1 отдельно подтверждает целевую целостность телеметрии, не общий Performance. Независимый RH-A-002 остаётся BLOCKED, RH-A OPEN. Никакой новый QA verdict не выдан этой редакцией.
 - Полный QA-C8.1b-FINAL PARTIAL / PENDING / BLOCKED. Integration NOT DONE; owner acceptance NOT ACCEPTED. Архивные статусы отделены от инженерных (см. §11).
 - DEC-013, R14/R15, R05/RH-B и отдельные gate decisions остаются действующими. Порядок: C8.1b → согласованные bugfix → PERF-PRE-GAMEPLAY-001 → решение руководителя о запасе/работах → необходимые работы → BACKUP-001 перед gameplay → gameplay. C8.2 deferred.
@@ -20,9 +20,9 @@
 
 | Поле | Актуальное значение |
 |---|---|
-| Текущая работа | DEV-STATE-REFACTOR-001: компактный STATE по ADM-016, DS-01—DS-12 утверждены; не новый технический срез |
-| Инженерная задача | DEV-C8.1b / DEV-C8.1b-RH-A, Developer; P1 (см. TASKS v3.13) |
-| Границы | Только документационный handoff, owner manifest revision и передача существующих S09.6/TI1 evidence; текущая редакция меняет только этот файл, Drive не меняется |
+| Текущая работа | S09.6/TI1 archive handoff: owner manifests REV-02 / REV-01 подготовлены и прочитаны обратно; coordinator validation/registration PENDING; не новый технический срез |
+| Инженерная задача | DEV-C8.1b / DEV-C8.1b-RH-A, Developer; P1 (см. TASKS v3.16) |
+| Границы | Только архивный handoff: две новые native Docs ревизии в Handoffs, переиспользование RES-019—021/026, обновление собственного STATE; без повторного upload бинарников, изменения оригиналов, Runner, patch или overlay |
 | Следующий gate | Independent QA exact candidate/evidence follow-up; предлагаемый ID QA-C8.1b-RH-A-003, QA подтверждает ID |
 | Критерий RH-A | Сохранить подтверждённые R/S результаты; QA оценивает S09.6, R14/R15 закрыть по контракту или явно отложить решением руководителя с disabled/BLOCKED соответствующего gate |
 | Критерий C8.1b | Full independent QA по DEC-013/TASKS; решение руководителя; интеграция руководителем; diff/необходимые регрессии; отдельная приёмка |
@@ -73,11 +73,11 @@
 
 ## 5. Техническая база и артефакты
 
-SHA-256 ниже относятся к точным внешним объектам, если не помечены Git SHA/blob. Не искать Python Runner в main. Новые hashes бинарных объектов в рамках refactor не вычислялись; используем подтверждённые ранее exact source/evidence и RESOURCE_INDEX v3.0.
+SHA-256 ниже относятся к точным внешним объектам, если не помечены Git SHA/blob. Не искать Python Runner в main. Новые hashes бинарных объектов не вычислялись; свежий Drive metadata SHA-256 match по RES-019—021 и ранее подтверждённый exact-byte readback по RESOURCE_INDEX v3.2.
 
 | Объект | Полная identity / SHA-256 | Статус / источник |
 |---|---|---|
-| Administrative pre-write main (Git SHA) | `adcd2389ea2b066d968e18f3c07a6178dfc0358a` | [commit](https://github.com/Vskurilov/goblin-survivors/commit/adcd2389ea2b066d968e18f3c07a6178dfc0358a), без изменений игрового кода |
+| Administrative pre-write main (Git SHA) | `306868523cf7c17acdf97448df2e6ae520639a2a` | [commit](https://github.com/Vskurilov/goblin-survivors/commit/306868523cf7c17acdf97448df2e6ae520639a2a), без изменений игрового кода |
 | Published game/base (Git SHA) | `bbe494e7ba127b560aba87d233551e53f1ab78de` | [game commit](https://github.com/Vskurilov/goblin-survivors/commit/bbe494e7ba127b560aba87d233551e53f1ab78de) |
 | Base stress Git blob | `bb498b066460372f720a61d1509d71d62459d6b9` | Пин исходной базы |
 | Candidate stress Git blob | `47c138421395afbf80e6a900e076110a40e2bf89` | 02.4r2/02.4x, внешний кандидат |
@@ -160,37 +160,37 @@ Release DLL unchanged from published base, not rebuilt by C8.1b and not runtime-
 | QA-NATIVE-001 / QA-LIFECYCLE-001 / PERF-C8.1a | OPEN | Separate debts, not closed by C8.1b smoke |
 | PERF-PRE-GAMEPLAY-001 | REQUIRED / planned | After accepted C8.1b and approved fixes, before gameplay; owner machine |
 | DEV-C8.2 | DEFERRED | No automatic implementation from TI1 |
-| ARC-C8.1b-DEV-001 / TI1 manifest | PARTIAL / pending package closure | Developer manifest revision and coordinator validation, §11 |
+| ARC-C8.1b-DEV-001 / TI1 manifest | Owner manifests prepared / ARCHIVE PENDING; registry PARTIAL until coordinator validation | REV-02 / REV-01, §11 |
 
 Criteria for PERF-PRE-GAMEPLAY-001: review historical optimization plan against actual code and current CSV; comparable RAMP 1000/2000/3000, representative mixed, synthetic projectile stress distinct from arrows=0, mass death and other required measurements. Record exact SHA, build, platform, native/fallback, scene/resource hashes, seed, actual enemies/projectiles, mode, profiling on/off, repeats/raw CSV; mean/P99/max, >16.67 ms share, simulation speed, _act/core/separation/Shots/render, death peaks and headroom. No stable 60 FPS conclusion from mean. Owner decides needed pre-gameplay work with evidence and explicit scope. PERF-001 after new mechanics separate. [DEC-013 / PERF-PRE-GAMEPLAY-001](https://github.com/Vskurilov/goblin-survivors/blob/adcd2389ea2b066d968e18f3c07a6178dfc0358a/coordination/TASKS.md#L72-L94).
 
 ## 8. Зависимости и передача
 
-- Developer → coordinator: current STATE commit/diff/blob/readback, historical section map (§12), archive manifest revision (RES-019/026) and TI1 manifest (RES-020/021) as separate actions, no re-upload of existing binary objects. Developer → QA: frozen exact 02.4x + candidate source/patch identity, S07 verifier, S09.6 positive/negative/restored, original raw wrapper variance, TI1 kit/evidence and narrow applicability, RH-A-002 limits.
+- Developer → coordinator: current STATE commit/diff/blob/readback, historical section map (§12), [S09.6 REV-02](https://docs.google.com/document/d/1HpYTlgk8FRhq-KZ3W2rQE8FjiSOFXFkrdBZgj0HNGBg/edit) and [TI1 REV-01](https://docs.google.com/document/d/1-ASY6iJ3YlHlk7_xAjAi7jupNXSQiGkNs52AchGrrWU/edit) prepared/read back; coordinator validation and registration pending, no re-upload of existing binary objects. Developer → QA: frozen exact 02.4x + candidate source/patch identity, S07 verifier, S09.6 positive/negative/restored, original raw wrapper variance, TI1 kit/evidence and narrow applicability, RH-A-002 limits.
 - QA → owner/coordinator: independently evaluate exact evidence and R14/R15; determine justified targeted repeats, publish new report in qa/ (do not overwrite RH-A-002); confirm follow-up ID. QA decides necessary re-checks based on actual candidate and current criteria; no automatic broad rerun.
 - Owner: decide R14/R15 closure or explicit defer with blocked gates, RH-B R05 option, Performance gate placement (default current TASKS required), Release/natural-spawner scope, approval of replacement historical 02.4e evidence if unavailable after QA; only owner integrates and accepts. Do not infer decisions from Developer disposition.
-- Coordinator: audit this STATE and repair dependent historical references in own allowed scope, reconcile manifests/register package closure, do not edit Developer STATE or QA verdict. ADM-016 remains IN PROGRESS; no continuity CT declared passed by this refactor.
+- Coordinator: audit this STATE and repair dependent historical references in own allowed scope, reconcile manifests/register package closure, do not edit Developer STATE or QA verdict. ADM-016 CLOSED / ACCEPTED — PASS per TASKS v3.16 / DEV_LOG v1.22; new continuity CT NOT RUN.
 - For future integration: verify owner local git status/full diff and DLL identity; preserve unrelated local modifications, apply exact patch to disposable/clean copy, verify only authorized debug target; independent QA + owner decision first. No direct access to owner filesystem in current session.
 
 ## 9. Точный следующий шаг
 
-**Developer:** after independent review of this documentation refactor, revise existing owner S09.6 manifest and prepare TI1 package manifest with RES-019/020/021 and RES-026 IDs/hashes/parent, original evidence and standalone Markdown reuse, actual limitations and unchanged frozen identities. Hand these canonical resources to independent QA for targeted follow-up. Предусловие: отдельный разрешённый archive/handoff scope (в DEV-STATE-REFACTOR-001 Drive writes запрещены). Coordinator verifies package closure; QA determines further technical checks. Do not start new Runner iteration or automatically repeat 185/185, Full, Extended, Endurance, Performance. If a concrete defect/scope change is identified, preflight and owner approval before modifying.
+**Next — coordinator:** validate and register [S09.6 manifest REV-02](https://docs.google.com/document/d/1HpYTlgk8FRhq-KZ3W2rQE8FjiSOFXFkrdBZgj0HNGBg/edit) on existing ARC-C8.1b-DEV-001 / RES-019/026 and [TI1 manifest REV-01](https://docs.google.com/document/d/1-ASY6iJ3YlHlk7_xAjAi7jupNXSQiGkNs52AchGrrWU/edit) on RES-020/021 (no invented ARC ID); report exact registration/readback. Independent QA follow-up RES-019—021 evaluates S09.6 variance, TI1 targeted scope and R14/R15; proposed QA-C8.1b-RH-A-003 NOT RUN, QA confirms ID. Developer freeze 02.4x/TI1; no new technical iteration or automatic broad rerun absent concrete defect or separately approved scope.
 
 ## 10. Границы полномочий
 
-- Developer GitHub permanent write path solely plans/DEVELOPER_STATE.md; this task forbids all other files and all Drive writes. No gameplay, DLL, scene/resource, QA assertions, other-role STATE, coordination/, qa/ or design/ changes. No force-push/rewrite history. QA independent, coordinator registers, owner approves architecture/criteria and integrates/accepts game code.
-- BOOTSTRAP current GitHub, not static Project Files or chat memory. Preflight before major work; work checkpoint after logical block; final commit/diff/readback and exact next step. CP v1.5 §13 for interruption/unknown write result; inspect existing state before retrying. Do not claim exact remaining context or guaranteed warning, no background monitoring. If blocked chat, new chat/branch from last completed response then BOOTSTRAP.
-- Historical ADM-010 CT-01–08 and ADM-013 CT-09 (PASS WITH RISKS) remain as recorded, not reopened by revision. New STATE clean-chat round-trip and operational CT under revised rules NOT RUN in this task. No claim RH-A, C8.1b or ADM-016 closed.
+- Developer GitHub permanent write path solely plans/DEVELOPER_STATE.md; this task permits only owner manifests in Handoffs and this STATE; original archives and historical Docs unchanged. No gameplay, DLL, scene/resource, QA assertions, other-role STATE, coordination/, qa/ or design/ changes. No force-push/rewrite history. QA independent, coordinator registers, owner approves architecture/criteria and integrates/accepts game code.
+- BOOTSTRAP current GitHub, not static Project Files or chat memory. Preflight before major work; work checkpoint after logical block; final commit/diff/readback and exact next step. CP v1.6 §13 for interruption/unknown write result; inspect existing state before retrying. Do not claim exact remaining context or guaranteed warning, no background monitoring. If blocked chat, new chat/branch from last completed response then BOOTSTRAP.
+- Historical ADM-010 CT-01–08 and ADM-013 CT-09 (PASS WITH RISKS) remain as recorded, not reopened by revision. New STATE clean-chat round-trip and operational CT under revised rules NOT RUN in this task. No claim RH-A or C8.1b closed; ADM-016 closure is separate leader acceptance.
 - Do not silently convert missing proof to PASS. Raw evidence preserved as-is; archive integrity ≠ technical QA ≠ owner acceptance.
 
 ## 11. Milestone archive checkpoint
 
-**Canonical folder:** [03_DEVELOPMENT/Handoffs](https://drive.google.com/drive/folders/1vH3jaedfSMX-PEI-yc-ecx2y0nC2KV6d). Owner Developer; coordinator confirmed binary integrity and registered RES-019–021. Current read-only Drive metadata checked: IDs, parent, MIME/size/SHA match RESOURCE_INDEX v3.0. No fresh binary download/rehash in this refactor. No Drive mutations.
+**Canonical folder:** [03_DEVELOPMENT/Handoffs](https://drive.google.com/drive/folders/1vH3jaedfSMX-PEI-yc-ecx2y0nC2KV6d). Owner Developer; coordinator confirmed binary integrity and registered RES-019–021. 08.12 archive handoff: fresh Drive metadata IDs/parent/MIME/size/SHA match RESOURCE_INDEX v3.2 for RES-019—021; earlier exact-byte coordinator checks reused. Native RES-026 Doc content/metadata read back. No fresh binary download/rehash or new runtime/secret scan. Only two new native manifest Docs created; both content and parent readback verified. No binary upload, sharing/ownership/retention changes. Access verified only for connected account.
 
 | Package | Status | Evidence / next action |
 |---|---|---|
-| ARC-C8.1b-DEV-001 (S09.6) | PARTIAL — binary integrity PASS and resource registered; manifest revision and final package closure pending | RES-019 (10/10 outer, 1147/1147 nested checksum records incl preserved copies); RES-026 [handoff Doc](https://docs.google.com/document/d/1ium7y1korqmAqTEUSjCRoaSQSWNPXI5A5IXwPROjJPs/edit), [original manifest](https://docs.google.com/document/d/15a018_Hyqj-xZst9y0vZP22C18gCy8j-0F57dHL7gvg/edit) historical upload NOT DONE superseded; revise by owner, coordinator verifies |
-| TI1 RES-020/021 | Binary integrity PASS / registered; owner package manifest and final registration pending | Kit 8/8 outer, 548/548 nested Runner; evidence 13/13 outer, 352/352 across 8 nested ZIPs; no invented ARC ID |
+| ARC-C8.1b-DEV-001 (S09.6) | ARCHIVE PENDING (owner ready; registry PARTIAL until coordinator validation/registration) | [REV-02](https://docs.google.com/document/d/1HpYTlgk8FRhq-KZ3W2rQE8FjiSOFXFkrdBZgj0HNGBg/edit), ID `1HpYTlgk8FRhq-KZ3W2rQE8FjiSOFXFkrdBZgj0HNGBg`; 2 reused payload objects (6,630,579 exact ZIP bytes + 5,000 B native Doc provider size); RES-019 CRC/10/10 outer/1147/1147 nested prior PASS; RES-026 [handoff](https://docs.google.com/document/d/1ium7y1korqmAqTEUSjCRoaSQSWNPXI5A5IXwPROjJPs/edit), [REV-01 historical](https://docs.google.com/document/d/15a018_Hyqj-xZst9y0vZP22C18gCy8j-0F57dHL7gvg/edit) retained unchanged. |
+| TI1 RES-020/021 | ARCHIVE PENDING (owner ready; registry PARTIAL until coordinator validation/registration) | [REV-01](https://docs.google.com/document/d/1-ASY6iJ3YlHlk7_xAjAi7jupNXSQiGkNs52AchGrrWU/edit), ID `1-ASY6iJ3YlHlk7_xAjAi7jupNXSQiGkNs52AchGrrWU`; 2 reused payload ZIPs, 6,400,303 B; kit 8/8 outer, 548/548 nested Runner; evidence 13/13 outer, 352/352 across 8 nested ZIPs, prior exact-byte PASS. No invented ARC ID. |
 | RES-023 02.4h historical runtime | Registered, not substitution approval | Exact Extended/Full/FINAL archive metadata; §5 and original §32 |
 | RES-009 Draft-02.4c CT-09 set | Historical preservation, not current candidate or milestone acceptance | Canonical Candidate/Handoff/Extended/Performance/Endurance/Full in RESOURCE_INDEX; historical Full FAIL_STRICT; later 02.4d Full/Endurance and 02.4e raw availability limitations remain separate |
 
@@ -198,7 +198,7 @@ Standalone S09.6 Markdown SHA-256 `1b1ba8d3eeb11848b4a6e7fbfebbe3964848c3e20b0e9
 
 **Единая корректировка RES-009:** Endurance run 20261204-180723-772, [Drive original](https://drive.google.com/file/d/1juELPBhgUnMPh6bI_FKwCgwVxGfPvKHz/view), 463,772 B, правильный SHA-256 `46cc1628cb7b3549a6fe8c86ed0ef7bcb4128a9a968fe8a5b61d2cf8f3a9cab7`. Coordinator 08.12 rehashed exact Drive bytes, 62 ZIP entries, CRC PASS, 61/61 SHA256SUMS PASS. Ошибочные строки 518/593/607/773 старой редакции сохранены только исторически; история Git и evidence не меняются. Источник [RESOURCE_INDEX v3.0](https://github.com/Vskurilov/goblin-survivors/blob/adcd2389ea2b066d968e18f3c07a6178dfc0358a/coordination/RESOURCE_INDEX.md).
 
-**DEV-STATE-REFACTOR-001:** no new unique external runtime/binary/repro artifacts; only committed Markdown and handoff map inside it. No new milestone archive created, no closure of existing PARTIAL packages. No duplicate upload/sharing/ownership/retention changes. Historical Drive status assertions in old STATE are dated, not current.
+**S09.6/TI1 archive handoff:** no new unique runtime/binary/repro artifacts. New native manifest documents readback PASS (19/16 paragraphs respectively; SHA N/A, provider size 1024 B each); both parent Handoffs verified. Old manifests/handoff and historical raw evidence unchanged. Existing three ZIPs total 13,030,882 B; new binary upload 0 B. Coordinator validation and registry closure PENDING, no independent QA verdict.
 
 ## 12. Источники и историческая навигация
 
@@ -235,4 +235,4 @@ Standalone S09.6 Markdown SHA-256 `1b1ba8d3eeb11848b4a6e7fbfebbe3964848c3e20b0e9
 
 Особенно зависимые ссылки §§17,21,30–33,50,53,61–64 должны вести к указанным pinned ranges, а не к одноимённым новым разделам. Все старые строки доступны по прежнему blob; не менять зависимые документы в этом task.
 
-**Checkpoint note:** task/role/scope, source IDs, pre-write HEAD and base identity проверены; изменения confined to this Markdown, runtime NOT RUN. Publication commit/blob/diff/readback фиксируются внешним итоговым отчётом после записи (не помещать self-referential SHA в собственный commit). Operational clean-chat round-trip NOT RUN; manifest and independent QA handoff still pending.
+**Checkpoint note:** task/role/scope, source IDs, pre-write HEAD and base identity проверены; изменения confined to this Markdown, runtime NOT RUN. Publication commit/blob/diff/readback фиксируются внешним итоговым отчётом после записи (не помещать self-referential SHA в собственный commit). Operational clean-chat round-trip NOT RUN; manifest publication/readback complete; coordinator validation/registration and independent QA follow-up pending.
