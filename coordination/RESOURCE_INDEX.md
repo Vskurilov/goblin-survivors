@@ -1,8 +1,55 @@
 # Beardnhorde — Resource Index
 
-Updated: 2026-12-08. Version: 3.3 (S09.6/TI1/RH-A-003 registration). Owner: Project Coordinator.
+Version: 3.4 (ADM-017 B.2) | 08.12.2026 | Владелец: координатор. INDEX_END_LINE=51.
+<!-- BOOTSTRAP INDEX BEGIN -->
 
-Current navigation and resource inventory. GitHub is canonical for published code and committed documents; Drive for unique binary/evidence packages. The index is not a second TASKS, DEV_LOG, QA report or STATE. Normative procedures: [PROJECT_RULES](PROJECT_RULES.md) v1.9, [ROLES](ROLES.md) v1.8, [CONTINUITY_PROTOCOL](CONTINUITY_PROTOCOL.md) v1.6, [CONTINUITY_ACCEPTANCE_TEST](CONTINUITY_ACCEPTANCE_TEST.md) v1.5, [MILESTONE_ARCHIVE_PROTOCOL](MILESTONE_ARCHIVE_PROTOCOL.md) v1.3. [Previous exact v2.10 record](https://github.com/Vskurilov/goblin-survivors/blob/eaea13245a467955393ebfb129d9019e2eb04e03/coordination/RESOURCE_INDEX.md) preserves historical source checkpoints and detailed verification. Re-read canonical versions at every BOOTSTRAP.
+## Навигация и канонические источники
+
+GitHub main — опубликованный код и документы ([репозиторий](https://github.com/Vskurilov/goblin-survivors)); Drive — уникальные внешние артефакты. Project Files — статическое зеркало; чат/Library не доказывают общий доступ. Полный каталог и метаданные ниже. До согласованной активации ADM-017 действует прежний объём чтения.
+
+## Google Drive roots
+
+Canonical: [Beardnhorde](https://drive.google.com/drive/folders/1JpnUg3d332bwSVJeX0Bc5a016KB1pbOO), ID `1JpnUg3d332bwSVJeX0Bc5a016KB1pbOO`. Non-canonical same-name root: [inspection only](https://drive.google.com/drive/folders/13hy89Cx_w9DBRJwYiwa9IRUmZpt01xpQ), ID `13hy89Cx_w9DBRJwYiwa9IRUmZpt01xpQ`; 18 folders including root, no files observed after retry of transient 404 for Current_Builds. Do not select by name, upload, move or delete there. Both roots reported shared=false; only connected account access checked.
+
+| ID | Назначение / где искать подробную запись |
+|---|---|
+| RES-002—008, 010 | Код, координация, QA, преемственность, архивирование, входная инструкция — [каноническая навигация](#canonical-stores-and-current-navigation) |
+| RES-017/018 | Папка и workspace геймдизайнера — там же |
+| RES-019/026 | S09.6, frozen Runner 02.4x, handoff и manifest — [рабочие ресурсы](#current-working-resources--rh-a-follow-up--ti1) |
+| RES-020/021 | TI1 kit и evidence; диагностический overlay, не замена Runner — там же |
+| RES-025 | QA reproduction, включая RH-A-003 — [исторические ресурсы и дополнительные записи](#additional-historical-resources-res-022025) |
+| RES-001, 009, 011—016, 022—024 | [Исторические и заменённые ресурсы](#historical-and-superseded-resources--not-current-launch-instructions); применять по задаче, не как команды запуска |
+| ARC-C8.1b-DEV-001, ARC-C8.1b-TI1-DEV-001, ARC-C8.1b-RH-A-003-QA-001, ARC-C8.1A-QA-001, ARC-QA-RELEASE-001-QA-001 | [Зарегистрированные пакеты](#registered-milestone-packages-arc): статус, manifest, состав, проверки; не техническая приёмка |
+| BK / BACKUP-001 | [BACKUP_LOG](BACKUP_LOG.md), отдельная процедура |
+
+Категории Drive: 01_ARCHIVES — история, 02_QA — доказательства QA, 03_DEVELOPMENT — патчи/DLL/handoff, 04_BACKUPS — бэкапы, 05_DESIGN — дизайн; 00_CURRENT — историческая навигация, не текущий код. Точные ссылки и parent IDs в [структуре Drive](#google-drive-structure).
+
+## Open resource blockers and owner actions
+
+| Resource | Owner | Current condition / next step |
+|---|---|---|
+| Draft-02.4d Full 20261204-194837-110 / Endurance 20261204-200714-787 | Developer | No corresponding Drive objects; original hashes in RES-009. Confirm need, preserve exact originals where required |
+| Draft-02.4h one-minute smoke 20261205-103628-048 | Developer | Not in canonical Drive; historical local 153611 B and hash in RES-013; confirm requirement |
+| Draft-02.4e Extended 20261204-211448-237 / Full 20261204-212142-064 | Developer | Not found. RES-023 02.4h distinct; QA/leader evaluate explicit substitution; preserve FAIL_STRICT |
+| C8.1a baseline/reproducibility material | QA | ARC-C8.1A-QA-001 PARTIAL; exact required original bytes or documented accepted limitation |
+| BACKUP-001 | Coordinator + leader | Full/Incremental folders empty; no backup/restore test claimed. See BACKUP_LOG |
+| RES-024 final revision-fix | Developer + QA | Точное наличие оригинала UNKNOWN; не путать с зарегистрированным 02.4i. Подробности в записи RES-024. |
+| RH-A-002 QA-run / Transfer | QA; владелец Transfer уточняется | Регистрация оригиналов не подтверждена; проверить происхождение, доступность и принадлежность. Подробности в историческом разделе. |
+
+Технические ограничения и следующие действия по S09.6/R14/R15, ADM-015/017 — TASKS и DEV_LOG; архивная регистрация отдельно.
+
+## Operating rules — discovery, preservation and updates
+
+1. Read PROJECT_ENTRYPOINT first, pin main HEAD, open canonical resources by stable ID, verify relevant diff and consistent revisions per CONTINUITY_PROTOCOL §4; do not request reattachment when accessible.
+2. Check exact root/parent/file IDs, size and SHA-256; reuse verified identical bytes, new ID for changed bytes. No name-only selection or blind retry. On access failure report role/chat, canonical ID/URL, connector, exact error, owner, unblock condition.
+3. Owner preserves own unique necessary artifacts immediately; coordinator verifies and registers. Distinguish creator, test operator, owner and verifier in manifest. GitHub committed text canonical; Drive large artifacts; Library/chat-local not proof of shared availability.
+4. Normative archive workflow, identity, manifest revisions, checksum/ZIP/inventory checks and status: MILESTONE_ARCHIVE_PROTOCOL §§2–12. Ready owner package awaiting registration = ARCHIVE PENDING; partial/blocked not PASS; NO ARCHIVE ARTIFACTS must be justified and confirmed. No ARC per file; BK separate. CT/archive PASS not technical QA or leader acceptance.
+5. On uncertain write/upload reconcile actual GitHub commit/diff/readback or Drive ID/parent/hash before repeat (CONTINUITY_PROTOCOL §13.4 and archive §12). No overwrites/deletion/moves/sharing changes/secret publication under this index.
+6. Coordinator records stable ID, owner, version/run/candidate, canonical path/parent, MIME, bytes, SHA-256, method/date, supersedes, archive status and limits. Full run/environment and provenance in manifest. Safe GitHub write per rule 16. Inventory on request/handoff/milestone, not background monitoring. Remove obsolete links from active startup navigation, preserve required historical evidence.
+
+Искать по точному RES/ARC ID в подробном реестре на закреплённом SHA; при неоднозначности — проверять все строки ID, manifest, file ID и версию. Если граница неверна, найти конечный маркер ограниченными диапазонами; при противоречии проверить первичную запись и решение. Обязательное неизвестно — BLOCKED. [Предыдущая точная редакция v3.3](https://github.com/Vskurilov/goblin-survivors/blob/3f7c7d5a9d47be48f56f7572bf7bf273eb369cb7/coordination/RESOURCE_INDEX.md).
+<!-- BOOTSTRAP INDEX END -->
+Current navigation and resource inventory. GitHub is canonical for published code and committed documents; Drive for unique binary/evidence packages. The index is not a second TASKS, DEV_LOG, QA report or STATE. Normative procedures: [PROJECT_RULES](PROJECT_RULES.md) v2.0, [ROLES](ROLES.md) v2.0, [CONTINUITY_PROTOCOL](CONTINUITY_PROTOCOL.md) v1.6, [CONTINUITY_ACCEPTANCE_TEST](CONTINUITY_ACCEPTANCE_TEST.md) v1.5, [MILESTONE_ARCHIVE_PROTOCOL](MILESTONE_ARCHIVE_PROTOCOL.md) v1.3. [Previous exact v2.10 record](https://github.com/Vskurilov/goblin-survivors/blob/eaea13245a467955393ebfb129d9019e2eb04e03/coordination/RESOURCE_INDEX.md) preserves historical source checkpoints and detailed verification. This detailed inventory is preserved; use canonical current rules and the transition reading mode above.
 
 ## Canonical stores and current navigation
 
@@ -20,10 +67,6 @@ Current navigation and resource inventory. GitHub is canonical for published cod
 | RES-018 | Designer GitHub workspace | [design/](https://github.com/Vskurilov/goblin-survivors/tree/main/design) | DEC-015 workspace; README.md and DESIGN_RULES.md published; DESIGNER_STATE.md is intentionally owner-created during first BOOTSTRAP. No GDD migration or additional design subfolders approved. |
 
 Four owner STATE paths: [Coordinator](COORDINATOR_STATE.md), [Developer](../plans/DEVELOPER_STATE.md), [QA](../qa/QA_STATE.md), Designer: `design/DESIGNER_STATE.md` (owner-created during ADM-015; not yet present). Owner updates own STATE. Developer's permanent write scope limited to this one file; other boundaries per ROLES §3. Project Files are static shared context, not authoritative; leader replaces entrypoint mirror manually. Chat-local and personal Library do not prove cross-role canonical access.
-
-## Google Drive roots
-
-Canonical: [Beardnhorde](https://drive.google.com/drive/folders/1JpnUg3d332bwSVJeX0Bc5a016KB1pbOO), ID `1JpnUg3d332bwSVJeX0Bc5a016KB1pbOO`. Non-canonical same-name root: [inspection only](https://drive.google.com/drive/folders/13hy89Cx_w9DBRJwYiwa9IRUmZpt01xpQ), ID `13hy89Cx_w9DBRJwYiwa9IRUmZpt01xpQ`; 18 folders including root, no files observed after retry of transient 404 for Current_Builds. Do not select by name, upload, move or delete there. Both roots reported shared=false; only connected account access checked.
 
 ## Google Drive structure
 
@@ -79,7 +122,7 @@ Owner Developer. Frozen diagnostic Runner 02.4x DRAFT-02.4x-RH-A-S09-RESTORE-E2E
 
 RES-026 owner Developer; native Docs revision at readback: handoff `AHj4eMQer9_1RvZ-__tZG3SwQcWEhW5pxdePztsWGQb22DQ82rGJzFMdYj6loioxrdHUO7YSaS1tgoBusOKTAGo2eJyb-wMh_cbHoN28oA`, original manifest `AHj4eMRD1uxHG-Lq1-AsHtsULTqdDXjT_7Xj8Y2TtdbcATItaQTNsOmfwOcYAhWBIteHmectUQQlMFacBlOBVrFb8ikR1RTv6o4NrQONdw`. Native Docs sizes provider-reported; binary checksum N/A. Original manifest upload NOT DONE historical, superseded by verified RES-019–021 binary availability; REV-02 now registered; REV-01 retained. Standalone Markdown hash `1b1ba8d3eeb11848b4a6e7fbfebbe3964848c3e20b0e90f9b9f0a4ff658e2d33` included in RES-019, reused in REV-02; no duplicate. No new Library verification.
 
-Developer reports S09.6 completed (restored PASS_WITH_ENVIRONMENT_VARIANCE; raw wrapper BLOCKED_OR_FAILED due driver change, preserved), TI1 PASS_TELEMETRY_INTEGRITY_TARGETED_ONLY. [historical Developer STATE §§63–64](https://github.com/Vskurilov/goblin-survivors/blob/adcd2389ea2b066d968e18f3c07a6178dfc0358a/plans/DEVELOPER_STATE.md#L1922-L1942). Independent [RH-A-002](../qa/reports/C8.1/QA-C8.1b-RH-A-002.md) BLOCKED / RH-A OPEN pending follow-up; full QA-C8.1b-FINAL PARTIAL / PENDING / BLOCKED; DEV-C8.1b OPEN / NOT ACCEPTED. No Performance/Release, R14/R15 closure, strict parity, DEBT-QA-003 closure, integration or owner acceptance inferred.
+Developer reports S09.6 completed (restored PASS_WITH_ENVIRONMENT_VARIANCE; raw wrapper BLOCKED_OR_FAILED due driver change, preserved), TI1 PASS_TELEMETRY_INTEGRITY_TARGETED_ONLY. [historical Developer STATE §§63–64](https://github.com/Vskurilov/goblin-survivors/blob/adcd2389ea2b066d968e18f3c07a6178dfc0358a/plans/DEVELOPER_STATE.md#L1922-L1942). Historical [RH-A-002](../qa/reports/C8.1/QA-C8.1b-RH-A-002.md) BLOCKED / RH-A OPEN; follow-up [RH-A-003](../qa/reports/C8.1/QA-C8.1b-RH-A-003.md) completed, independent verdict BLOCKED. DEC-016 implications — TASKS; full QA-C8.1b-FINAL PARTIAL / PENDING / BLOCKED; DEV-C8.1b OPEN / NOT ACCEPTED. No Performance/Release, R14/R15 closure, strict parity, DEBT-QA-003 closure, integration or owner acceptance inferred.
 
 ## Historical and superseded resources — not current launch instructions
 
@@ -208,32 +251,23 @@ Current metadata rechecked on 08.12 for all five package files. Previous byte-le
 
 **08.12 coordinator validation — RH-A-003 / Developer manifests.** Both native manifests and handoff content opened via Drive fetch (Docs API 429 recovered); live metadata matches exact IDs, canonical parents, MIME, ZIP sizes/SHA-256 of RES-019—021 and QA reproduction (4/4). Parent chains to Beardnhorde root verified, Handoffs and QA C8.1b folder listings checked (no same-name duplicate in these folders). Native manifest current provider sizes 5017/4611 B, not the earlier 1024 B in Developer checkpoint; content and IDs checked, no binary SHA for Docs. QA report independently rehashed 22 unique nested ZIP identities and 1191/1191 deduplicated sums; earlier coordinator counts include duplicates and are not additive. QA reproduction CRC/sums verified by QA on exact SHA, coordinator reused reported checks plus fresh metadata SHA-256; no fresh coordinator download/rehash or runtime. Access through connected account; separate permissions not inferred; QA actually fetched RES-019—021 per published report. Historical RH-A-002 archive remains separate. Archive PASS does not change any technical verdict. All Drive objects unchanged.
 
-## Open resource blockers and owner actions
+
+## Границы использования и связанные задачи (на дату B.2)
 
 | Resource | Owner | Current condition / next step |
 |---|---|---|
-| S09.6 strict environment | Leader + QA | REV-02 archived; independent S09.6 functional PASS WITH RISKS, raw BLOCKED_OR_FAILED; explicit owner decision pending, no automatic rerun |
-| TI1 / R14/R15 | Leader + Developer + QA | REV-01 archived; targeted QA PASS, R14/R15 PARTIAL; owner decision on resolution or defer with affected gate BLOCKED |
-| Draft-02.4d Full 20261204-194837-110 / Endurance 20261204-200714-787 | Developer | No corresponding Drive objects; original hashes in RES-009. Confirm need, preserve exact originals where required |
-| Draft-02.4h one-minute smoke 20261205-103628-048 | Developer | Not in canonical Drive; historical local 153611 B and hash in RES-013; confirm requirement |
-| Draft-02.4e Extended 20261204-211448-237 / Full 20261204-212142-064 | Developer | Not found. RES-023 02.4h distinct; QA/leader evaluate explicit substitution; preserve FAIL_STRICT |
-| C8.1a baseline/reproducibility material | QA | ARC-C8.1A-QA-001 PARTIAL; exact required original bytes or documented accepted limitation |
-| BACKUP-001 | Coordinator + leader | Full/Incremental folders empty; no backup/restore test claimed. See BACKUP_LOG |
+| S09.6 strict environment | Руководитель + QA | REV-02 зарегистрирована; DEC-016: функциональная достаточность exact frozen 02.4x принята, strict environment не выполнен. Raw BLOCKED_OR_FAILED сохранён; применимость к новому кандидату — QA по правилу 8. |
+| TI1 / R14/R15 | Developer + QA + руководитель | REV-01 зарегистрирована; R14/R15 PARTIAL. DEC-016: утверждена подготовка контрактов и плана, не реализация и не defer; точная Performance boundary ожидает отдельного утверждения. См. TASKS. |
 | ADM-015 | Designer + coordinator + leader | 05_DESIGN empty; owner STATE/CT-01—09 and round-trip NOT RUN per TASKS |
+| Older templates | Координатор / владельцы | ADM-017 IN PROGRESS; актуальный статус и следующие действия — TASKS. |
+
+## Completed resource corrections
+
 | RES-009 historical checksum error | Developer / coordinator | Correction complete in index, Developer STATE and DEV_LOG; historical incorrect text retained |
-| Older templates | Coordinator / owners | ADM-017 open; static mirror v2.6 replacement verified (RES-010) |
-
-## Operating rules — discovery, preservation and updates
-
-1. Read PROJECT_ENTRYPOINT first, pin main HEAD, open canonical resources by stable ID, verify relevant diff and consistent revisions per CONTINUITY_PROTOCOL §4; do not request reattachment when accessible.
-2. Check exact root/parent/file IDs, size and SHA-256; reuse verified identical bytes, new ID for changed bytes. No name-only selection or blind retry. On access failure report role/chat, canonical ID/URL, connector, exact error, owner, unblock condition.
-3. Owner preserves own unique necessary artifacts immediately; coordinator verifies and registers. Distinguish creator, test operator, owner and verifier in manifest. GitHub committed text canonical; Drive large artifacts; Library/chat-local not proof of shared availability.
-4. Normative archive workflow, identity, manifest revisions, checksum/ZIP/inventory checks and status: MILESTONE_ARCHIVE_PROTOCOL §§2–12. Ready owner package awaiting registration = ARCHIVE PENDING; partial/blocked not PASS; NO ARCHIVE ARTIFACTS must be justified and confirmed. No ARC per file; BK separate. CT/archive PASS not technical QA or leader acceptance.
-5. On uncertain write/upload reconcile actual GitHub commit/diff/readback or Drive ID/parent/hash before repeat (CONTINUITY_PROTOCOL §13.4 and archive §12). No overwrites/deletion/moves/sharing changes/secret publication under this index.
-6. Coordinator records stable ID, owner, version/run/candidate, canonical path/parent, MIME, bytes, SHA-256, method/date, supersedes, archive status and limits. Full run/environment and provenance in manifest. Safe GitHub write per rule 16. Inventory on request/handoff/milestone, not background monitoring. Remove obsolete links from active startup navigation, preserve required historical evidence.
 
 ## Inventory checkpoint and revision basis
 
 08.12.2026 pre-write administrative HEAD `eaea13245a467955393ebfb129d9019e2eb04e03`. Initial recursive audit on 0e09d1dc3b6d270d40aacc32b90aea9b75d50523: 41 files / 16 directly registered by ID. v2.10 added 3 binary objects and already mentioned both S09.6 Docs. Refreshed Handoffs listing and metadata confirm all three newly uploaded binaries; other branches use earlier same-day recursive inventory, not a second complete fresh scan. Total observed: canonical root 28 folders including root and 44 files; alternate root 18 folders including root and zero files; 46 folders / 44 files = 90 objects. Canonical files: 01_ARCHIVES 1, 02_QA 17, 03_DEVELOPMENT 26, other categories zero. 42 binary/text SHA-256 metadata values distinct, 2 native Docs without comparable binary hash. Before v3.0: 21/44 IDs present including 2 already mentioned Docs. v3.0 covers all 44 observed files: 23 new physical IDs and 2 formerly mentioned Docs formalized among the 25 approved records. Preserve RES-001—021; new RES-022—026 and existing ARC-C8.1A-QA-001 avoid collisions. No universal cross-account access or semantic duplicate claim. Fresh binary rehash only RES-009 Endurance; earlier byte checks retained with provenance. No new runtime tests, no Drive writes.
 
 Leader approved RI-01—RI-10 plus review of obsolete versions. Obsolete runner versions, superseded documents and historic patches removed from current launch navigation. Minimal necessary historical references retained for approved registration and QA traceability. Old duplicate procedural text removed, exact Git history preserved; physical removal and deletion of still-needed evidence require separate retention/dependency decision. No other GitHub files changed by this revision. Record approval in DEV_LOG at separate review.
+

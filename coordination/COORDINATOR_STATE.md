@@ -1,10 +1,10 @@
 # COORDINATOR_STATE — рабочее состояние координатора
 
-**Checkpoint:** 08.12.2026 — ADM-017 CO-01—30 утверждены; B.1, технический DEC-016 сохраняется.
+**Checkpoint:** 08.12.2026 — ADM-017 B.2, CO-01—30 утверждены; DEC-016 сохраняется.
 **Владелец:** координатор; собственный STATE — `coordination/COORDINATOR_STATE.md`.
-**Pre-write main HEAD:** `940b72a44fc4017c5e95e8fed80cbf99a7b3455c`.
+**Pre-write main HEAD:** `3f7c7d5a9d47be48f56f7572bf7bf273eb369cb7`.
 **Game/base SHA:** `bbe494e7ba127b560aba87d233551e53f1ab78de`. External 02.4x/TI1 candidates NOT INTEGRATED; no fresh local checkout or runtime verification.
-**Предыдущий blob:** `2177777f87b06579a3dcd419f9e85a14fc31b82a` — [предыдущий STATE](https://github.com/Vskurilov/goblin-survivors/blob/940b72a44fc4017c5e95e8fed80cbf99a7b3455c/coordination/COORDINATOR_STATE.md); [полная историческая редакция до CS](https://github.com/Vskurilov/goblin-survivors/blob/cf0b6b924dafec3a031cdd9625dd054ad38c51ce/coordination/COORDINATOR_STATE.md), blob `b3d6a840b6a244e4a7c1f1174534e0882bb702e2`.
+**Предыдущий blob:** `3896f04d61581247e8cb702470e9ca6b1dfc0bc5` — [предыдущий STATE](https://github.com/Vskurilov/goblin-survivors/blob/3f7c7d5a9d47be48f56f7572bf7bf273eb369cb7/coordination/COORDINATOR_STATE.md); [полная историческая редакция до CS](https://github.com/Vskurilov/goblin-survivors/blob/cf0b6b924dafec3a031cdd9625dd054ad38c51ce/coordination/COORDINATOR_STATE.md), blob `b3d6a840b6a244e4a7c1f1174534e0882bb702e2`.
 Фактические commit/blob нового STATE сообщаются после публикации. Локальный checkout руководителя не перепроверялся.
 
 ## 1. Текущая позиция
@@ -36,7 +36,7 @@ ADM-016 CLOSED / ACCEPTED — PASS 08.12.2026: 12/12 основных докум
 | QA-C8.1b-FINAL / DEV-C8.1b | QA / Developer / руководитель | Полный QA по действующим критериям, затем отдельное решение об интеграции и приёмке |
 | ADM-015 | Геймдизайнер + руководитель + координатор | IN PROGRESS; owner STATE/CT/round-trip NOT RUN; см. §5 |
 | ADM-016 / ADM-014 | Координатор | ADM-016 CLOSED; ADM-014 постоянное сопровождение, зеркало PASS |
-| ADM-017 | Координатор + владельцы документов | IN PROGRESS: CO-01—30 утверждены, B.1; далее B.2 после commit/diff/readback. См. TASKS/DEV_LOG; CT NOT RUN |
+| ADM-017 | Координатор + владельцы документов | IN PROGRESS: B.1 опубликован, B.2 индексы; далее B.3 после commit/diff/readback. См. TASKS/DEV_LOG; CT NOT RUN |
 | DOC-001 / BACKUP-001 | Координатор + Developer / руководитель | DOC частично выполнена; полный проверяемый бэкап перед gameplay, restore NOT RUN |
 
 Остаток задач/приоритетов и критериев — TASKS. ADM-010/011/012 CLOSED; ADM-013 CLOSED 04.12 PASS WITH RISKS (координатор PASS; QA/Developer PASS WITH RISKS, три исторических round-trip). Не переоткрывать прежние CT без оснований; incident details NOT CAPTURED, Windows checkout не перепроверен. Новые эксплуатационные CT и round-trip NOT RUN.
@@ -77,7 +77,7 @@ ADM-016 CLOSED / ACCEPTED — PASS 08.12.2026: 12/12 основных докум
 
 ## 7. Точный следующий шаг
 
-**Административный пакет ADM-017:** после проверки публикации B.1 перейти к B.2 (TASKS, RESOURCE_INDEX, DEV_LOG: компактная активная очередь/индексы, сохранение ID, критериев, метаданных и append-only истории). До полной синхронизации не сокращать действующее обязательное чтение. Внешние материалы, Drive, чужие STATE и игровой код не изменять. B.1 не является приёмкой ADM-017.
+**Административный пакет ADM-017:** после проверки публикации B.2 перейти к B.3 (CONTINUITY_PROTOCOL, CONTINUITY_ACCEPTANCE_TEST, MILESTONE_ARCHIVE_PROTOCOL). Сохранить CT-01—09, безопасную запись, owner-based архивирование; новый режим чтения только после полной синхронизации. Техническая работа параллельно, Drive и чужие STATE не менять.
 
 **Параллельное техническое действие (не блокируется ADM-017):** передать Developer DEV-C8.1b-RH-A-R14R15-PLAN по DEC-016 (контракты R14/R15 и минимальный план; без патча/изменения Runner), затем независимый QA review; координатор представляет руководителю точный scope и критерии на отдельное утверждение. Performance boundary проектируется параллельно, не считать действующий критерий отменённым. Не закрывать RH-A, QA-FINAL, C8.1b, Performance или ADM-017/015; не повторять широкий QA автоматически.
 

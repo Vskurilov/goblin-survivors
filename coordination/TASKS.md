@@ -1,12 +1,13 @@
 # Beard ’n’ Horde — единый реестр задач
 
-Версия 3.19 (ADM-017, B.1) | 08.12.2026 | Ответственный: координатор.
+Версия 3.20 (ADM-017 B.2) | 08.12.2026 | Владелец: координатор. INDEX_END_LINE=94.
+<!-- BOOTSTRAP INDEX BEGIN -->
 
 ## Контрольная точка
 
-Pre-write main HEAD `d40f1bfb54eddc74845f638f12e6956c21127bbf`; game/base SHA `bbe494e7ba127b560aba87d233551e53f1ab78de`. Compare: 302 ahead / 0 behind, 33 изменённых пути, игровой исходный код не изменён. Локальный checkout не перепроверялся.
+Исходный HEAD `3f7c7d5a9d47be48f56f7572bf7bf273eb369cb7`; game/base `bbe494e7ba127b560aba87d233551e53f1ab78de`. [Предыдущая точная редакция](https://github.com/Vskurilov/goblin-survivors/blob/3f7c7d5a9d47be48f56f7572bf7bf273eb369cb7/coordination/TASKS.md). Локальный checkout и runtime NOT RUN.
 
-Основания: [PROJECT_RULES](PROJECT_RULES.md) v1.9, [ROLES](ROLES.md) v1.8, [CONTINUITY_PROTOCOL](CONTINUITY_PROTOCOL.md) v1.6, [CONTINUITY_ACCEPTANCE_TEST](CONTINUITY_ACCEPTANCE_TEST.md) v1.5, [MILESTONE_ARCHIVE_PROTOCOL](MILESTONE_ARCHIVE_PROTOCOL.md) v1.3, [RESOURCE_INDEX](RESOURCE_INDEX.md) v3.3. Исторические технические первоисточники исходной ревизии: [Developer STATE](https://github.com/Vskurilov/goblin-survivors/blob/235fa92be19693b5dd27ef25741703b294a326a9/plans/DEVELOPER_STATE.md), [QA STATE](https://github.com/Vskurilov/goblin-survivors/blob/235fa92be19693b5dd27ef25741703b294a326a9/qa/QA_STATE.md), [QA reports](../qa/README.md); решения — [DEV_LOG](DEV_LOG.md). Полная прежняя редакция: [TASKS v3.12](https://github.com/Vskurilov/goblin-survivors/blob/235fa92be19693b5dd27ef25741703b294a326a9/coordination/TASKS.md). Это актуальный реестр, не журнал Runner; подробная история сохранена в Git. Актуальные снимки: [Developer STATE](../plans/DEVELOPER_STATE.md), [QA STATE](../qa/QA_STATE.md), [Coordinator STATE](COORDINATOR_STATE.md); старые номера разделов — по их историческим картам, не текущей нумерации.
+Активная очередь ниже — единственный текущий статус активной задачи в TASKS. По Task ID перейти к подробному разделу и первичным доказательствам на том же SHA; перед действием обязательны критерии и действующие решения. История — после индекса и в Git. До согласованной активации ADM-017 полный TASKS остаётся обязательным.
 
 **DEC-001 / DEC-013:** C8.1b → согласованные исправления багов → PERF-PRE-GAMEPLAY-001 → решение руководителя о запасе и необходимых работах → выполнение необходимых работ → разработка gameplay. BACKUP-001 сохраняется перед gameplay. C8.2 автоматически не запускается; PERF-001 после новых механик отдельно. Обычная нагрузка arrows=0 без использующих параметр врагов — не дефект.
 
@@ -24,39 +25,30 @@ Pre-write main HEAD `d40f1bfb54eddc74845f638f12e6956c21127bbf`; game/base SHA `b
 
 P0 — блокирует безопасное продолжение; P1 — ближайший утверждённый этап; P2 — следующая работа/существенный долг; P3 — улучшение. Прежние приоритеты сохранены, P1*/P2* для новых записей — предложения координатора до отдельного подтверждения. Статус задачи, Developer closeout, QA verdict, интеграция, приёмка и архивирование — независимые факты. NOT RUN не равно FAIL. Регистрация ID не разрешает реализацию.
 
-| ID | Тип / приоритет | Задача / owner | Статус | Зависимости, критерии, доказательства и следующий шаг |
-|---|---|---|---|---|
-| DEV-C8.1b | Debug / P1 | Вариант B; Developer, QA; интеграция/приёмка руководителем | **OPEN / NOT ACCEPTED** | DEC-013 ниже. [historical Developer closeout §31](https://github.com/Vskurilov/goblin-survivors/blob/adcd2389ea2b066d968e18f3c07a6178dfc0358a/plans/DEVELOPER_STATE.md#L1428-L1466)/[RH-A §63](https://github.com/Vskurilov/goblin-survivors/blob/adcd2389ea2b066d968e18f3c07a6178dfc0358a/plans/DEVELOPER_STATE.md#L1922-L1934); [TI1 §64](https://github.com/Vskurilov/goblin-survivors/blob/adcd2389ea2b066d968e18f3c07a6178dfc0358a/plans/DEVELOPER_STATE.md#L1935-L1942) — диагностический overlay. Закрытие: полный независимый QA по утверждённому scope → решение об интеграции → интеграция руководителем → diff/необходимые регрессии → отдельная приёмка. Следующий шаг — DEV-C8.1b-RH-A-R14R15-PLAN по DEC-016; затем отдельное одобрение и согласованные остаточные проверки. |
-| DEV-C8.1b-RH-A | Runner / P1* | Точечное исправление внешнего Runner; Developer | Developer closeout; RH-A OPEN | [RH-A-002 §9](../qa/reports/C8.1/QA-C8.1b-RH-A-002.md), [historical Developer §33](https://github.com/Vskurilov/goblin-survivors/blob/adcd2389ea2b066d968e18f3c07a6178dfc0358a/plans/DEVELOPER_STATE.md#L1519-L1630), [§63](https://github.com/Vskurilov/goblin-survivors/blob/adcd2389ea2b066d968e18f3c07a6178dfc0358a/plans/DEVELOPER_STATE.md#L1922-L1934); [RH-A-003](../qa/reports/C8.1/QA-C8.1b-RH-A-003.md) выполнен: BLOCKED, S09.6 functional PASS WITH RISKS, strict wrapper BLOCKED_OR_FAILED; TI1 targeted PASS; R14/R15 PARTIAL. DEC-016: S09.6 функционально достаточен для проверенного 02.4x с variance; R14/R15 — план исправления, не defer и не реализация. RH-A остаётся OPEN/BLOCKED. R05 отдельно; S03/04/05/08 ограничения ниже. Не расширять архитектуру. |
-| QA-C8.1b-RH-A-002 | QA / P1* | Независимый аудит 02.4x; QA | **BLOCKED / RH-A OPEN** | [Отчёт 07.12](../qa/reports/C8.1/QA-C8.1b-RH-A-002.md); S09.6 тогда NOT RUN. RES-019—021 теперь доступны, verdict не изменён. Follow-up 003 выполнен; исторический verdict не изменён. |
-| QA-C8.1b-RH-A-003 | QA / P1* | Независимый follow-up RES-019—021; QA | **DONE — BLOCKED / RH-A OPEN** | [Отчёт 08.12](../qa/reports/C8.1/QA-C8.1b-RH-A-003.md), [commit d089529](https://github.com/Vskurilov/goblin-survivors/commit/d089529457fd631296b7dd44f91c8de1b8cdee13). Exact-byte integrity PASS; S09.6 functional PASS WITH RISKS, raw BLOCKED_OR_FAILED; TI1 targeted independent PASS, 23/23 stock + 10/10 offline sensitivity; R14/R15 PARTIAL. Fresh Godot runtime NOT RUN. Broad rerun not recommended; strict criterion retained → targeted same-driver six-run triplet only after explicit approval. DEC-016 принято после отчёта: functional sufficiency S09.6; R14/R15 design-only; Performance separation direction approved. Исторический verdict не изменён. Archive REV-01 registered separately. |
-| QA-C8.1b-FINAL | QA / P1 | Полный независимый QA; QA, handoff Developer | **PARTIAL / PENDING / BLOCKED** | RH-A и обязательные контракты DEC-013; актуальный точный handoff/candidate/manifest, исходные Extended/Full 02.4e либо явно одобренная после QA замена, strict/backend traces, positive/negative/restored, Performance evidence либо явное owner decision о separate post-QA gate. Release/natural-spawner scope — отдельное решение, не доказано RES-014. Полный verdict в qa/. DEC-016 согласует направление separate mandatory post-QA Performance; до утверждения точной редакции критерий не ослаблен. Остальные критерии неизменны. |
-| DEBT-RUNNER-R14 | Runner / P1* | Per-metric sample counts/denominators; Developer + QA | PARTIAL | TI1 counts/raw только single-window RAMP overlay. Producer-backed contract и positive/negative regression (restored по применимому утверждённому контракту) либо явный owner-approved defer; Performance gate BLOCKED при defer. RH-A-003 подтвердил TI1 targeted PASS; это не closure frozen Runner. DEC-016: разработать контракт и план; PARTIAL до реализации и независимого QA; defer не утверждён. |
-| DEBT-RUNNER-R15 | Runner / P1* | Проверяемый trace contract; Developer + QA | PARTIAL | Lossy text не позволяет независимо восстановить binary shot-state digest. Доказуемая граница без ослабления byte-exact strict comparisons либо явный defer с соответствующим gate BLOCKED. DEBT-QA-003 OPEN. DEC-016: разработать проверяемый контракт и план, без реализации; defer не утверждён. |
-| DEV-C8.1b-RH-A-R14R15-PLAN | Runner / P1* | Developer (проект), QA (независимое review), координатор (регистрация), руководитель (утверждение) | **AUTHORIZED — DESIGN ONLY / NOT RUN** | DEC-016 и RH-A-003 §§5–6. Два контракта, точные границы файлов/форматов, варианты/риски, совместимость и fail-closed, тест-матрица positive/negative/restored, минимальный runtime и оценка повторного использования evidence, handoff и откат. Проект Performance boundary совместно с QA. Frozen 02.4x/TI1, исходные архивы и код не менять; отдельное одобрение до реализации. |
-| DEV-C8.1b-RH-B | Runner / P2* | Producer-часть R05; Developer + QA | Отложена | Отдельный scope и выбор руководителем integer tick plan либо явного отказа неподдерживаемых дробных длительностей до запуска; согласование QA и regression. Не входит в RH-A, не исправлен; без решения не начинать. [historical Developer STATE §33](https://github.com/Vskurilov/goblin-survivors/blob/adcd2389ea2b066d968e18f3c07a6178dfc0358a/plans/DEVELOPER_STATE.md#L1519-L1630). |
-| QA-C8.1b-PERF | QA / P1* | Performance текущего кандидата; Developer + руководитель, QA | BLOCKED | R14, S08 identity/coverage и согласованная сопоставимая методика. DEC-016: направление отдельного обязательного post-QA gate до gameplay утверждено; точная редакция границы pending, до её утверждения действующий критерий полного QA сохраняется. TI1/старые DEBUG измерения не сертификат. |
-| QA-C8.1b-RELEASE | QA / P2* | Release точного кандидата; Developer + руководитель, QA | NOT RUN; scope согласовать | Не смешивать с принятым QA-RELEASE-001 на bbe494e. Если включён в scope, подтвердить правильную DLL, runtime и согласованные контракты/регрессии. |
-| DEBT-QA-003 | Техдолг / P2 | Retire/hit и row IDs C++/GDScript; Developer + QA | OPEN, accepted debt; strict FAIL | Отдельный согласованный handoff/срез, строгие assertions активны. Закрытие после отдельного решения и подтверждённого parity результата. Не relabel Full FAIL_STRICT. |
-| PERF-C8.1a | Измерения / P2 | RAMP 2000/3000; руководитель + Developer, QA | OPEN | Идентичные сцены, baseline raw CSV, hashes/diff сцен, mean/P99/max/separation; +16,9% (+0,255 мс) при 3000 — историческое наблюдение. Не дублировать замеры при доказанном QA эквивалентном покрытии в PERF-PRE-GAMEPLAY-001. |
-| QA-NATIVE-001 | QA / P2 | Native negative mutation; Developer + QA | OPEN / NOT RUN | Изолированная C++ мутация/rebuild → ожидаемый отказ целевого теста → restored PASS; GDScript/bridge mutations не заменяют. |
-| QA-LIFECYCLE-001 | QA / P2 | Gem/drop и callback/reentrancy; Developer + QA | OPEN | Per-target: один gem на реальную смерть при наличии ресурса, ноль на despawn; callback/reentrancy assertions по согласованному handoff. |
-| PERF-PRE-GAMEPLAY-001 | Измерения / P1 | Ревизия оптимизаций; Developer + руководитель, QA | Запланирована, обязательная | После C8.1b и согласованных исправлений багов; критерии DEC-013 ниже. Закрытие — проверенные измерения и явное решение руководителя о запасе/работах. |
-| DEV-C8.2 | Оптимизация / условный P2 | Пакетное движение/расталкивание; Developer | Отложен | PERF-PRE-GAMEPLAY-001 либо последующий PERF-001/актуальные измерения; необходимость, отдельное одобрение scope, A/B и независимый QA. Не начинать автоматически. |
-| DESIGN-001 | Геймплей / P2 | Камера, размеры, читаемость; геймдизайнер + руководитель | Предложен; часть кода интегрирована | 41df8f6, 5437a18, c6bab85; плейтест, согласованные параметры, не повторять реализованное; самостоятельная роль после ADM-015. |
-| DESIGN-002 | Геймплей / P2 | Первый срез «орда с мозгами»; дизайнер → Developer | Предложен / BLOCKED | C8.1b принят, согласованные bugfix, PERF-PRE-GAMEPLAY-001, решение и необходимые оптимизации, BACKUP-001; затем утверждение MVP/столпов/архитектуры/плейтест-критериев. Лидер/шаман — варианты, не утверждённое задание. |
-| PERF-001 | Измерения / P2 | Профиль после новых механик; руководитель + Developer | Запланирован условно | После значимого игрового среза; сопоставимые сценарии/CSV с ПК руководителя, реальный bottleneck. Не заменяет PERF-PRE-GAMEPLAY-001. |
+**Обязательные границы:** C8.1b не принят; до отдельного утверждения точной редакции Performance действует прежний QA-C8.1b-FINAL. Не начинать реализацию R14/R15 до одобрения плана. DEC-013/016 и BACKUP-001 сохраняются; критерии в подробных разделах.
 
-### Текущий кандидат и границы доказательств
+| ID | Тип / приоритет | Задача / owner | Статус |
+|---|---|---|---|
+| [DEV-C8.1b](#dev-c81b) | Debug / P1 | Вариант B; Developer, QA; интеграция/приёмка руководителем | **OPEN / NOT ACCEPTED** |
+| [DEV-C8.1b-RH-A](#dev-c81b-rh-a) | Runner / P1* | Точечное исправление внешнего Runner; Developer | Developer closeout; RH-A OPEN |
+| [QA-C8.1b-FINAL](#qa-c81b-final) | QA / P1 | Полный независимый QA; QA, handoff Developer | **PARTIAL / PENDING / BLOCKED** |
+| [DEBT-RUNNER-R14](#debt-runner-r14) | Runner / P1* | Per-metric sample counts/denominators; Developer + QA | PARTIAL |
+| [DEBT-RUNNER-R15](#debt-runner-r15) | Runner / P1* | Проверяемый trace contract; Developer + QA | PARTIAL |
+| [DEV-C8.1b-RH-A-R14R15-PLAN](#dev-c81b-rh-a-r14r15-plan) | Runner / P1* | Developer (проект), QA (независимое review), координатор (регистрация), руководитель (утверждение) | **AUTHORIZED — DESIGN ONLY / NOT RUN** |
+| [DEV-C8.1b-RH-B](#dev-c81b-rh-b) | Runner / P2* | Producer-часть R05; Developer + QA | Отложена |
+| [QA-C8.1b-PERF](#qa-c81b-perf) | QA / P1* | Performance текущего кандидата; Developer + руководитель, QA | BLOCKED |
+| [QA-C8.1b-RELEASE](#qa-c81b-release) | QA / P2* | Release точного кандидата; Developer + руководитель, QA | NOT RUN; scope согласовать |
+| [DEBT-QA-003](#debt-qa-003) | Техдолг / P2 | Retire/hit и row IDs C++/GDScript; Developer + QA | OPEN, accepted debt; strict FAIL |
+| [PERF-C8.1a](#perf-c81a) | Измерения / P2 | RAMP 2000/3000; руководитель + Developer, QA | OPEN |
+| [QA-NATIVE-001](#qa-native-001) | QA / P2 | Native negative mutation; Developer + QA | OPEN / NOT RUN |
+| [QA-LIFECYCLE-001](#qa-lifecycle-001) | QA / P2 | Gem/drop и callback/reentrancy; Developer + QA | OPEN |
+| [PERF-PRE-GAMEPLAY-001](#perf-pre-gameplay-001) | Измерения / P1 | Ревизия оптимизаций; Developer + руководитель, QA | Запланирована, обязательная |
+| [DEV-C8.2](#dev-c82) | Оптимизация / условный P2 | Пакетное движение/расталкивание; Developer | Отложен |
+| [DESIGN-001](#design-001) | Геймплей / P2 | Камера, размеры, читаемость; геймдизайнер + руководитель | Предложен; часть кода интегрирована |
+| [DESIGN-002](#design-002) | Геймплей / P2 | Первый срез «орда с мозгами»; дизайнер → Developer | Предложен / BLOCKED |
+| [PERF-001](#perf-001) | Измерения / P2 | Профиль после новых механик; руководитель + Developer | Запланирован условно |
 
-- RH-A Runner `DRAFT-02.4x-RH-A-S09-RESTORE-E2E`, ZIP SHA-256 `70da764df383bab8d3fcf15bb0c0856292df59470d6bc26733ac5fd521d53aaf`; candidate source `39c019644b71b9a4b3d89894609fd815cfd4ee43696ad5184df7577052575403`; game patch `13ee1baf92b068ad3cc9a675aa4414cce36f3a58fc8c980186cfed03914c0b90`; единственный target scripts/debug/stress_test.gd; RES-019, не интегрирован. TI1 — отдельно одобренный debug telemetry overlay, RES-020/021, не замена замороженного Runner.
-- RH-A-002: offline 185/185, S07 548 hashes, S09.1–S09.5 synthetic E2E PASS; R01–R13 (R05 producer deferred RH-B) и R16–R18 — PASS в границах targeted/source checks. S03 PARTIAL (live-edit negative/restored), S04 PARTIAL (Inspector, live user:// aliases/junctions, полный producer scope), S05 PARTIAL (real disk-full/mid-write), S08 PARTIAL / Performance BLOCKED (fresh trusted runtime identity). Расширять проверки только для включённых gates; не relabel runtime PASS.
-- [S09.6 historical §63 Developer STATE](https://github.com/Vskurilov/goblin-survivors/blob/adcd2389ea2b066d968e18f3c07a6178dfc0358a/plans/DEVELOPER_STATE.md#L1922-L1934): Positive Native/GDScript PASS, controlled negative DRAW_COVERAGE_INCOMPLETE / expected exit2, restored оба backend 300/300 ticks/samples, complete1, exit0. Raw wrapper BLOCKED_OR_FAILED (driver_info NVIDIA 32.0.16.1088 → 32.0.16.2147); Developer disposition PASS_WITH_ENVIRONMENT_VARIANCE. [RH-A-003](../qa/reports/C8.1/QA-C8.1b-RH-A-003.md) подтвердил functional PASS WITH RISKS, strict comparator not satisfied; решение руководителя требуется, restored-only повтор не обоснован; при сохранении strict — согласованный targeted six-run triplet. Не same-driver Performance. RES-019 exact bytes/CRC/sums подтверждены; блокер отсутствия binary снят, QA BLOCKED не снят.
-- TI1 §64: run TI1-20261207-204409-86519fa5, PASS_TELEMETRY_INTEGRITY_TARGETED_ONLY (8 single RAMP windows, 1000 enemies, 300 ticks, raw/count reconciliation); no trusted identity/independent live observation, no broad/multi-window/Release/Performance/60 FPS claim. [RH-A-003](../qa/reports/C8.1/QA-C8.1b-RH-A-003.md) независимо подтвердил raw reconciliation (2400 tick-frame, 14663 all-frame, 26988 profiling readings), 23/23 stock и 10/10 offline negative/restored checks; R14/R15 не закрыты. Freeze TI1/02.4x без конкретного дефекта/одобренного scope. Не повторять весь 185/185, Full, Extended, 5-minute Endurance или Performance без path-specific причины; необходимую проверку определяет QA.
-- Исторический 02.4h: RES-014 5-minute PASS_HIGH_DENSITY_ENDURANCE_ONLY, 4×30 complete windows, 600–601 ticks/window, exact 1000 alive, zero violations; independent EVIDENCE-001/002 PASS WITH RISKS, Windows 11 build 22631, DEBUG, offline 70/70. Не natural-spawner, Release, Performance, same_backend/strict_cross_backend/known_baseline_exact (NOT RUN в RES-014), не full-scope acceptance.
-- Исторические 02.4h Extended/Full RES-023: PASS_EXTENDED_INTERACTIVE_SMOKE_ONLY / FAIL_STRICT. RH-A-001 independently replayed fresh Extended/Full и historical RES-014/02.4h evidence; tested mismatch — исторический DEBT-QA-003. Точные 02.4e Extended/Full не replayed. Сохранить FAIL_STRICT. [QA STATE §§19–21](https://github.com/Vskurilov/goblin-survivors/blob/235fa92be19693b5dd27ef25741703b294a326a9/qa/QA_STATE.md), [RESOURCE_INDEX](RESOURCE_INDEX.md). Старые версии не launch instructions.
-
-## Решения, ожидаемые от руководителя
+## Действующие ограничения и решения, ожидаемые от руководителя
 
 | Вопрос | Действующий критерий до решения | Предлагаемое действие |
 |---|---|---|
@@ -69,6 +61,129 @@ P0 — блокирует безопасное продолжение; P1 — б
 | RH-B / R05 | Deferred, не исправлен | Выбрать контракт и scope отдельно; не открывать работу самовольно |
 
 TS-06/07 разрешают подготовку решений, не замену evidence, не defer и не изменение QA criteria. Исключения требуют явного решения с обоснованием и риском; фактический verdict не переписывается.
+
+## Архивирование и резервное копирование
+
+| ID | Приоритет / owner | Статус |
+|---|---|---|
+| [ARC-C8.1A-QA-001](#arc-c81a-qa-001) | P2* / QA, координатор | PARTIAL |
+| [BACKUP-001](#backup-001) | P1 / координатор + руководитель | Запланирован |
+
+Статус пакета и состав: [RESOURCE_INDEX](RESOURCE_INDEX.md), manifest; закрытие поручения отдельно, по действующему архивному протоколу. Открытые исторические обязательства — RESOURCE_INDEX; BACKUP-001 — [BACKUP_LOG](BACKUP_LOG.md).
+
+## Административные задачи
+
+| ID | Приоритет / owner | Статус |
+|---|---|---|
+| [ADM-001](#adm-001) | P1 / координатор | Частично проверен |
+| [ADM-002](#adm-002) | P2 / координатор | OPEN; связанная запись |
+| [ADM-003](#adm-003) | P2 / координатор + дизайнер | OPEN |
+| [ADM-004](#adm-004) | P2 / координатор + дизайнер | OPEN |
+| [ADM-005](#adm-005) | P2 / координатор + Developer | Частично выполнен |
+| [ADM-007](#adm-007) | P2 / координатор + руководитель | OPEN; связанная запись |
+| [ADM-008](#adm-008) | P3 / координатор | OPEN; связанная запись |
+| [ADM-009](#adm-009) | P3 / координатор | OPEN, исторический риск |
+| [ADM-014](#adm-014) | P1 / координатор | Сопровождение |
+| [ADM-015](#adm-015) | P1 / координатор + дизайнер + руководитель | IN PROGRESS; owner BOOTSTRAP/STATE/CT/round-trip NOT RUN |
+| [ADM-017](#adm-017) | P2* / координатор, владельцы профильных документов | **IN PROGRESS — CO-01—30 APPROVED** |
+| [DOC-001](#doc-001) | P1 / координатор + Developer | Частично выполнена |
+
+[Дефекты и риски](#дефекты-и-риски--ссылочные-записи) — связанный реестр, не отдельные работы. [Закрытые и исторические задачи](#закрытые-и-исторические-задачи), [историческая навигация](#исторические-решения-и-контрольные-точки--постоянные-ссылки).
+
+При противоречии сверить подробную запись, DEV_LOG, QA report/evidence и владельца; не считать индекс доказательством приёмки. Не подтверждённое обязательное условие — BLOCKED. Правила обновления ниже.
+<!-- BOOTSTRAP INDEX END -->
+## Подробности задач — критерии, зависимости и доказательства
+
+Статус, приоритет и owner — в активной очереди выше. Ниже сохранены подробные критерии; сведения о результатах конкретных проверок относятся к указанным доказательствам, не заменяют текущий статус.
+
+### DEV-C8.1b
+
+DEC-013 ниже. [historical Developer closeout §31](https://github.com/Vskurilov/goblin-survivors/blob/adcd2389ea2b066d968e18f3c07a6178dfc0358a/plans/DEVELOPER_STATE.md#L1428-L1466)/[RH-A §63](https://github.com/Vskurilov/goblin-survivors/blob/adcd2389ea2b066d968e18f3c07a6178dfc0358a/plans/DEVELOPER_STATE.md#L1922-L1934); [TI1 §64](https://github.com/Vskurilov/goblin-survivors/blob/adcd2389ea2b066d968e18f3c07a6178dfc0358a/plans/DEVELOPER_STATE.md#L1935-L1942) — диагностический overlay. Закрытие: полный независимый QA по утверждённому scope → решение об интеграции → интеграция руководителем → diff/необходимые регрессии → отдельная приёмка. Следующий шаг — DEV-C8.1b-RH-A-R14R15-PLAN по DEC-016; затем отдельное одобрение и согласованные остаточные проверки.
+
+### DEV-C8.1b-RH-A
+
+[RH-A-002 §9](../qa/reports/C8.1/QA-C8.1b-RH-A-002.md), [historical Developer §33](https://github.com/Vskurilov/goblin-survivors/blob/adcd2389ea2b066d968e18f3c07a6178dfc0358a/plans/DEVELOPER_STATE.md#L1519-L1630), [§63](https://github.com/Vskurilov/goblin-survivors/blob/adcd2389ea2b066d968e18f3c07a6178dfc0358a/plans/DEVELOPER_STATE.md#L1922-L1934); [RH-A-003](../qa/reports/C8.1/QA-C8.1b-RH-A-003.md) выполнен: BLOCKED, S09.6 functional PASS WITH RISKS, strict wrapper BLOCKED_OR_FAILED; TI1 targeted PASS; R14/R15 PARTIAL. DEC-016: S09.6 функционально достаточен для проверенного 02.4x с variance; R14/R15 — план исправления, не defer и не реализация. RH-A остаётся OPEN/BLOCKED. R05 отдельно; S03/04/05/08 ограничения ниже. Не расширять архитектуру.
+
+### QA-C8.1b-RH-A-002
+
+[Отчёт 07.12](../qa/reports/C8.1/QA-C8.1b-RH-A-002.md); S09.6 тогда NOT RUN. RES-019—021 теперь доступны, verdict не изменён. Follow-up 003 выполнен; исторический verdict не изменён.
+
+### QA-C8.1b-RH-A-003
+
+[Отчёт 08.12](../qa/reports/C8.1/QA-C8.1b-RH-A-003.md), [commit d089529](https://github.com/Vskurilov/goblin-survivors/commit/d089529457fd631296b7dd44f91c8de1b8cdee13). Exact-byte integrity PASS; S09.6 functional PASS WITH RISKS, raw BLOCKED_OR_FAILED; TI1 targeted independent PASS, 23/23 stock + 10/10 offline sensitivity; R14/R15 PARTIAL. Fresh Godot runtime NOT RUN. Broad rerun not recommended; strict criterion retained → targeted same-driver six-run triplet only after explicit approval. DEC-016 принято после отчёта: functional sufficiency S09.6; R14/R15 design-only; Performance separation direction approved. Исторический verdict не изменён. Archive REV-01 registered separately.
+
+### QA-C8.1b-FINAL
+
+RH-A и обязательные контракты DEC-013; актуальный точный handoff/candidate/manifest, исходные Extended/Full 02.4e либо явно одобренная после QA замена, strict/backend traces, positive/negative/restored, Performance evidence либо явное owner decision о separate post-QA gate. Release/natural-spawner scope — отдельное решение, не доказано RES-014. Полный verdict в qa/. DEC-016 согласует направление separate mandatory post-QA Performance; до утверждения точной редакции критерий не ослаблен. Остальные критерии неизменны.
+
+### DEBT-RUNNER-R14
+
+TI1 counts/raw только single-window RAMP overlay. Producer-backed contract и positive/negative regression (restored по применимому утверждённому контракту) либо явный owner-approved defer; Performance gate BLOCKED при defer. RH-A-003 подтвердил TI1 targeted PASS; это не closure frozen Runner. DEC-016: разработать контракт и план; PARTIAL до реализации и независимого QA; defer не утверждён.
+
+### DEBT-RUNNER-R15
+
+Lossy text не позволяет независимо восстановить binary shot-state digest. Доказуемая граница без ослабления byte-exact strict comparisons либо явный defer с соответствующим gate BLOCKED. DEBT-QA-003 OPEN. DEC-016: разработать проверяемый контракт и план, без реализации; defer не утверждён.
+
+### DEV-C8.1b-RH-A-R14R15-PLAN
+
+DEC-016 и RH-A-003 §§5–6. Два контракта, точные границы файлов/форматов, варианты/риски, совместимость и fail-closed, тест-матрица positive/negative/restored, минимальный runtime и оценка повторного использования evidence, handoff и откат. Проект Performance boundary совместно с QA. Frozen 02.4x/TI1, исходные архивы и код не менять; отдельное одобрение до реализации.
+
+### DEV-C8.1b-RH-B
+
+Отдельный scope и выбор руководителем integer tick plan либо явного отказа неподдерживаемых дробных длительностей до запуска; согласование QA и regression. Не входит в RH-A, не исправлен; без решения не начинать. [historical Developer STATE §33](https://github.com/Vskurilov/goblin-survivors/blob/adcd2389ea2b066d968e18f3c07a6178dfc0358a/plans/DEVELOPER_STATE.md#L1519-L1630).
+
+### QA-C8.1b-PERF
+
+R14, S08 identity/coverage и согласованная сопоставимая методика. DEC-016: направление отдельного обязательного post-QA gate до gameplay утверждено; точная редакция границы pending, до её утверждения действующий критерий полного QA сохраняется. TI1/старые DEBUG измерения не сертификат.
+
+### QA-C8.1b-RELEASE
+
+Не смешивать с принятым QA-RELEASE-001 на bbe494e. Если включён в scope, подтвердить правильную DLL, runtime и согласованные контракты/регрессии.
+
+### DEBT-QA-003
+
+Отдельный согласованный handoff/срез, строгие assertions активны. Закрытие после отдельного решения и подтверждённого parity результата. Не relabel Full FAIL_STRICT.
+
+### PERF-C8.1a
+
+Идентичные сцены, baseline raw CSV, hashes/diff сцен, mean/P99/max/separation; +16,9% (+0,255 мс) при 3000 — историческое наблюдение. Не дублировать замеры при доказанном QA эквивалентном покрытии в PERF-PRE-GAMEPLAY-001.
+
+### QA-NATIVE-001
+
+Изолированная C++ мутация/rebuild → ожидаемый отказ целевого теста → restored PASS; GDScript/bridge mutations не заменяют.
+
+### QA-LIFECYCLE-001
+
+Per-target: один gem на реальную смерть при наличии ресурса, ноль на despawn; callback/reentrancy assertions по согласованному handoff.
+
+### PERF-PRE-GAMEPLAY-001
+
+После C8.1b и согласованных исправлений багов; критерии DEC-013 ниже. Закрытие — проверенные измерения и явное решение руководителя о запасе/работах.
+
+### DEV-C8.2
+
+PERF-PRE-GAMEPLAY-001 либо последующий PERF-001/актуальные измерения; необходимость, отдельное одобрение scope, A/B и независимый QA. Не начинать автоматически.
+
+### DESIGN-001
+
+41df8f6, 5437a18, c6bab85; плейтест, согласованные параметры, не повторять реализованное; самостоятельная роль после ADM-015.
+
+### DESIGN-002
+
+C8.1b принят, согласованные bugfix, PERF-PRE-GAMEPLAY-001, решение и необходимые оптимизации, BACKUP-001; затем утверждение MVP/столпов/архитектуры/плейтест-критериев. Лидер/шаман — варианты, не утверждённое задание.
+
+### PERF-001
+
+После значимого игрового среза; сопоставимые сценарии/CSV с ПК руководителя, реальный bottleneck. Не заменяет PERF-PRE-GAMEPLAY-001.
+
+### Текущий кандидат и границы доказательств
+
+- RH-A Runner `DRAFT-02.4x-RH-A-S09-RESTORE-E2E`, ZIP SHA-256 `70da764df383bab8d3fcf15bb0c0856292df59470d6bc26733ac5fd521d53aaf`; candidate source `39c019644b71b9a4b3d89894609fd815cfd4ee43696ad5184df7577052575403`; game patch `13ee1baf92b068ad3cc9a675aa4414cce36f3a58fc8c980186cfed03914c0b90`; единственный target scripts/debug/stress_test.gd; RES-019, не интегрирован. TI1 — отдельно одобренный debug telemetry overlay, RES-020/021, не замена замороженного Runner.
+- RH-A-002: offline 185/185, S07 548 hashes, S09.1–S09.5 synthetic E2E PASS; R01–R13 (R05 producer deferred RH-B) и R16–R18 — PASS в границах targeted/source checks. S03 PARTIAL (live-edit negative/restored), S04 PARTIAL (Inspector, live user:// aliases/junctions, полный producer scope), S05 PARTIAL (real disk-full/mid-write), S08 PARTIAL / Performance BLOCKED (fresh trusted runtime identity). Расширять проверки только для включённых gates; не relabel runtime PASS.
+- [S09.6 historical §63 Developer STATE](https://github.com/Vskurilov/goblin-survivors/blob/adcd2389ea2b066d968e18f3c07a6178dfc0358a/plans/DEVELOPER_STATE.md#L1922-L1934): Positive Native/GDScript PASS, controlled negative DRAW_COVERAGE_INCOMPLETE / expected exit2, restored оба backend 300/300 ticks/samples, complete1, exit0. Raw wrapper BLOCKED_OR_FAILED (driver_info NVIDIA 32.0.16.1088 → 32.0.16.2147); Developer disposition PASS_WITH_ENVIRONMENT_VARIANCE. [RH-A-003](../qa/reports/C8.1/QA-C8.1b-RH-A-003.md) подтвердил functional PASS WITH RISKS, strict comparator not satisfied; DEC-016: функциональная достаточность принята только для exact frozen 02.4x; restored-only и six-run только ради variance не назначать; применимость к новому кандидату оценивает QA по правилу 8. Не same-driver Performance. RES-019 exact bytes/CRC/sums подтверждены; блокер отсутствия binary снят, QA BLOCKED не снят.
+- TI1 §64: run TI1-20261207-204409-86519fa5, PASS_TELEMETRY_INTEGRITY_TARGETED_ONLY (8 single RAMP windows, 1000 enemies, 300 ticks, raw/count reconciliation); no trusted identity/independent live observation, no broad/multi-window/Release/Performance/60 FPS claim. [RH-A-003](../qa/reports/C8.1/QA-C8.1b-RH-A-003.md) независимо подтвердил raw reconciliation (2400 tick-frame, 14663 all-frame, 26988 profiling readings), 23/23 stock и 10/10 offline negative/restored checks; R14/R15 не закрыты. Freeze TI1/02.4x без конкретного дефекта/одобренного scope. Не повторять весь 185/185, Full, Extended, 5-minute Endurance или Performance без path-specific причины; необходимую проверку определяет QA.
+- Исторический 02.4h: RES-014 5-minute PASS_HIGH_DENSITY_ENDURANCE_ONLY, 4×30 complete windows, 600–601 ticks/window, exact 1000 alive, zero violations; independent EVIDENCE-001/002 PASS WITH RISKS, Windows 11 build 22631, DEBUG, offline 70/70. Не natural-spawner, Release, Performance, same_backend/strict_cross_backend/known_baseline_exact (NOT RUN в RES-014), не full-scope acceptance.
+- Исторические 02.4h Extended/Full RES-023: PASS_EXTENDED_INTERACTIVE_SMOKE_ONLY / FAIL_STRICT. RH-A-001 independently replayed fresh Extended/Full и historical RES-014/02.4h evidence; tested mismatch — исторический DEBT-QA-003. Точные 02.4e Extended/Full не replayed. Сохранить FAIL_STRICT. [QA STATE §§19–21](https://github.com/Vskurilov/goblin-survivors/blob/235fa92be19693b5dd27ef25741703b294a326a9/qa/QA_STATE.md), [RESOURCE_INDEX](RESOURCE_INDEX.md). Старые версии не launch instructions.
 
 ## DEC-016 — решение руководителя 08.12.2026 (22:37 +03:00)
 
@@ -104,35 +219,83 @@ DEV-C8.1b-RH-A-R14R15-PLAN: только проектирование, точн�
 - Результат: проверенная методика и доказательства, сопоставимые измерения, обоснованный целевой запас, ранжированные варианты с прогнозом отдельно от фактов, рисками, контрактами и тестами; решение руководителя о том, какие оптимизации необходимы до gameplay или почему текущего запаса достаточно. Любая необходимая оптимизация — отдельный согласованный срез с проверкой; необходимые работы выполнить до начала разработки gameplay.
 - C8.2 остаётся отложенным и не запускается автоматически. PERF-001 после новых механик остаётся отдельной задачей; не заменяет эту контрольную точку. DESIGN-002 ожидает выполнения новых зависимостей.
 
-## Архивирование и резервное копирование
+## Подробности архивных и резервных задач
 
-| ID | Приоритет / owner | Статус | Критерий и следующий шаг |
-|---|---|---|---|
-| ARC-C8.1b-DEV-001 | P1 / Developer, координатор | ARCHIVE PASS | REV-02; RES-019/026, existing originals, previous REV-01 retained; coordinator content/metadata + earlier exact-byte and RH-A-003 checks. Registration in RESOURCE_INDEX v3.3, full readback after publication. Не technical PASS. |
-| ARC-C8.1A-QA-001 | P2* / QA, координатор | PARTIAL | 11 файлов зарегистрированы в RESOURCE_INDEX; baseline raw CSV и reproducibility kit/scripts отсутствуют. Точные оригиналы либо документированное owner-approved ограничение; verdict не менять. |
-| ARC-C8.1b-TI1-DEV-001 (TI1 archive action) | P1* / Developer, координатор | ARCHIVE PASS | REV-01 RES-020/021, 2 original ZIPs, 6400303 B; coordinator assigned ID after collision check, no upload. RESOURCE_INDEX v3.3; targeted QA PASS only. |
-| ARC-C8.1b-RH-A-003-QA-001 | QA / coordinator | ARCHIVE PASS | REV-01 RH-A-003 §7; RES-025 15742 B reproduction ZIP, metadata SHA match and QA exact CRC/sums evidence; no fresh coordinator bytes rehash. Technical verdict BLOCKED. |
-| BACKUP-001 | P1 / координатор + руководитель | Запланирован | DOC-001; полный snapshot, Git bundle/репозиторий и ресурсы, hashes, проверка восстановления, BACKUP_LOG. Full/Incremental пусты по инвентаризации 08.12; RES-001 не полноценный restore. |
+### ARC-C8.1b-DEV-001
 
-Точные hashes/Run ID — [RESOURCE_INDEX](RESOURCE_INDEX.md), [BACKUP_LOG](BACKUP_LOG.md). RES-019—021 raw bytes, recursive CRC и sums PASS: [исходный checkpoint](https://github.com/Vskurilov/goblin-survivors/blob/235fa92be19693b5dd27ef25741703b294a326a9/coordination/TASKS.md#L258-L268). ARCHIVE PENDING, owner readiness, coordinator verification и итоговый статус различать. Закрытие archive action при принятом руководителем PARTIAL/BLOCKED не делает архив PASS. Отсутствующие исторические материалы 02.4d/02.4h smoke и RES-009 checksum correction отслеживаются по RESOURCE_INDEX: владелец подтверждает необходимость сохранения, исправляет свой STATE; координатор регистрирует DEV_LOG correction. Не повторять upload существующих файлов.
+REV-02; RES-019/026, existing originals, previous REV-01 retained; coordinator content/metadata + earlier exact-byte and RH-A-003 checks. Registration in RESOURCE_INDEX v3.3, full readback after publication. Не technical PASS.
 
-## Административные задачи
+### ARC-C8.1A-QA-001
 
-| ID | Приоритет / owner | Статус | Критерии / следующий шаг |
-|---|---|---|---|
-| ADM-001 | P1 / координатор | Частично проверен | GitHub/архив сверены частично; сопоставить остаточные исторические эталоны/отчёты и решения по новым срезам, не повторять подтверждённые сверки. |
-| ADM-002 | P2 / координатор | OPEN; связанная запись | Исторический C8 (замеры C5) отделить от C8.1/2; дальнейшая сверка в PERF-PRE-GAMEPLAY-001, не отдельный профиль. |
-| ADM-003 | P2 / координатор + дизайнер | OPEN | Исторический game_design_core.md v0.7, ссылки v14/v1.9/v1.10; после ADM-015 дизайнер проверяет актуальность, согласует изменения, сохраняет историю. |
-| ADM-004 | P2 / координатор + дизайнер | OPEN | Исторический game_design_run_arc.md не текущий roadmap; после ADM-015 оформить ссылки без смены дизайна. |
-| ADM-005 | P2 / координатор + Developer | Частично выполнен | Основные регламенты больше не привязаны к Claude; сверить старые профильные инструкции, сохранить инженерные требования. |
-| ADM-007 | P2 / координатор + руководитель | OPEN; связанная запись | Нет .git в историческом ZIP; выполнение в BACKUP-001, не отдельный backup. |
-| ADM-008 | P3 / координатор | OPEN; связанная запись | README сверить в DOC-001; exports — исторические снимки. |
-| ADM-009 | P3 / координатор | OPEN, исторический риск | Два нечитаемых имени README в ZIP; будущие служебные имена латиницей, сохранить оригиналы. |
-| ADM-014 | P1 / координатор | Сопровождение | PROJECT_ENTRYPOINT v2.6 (08.12), [RES-010](RESOURCE_INDEX.md), [SY-07 commit](https://github.com/Vskurilov/goblin-survivors/commit/8cdbd7fbbe19c49005fe55e5f4fb5af4e8832481); 08.12 руководитель заменил Project Files; доступная копия проверена координатором, 16579 B, Git blob `dbd7072b5de1f9550061c514b816066a79478169`, SHA-256 `fbedc4d3d994a33e5f0d1cf958acd8e63a1b40a14341bac1ab10375410c3f237` — PASS. Новые эксплуатационные CT NOT RUN (ADM-017). |
-| ADM-015 | P1 / координатор + дизайнер + руководитель | IN PROGRESS; owner BOOTSTRAP/STATE/CT/round-trip NOT RUN | DEC-015 только четыре пункта: design/, запись design/, 05_DESIGN, continuity/archives. Owner commit только design/DESIGNER_STATE.md, два чистых чата, CT-01—09, negative test, archive PASS или подтверждённый NO ARCHIVE ARTIFACTS, coordinator HEAD/game SHA/diff/readback/metadata и решение руководителя. [CT §11](CONTINUITY_ACCEPTANCE_TEST.md). GDD/roadmap/баланс/DESIGN-001/002/DEC-013 не менять. |
-| ADM-016 | P1* / координатор; владельцы своих STATE | **CLOSED / ACCEPTED — PASS (08.12.2026)** | Руководитель явно принял ADM-016 и SYNC-01, подтвердил замену Project Files. Основная ревизия 12/12, 125 утверждённых пунктов; SY-01—09 PASS в документационном scope. [SYNC-01 diff](https://github.com/Vskurilov/goblin-survivors/compare/07cdf5dd6f29eee5d88e37feace135a6f9013b0b...2bd923927edeae788f638eae0a2bafbe2ebfd2a6): 7 ahead/0 behind, только 7 coordination files, commit/blob/readback и 143 относительных пути PASS, DEV_LOG history preserved, 26 RES IDs сохранены. Зеркало v2.6 проверено байт-в-байт (ADM-014). [Предыдущая регистрация v3.15](https://github.com/Vskurilov/goblin-survivors/blob/2bd923927edeae788f638eae0a2bafbe2ebfd2a6/coordination/TASKS.md); решения и evidence в DEV_LOG. ADM-017 и ADM-015 остаются открыты; новые CT/round-trip NOT RUN. RES-024 exact final availability UNKNOWN, RH-A-002 archive action pending. Технические verdict/gates/критерии неизменны. |
-| ADM-017 | P2* / координатор, владельцы профильных документов | **IN PROGRESS — CO-01—30 APPROVED** | Расширенная Documentation & Context Optimization; решение в [DEV_LOG](DEV_LOG.md). A: аудит/проектирование и согласование; B.1 правила/роли v2.0, проверка публикации; затем B.2 реестры/журнал, B.3 протоколы, C owner-профили/STATE, D шаблоны, E входная инструкция/зеркало, F эксплуатационные CT-01—09, G явная приёмка руководителя. До синхронизации прежний BOOTSTRAP и порядок архивирования; технические критерии, DEC-016, ADM-016 и история неизменны. ADM-018 не создавать. CT NOT RUN. |
-| DOC-001 | P1 / координатор + Developer | Частично выполнена | TASKS/DEV_LOG/QA index уже обновлялись. Корневой README отсутствует на проверенном HEAD; подготовить сводку и сверить техдокументы/экспортные исторические снимки. Публикация вне coordination/ и собственного STATE — отдельное разрешение руководителя; QA-отчёты не переписывать. |
+11 файлов зарегистрированы в RESOURCE_INDEX; baseline raw CSV и reproducibility kit/scripts отсутствуют. Точные оригиналы либо документированное owner-approved ограничение; verdict не менять.
+
+### ARC-C8.1b-TI1-DEV-001
+
+REV-01 RES-020/021, 2 original ZIPs, 6400303 B; coordinator assigned ID after collision check, no upload. RESOURCE_INDEX v3.3; targeted QA PASS only.
+
+### ARC-C8.1b-RH-A-003-QA-001
+
+REV-01 RH-A-003 §7; RES-025 15742 B reproduction ZIP, metadata SHA match and QA exact CRC/sums evidence; no fresh coordinator bytes rehash. Technical verdict BLOCKED.
+
+### BACKUP-001
+
+DOC-001; полный snapshot, Git bundle/репозиторий и ресурсы, hashes, проверка восстановления, BACKUP_LOG. Full/Incremental пусты по инвентаризации 08.12; RES-001 не полноценный restore.
+
+Точные hashes/Run ID — [RESOURCE_INDEX](RESOURCE_INDEX.md), [BACKUP_LOG](BACKUP_LOG.md). RES-019—021 raw bytes, recursive CRC и sums PASS: [исходный checkpoint](https://github.com/Vskurilov/goblin-survivors/blob/235fa92be19693b5dd27ef25741703b294a326a9/coordination/TASKS.md#L258-L268). ARCHIVE PENDING, owner readiness, coordinator verification и итоговый статус различать. Закрытие archive action при принятом руководителем PARTIAL/BLOCKED не делает архив PASS. Отсутствующие исторические материалы 02.4d/02.4h smoke отслеживаются по RESOURCE_INDEX: владелец подтверждает необходимость сохранения. Коррекция RES-009 завершена; историческая запись сохранена. Не повторять upload существующих файлов.
+
+## Подробности административных задач
+
+### ADM-001
+
+GitHub/архив сверены частично; сопоставить остаточные исторические эталоны/отчёты и решения по новым срезам, не повторять подтверждённые сверки.
+
+### ADM-002
+
+Исторический C8 (замеры C5) отделить от C8.1/2; дальнейшая сверка в PERF-PRE-GAMEPLAY-001, не отдельный профиль.
+
+### ADM-003
+
+Исторический game_design_core.md v0.7, ссылки v14/v1.9/v1.10; после ADM-015 дизайнер проверяет актуальность, согласует изменения, сохраняет историю.
+
+### ADM-004
+
+Исторический game_design_run_arc.md не текущий roadmap; после ADM-015 оформить ссылки без смены дизайна.
+
+### ADM-005
+
+Основные регламенты больше не привязаны к Claude; сверить старые профильные инструкции, сохранить инженерные требования.
+
+### ADM-007
+
+Нет .git в историческом ZIP; выполнение в BACKUP-001, не отдельный backup.
+
+### ADM-008
+
+README сверить в DOC-001; exports — исторические снимки.
+
+### ADM-009
+
+Два нечитаемых имени README в ZIP; будущие служебные имена латиницей, сохранить оригиналы.
+
+### ADM-014
+
+PROJECT_ENTRYPOINT v2.6 (08.12), [RES-010](RESOURCE_INDEX.md), [SY-07 commit](https://github.com/Vskurilov/goblin-survivors/commit/8cdbd7fbbe19c49005fe55e5f4fb5af4e8832481); 08.12 руководитель заменил Project Files; доступная копия проверена координатором, 16579 B, Git blob `dbd7072b5de1f9550061c514b816066a79478169`, SHA-256 `fbedc4d3d994a33e5f0d1cf958acd8e63a1b40a14341bac1ab10375410c3f237` — PASS. Новые эксплуатационные CT NOT RUN (ADM-017).
+
+### ADM-015
+
+DEC-015 только четыре пункта: design/, запись design/, 05_DESIGN, continuity/archives. Owner commit только design/DESIGNER_STATE.md, два чистых чата, CT-01—09, negative test, archive PASS или подтверждённый NO ARCHIVE ARTIFACTS, coordinator HEAD/game SHA/diff/readback/metadata и решение руководителя. [CT §11](CONTINUITY_ACCEPTANCE_TEST.md). GDD/roadmap/баланс/DESIGN-001/002/DEC-013 не менять.
+
+### ADM-016
+
+Руководитель явно принял ADM-016 и SYNC-01, подтвердил замену Project Files. Основная ревизия 12/12, 125 утверждённых пунктов; SY-01—09 PASS в документационном scope. [SYNC-01 diff](https://github.com/Vskurilov/goblin-survivors/compare/07cdf5dd6f29eee5d88e37feace135a6f9013b0b...2bd923927edeae788f638eae0a2bafbe2ebfd2a6): 7 ahead/0 behind, только 7 coordination files, commit/blob/readback и 143 относительных пути PASS, DEV_LOG history preserved, 26 RES IDs сохранены. Зеркало v2.6 проверено байт-в-байт (ADM-014). [Предыдущая регистрация v3.15](https://github.com/Vskurilov/goblin-survivors/blob/2bd923927edeae788f638eae0a2bafbe2ebfd2a6/coordination/TASKS.md); решения и evidence в DEV_LOG. ADM-017 и ADM-015 остаются открыты; новые CT/round-trip NOT RUN. RES-024 exact final availability UNKNOWN, RH-A-002 archive action pending. Технические verdict/gates/критерии неизменны.
+
+### ADM-017
+
+Расширенная Documentation & Context Optimization; решение в [DEV_LOG](DEV_LOG.md). A: аудит/проектирование и согласование; B.1 правила/роли v2.0 опубликованы и проверены (3f7c7d5); B.2 реестры/журнал — проверка публикации; далее B.3 протоколы, C owner-профили/STATE, D шаблоны, E входная инструкция/зеркало, F эксплуатационные CT-01—09, G явная приёмка руководителя. До синхронизации прежний BOOTSTRAP и порядок архивирования; технические критерии, DEC-016, ADM-016 и история неизменны. ADM-018 не создавать. CT NOT RUN.
+
+### DOC-001
+
+TASKS/DEV_LOG/QA index уже обновлялись. Корневой README отсутствует на проверенном HEAD; подготовить сводку и сверить техдокументы/экспортные исторические снимки. Публикация вне coordination/ и собственного STATE — отдельное разрешение руководителя; QA-отчёты не переписывать.
 
 ## Дефекты и риски — ссылочные записи
 
@@ -150,6 +313,23 @@ DEV-C8.1b-RH-A-R14R15-PLAN: только проектирование, точн�
 | F-08 / QA-C8.1AB | Medium | Историческое отсутствие handoff superseded; full QA OPEN | DEV-C8.1b / QA-C8.1b-FINAL |
 | RISK-001 | P1 | Требует решения назначения, не доказанный дефект | QA + руководитель; [Main.tscn](https://github.com/Vskurilov/goblin-survivors/blob/235fa92be19693b5dd27ef25741703b294a326a9/scenes/Main.tscn#L54-L69): enemy_pool содержит только goblin, max_health=9999999999999.0. Перед gameplay согласовать тестовую/игровую конфигурацию; изменения отдельным scope. |
 | RISK-002 | P2 | Историческое наблюдение | C5 при 3000: mean 14,44 мс, p99 32,21 мс; проверить в PERF-PRE-GAMEPLAY-001 и далее PERF-001 при необходимости, не выводить стабильные 60 FPS. |
+
+
+## Завершённые проверки и архивные действия
+
+Исторические результаты; не повторять автоматически. Блокирующие результаты сохраняются, связанные активные задачи выше.
+
+| ID | Тип / приоритет | Задача / owner | Статус |
+|---|---|---|---|
+| [QA-C8.1b-RH-A-002](#qa-c81b-rh-a-002) | QA / P1* | Независимый аудит 02.4x; QA | **BLOCKED / RH-A OPEN** |
+| [QA-C8.1b-RH-A-003](#qa-c81b-rh-a-003) | QA / P1* | Независимый follow-up RES-019—021; QA | **DONE — BLOCKED / RH-A OPEN** |
+
+| ID | Приоритет / owner | Статус |
+|---|---|---|
+| [ARC-C8.1b-DEV-001](#arc-c81b-dev-001) | P1 / Developer, координатор | ARCHIVE PASS |
+| [ARC-C8.1b-TI1-DEV-001 (TI1 archive action)](#arc-c81b-ti1-dev-001) | P1* / Developer, координатор | ARCHIVE PASS |
+| [ARC-C8.1b-RH-A-003-QA-001](#arc-c81b-rh-a-003-qa-001) | QA / coordinator | ARCHIVE PASS |
+| [ADM-016](#adm-016) | P1* / координатор; владельцы своих STATE | **CLOSED / ACCEPTED — PASS (08.12.2026)** |
 
 ## Закрытые и исторические задачи
 
@@ -199,3 +379,4 @@ DEV-C8.1b-RH-A-R14R15-PLAN: только проектирование, точн�
 Координатор ведёт один ID на задачу: тип, owner, priority, scope/non-scope, status, зависимости/блокер, проверяемые критерии, evidence и следующий шаг. Не дублировать историю из STATE/DEV_LOG/QA/RESOURCE_INDEX; при закрытии фиксировать дату, решение, точный SHA и доказательства. Состояние роли не заменяет QA verdict/owner acceptance. Изменение критериев, приоритета, scope, defer или замена evidence требуют согласованного решения; сохранять FAIL и риски. Владелец обновляет свои документы, руководитель интегрирует. Безопасная запись по PROJECT_RULES rule 16: fresh HEAD, исходный текст, scope/diff, commit/diff/readback. При прерывании сверять фактическую операцию по CONTINUITY_PROTOCOL §13.4. Ссылки на старые разделы переносить на фиксированный Git SHA при ревизии зависимых документов; не удалять оригинальные артефакты.
 
 **Редакция 3.13 (08.12.2026):** утверждены TS-01—TS-12. Реестр сокращён; история сохранена в точной версии Git, старые Runner checkpoint-блоки заменены указателем. Приоритеты новых задач предложены; QA-C8.1b-RH-A-003 — предварительный ID, TI1 ARC ID не выдуман. TS-06/07 только подготовка отдельных решений, без отмены QA критериев. DEC-001/010–015, исторические QA/архивные итоги и действующий технический scope сохранены. Новые runtime/QA тесты, локальный checkout и повторный Drive rehash — NOT RUN. Запись об утверждении — при отдельной ревизии DEV_LOG.
+
