@@ -1,6 +1,6 @@
 # Beardnhorde — Resource Index
 
-Version: 3.4 (ADM-017 B.2) | 08.12.2026 | Владелец: координатор. INDEX_END_LINE=51.
+Version: 3.5 (ADM-017 C checkpoint) | 08.12.2026 | Владелец: координатор. INDEX_END_LINE=51.
 <!-- BOOTSTRAP INDEX BEGIN -->
 
 ## Навигация и канонические источники
@@ -264,6 +264,10 @@ Current metadata rechecked on 08.12 for all five package files. Previous byte-le
 ## Completed resource corrections
 
 | RES-009 historical checksum error | Developer / coordinator | Correction complete in index, Developer STATE and DEV_LOG; historical incorrect text retained |
+
+## ADM-017 C — документарное сохранение без внешних артефактов
+
+09.12.2026, проверенный HEAD `82cfdc5b922af684f90c844e765b584920e3b387`: C.1 Developer, C.2 QA, C.3 Designer — owner обоснования отсутствия новых уникальных внешних raw/binary материалов; [фактический GitHub diff](https://github.com/Vskurilov/goblin-survivors/compare/112db9cf6e2d8112bd9c220c9d735e29a4ab7c15...82cfdc5b922af684f90c844e765b584920e3b387) подтверждает только согласованные Markdown-документы. C.4 — собственный Markdown STATE и записи координатора. Координатор подтверждает NO ARCHIVE ARTIFACTS для этих документарных пакетов по §11 архивного протокола; канон GitHub, новые ARC/RES и пустые архивы не создаются. Связанные TASKS/DEV_LOG зарегистрированы; это не подтверждение отсутствия произвольных локальных файлов или новая инвентаризация Drive, не архивный/технический PASS других этапов или ADM-015. Исторические ARC/RES и открытые обязательства без изменений.
 
 ## Inventory checkpoint and revision basis
 
