@@ -1,14 +1,14 @@
 # COORDINATOR_STATE — рабочее состояние координатора
 
-**Checkpoint:** 2026-12-09 (+03:00; точное время checkpoint не фиксировано) — ADM-017 E.2.
+**Checkpoint:** 2026-12-09 (+03:00; точное время checkpoint не фиксировано) — ADM-017 activation/F.
 **Владелец:** координатор; `coordination/COORDINATOR_STATE.md`.
-**Pre-write main HEAD:** `56ef302b2577a2e0fddd469b6b41e93f1aab433c`.
+**Pre-write main HEAD:** `3d2937ddd0b2d66f38361419d51045365c1d2279`.
 **Game/base SHA:** `bbe494e7ba127b560aba87d233551e53f1ab78de`. Внешние 02.4x/TI1 не интегрированы; локальный checkout и новый runtime NOT RUN. Внешняя identity — owner STATE и RH-A-003.
-**Предыдущий STATE:** [E.1](https://github.com/Vskurilov/goblin-survivors/blob/56ef302b2577a2e0fddd469b6b41e93f1aab433c/coordination/COORDINATOR_STATE.md), blob `169fee633cd5ea96dfe9dfc8f2527526c4e951d1`; прежняя историческая карта — §10. Commit/blob текущего STATE — после публикации.
+**Предыдущий STATE:** [E.2](https://github.com/Vskurilov/goblin-survivors/blob/3d2937ddd0b2d66f38361419d51045365c1d2279/coordination/COORDINATOR_STATE.md), blob `3bc94b4a2a8f86c165eeb95485e6325c5ad2f7d6`; прежняя историческая карта — §10. Commit/blob текущего STATE — после публикации.
 
 ## 1. Текущая позиция
 
-ADM-017 IN PROGRESS, CO-01—30 утверждены; A и B.1–B.3 выполнены. C.1–C.4 проверены; D COMPLETED (documentary); E.1/E.2 канон и зеркало PASS; отдельное решение об активации PENDING. CT NOT RUN; ADM-016 CLOSED/ACCEPTED, ADM-015 IN PROGRESS. Канон — TASKS / DEV_LOG / RESOURCE_INDEX.
+ADM-017 IN PROGRESS, CO-01—30 утверждены; A и B.1–B.3 выполнены. C.1–C.4 проверены; D COMPLETED (documentary); E.1/E.2 канон и зеркало PASS; A/B/C/D и новый порядок регистрации утверждены и активны; F подготовка, CT NOT RUN; ADM-016 CLOSED/ACCEPTED, ADM-015 IN PROGRESS. Канон — TASKS / DEV_LOG / RESOURCE_INDEX.
 
 Техническая позиция: C8.1a и QA-RELEASE-001 приняты PASS WITH RISKS (не C8.1b). RH-A-003 — независимый [BLOCKED](../qa/reports/C8.1/QA-C8.1b-RH-A-003.md); RH-A OPEN. S09.6 functional PASS WITH RISKS, raw BLOCKED_OR_FAILED при driver variance, Developer PASS_WITH_ENVIRONMENT_VARIANCE; DEC-016 принимает только функциональную достаточность exact frozen 02.4x, не strict/Performance PASS. TI1 targeted PASS, не замена Runner. QA-C8.1b-FINAL PARTIAL/PENDING/BLOCKED, DEV-C8.1b OPEN/NOT ACCEPTED; интеграция NOT DONE. Ранее RES-014 scoped PASS WITH RISKS (fixed-density DEBUG five-minute), не natural-spawner/Release/Performance. История FAIL/FAIL_STRICT неизменна.
 
@@ -19,7 +19,7 @@ ADM-017 IN PROGRESS, CO-01—30 утверждены; A и B.1–B.3 выпол�
 | DEV-C8.1b-RH-A-R14R15-PLAN | Developer: AUTHORIZED DESIGN ONLY / NOT RUN, два контракта, минимальный план/откат, test matrix; QA independent review; руководитель отдельно утверждает реализацию |
 | DEBT-RUNNER-R14/R15, QA-C8.1b-PERF | Developer + QA + руководитель: R14/R15 PARTIAL; точная Performance boundary ещё не утверждена |
 | QA-C8.1b-FINAL / DEV-C8.1b | QA / Developer / руководитель: полный QA по действующим критериям, затем отдельное решение об интеграции и приёмке |
-| ADM-017 | Координатор + владельцы: D завершён; E.1/E.2 проверены, активация pending, F CT, G приёмка |
+| ADM-017 | Координатор + владельцы: D завершён; E.1/E.2 PASS, режим активен, F CT, G приёмка |
 | ADM-015 | Геймдизайнер + руководитель + координатор: owner STATE отсутствует (404 на pre-write HEAD), CT и round-trip NOT RUN; отдельные критерии, READY не присвоен |
 | DOC-001 / BACKUP-001 | Координатор + Developer/руководитель: DOC частично выполнена; полный проверяемый бэкап перед gameplay, restore NOT RUN |
 
@@ -41,12 +41,12 @@ Developer design-only handoff → QA independent review (test matrix и Performa
 
 - DEBT-QA-003 OPEN / FAIL_STRICT; R05 deferred RH-B; R14/R15 и S03/S04/S05/S08 PARTIAL, Performance BLOCKED, Release нового кандидата NOT RUN. QA-NATIVE-001, QA-LIFECYCLE-001, PERF-C8.1a OPEN. Main.tscn test configuration (goblin/max_health) требует решения перед gameplay; arrows=0 без соответствующих врагов не дефект. RAMP 2000/3000 — TASKS.
 - D.7 PASS (документарно): 58 разделов, CT/RT 9/9, QA rows 4/7/12/2, 26 целей ссылок. D.5–D.6 — делегированная редактура, не QA verdict. E.1 ядро 67872, QA 109880 (прогноз); Developer +958 к ориентиру, Designer +74,7%. Детали DEV_LOG.
-- E: ENTRYPOINT 3.0, 4623 символа, 7069 B, SHA-256 `43dda703bd8f6ea4594ddb8d169fa627543c2633e648a506d809f96e621885d6`. Фактическое зеркало Project Files PASS: 7069 B, Git blob и SHA-256 совпадают; старый TXT отсутствует в актуальном списке. Активация pending. BOOTSTRAP-аудит PARTIAL; runtime, Drive rehash и CT NOT RUN; локальный checkout UNKNOWN.
+- E: ENTRYPOINT 3.0, 4623 символа, 7069 B, SHA-256 `43dda703bd8f6ea4594ddb8d169fa627543c2633e648a506d809f96e621885d6`. Фактическое зеркало Project Files PASS: 7069 B, Git blob и SHA-256 совпадают; старый TXT отсутствует в актуальном списке. Режим активирован решением 09.12.2026. BOOTSTRAP-аудит PARTIAL; runtime, Drive rehash и CT NOT RUN; локальный checkout UNKNOWN.
 - ADM-010/011/012 CLOSED; ADM-013 CLOSED PASS WITH RISKS 04.12 (координатор PASS; QA/Developer PASS WITH RISKS, три исторических round-trip; incident details NOT CAPTURED); ADM-016 CLOSED/ACCEPTED 08.12 (12/12, 125 пунктов, SY-01—09 PASS; прежнее зеркало 16579 B / SHA-256 в прежнем §1). Не переоткрывать.
 
 ## 7. Точный следующий шаг
 
-**Активация/F:** E.1/E.2 выполнены, зеркало проверено. Получить отдельное решение руководителя по ENTRYPOINT §3 и зарегистрировать активацию A/B/C/D и нового порядка регистрации в TASKS/DEV_LOG. До него прежнее чтение/регистрация. После — F: четыре роли, два чистых чата каждой, CT-01—09 по CT §§3–10; ADM-015 отдельная оценка. Затем G явная приёмка. CT NOT RUN, ADM-017 не закрыта.
+**F:** четыре роли × два чистых чата по CT v1.6 §§3–10; старт §4 + ролевое дополнение, CT-01—05, затем CT-08/первая часть CT-09 и §4.4 CHECKPOINT; второй чат §5 (для дизайнера §5.4). Руководитель запускает, координатор проверяет evidence, commits/diff/blob/readback, archive registration; ADM-015 оценивается отдельно (§11). Все CT NOT RUN до фактической проверки. G — явная приёмка. Не начинать игровую работу в CT.
 
 **Технически:** передать Developer DEV-C8.1b-RH-A-R14R15-PLAN (DEC-016, только контракты/план) → QA review → руководитель отдельно утверждает реализацию и точную Performance boundary.
 
@@ -77,4 +77,4 @@ PROJECT_RULES 2.0, ROLES 2.0, CP 1.7, CT 1.6, MA 1.4, ENTRYPOINT 3.0; TASKS/RESO
 
 ## 11. BOOTSTRAP для следующего чата
 
-Первым PROJECT_ENTRYPOINT, затем fresh HEAD и канонические источники по действующему CONTINUITY_PROTOCOL §4; до активации ADM-017 читать полный TASKS/RESOURCE_INDEX/CP, DEV_LOG INDEX (граница 44 на исходном HEAD; проверять актуальную), для координатора полный CT/archive и свой STATE. Проверять HEAD повторно, отдельные game/base/candidate, ссылки и доказательства. Следующий шаг §7. Checkpoint/EMERGENCY HANDOFF/recovery по §§3,5,12–13. Не повторять неизвестную операцию. Не считать статический аудит CT PASS.
+Первым PROJECT_ENTRYPOINT, затем fresh HEAD и канонические источники по действующему CONTINUITY_PROTOCOL §4; A/B/C/D активен: полные ENTRYPOINT/RULES/ROLES, четыре индекса (94/51/44/68 на исходном HEAD; проверить актуальные маркеры), свой STATE, детали задачи и полные применимые процедуры. При F читать полный CT и архивный протокол. Проверять HEAD повторно, отдельные game/base/candidate, ссылки и доказательства. Следующий шаг §7. Checkpoint/EMERGENCY HANDOFF/recovery по §§3,5,12–13. Не повторять неизвестную операцию. Не считать статический аудит CT PASS.

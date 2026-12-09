@@ -1,11 +1,11 @@
 # Beardnhorde — Resource Index
 
-Version: 3.7 (ADM-017 E checkpoint) | 09.12.2026 | Владелец: координатор. INDEX_END_LINE=51.
+Version: 3.8 (ADM-017 activation) | 09.12.2026 | Владелец: координатор. INDEX_END_LINE=51.
 <!-- BOOTSTRAP INDEX BEGIN -->
 
 ## Навигация и канонические источники
 
-GitHub main — опубликованный код и документы ([репозиторий](https://github.com/Vskurilov/goblin-survivors)); Drive — уникальные внешние артефакты. Project Files — статическое зеркало; чат/Library не доказывают общий доступ. Полный каталог и метаданные ниже. До согласованной активации ADM-017 действует прежний объём чтения.
+GitHub main — опубликованный код и документы ([репозиторий](https://github.com/Vskurilov/goblin-survivors)); Drive — уникальные внешние артефакты. Project Files — статическое зеркало; чат/Library не доказывают общий доступ. Полный каталог и метаданные ниже. A/B/C/D и порядок регистрации §6 архивного протокола активны с решения руководителя 09.12.2026 (TASKS/DEV_LOG).
 
 ## Google Drive roots
 
