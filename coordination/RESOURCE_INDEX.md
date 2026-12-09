@@ -1,6 +1,6 @@
 # Beardnhorde — Resource Index
 
-Version: 3.6 (ADM-017 D checkpoint) | 09.12.2026 | Владелец: координатор. INDEX_END_LINE=51.
+Version: 3.7 (ADM-017 E checkpoint) | 09.12.2026 | Владелец: координатор. INDEX_END_LINE=51.
 <!-- BOOTSTRAP INDEX BEGIN -->
 
 ## Навигация и канонические источники
@@ -272,6 +272,10 @@ Current metadata rechecked on 08.12 for all five package files. Previous byte-le
 ## ADM-017 D — NO ARCHIVE ARTIFACTS
 
 09.12.2026, HEAD `6e4bd307a9471f77ae16e6b6a08e08657027b66d`: D.1—D.7 — документарные шаблоны, примеры, QA-методика (по явному поручению руководителя), административные записи. [Совокупный GitHub diff](https://github.com/Vskurilov/goblin-survivors/compare/409d9674048d8c952164078eeabcfc8b2d7b1c61...6e4bd307a9471f77ae16e6b6a08e08657027b66d) подтверждает 15 Markdown-путей; новых уникальных внешних raw/binary материалов в этой работе не создавалось. Координатор подтверждает NO ARCHIVE ARTIFACTS в данном scope по §11; канон GitHub, TASKS/DEV_LOG, новые ARC/RES/пустые ZIP не создаются. Это не инвентаризация Drive/локального ПК, не технический/CT PASS и не архивное закрытие ADM-015 или иных этапов.
+
+## ADM-017 E — NO ARCHIVE ARTIFACTS
+
+09.12.2026, HEAD `56ef302b2577a2e0fddd469b6b41e93f1aab433c`: канонический PROJECT_ENTRYPOINT v3.0 и точное зеркало Project Files, 7069 bytes, SHA-256 `43dda703bd8f6ea4594ddb8d169fa627543c2633e648a506d809f96e621885d6`, Git blob `4516f1f3f9c2ad6a177357f01b00dc2b4d38f03d`. Ручная замена руководителем подтверждена фактическим списком Project Files и проверкой bytes. Только Markdown и идентичная копия, новых уникальных внешних материалов нет; координатор подтверждает NO ARCHIVE ARTIFACTS в документарном scope. Новые ARC/RES/пустые ZIP не создаются; Drive не перепроверялся. Активация и CT — отдельные условия, см. TASKS/DEV_LOG.
 
 ## Inventory checkpoint and revision basis
 
