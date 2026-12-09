@@ -1,12 +1,12 @@
 # План тестирования
 
-Версия 1.1 | 09.12.2026 | Владелец: QA. Основание: ADM-017 / C.2, CO-24, [QA_RULES v1.1](QA_RULES.md), [PROJECT_RULES v2.0](../coordination/PROJECT_RULES.md), [ROLES v2.0](../coordination/ROLES.md). [Историческая редакция v1.0](https://github.com/Vskurilov/goblin-survivors/blob/800d6d7c0d642294c92c0c3591ee8192fbf9067d/qa/TEST_PLAN.md).
+Версия 1.2 | 09.12.2026 | Владелец: QA. ADM-017 D.6; редактура по прямому поручению руководителя. [v1.1](https://github.com/Vskurilov/goblin-survivors/blob/78661e963a102521ccaa78d8d19cbaee229626ce/qa/TEST_PLAN.md). [Историческая v1.0](https://github.com/Vskurilov/goblin-survivors/blob/800d6d7c0d642294c92c0c3591ee8192fbf9067d/qa/TEST_PLAN.md).
 
-Методика, не отчёт о выполненных тестах и не новый критерий приёмки. Обязательные контракты, критерии, допуски и scope определяются [TASKS](../coordination/TASKS.md), решениями [DEV_LOG](../coordination/DEV_LOG.md) и согласованным handoff. Изменение критериев требует решения руководителя.
+Методика, не отчёт и не новый критерий приёмки. Обязательные контракты, критерии, допуски и scope — TASKS, решения DEV_LOG и согласованный handoff. Изменения утверждает руководитель.
 
 ## Перед проверкой
 
-Выполнить BOOTSTRAP по QA_RULES и [CONTINUITY_PROTOCOL v1.7](../coordination/CONTINUITY_PROTOCOL.md) §4; до согласованной активации ADM-017 прежний обязательный объём чтения сохраняется. Зафиксировать Task ID, scope/non-scope, критерии и ожидаемое evidence; определить матрицу применимых проверок до запуска. Сверить административный HEAD, опубликованный game SHA, base SHA, точный candidate ID/SHA и для внешнего кандидата source/patch/archive SHA-256, применимые Debug/Release DLL SHA-256, локальные изменения или недоступность checkout. Проверить handoff, diff, сборку, Godot, ресурсы, сценарий, seed, частоту физики, окружение, параметры и режимы. Выделить затронутые контракты Horde, Shots, native core, эффекты, Spawner, игрок, ресурсы и stress_test. Не считать внешний кандидат интегрированным в main.
+BOOTSTRAP по QA_RULES. До запуска: Task ID, scope/non-scope, критерии, ожидаемое evidence и матрица применимых проверок. Идентификаторы и provenance по REPORT_TEMPLATE; сверить handoff/diff, сборку, Godot, ресурсы, сценарий, seed, частоту физики, окружение, параметры и режимы. Выделить затронутые контракты Horde, Shots, native core, эффекты, Spawner, игрок, ресурсы, stress_test. Не считать внешний кандидат интегрированным в main.
 
 ## Уровни
 
@@ -20,9 +20,7 @@
 | Нагрузочный | Согласованные stress-сценарии, сопоставимый baseline, фактическое число объектов, среднее/p99/max, массовая смерть |
 | Плейтест | Читаемость, сохранение механик, столпы геймдизайна при затронутом поведении |
 
-Каталог: [REGRESSION.md](REGRESSION.md). Для каждого применимого теста указать ID, проверяемый контракт, ожидаемое и фактическое, точную версию, параметры/seed, исполнителя, run ID, окружение, режим и ссылку на raw evidence. Разделять static/offline/synthetic/replay, собственный и чужой runtime, проверку архивной целостности и вывод. Неприменимое — N/A с причиной; невыполненное — NOT RUN; недоступное обязательное — BLOCKED. Не выдавать чтение CSV за самостоятельный прогон.
-
-Правило 8 PROJECT_RULES: новые/изменённые автоматические тесты и проверки критических контрактов по согласованному плану — positive/negative/restored, с ожидаемым целевым отказом и доказанным восстановлением. Мутации только в изоляции; неизменённые тесты могут использовать прежнее точное evidence чувствительности при доказанной применимости, при сомнении повторить. Не ослаблять действующие критерии C8.1b. При оптимизации A/B, native/fallback и согласованные допуски; строгие сравнения не подменять фильтрацией или новым допуском.
+Каталог — REGRESSION; каждый применимый тест фиксировать по REPORT_TEMPLATE. Чувствительность — правило 8 и QA_RULES; строгие сравнения не подменять фильтрацией или новым допуском. При оптимизации A/B, native/fallback и согласованные допуски.
 
 ## Производительность
 
@@ -32,14 +30,10 @@
 
 ## Текущая навигация: C8.1b
 
-Применять DEC-013/016 в [TASKS](../coordination/TASKS.md), текущий [QA_STATE](QA_STATE.md) и [RH-A-003](reports/C8.1/QA-C8.1b-RH-A-003.md) §§5–6. До действия сверить fresh HEAD. Прежняя «Первая проверка: QA-C8.1AB» — историческая (ссылка на v1.0 выше), не активное поручение. Сохраняются её инженерные требования: profiling on/off, native/fallback, окна/метрики, requested vs actual для снарядов, synthetic load отдельно от обычного arrows=0 (не доказательство бага), строгая parity и чувствительность в согласованном scope.
+Точные ограничения, следующий шаг и gates — QA_STATE, TASKS (DEC-013/016) и RH-A-003 §§5–6. Прежняя «Первая проверка: QA-C8.1AB» — историческая (v1.0), не поручение. Сохраняются её инженерные требования: profiling on/off, native/fallback, окна/метрики, requested vs actual для снарядов, synthetic load отдельно от обычного arrows=0 (не доказательство бага), строгая parity и чувствительность в согласованном scope.
 
-Ближайшая проверка — независимое review проекта DEV-C8.1b-RH-A-R14R15-PLAN после handoff Developer, только проектирование. Оценить два контракта, file/format scope, compatibility/fail-closed, риски, откат, тест-матрицу positive/negative/restored и обоснование применимости прежнего evidence/минимального runtime. R14: producer-backed counts, denominators, applicability, window coverage. R15: versioned trace contract, проверяемые canonical bytes/provenance либо явно ограниченный проверяемый слой с fail-closed для неподтверждённых claims; byte-exact strict comparator не ослаблять. Это review, не разрешение реализации, новых runtime, интеграции или defer.
-
-S09.6 функционально достаточен по DEC-016 только для exact frozen 02.4x с driver variance; RH-A-003 BLOCKED, raw BLOCKED_OR_FAILED и Developer PASS_WITH_ENVIRONMENT_VARIANCE остаются. Не назначать повтор только ради variance; применимость к новому кандидату оценить по правилу 8. TI1 targeted PASS не закрывает R14/R15 и не Performance PASS. R14/R15 PARTIAL, S03/04/05/08 PARTIAL, R05/RH-B отдельно, DEBT-QA-003 / FAIL_STRICT сохраняются. Historical 02.4e substitution, Release/natural-spawner и точная Performance boundary требуют отдельного решения. До утверждения последней прежний QA-C8.1b-FINAL критерий действует; Performance BLOCKED. Не изменять frozen Runner/TI1, исходные архивы или игру; не запускать широкие повторные проверки без обоснованного затронутого критерия и согласованного scope. C8.1b не принят.
+Для design-only review DEV-C8.1b-RH-A-R14R15-PLAN после handoff: два контракта, file/format scope, compatibility/fail-closed, риски, откат, positive/negative/restored, применимость прежнего evidence/минимального runtime. R14 — producer-backed counts/denominators/applicability/window coverage. R15 — versioned trace contract, canonical bytes/provenance либо явно ограниченный проверяемый слой с fail-closed для неподтверждённых claims; byte-exact strict comparator не ослаблять. Не разрешает реализацию, runtime, интеграцию или defer. DEC-016 не отменяет прежний QA-FINAL критерий до утверждения точной Performance boundary; не назначать повтор только ради variance и не запускать широкий QA без обоснованного затронутого критерия/согласованного scope. Frozen Runner/TI1 не изменять.
 
 ## Условия выхода и передача
 
-Все обязательные критерии оценить; отсутствие обязательного evidence не PASS. При FAIL/BLOCKED перечислить нарушения, непроверенные зоны и необходимые исправления/данные; при PASS WITH RISKS — остаточный риск, последствия и предлагаемые действия. Verdict по QA_RULES, отчёт по [REPORT_TEMPLATE](REPORT_TEMPLATE.md); публикация/commit/diff/blob/readback и checkpoint по QA_RULES и CONTINUITY_PROTOCOL. Уникальные QA evidence сохранять по [MILESTONE_ARCHIVE_PROTOCOL v1.4](../coordination/MILESTONE_ARCHIVE_PROTOCOL.md), архивный статус отдельно от технического verdict. [CONTINUITY_ACCEPTANCE_TEST v1.6](../coordination/CONTINUITY_ACCEPTANCE_TEST.md) — отдельное административное испытание; эта редакция не подтверждает CT.
-
-Независимый QA точного кандидата до решения об интеграции; после интеграции — итоговый diff и необходимые регрессии по правилу 10. При изменении проверенного кандидата QA определяет повторные проверки. Окончательная приёмка — руководитель. Новый runtime и CT этой редакцией не выполнялись.
+Все обязательные критерии оценить; отсутствие обязательного evidence не PASS. При FAIL/BLOCKED — нарушения, непроверенные зоны и нужные исправления/данные; при PASS WITH RISKS — остаточный риск, последствия и действия. Verdict, публикация, независимость, регрессии после интеграции и архивирование — QA_RULES, REPORT_TEMPLATE. CT — отдельное административное испытание. Новые runtime/CT не выполнялись.
