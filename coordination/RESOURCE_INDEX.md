@@ -1,6 +1,6 @@
 # Beardnhorde — Resource Index
 
-Version: 3.9 (ADM-017 F coordinator) | 09.12.2026 | Владелец: координатор. INDEX_END_LINE=51.
+Version: 3.10 (ADM-017 closure) | 09.12.2026 | Владелец: координатор. INDEX_END_LINE=51.
 <!-- BOOTSTRAP INDEX BEGIN -->
 
 ## Навигация и канонические источники
@@ -280,6 +280,10 @@ Current metadata rechecked on 08.12 for all five package files. Previous byte-le
 ## ADM-017 F — координатор: NO ARCHIVE ARTIFACTS
 
 09.12.2026; Task ADM-017/F, роль координатор, pre-registration HEAD `6d89818d863bd26020d141ead5b42b3e416c1f13`, game/base `bbe494e7ba127b560aba87d233551e53f1ab78de`. Candidate frozen DRAFT-02.4x-RH-A-S09-RESTORE-E2E (external, NOT INTEGRATED), TI1 отдельно, точные хеши в [финальном STATE](https://github.com/Vskurilov/goblin-survivors/blob/6d89818d863bd26020d141ead5b42b3e416c1f13/coordination/COORDINATOR_STATE.md). Owner обоснование §9 STATE и дополнение второго чистого чата: новых уникальных raw/binary/repro файлов, патчей, сборок, логов, ZIP и Drive upload нет; только GitHub Markdown и ссылки, существующие ресурсы использованы как канонические источники сверки, не новый пакет. [Совокупный Git diff](https://github.com/Vskurilov/goblin-survivors/compare/a7aa68713c8a1d51d3d608aabda7b9256cf509ee...6d89818d863bd26020d141ead5b42b3e416c1f13) — 3 коммита, только COORDINATOR_STATE. Второй чат сообщил 0 повторных записей/загрузок, RES-019 ID/parent/MIME/size/metadata SHA-256 match; первый 4/4 metadata checks RES-019/020/021/025. Не новая инвентаризация Drive, rehash или технический QA. Координатор проверил обоснование, scope и опубликованные checkpoints и подтверждает NO ARCHIVE ARTIFACTS для роли по MA §§6/11; новая запись ARC/manifest/папка/ZIP не требуется. TASKS — прогресс F, DEV_LOG — значимый итог CT. Другие роли F и ADM-015 отдельно, не общий archive PASS. Исторические ARC/RES без изменений.
+
+## ADM-017 — закрытие: архивная граница
+
+09.12.2026, pre-write HEAD `b2b8c1d186af0c76604a7a7910d918381e2bd951`. Руководитель принял ADM-017 полностью, TASKS/DEV_LOG содержат решение с принятием остаточного риска. A—E документарные пакеты и F координатор — прежние зарегистрированные NO ARCHIVE ARTIFACTS в соответствующем scope. Закрытие — только GitHub Markdown, новых уникальных внешних оригиналов нет; NO ARCHIVE ARTIFACTS для административного closeout подтверждено. F Developer/QA/Designer NOT RUN; не объявлять их archive PASS или NO ARCHIVE ARTIFACTS и не присваивать общий архивный PASS всех ролей. Новых ARC/RES/пустых архивов не создаётся. Drive/исторические ARC/RES и открытые обязательства не менялись; ADM-015 отдельно.
 
 ## Inventory checkpoint and revision basis
 
