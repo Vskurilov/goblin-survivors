@@ -1,14 +1,14 @@
 # COORDINATOR_STATE — рабочее состояние координатора
 
-**Checkpoint:** 2026-12-09 (+03:00; точное время checkpoint не фиксировано) — ADM-017 D.7.
+**Checkpoint:** 2026-12-09 (+03:00; точное время checkpoint не фиксировано) — ADM-017 E.1.
 **Владелец:** координатор; `coordination/COORDINATOR_STATE.md`.
-**Pre-write main HEAD:** `6e4bd307a9471f77ae16e6b6a08e08657027b66d`.
+**Pre-write main HEAD:** `2254fd8393803f7df33031307b591430d8ddae0e`.
 **Game/base SHA:** `bbe494e7ba127b560aba87d233551e53f1ab78de`. Внешние 02.4x/TI1 не интегрированы; локальный checkout и новый runtime NOT RUN. Внешняя identity — owner STATE и RH-A-003.
-**Предыдущий STATE:** [D.5–D.6](https://github.com/Vskurilov/goblin-survivors/blob/6e4bd307a9471f77ae16e6b6a08e08657027b66d/coordination/COORDINATOR_STATE.md), blob `0488fe25107bb581bd47c0c11dd794c062856c99`; прежняя историческая карта — §10. Commit/blob текущего STATE — после публикации.
+**Предыдущий STATE:** [D.7](https://github.com/Vskurilov/goblin-survivors/blob/2254fd8393803f7df33031307b591430d8ddae0e/coordination/COORDINATOR_STATE.md), blob `bb39df56a8860dea4ac7929ec2649d0dd9026512`; прежняя историческая карта — §10. Commit/blob текущего STATE — после публикации.
 
 ## 1. Текущая позиция
 
-ADM-017 IN PROGRESS, CO-01—30 утверждены; A и B.1–B.3 выполнены. C.1–C.4 проверены; D.1–D.7 COMPLETED (documentary); далее E. CT NOT RUN; ADM-016 CLOSED/ACCEPTED, ADM-015 IN PROGRESS. Канон — TASKS / DEV_LOG / RESOURCE_INDEX.
+ADM-017 IN PROGRESS, CO-01—30 утверждены; A и B.1–B.3 выполнены. C.1–C.4 проверены; D COMPLETED (documentary); E.1 канон и точный файл, E.2 зеркало/активация PENDING. CT NOT RUN; ADM-016 CLOSED/ACCEPTED, ADM-015 IN PROGRESS. Канон — TASKS / DEV_LOG / RESOURCE_INDEX.
 
 Техническая позиция: C8.1a и QA-RELEASE-001 приняты PASS WITH RISKS (не C8.1b). RH-A-003 — независимый [BLOCKED](../qa/reports/C8.1/QA-C8.1b-RH-A-003.md); RH-A OPEN. S09.6 functional PASS WITH RISKS, raw BLOCKED_OR_FAILED при driver variance, Developer PASS_WITH_ENVIRONMENT_VARIANCE; DEC-016 принимает только функциональную достаточность exact frozen 02.4x, не strict/Performance PASS. TI1 targeted PASS, не замена Runner. QA-C8.1b-FINAL PARTIAL/PENDING/BLOCKED, DEV-C8.1b OPEN/NOT ACCEPTED; интеграция NOT DONE. Ранее RES-014 scoped PASS WITH RISKS (fixed-density DEBUG five-minute), не natural-spawner/Release/Performance. История FAIL/FAIL_STRICT неизменна.
 
@@ -19,7 +19,7 @@ ADM-017 IN PROGRESS, CO-01—30 утверждены; A и B.1–B.3 выпол�
 | DEV-C8.1b-RH-A-R14R15-PLAN | Developer: AUTHORIZED DESIGN ONLY / NOT RUN, два контракта, минимальный план/откат, test matrix; QA independent review; руководитель отдельно утверждает реализацию |
 | DEBT-RUNNER-R14/R15, QA-C8.1b-PERF | Developer + QA + руководитель: R14/R15 PARTIAL; точная Performance boundary ещё не утверждена |
 | QA-C8.1b-FINAL / DEV-C8.1b | QA / Developer / руководитель: полный QA по действующим критериям, затем отдельное решение об интеграции и приёмке |
-| ADM-017 | Координатор + владельцы: D завершён (документарно); E entrypoint/зеркало, F CT, G приёмка |
+| ADM-017 | Координатор + владельцы: D завершён; E.1 канон, E.2 зеркало/активация, F CT, G приёмка |
 | ADM-015 | Геймдизайнер + руководитель + координатор: owner STATE отсутствует (404 на pre-write HEAD), CT и round-trip NOT RUN; отдельные критерии, READY не присвоен |
 | DOC-001 / BACKUP-001 | Координатор + Developer/руководитель: DOC частично выполнена; полный проверяемый бэкап перед gameplay, restore NOT RUN |
 
@@ -40,13 +40,13 @@ Developer design-only handoff → QA independent review (test matrix и Performa
 ## 6. Открытые риски и административные вопросы
 
 - DEBT-QA-003 OPEN / FAIL_STRICT; R05 deferred RH-B; R14/R15 и S03/S04/S05/S08 PARTIAL, Performance BLOCKED, Release нового кандидата NOT RUN. QA-NATIVE-001, QA-LIFECYCLE-001, PERF-C8.1a OPEN. Main.tscn test configuration (goblin/max_health) требует решения перед gameplay; arrows=0 без соответствующих врагов не дефект. RAMP 2000/3000 — TASKS.
-- D.7: документарная проверка PASS; 3 коммита/15 путей, шаблоны 58 разделов, CT 9/9, RT 9/9, QA rows 4/7/12/2 сохранены, 26 Markdown-целей ссылок доступны. QA прогноз 109261 (ядро 67253 + профиль 42008); Developer +958 к ориентиру, Designer +74,7%. D.5–D.6 — делегированная редактура, не новый QA verdict. Детали DEV_LOG.
-- E: ENTRYPOINT v2.6 устарел, доступный PROJECT_ENTRYPOINT.txt — указатель, не перепроверенное зеркало. Полный построчный BOOTSTRAP-аудит PARTIAL; сверены закреплённые версии, изменённые источники, ключевые критерии и прежние STATE. Runtime, Drive rehash и CT NOT RUN; локальный checkout UNKNOWN.
+- D.7 PASS (документарно): 58 разделов, CT/RT 9/9, QA rows 4/7/12/2, 26 целей ссылок. D.5–D.6 — делегированная редактура, не QA verdict. E.1 ядро 67872, QA 109880 (прогноз); Developer +958 к ориентиру, Designer +74,7%. Детали DEV_LOG.
+- E: ENTRYPOINT 3.0, 4623 символа, 7069 B, SHA-256 `43dda703bd8f6ea4594ddb8d169fa627543c2633e648a506d809f96e621885d6`. Подготовленный файл совпадает с Git blob; фактическое зеркало PENDING. PROJECT_ENTRYPOINT.txt — указатель. BOOTSTRAP-аудит PARTIAL; runtime, Drive rehash и CT NOT RUN; локальный checkout UNKNOWN.
 - ADM-010/011/012 CLOSED; ADM-013 CLOSED PASS WITH RISKS 04.12 (координатор PASS; QA/Developer PASS WITH RISKS, три исторических round-trip; incident details NOT CAPTURED); ADM-016 CLOSED/ACCEPTED 08.12 (12/12, 125 пунктов, SY-01—09 PASS; прежнее зеркало 16579 B / SHA-256 в прежнем §1). Не переоткрывать.
 
 ## 7. Точный следующий шаг
 
-**E:** подготовить компактный стабильный PROJECT_ENTRYPOINT по CO-01/09 и правилу 29, без динамических статусов; сверить роли, все уровни A/B/C/D и переходные условия, точные границы индексов и ссылки. Опубликовать только согласованное, проверить commit/diff/blob/readback, предоставить точный файл зеркала и SHA-256 руководителю для ручной замены. Новый режим — только после подтверждения согласованной синхронизации и зеркала; затем F реальные CT, G явная приёмка. До активации прежнее чтение/регистрация; ADM-017 не закрыта.
+**E.2:** руководитель заменяет старое статическое зеркало (PROJECT_ENTRYPOINT.txt — указатель) точным PROJECT_ENTRYPOINT.md v3.0; координатор сверяет фактические bytes/версию/blob/SHA-256 с закреплённым GitHub. Только после подтверждения синхронизации и решения руководителя зарегистрировать активацию в TASKS/DEV_LOG. Далее F реальные CT, G явная приёмка. До активации прежнее чтение/регистрация; ADM-017 не закрыта.
 
 **Технически:** передать Developer DEV-C8.1b-RH-A-R14R15-PLAN (DEC-016, только контракты/план) → QA review → руководитель отдельно утверждает реализацию и точную Performance boundary.
 
@@ -73,7 +73,7 @@ C.1–C.4 и D NO ARCHIVE ARTIFACTS в документарном scope: owner �
 
 ## 10. Источники и историческая навигация
 
-PROJECT_RULES 2.0, ROLES 2.0, CP 1.7, CT 1.6, MA 1.4, ENTRYPOINT 2.6; TASKS/RESOURCE_INDEX/DEV_LOG — свежие редакции. [Developer STATE](../plans/DEVELOPER_STATE.md), [QA STATE](../qa/QA_STATE.md), [RH-A-003](../qa/reports/C8.1/QA-C8.1b-RH-A-003.md). [Прежний STATE B.3](https://github.com/Vskurilov/goblin-survivors/blob/82cfdc5b922af684f90c844e765b584920e3b387/coordination/COORDINATOR_STATE.md): §§1–6 техфакты/решения, §9 архивы, §10 полная историческая карта (включая [до CS](https://github.com/Vskurilov/goblin-survivors/blob/cf0b6b924dafec3a031cdd9625dd054ad38c51ce/coordination/COORDINATOR_STATE.md), blob `b3d6a840b6a244e4a7c1f1174534e0882bb702e2`), §11 прежний маршрут. Старые номера § читать только на pinned SHA; DEV_LOG append-only. Не удалять единственные доказательства.
+PROJECT_RULES 2.0, ROLES 2.0, CP 1.7, CT 1.6, MA 1.4, ENTRYPOINT 3.0; TASKS/RESOURCE_INDEX/DEV_LOG — свежие редакции. [Developer STATE](../plans/DEVELOPER_STATE.md), [QA STATE](../qa/QA_STATE.md), [RH-A-003](../qa/reports/C8.1/QA-C8.1b-RH-A-003.md). [Прежний STATE B.3](https://github.com/Vskurilov/goblin-survivors/blob/82cfdc5b922af684f90c844e765b584920e3b387/coordination/COORDINATOR_STATE.md): §§1–6 техфакты/решения, §9 архивы, §10 полная историческая карта (включая [до CS](https://github.com/Vskurilov/goblin-survivors/blob/cf0b6b924dafec3a031cdd9625dd054ad38c51ce/coordination/COORDINATOR_STATE.md), blob `b3d6a840b6a244e4a7c1f1174534e0882bb702e2`), §11 прежний маршрут. Старые номера § читать только на pinned SHA; DEV_LOG append-only. Не удалять единственные доказательства.
 
 ## 11. BOOTSTRAP для следующего чата
 
