@@ -1,6 +1,6 @@
 # Beardnhorde — Resource Index
 
-Version: 3.5 (ADM-017 C checkpoint) | 08.12.2026 | Владелец: координатор. INDEX_END_LINE=51.
+Version: 3.6 (ADM-017 D checkpoint) | 09.12.2026 | Владелец: координатор. INDEX_END_LINE=51.
 <!-- BOOTSTRAP INDEX BEGIN -->
 
 ## Навигация и канонические источники
@@ -268,6 +268,10 @@ Current metadata rechecked on 08.12 for all five package files. Previous byte-le
 ## ADM-017 C — документарное сохранение без внешних артефактов
 
 09.12.2026, проверенный HEAD `82cfdc5b922af684f90c844e765b584920e3b387`: C.1 Developer, C.2 QA, C.3 Designer — owner обоснования отсутствия новых уникальных внешних raw/binary материалов; [фактический GitHub diff](https://github.com/Vskurilov/goblin-survivors/compare/112db9cf6e2d8112bd9c220c9d735e29a4ab7c15...82cfdc5b922af684f90c844e765b584920e3b387) подтверждает только согласованные Markdown-документы. C.4 — собственный Markdown STATE и записи координатора. Координатор подтверждает NO ARCHIVE ARTIFACTS для этих документарных пакетов по §11 архивного протокола; канон GitHub, новые ARC/RES и пустые архивы не создаются. Связанные TASKS/DEV_LOG зарегистрированы; это не подтверждение отсутствия произвольных локальных файлов или новая инвентаризация Drive, не архивный/технический PASS других этапов или ADM-015. Исторические ARC/RES и открытые обязательства без изменений.
+
+## ADM-017 D — NO ARCHIVE ARTIFACTS
+
+09.12.2026, HEAD `6e4bd307a9471f77ae16e6b6a08e08657027b66d`: D.1—D.7 — документарные шаблоны, примеры, QA-методика (по явному поручению руководителя), административные записи. [Совокупный GitHub diff](https://github.com/Vskurilov/goblin-survivors/compare/409d9674048d8c952164078eeabcfc8b2d7b1c61...6e4bd307a9471f77ae16e6b6a08e08657027b66d) подтверждает 15 Markdown-путей; новых уникальных внешних raw/binary материалов в этой работе не создавалось. Координатор подтверждает NO ARCHIVE ARTIFACTS в данном scope по §11; канон GitHub, TASKS/DEV_LOG, новые ARC/RES/пустые ZIP не создаются. Это не инвентаризация Drive/локального ПК, не технический/CT PASS и не архивное закрытие ADM-015 или иных этапов.
 
 ## Inventory checkpoint and revision basis
 
