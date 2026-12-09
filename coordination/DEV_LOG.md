@@ -1,6 +1,6 @@
 # Beard ’n’ Horde — журнал разработки и решений
 
-Версия 1.28 | 08.12.2026 | Владелец: координатор. INDEX_END_LINE=44.
+Версия 1.29 | 09.12.2026 | Владелец: координатор. INDEX_END_LINE=44.
 <!-- BOOTSTRAP INDEX BEGIN -->
 
 ## BOOTSTRAP INDEX — актуальные решения
@@ -1084,3 +1084,20 @@ B.1: [исходные правила v1.9](https://github.com/Vskurilov/goblin-
 Исходный HEAD `82cfdc5b922af684f90c844e765b584920e3b387`; B.3 112db9c. C.1–C.3: владельцы опубликовали [семь коммитов, восемь файлов](https://github.com/Vskurilov/goblin-survivors/compare/112db9cf6e2d8112bd9c220c9d735e29a4ab7c15...82cfdc5b922af684f90c844e765b584920e3b387), координатор сверил commit chain, blob/readback, разрешённые пути и ключевые требования. Developer 51078→30958 (+958 к верхнему ориентиру), QA_STATE 40876→24995, весь QA-профиль 56464→49457, дизайнерские инструкции 6292→10990 (+74,7%). C.4: собственный STATE 18671→9870 символов, предыдущий текст закреплён. Документарная проверка публикации PASS, C.1/C.3 PASS WITH RISKS по объёмам; C.2 ключевые критерии сохранены, обязательный остаток D — согласовать условность обновления README в QA_RULES/REPORT_TEMPLATE по решению о крупных этапах, RT-01—09 предложения QA, проверить дублирование (прогноз QA 116697, выше 110 тыс.). DESIGNER_STATE 404, ADM-015 отдельно. Полная проверка всех ссылок не завершена; 49 проверенных внутренних якорей PASS. C.1—C.4 NO ARCHIVE ARTIFACTS в документарном scope (owner обоснования, Markdown в GitHub; без новых внешних raw/binary), регистрация RESOURCE_INDEX/DEV_LOG. Далее D, E, F, G; до согласованной активации прежнее чтение/регистрация. CT NOT RUN, технические критерии, DEC-016, ADM-016, Drive/игра неизменны. ADM-017 не закрыта.
 
 Ссылки на коммиты: C.3 `4127084307107888d1801937238e7281883a8407`; C.1 `6d1977e262fcca28ce66e371b55ff68472e0a527`; QA `65b39ed63ad97309a69f012c906dc997d77c582d`, `6bc0c84a4f546405a2010b893ebd93f3db933a17`, `800d6d7c0d642294c92c0c3591ee8192fbf9067d`, `4ad25e8ad53aa09ef6b2d348cc219feb293099a1`, `82cfdc5b922af684f90c844e765b584920e3b387`. Все восемь заявленных blobs совпали при независимом readback, diff +350/-442, 7 ahead/0 behind; старые Developer/QA STATE pinned и blobs совпали (исторические SHA-256 доступны в прежних текстах); таблицы verdict, 7 уровней TEST_PLAN, REG-001—012 сохранены дословно, DEC-013/016 и ключевые статусы сверены. Не заявлять полную проверку внешних ссылок/байтов. Полный BOOTSTRAP-аудит PARTIAL; доступный PROJECT_ENTRYPOINT.txt — указатель, не перепроверенное зеркало v2.6. Старые технические verdict и критерии неизменны; локальный ПК и Drive не проверялись заново. C.4 — compact snapshot, историческая навигация в pinned B.3 STATE. Фактический commit/diff/blob/readback после публикации.
+
+## 09.12.2026 — ADM-017 D.1—D.4: шаблоны и примеры
+
+Исходный HEAD `409d9674048d8c952164078eeabcfc8b2d7b1c61`. Руководитель поручил продолжить D («делай») после предложенного пакета D.1—D.7 и рекомендации RT-01—09. Интерпретация: выполнение согласованного CO-25 и передача QA-владельцу RT-01—09 в документарном scope, не новое изменение технических критериев или полномочий. D.1—D.4: 4 STATE-шаблона, EMERGENCY_HANDOFF_TEMPLATE, MILESTONE_ARCHIVE_MANIFEST_TEMPLATE и CONTINUITY_EXAMPLES обновлены; CT-промпты §§4–5 уже унифицированы в B.3, критерии CT не менялись. D.5—D.6: QA-owner должен синхронизировать REPORT_TEMPLATE по RT-01—09, QA_RULES и README policy, сократить процедурное дублирование в профильных инструкциях без изменения критериев или QA_STATE. D.7 — проверка после owner-публикации; до неё D IN PROGRESS, E не начинать. Прежний BOOTSTRAP и регистрация сохраняются, новые CT NOT RUN.
+
+STATE templates: сохранены все исходные номера разделов и ролевые ограничения; отдельные pre-write HEAD/game/base/candidate, previous STATE commit/blob, фактический commit/blob/diff/readback после записи, исторические ссылки, owner archive status и compactness. Emergency: entrypoint первым, HEAD до чтения на pinned SHA, четыре роли, таблица прерванных операций, CT отдельно. Manifest: revision/supersedes, creator/executor/owner/reviewer, IDs/parent, sizes/unique counts, source/uploaded SHA-256, CRC/internal sums/inventory, независимая регистрация и отдельные статусы. Examples: три исторических и новый условный дизайнерский, три условных recovery-сценария; не доказательство CT. Исторические версии сохранены на исходном SHA. Шаблоны выросли по объёму из-за обязательных полей; они не входят в обычный обязательный пакет чтения, заполненные STATE должны оставаться компактными.
+
+Кандидат blobs:
+- coordination/templates/COORDINATOR_STATE_TEMPLATE.md `8b025caa776cce035ee6d3282b774abbb673dde8`
+- coordination/templates/DEVELOPER_STATE_TEMPLATE.md `853a50bdd5034d4143e443cdee9b4563b15ae8e8`
+- coordination/templates/QA_STATE_TEMPLATE.md `7e20849241e496f6bf95f75f4dc97ce497524eff`
+- coordination/templates/DESIGNER_STATE_TEMPLATE.md `9beb0ac48e3e029419cd682f6d0b8edc570f5f03`
+- coordination/templates/EMERGENCY_HANDOFF_TEMPLATE.md `660ab478ae450cbe877da264f97ff1b236f189d3`
+- coordination/templates/MILESTONE_ARCHIVE_MANIFEST_TEMPLATE.md `43db185875b54772a7f44b302c9efdd81509621b`
+- coordination/CONTINUITY_EXAMPLES.md `124610875921eaa02f770a5d5b1b35ee77d208dd`
+
+Только документы coordination/; новых уникальных внешних материалов нет, итоговый NO ARCHIVE ARTIFACTS всего D регистрировать после owner-пакета и проверки. Новых операций Drive, игры, чужих STATE/отчётов, эксплуатационных CT нет. ADM-016 закрыта; DEC-016 и технические gates без изменений. Полный BOOTSTRAP-аудит PARTIAL; прочитаны редактируемые шаблоны/примеры и применимые разделы регламентов, не выполнено полное чтение всех обязательных источников заново. Фактический commit/diff/blob/readback сообщается после публикации.

@@ -1,14 +1,14 @@
 # COORDINATOR_STATE — рабочее состояние координатора
 
-**Checkpoint:** 2026-12-09 (+03:00; точное время checkpoint не фиксировано) — ADM-017 C.1–C.4.
+**Checkpoint:** 2026-12-09 (+03:00; точное время checkpoint не фиксировано) — ADM-017 D.1–D.4.
 **Владелец:** координатор; `coordination/COORDINATOR_STATE.md`.
-**Pre-write main HEAD:** `82cfdc5b922af684f90c844e765b584920e3b387`.
+**Pre-write main HEAD:** `409d9674048d8c952164078eeabcfc8b2d7b1c61`.
 **Game/base SHA:** `bbe494e7ba127b560aba87d233551e53f1ab78de`. Внешние 02.4x/TI1 не интегрированы; локальный checkout и новый runtime NOT RUN. Внешняя identity — owner STATE и RH-A-003.
-**Предыдущий STATE:** [точная редакция B.3](https://github.com/Vskurilov/goblin-survivors/blob/82cfdc5b922af684f90c844e765b584920e3b387/coordination/COORDINATOR_STATE.md), blob `1a23420aa2e2fbfce154df2442bb6ed06964d256`; [историческая карта до CS](https://github.com/Vskurilov/goblin-survivors/blob/82cfdc5b922af684f90c844e765b584920e3b387/coordination/COORDINATOR_STATE.md#10-источники-и-историческая-навигация). Commit/blob текущего STATE — после публикации.
+**Предыдущий STATE:** [C.4](https://github.com/Vskurilov/goblin-survivors/blob/409d9674048d8c952164078eeabcfc8b2d7b1c61/coordination/COORDINATOR_STATE.md), blob `a275adbf8386833f5c20e2b7b36ee7017f7be4e3`; прежняя историческая карта — §10. Commit/blob текущего STATE — после публикации.
 
 ## 1. Текущая позиция
 
-ADM-017 IN PROGRESS, CO-01—30 утверждены; A и B.1–B.3 выполнены. C.1–C.4 — §3/7. CT NOT RUN; ADM-016 CLOSED/ACCEPTED, ADM-015 IN PROGRESS. Канон — TASKS / DEV_LOG / RESOURCE_INDEX.
+ADM-017 IN PROGRESS, CO-01—30 утверждены; A и B.1–B.3 выполнены. C.1–C.4 проверены; D.1–D.4 — текущая контрольная точка. CT NOT RUN; ADM-016 CLOSED/ACCEPTED, ADM-015 IN PROGRESS. Канон — TASKS / DEV_LOG / RESOURCE_INDEX.
 
 Техническая позиция: C8.1a и QA-RELEASE-001 приняты PASS WITH RISKS (не C8.1b). RH-A-003 — независимый [BLOCKED](../qa/reports/C8.1/QA-C8.1b-RH-A-003.md); RH-A OPEN. S09.6 functional PASS WITH RISKS, raw BLOCKED_OR_FAILED при driver variance, Developer PASS_WITH_ENVIRONMENT_VARIANCE; DEC-016 принимает только функциональную достаточность exact frozen 02.4x, не strict/Performance PASS. TI1 targeted PASS, не замена Runner. QA-C8.1b-FINAL PARTIAL/PENDING/BLOCKED, DEV-C8.1b OPEN/NOT ACCEPTED; интеграция NOT DONE. Ранее RES-014 scoped PASS WITH RISKS (fixed-density DEBUG five-minute), не natural-spawner/Release/Performance. История FAIL/FAIL_STRICT неизменна.
 
@@ -19,7 +19,7 @@ ADM-017 IN PROGRESS, CO-01—30 утверждены; A и B.1–B.3 выпол�
 | DEV-C8.1b-RH-A-R14R15-PLAN | Developer: AUTHORIZED DESIGN ONLY / NOT RUN, два контракта, минимальный план/откат, test matrix; QA independent review; руководитель отдельно утверждает реализацию |
 | DEBT-RUNNER-R14/R15, QA-C8.1b-PERF | Developer + QA + руководитель: R14/R15 PARTIAL; точная Performance boundary ещё не утверждена |
 | QA-C8.1b-FINAL / DEV-C8.1b | QA / Developer / руководитель: полный QA по действующим критериям, затем отдельное решение об интеграции и приёмке |
-| ADM-017 | Координатор + владельцы: C review и STATE; далее D шаблоны/остаточные противоречия, E entrypoint/зеркало, F CT, G приёмка |
+| ADM-017 | Координатор + владельцы: D.1–D.4 шаблоны; D.5–D.7 QA-owner и итоговая проверка, E entrypoint/зеркало, F CT, G приёмка |
 | ADM-015 | Геймдизайнер + руководитель + координатор: owner STATE отсутствует (404 на pre-write HEAD), CT и round-trip NOT RUN; отдельные критерии, READY не присвоен |
 | DOC-001 / BACKUP-001 | Координатор + Developer/руководитель: DOC частично выполнена; полный проверяемый бэкап перед gameplay, restore NOT RUN |
 
@@ -40,13 +40,13 @@ Developer design-only handoff → QA independent review (test matrix и Performa
 ## 6. Открытые риски и административные вопросы
 
 - DEBT-QA-003 OPEN / FAIL_STRICT; R05 deferred RH-B; R14/R15 и S03/S04/S05/S08 PARTIAL, Performance BLOCKED, Release нового кандидата NOT RUN. QA-NATIVE-001, QA-LIFECYCLE-001, PERF-C8.1a OPEN. Main.tscn test configuration (goblin/max_health) требует решения перед gameplay; arrows=0 без соответствующих врагов не дефект. RAMP 2000/3000 — TASKS.
-- D: QA_RULES и REPORT_TEMPLATE противоречат политике README о крупных принятых этапах; QA-owner исправляет. RT-01—09 — предложения, не отдельное утверждение. QA 116697 символов с прогнозом ядра 67240, выше цели; Designer +74,7%, Developer +958 к ориентиру. Не терять требования; проверить дублирование.
+- D: QA_RULES и REPORT_TEMPLATE противоречат политике README о крупных принятых этапах; QA-owner исправляет. RT-01—09 — поручение руководителя продолжить D; без изменения критериев. QA 116697 символов с прогнозом ядра 67240, выше цели; Designer +74,7%, Developer +958 к ориентиру. Не терять требования; проверить дублирование.
 - E: ENTRYPOINT v2.6 устарел, доступный PROJECT_ENTRYPOINT.txt — указатель, не перепроверенное зеркало. Полный построчный BOOTSTRAP-аудит PARTIAL; сверены закреплённые версии, изменённые источники, ключевые критерии и прежние STATE. Runtime, Drive rehash и CT NOT RUN; локальный checkout UNKNOWN.
 - ADM-010/011/012 CLOSED; ADM-013 CLOSED PASS WITH RISKS 04.12 (координатор PASS; QA/Developer PASS WITH RISKS, три исторических round-trip; incident details NOT CAPTURED); ADM-016 CLOSED/ACCEPTED 08.12 (12/12, 125 пунктов, SY-01—09 PASS; прежнее зеркало 16579 B / SHA-256 в прежнем §1). Не переоткрывать.
 
 ## 7. Точный следующий шаг
 
-**D:** синхронизировать шесть coordination templates, CONTINUITY_EXAMPLES и CT-промпты по §4/5; передать QA-owner согласование RT-01—09 и исправление QA_RULES/REPORT_TEMPLATE/README policy. Проверить профильное дублирование. Затем E entrypoint/ручная замена зеркала, F реальные CT, G явная приёмка. До активации прежнее чтение/регистрация; ADM-017 не закрыта.
+**D:** D.1–D.4 — семь документов, CT-промпты сверены, commit/diff/blob/readback после записи. Передать QA-owner D.5–D.6: RT-01—09, QA_RULES/REPORT_TEMPLATE/README policy, компактность профиля. D.7 — независимая проверка после публикации QA; затем E entrypoint/ручная замена зеркала, F реальные CT, G явная приёмка. До активации прежнее чтение/регистрация; ADM-017 не закрыта.
 
 **Технически:** передать Developer DEV-C8.1b-RH-A-R14R15-PLAN (DEC-016, только контракты/план) → QA review → руководитель отдельно утверждает реализацию и точную Performance boundary.
 
