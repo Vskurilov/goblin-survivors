@@ -347,6 +347,22 @@ func hurt(target: int, amount: float, effect: StatusEffectData = null) -> void:
 	remove(target)
 
 
+## Сохраняем порядок «урон, затем эффекты». У смертельного удара ещё можно
+## прочитать старые стаки, но накладывать новые на погибшего нельзя.
+func hit_with_effects(target: int, damage: float, effects: Array[StatusEffectData], carrier: Object = null) -> void:
+	if is_dead(target):
+		return
+	hurt(target, damage)
+	for effect in effects:
+		if effect == null:
+			continue
+		if target >= 0 and _dead[target]:
+			if _effects != null and _effects.stack_count(target) > 0:
+				_effects.apply(target, effect, carrier, true)
+		else:
+			apply_effect(target, effect, carrier)
+
+
 ## Единственная точка наложения эффекта. Стаки, тики и реакции ведёт EffectTable.
 ## На убитого не ложатся ни стаки, ни реакции: он только ждёт уборки.
 ## carrier — заряд снаряда (Shots.Charge) или зона: скорость атаки и крит в момент удара.

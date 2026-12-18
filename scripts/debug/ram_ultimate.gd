@@ -1,9 +1,6 @@
-extends Node2D
-## Единственный экипированный ультимейт в прототипе. Пробел — таран.
+extends "res://scripts/debug/ultimate.gd"
 
 @export_group("Рывок-таран")
-## От нажатия до следующего применения, без учёта пауз.
-@export_range(1, 180, 1, "suffix:с") var cooldown := 45.0
 ## Длина прорыва на свободном поле.
 @export_range(100, 1500, 10, "suffix:px") var distance := 660.0
 ## Время движения в выбранном направлении.
@@ -20,21 +17,8 @@ extends Node2D
 @export_range(50, 550, 5, "suffix:px") var wave_radius := 235.0
 ## Волна может повторно задеть пережившего таран врага.
 @export_range(0, 100, 1) var wave_damage := 10.0
-## Дальность отбрасывания выживших. Крупные цели смещаются меньше.
-@export_range(0, 400, 5, "suffix:px") var knockback := 185.0
 
-const GOLD := Color("ffcd69")
-const JADE := Color("71ffdd")
 const WAVE_TIME := 0.36
-const PUSH_TIME := 0.2
-
-@onready var player: Player = $"../Scene/Player"
-@onready var horde: Horde = $"../Horde"
-@onready var meadow := $"../Meadow"
-@onready var status: Label = $"../HUD/UltimateStatus"
-@onready var feedback := $"../ImpactFeedback"
-
-var cooldown_left := 0.0
 var _remaining := 0.0
 var _safe_left := 0.0
 var _direction := Vector2.RIGHT
@@ -43,38 +27,23 @@ var _start: Vector2
 var _end: Vector2
 var _wave_left := 0.0
 var _hit: Dictionary[int, int] = {}
-class Push:
-	var generation: int
-	var displacement: Vector2
-	var remaining := PUSH_TIME
-
-var _pushes: Dictionary[int, Push] = {}
 
 
-func _ready() -> void:
-	# После обновления препятствий, до атак и снимка координат Horde.
-	process_physics_priority = -4
-	_status()
+func _init() -> void:
+	title = "Таран"
 
 
-func _physics_process(delta: float) -> void:
-	if player.is_dead:
-		return
+func _step(delta: float, trigger: bool) -> void:
 	var input := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	if not input.is_zero_approx():
 		_last_direction = input.normalized()
-	var previous := ceili(cooldown_left)
-	cooldown_left = maxf(0.0, cooldown_left - delta)
 	_safe_left = maxf(0.0, _safe_left - delta)
-	if Input.is_action_just_pressed("ultimate") and cooldown_left <= 0.0 and _remaining <= 0.0:
+	if trigger:
 		_direction = _last_direction
 		_remaining = duration
 		_start = player.global_position
-		cooldown_left = cooldown
 		_hit.clear()
 		feedback.ram_sound(false)
-	if previous != ceili(cooldown_left):
-		_status()
 	player.movement_locked = _remaining > 0.0
 	player.invulnerable = player.movement_locked or _safe_left > 0.0
 	if _wave_left > 0.0:
@@ -82,8 +51,6 @@ func _physics_process(delta: float) -> void:
 		queue_redraw()
 	if player.movement_locked:
 		_advance(delta)
-	if not _pushes.is_empty():
-		_push_survivors(delta)
 
 
 func _advance(delta: float) -> void:
@@ -142,29 +109,7 @@ func _strike(a: Vector2, b: Vector2, wave: bool) -> void:
 			outward = side if side.dot(pos - a) >= 0.0 else -side
 		elif outward.is_zero_approx():
 			outward = _direction
-		var push := Push.new()
-		push.generation = gen
-		push.displacement = outward * knockback * clampf(10.0 / maxf(data.mass, 1.0), 0.4, 1.0)
-		_pushes[t] = push
-
-
-func _push_survivors(delta: float) -> void:
-	for t: int in _pushes.keys():
-		var push := _pushes[t]
-		if horde.is_same(t, push.generation) and not horde.is_dead(t):
-			var old := push.remaining / PUSH_TIME
-			push.remaining = maxf(0.0, push.remaining - delta)
-			var left := push.remaining / PUSH_TIME
-			var motion := push.displacement * (old * old - left * left)
-			horde.pos[t] = meadow.move_body(horde.pos[t], motion, horde.data_of(t).body_radius)
-			if left > 0.0:
-				continue
-		_pushes.erase(t)
-
-
-func _status() -> void:
-	status.text = "[Пробел]  Таран  •  " + ("Готов" if cooldown_left <= 0 else "%d с" % ceili(cooldown_left))
-	status.modulate = GOLD if cooldown_left <= 0 else Color("cccdd4")
+		_push(t, outward)
 
 
 func _draw() -> void:

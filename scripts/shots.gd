@@ -415,10 +415,7 @@ func _strike(shot: int, targets: PackedInt32Array) -> void:
 			continue
 		hit.emit(shot, target)
 		var final_damage = WeaponData.roll_crit(charge.damage, charge.crit_chance, charge.crit_mult)
-		horde.hurt(target, final_damage)
-		for effect in charge.on_hit_effects:
-			if effect != null:
-				horde.apply_effect(target, effect, charge)
+		horde.hit_with_effects(target, final_damage, charge.on_hit_effects, charge)
 
 
 ## Полёт снаряда на шаг, потом возраст. Формулы те же, что были у траекторий узла

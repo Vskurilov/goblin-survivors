@@ -2,7 +2,8 @@ class_name Reactions
 
 ## Все реакции игры. Новая пара — ресурс в resources/reactions и строка в ALL.
 const ALL: Array[ReactionData] = [
-	preload("res://resources/reactions/thermal_shock.tres")
+	preload("res://resources/reactions/thermal_shock.tres"),
+	preload("res://resources/reactions/chain_ignition.tres")
 ]
 
 ## Реакция, которую запустит входящий эффект на цели, или null.

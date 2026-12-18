@@ -34,8 +34,11 @@ func matches(incoming: int, target_stacks: PackedInt32Array) -> bool:
 func pair_bits() -> int:
 	return Tags.element_bits(elements)
 
-## Что делает реакция. incoming_row — строка входящего эффекта в таблице: снимок есть,
-## но на цель она не ложится и после реакции освобождается.
+## По умолчанию реакция поглощает входящий эффект и требует живую цель.
+func spreads_on_hit() -> bool:
+	return false
+
+## incoming_row — временный снимок входящего эффекта до наложения на цель.
 ## Стаки цели — table.rows_of(target), урон и вспышка — table.hurt и table.flash.
 func react(_table: EffectTable, _target: int, _incoming_row: int) -> void:
 	push_error("ReactionData.react() не переопределен в " + str(get_script().resource_path))

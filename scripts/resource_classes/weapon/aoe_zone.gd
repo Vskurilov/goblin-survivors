@@ -58,7 +58,4 @@ func _deal_tick_damage() -> void:
 		if _horde.is_dead(target):
 			continue
 		var final_damage = WeaponData.roll_crit(damage_per_tick, crit_chance, crit_mult)
-		_horde.hurt(target, final_damage)
-		for effect in on_hit_effects:
-			if effect != null:
-				_horde.apply_effect(target, effect, self)
+		_horde.hit_with_effects(target, final_damage, on_hit_effects, self)

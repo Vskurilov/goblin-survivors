@@ -1,6 +1,8 @@
 extends Node
 class_name EffectTable
 
+signal ignited(path: PackedVector2Array, color: Color)
+
 ## Все стаки статус-эффектов всех целей, врагов и игрока (срез С3 плана орды).
 ## Строка таблицы — один стак: снимок чисел эффекта и носителя в момент наложения.
 ## У каждой строки один кадр её ближайшего события (тик или конец), и шаг таблицы
@@ -30,6 +32,7 @@ var _crit_chance := PackedFloat64Array()
 var _crit_mult := PackedFloat64Array()
 var _next_tick := PackedFloat64Array()
 var _expire := PackedFloat64Array()
+var _duration := PackedFloat64Array()
 # Кадр, на который строка лежит в колесе; -1 — строка свободна.
 var _due := PackedInt32Array()
 var _free := PackedInt32Array()
@@ -111,19 +114,25 @@ func step(delta: float) -> void:
 ## Наложение эффекта на цель target (номер в Horde), путь один: Horde.apply_effect.
 ## carrier — заряд снаряда (Shots.Charge) или зона: скорость атаки и крит в момент удара.
 ## Без носителя — 1.0, 5% и ×2.
-func apply(target: int, effect: StatusEffectData, carrier: Object) -> void:
+func apply(target: int, effect: StatusEffectData, carrier: Object, lethal := false) -> void:
 	_ensure_target(target)
 	var elements := Tags.element_bits(effect.tags)
 	var element_stacks := _element_stacks[target + 1]
-	# Реакция стихий съедает входящий эффект: стаком он уже не ложится.
+	# Распространение срабатывает и при последнем ударе до очистки стаков.
 	if elements != 0 and not element_stacks.is_empty():
 		var reaction := Reactions.find(elements, element_stacks)
-		if reaction != null:
+		if reaction != null and (not lethal or reaction.spreads_on_hit()):
 			var incoming := _alloc()
 			_fill(incoming, target, effect, -1, elements, carrier)
 			reaction.react(self, target, incoming)
 			_release(incoming)
-			return
+			if not reaction.spreads_on_hit():
+				return
+	if not lethal:
+		_store(target, effect, elements, carrier)
+
+
+func _store(target: int, effect: StatusEffectData, elements: int, carrier: Object, source := -1) -> void:
 	var key := _key_of(effect)
 	var rows := _stacks[target + 1]
 	var count := 0
@@ -144,7 +153,7 @@ func apply(target: int, effect: StatusEffectData, carrier: Object) -> void:
 			oldest = row
 	if count < effect.max_stacks:
 		var row := _alloc()
-		_fill(row, target, effect, key, elements, carrier)
+		_fill(row, target, effect, key, elements, carrier, source)
 		rows.append(row)
 		_count_elements(target, elements, 1)
 		_horde.set_speed_mult(target, minf(_horde.get_speed_mult(target), _speed[row]))
@@ -155,7 +164,7 @@ func apply(target: int, effect: StatusEffectData, carrier: Object) -> void:
 		var last_tick := _next_tick[oldest] - _interval[oldest]
 		var was_slower := _speed[oldest] < 1.0
 		_count_elements(target, _elements[oldest], -1)
-		_fill(oldest, target, effect, key, elements, carrier)
+		_fill(oldest, target, effect, key, elements, carrier, source)
 		_next_tick[oldest] = last_tick + _interval[oldest]
 		_count_elements(target, elements, 1)
 		if was_slower:
@@ -233,6 +242,48 @@ func elements_of(row: int) -> int:
 	return _elements[row]
 
 
+func is_burn(row: int) -> bool:
+	return _damage[row] > 0.0 and _effect[row].has_tag("Fire")
+
+
+func queue_ignition(target: int, source: int, jumps: int, radius: float, color: Color) -> void:
+	# Снимок переживёт гибель источника. Разносим огонь после обработки всех
+	# целей удара, иначе тот же круг молнии тут же активирует новые цепочки.
+	var snapshot := _alloc()
+	_fill(snapshot, Horde.NOBODY, _effect[source], -1, _elements[source], null, source)
+	_spread.call_deferred(_horde.pos[target], target, snapshot, jumps, radius, color)
+
+
+func _spread(at: Vector2, origin: int, source: int, jumps: int, radius: float, color: Color) -> void:
+	var path := PackedVector2Array([at])
+	var shape := Horde.HitShape.circle(radius)
+	var fire := Tags.ELEMENTS.find("Fire")
+	for i in jumps:
+		var best := Horde.NOBODY
+		var nearest := radius * radius
+		for t in _horde.query_hits(shape, at, true, false, origin, 0):
+			var d2 := at.distance_squared_to(_horde.pos[t])
+			if d2 > nearest:
+				continue
+			if t + 1 < _element_stacks.size():
+				var counts := _element_stacks[t + 1]
+				if not counts.is_empty() and counts[fire] > 0:
+					continue
+			best = t
+			nearest = d2
+		if best == Horde.NOBODY:
+			break
+		# Без повторного поиска реакции: каждый переход расходует один прыжок.
+		_ensure_target(best)
+		_store(best, _effect[source], _elements[source], null, source)
+		_horde.flash(best, color)
+		at = _horde.pos[best]
+		path.append(at)
+	_release(source)
+	if path.size() > 1:
+		ignited.emit(path, color)
+
+
 func _alloc() -> int:
 	if _free.is_empty():
 		_grow()
@@ -263,6 +314,7 @@ func _grow() -> void:
 	_crit_mult.resize(size)
 	_next_tick.resize(size)
 	_expire.resize(size)
+	_duration.resize(size)
 	_due.resize(size)
 	# Свободные сверху вниз: первыми выдаются младшие номера.
 	for row in range(size - 1, old - 1, -1):
@@ -272,18 +324,27 @@ func _grow() -> void:
 
 ## Снимок в строку: статы эффекта и носителя в момент наложения.
 ## Апгрейд, взятый позже, достаётся только следующим наложениям.
-func _fill(row: int, target: int, effect: StatusEffectData, key: int, elements: int, carrier: Object) -> void:
+func _fill(row: int, target: int, effect: StatusEffectData, key: int, elements: int, carrier: Object, source := -1) -> void:
 	_target[row] = target
 	_effect[row] = effect
 	_key[row] = key
 	_elements[row] = elements
-	_damage[row] = effect.get_tick_damage()
-	_speed[row] = effect.get_move_speed_mult()
-	_interval[row] = effect.tick_interval / (carrier.attack_speed_mult if carrier else 1.0)
-	_crit_chance[row] = carrier.crit_chance if carrier else 0.05
-	_crit_mult[row] = carrier.crit_mult if carrier else 2.0
+	if source >= 0:
+		_damage[row] = _damage[source]
+		_speed[row] = _speed[source]
+		_interval[row] = _interval[source]
+		_crit_chance[row] = _crit_chance[source]
+		_crit_mult[row] = _crit_mult[source]
+		_duration[row] = _duration[source]
+	else:
+		_damage[row] = effect.get_tick_damage()
+		_speed[row] = effect.get_move_speed_mult()
+		_interval[row] = effect.tick_interval / (carrier.attack_speed_mult if carrier else 1.0)
+		_crit_chance[row] = carrier.crit_chance if carrier else 0.05
+		_crit_mult[row] = carrier.crit_mult if carrier else 2.0
+		_duration[row] = effect.duration
 	_next_tick[row] = _now + _interval[row]
-	_expire[row] = _now + effect.duration
+	_expire[row] = _now + _duration[row]
 
 
 ## Ключ стака: stack_group, если задан, иначе сам эффект. Одинаковый ключ — один лимит.

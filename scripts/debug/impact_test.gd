@@ -53,6 +53,9 @@ var _voice := 0
 var _sound_wait := 0.0
 var _shake_left := 0.0
 var _base_offset: Vector2
+var _chains: Array[PackedVector2Array] = []
+var _chain_age: Array[float] = []
+var _chain_color: Color
 
 
 func _ready() -> void:
@@ -71,6 +74,14 @@ func _ready() -> void:
 		$"../Shaman".exploded.connect(_on_explosion)
 	horde.struck.connect(_impact.bind(false))
 	horde.died.connect(_impact.bind(true))
+	$"../EffectTable".ignited.connect(_on_ignition)
+
+
+func _on_ignition(path: PackedVector2Array, color: Color) -> void:
+	if enabled and _chains.size() < 12:
+		_chains.append(path)
+		_chain_age.append(0.0)
+		_chain_color = color
 
 
 func _impact(t: int, killed: bool) -> void:
@@ -114,6 +125,22 @@ func ram_sound(finish: bool) -> void:
 	_sound_wait = 0.38
 
 
+func thunder() -> void:
+	if not enabled:
+		return
+	_shake_left = SHAKE_TIME
+	if not sound_enabled or _voices.is_empty():
+		return
+	# Глубокий раскат с коротким высоким треском поверх.
+	ram_sound(true)
+	var crack := _voices[_voice]
+	_voice = (_voice + 1) % _voices.size()
+	crack.stream = _explosion.stream
+	crack.pitch_scale = 2.3
+	crack.volume_db = explosion_volume_db - 3.0
+	crack.play()
+
+
 func _on_explosion() -> void:
 	if not enabled or not sound_enabled:
 		return
@@ -124,6 +151,13 @@ func _on_explosion() -> void:
 
 
 func _process(delta: float) -> void:
+	if not _chains.is_empty():
+		for i in range(_chains.size() - 1, -1, -1):
+			_chain_age[i] += delta
+			if _chain_age[i] >= 0.16 + 0.045 * (_chains[i].size() - 2):
+				_chains.remove_at(i)
+				_chain_age.remove_at(i)
+		queue_redraw()
 	_sound_wait = maxf(0.0, _sound_wait - delta)
 	if _leader_down or _kills >= 3:
 		_shake_left = SHAKE_TIME
@@ -156,6 +190,17 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
+	for i in _chains.size():
+		var path := _chains[i]
+		for j in path.size() - 1:
+			var age := _chain_age[i] - j * 0.045
+			if age < 0 or age >= 0.16:
+				continue
+			var fade := 1.0 - age / 0.16
+			var mid := path[j].lerp(path[j + 1], 0.5) + Vector2(6, -12)
+			var arc := PackedVector2Array([path[j], mid, path[j + 1]])
+			draw_polyline(arc, Color(_chain_color, fade), 9, true)
+			draw_polyline(arc, Color("fff3b2", fade), 3, true)
 	for i in _active:
 		var fx := _pool[i]
 		if fx.body and fx.elapsed < fall_time:
@@ -179,6 +224,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		return
 	enabled = not enabled
 	if not enabled:
+		_chains.clear()
+		_chain_age.clear()
 		_active = 0
 		_added = 0
 		_kills = 0
