@@ -8,6 +8,6 @@ script = ExtResource("1_pn3d4")
 stat_name = "magnet_radius"
 amount = 1.5
 is_multiplicative = true
-upgrade_name = "magnet up"
+upgrade_name = "Радиус сбора"
 icon = ExtResource("1_tpp2l")
 metadata/_custom_type_script = "uid://cvu3bercwdyqm"

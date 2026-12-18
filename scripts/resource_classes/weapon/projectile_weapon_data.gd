@@ -22,6 +22,10 @@ extends WeaponData
 @export var sync_spawn_delay: bool = true
 @export var spawn_offset_distance: float = 0.0
 
+# Стрелки одного типа используют общий ресурс. Неизменившийся заряд можно
+# читать всем залпом; при изменении оружия старый остаётся у летящих снарядов.
+var _row_charge: Shots.Charge
+
 func fire(player: Node) -> void:
 	if player.is_dead:
 		return
@@ -72,9 +76,13 @@ func _assemble(from: Node, at: Vector2, direction: Vector2, foes: StringName,
 	if shots == null:
 		push_warning("В сцене нет узла Shots: снаряд %s не выпущен." % (weapon_name if not weapon_name.is_empty() else resource_path))
 		return
-	var charge := Shots.Charge.new()
-	charge.damage = damage
-	arm_carrier(charge, foes)
+	var charge := _row_charge if owner_row != Horde.NOBODY else null
+	if charge == null or charge.damage != damage or not _matches_carrier(charge, foes):
+		charge = Shots.Charge.new()
+		charge.damage = damage
+		arm_carrier(charge, foes)
+		if owner_row != Horde.NOBODY:
+			_row_charge = charge
 	shots.fire(self, at + direction * spawn_offset_distance, direction, charge, owner_actor, owner_row, owner_gen)
 	
 ## Обёртка для отложенного выстрела: за время задержки игрок мог умереть или исчезнуть.

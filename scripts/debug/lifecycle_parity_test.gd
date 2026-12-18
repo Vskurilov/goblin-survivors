@@ -173,7 +173,51 @@ func _exercise(native: bool) -> PackedVector2Array:
 	_check(hit_targets == [reused], "no stale hit signal after removal during projectile batch")
 	var flying := shots.alive_rows()
 	_check(flying.size() == 1 and flying[0] == shot_b, "second projectile survives invalidated target")
+	_check_volley(horde, shots, reused)
 	# Finish our manually driven frame; queued calls on freed objects will be discarded.
 	horde._frame_end()
 	world.free()
 	return result
+
+
+func _check_volley(horde: Horde, shots: Shots, shooter: int) -> void:
+	# Change a shared weapon mid-volley. The earlier shots must retain their snapshots.
+	var weapon := ARROW.duplicate() as ProjectileWeaponData
+	weapon.lifetime = DT
+	weapon.weapon_bonuses = {"speed": 1.0}
+	weapon.on_hit_effects = [BurnEffectData.new()]
+	weapon.spawn_row_projectile(horde, shooter, Vector2.UP)
+	weapon.spawn_row_projectile(horde, shooter, Vector2.UP)
+	var first := shots.alive_rows()[-1]
+	var original := shots._charge[first]
+	var old_damage := original.damage
+	weapon.weapon_bonuses["speed"] = 2.0
+	weapon.spawn_row_projectile(horde, shooter, Vector2.UP)
+	_check(shots._charge[shots.alive_rows()[-1]].weapon_bonuses["speed"] == 2.0, "in-place bonus change")
+	weapon.on_hit_effects.clear()
+	weapon.spawn_row_projectile(horde, shooter, Vector2.UP)
+	_check(shots._charge[shots.alive_rows()[-1]].on_hit_effects.is_empty(), "in-place effect change")
+	weapon.damage += 3.0
+	weapon.spawn_row_projectile(horde, shooter, Vector2.UP)
+	var row := shots.alive_rows()[-1]
+	_check(shots._charge[row].damage == old_damage + 3.0, "updated damage")
+	_check(original.damage == old_damage and original.weapon_bonuses["speed"] == 1.0
+		and original.on_hit_effects.size() == 1, "earlier snapshot intact")
+	# Force the same slot through rectangle -> circle -> rectangle.
+	shots._born.fill(-1)
+	shots._physics_process(DT)
+	var circle := CircleShape2D.new()
+	circle.radius = 6.0
+	weapon.collision_shape = circle
+	weapon.spawn_row_projectile(horde, shooter, Vector2.RIGHT)
+	_check(shots.alive_rows()[-1] == row and shots._shape[row] == -1
+		and shots._radius[row] == 6.0 * weapon.projectile_scale, "circle replaces rectangle")
+	shots._born[row] = -1
+	shots._physics_process(DT)
+	weapon.collision_shape = ARROW.collision_shape
+	weapon.spawn_row_projectile(horde, shooter, Vector2.UP)
+	_check(shots.alive_rows()[-1] == row and shots._radius[row] < 0 and shots._shape[row] >= 0,
+		"rectangle replaces circle")
+	var at := shots.pos[row]
+	_check(shots._hit_shape[row].touches(at, at + Vector2.UP * 20, 1)
+		and not shots._hit_shape[row].touches(at, at + Vector2.RIGHT * 20, 1), "rotated rectangle")

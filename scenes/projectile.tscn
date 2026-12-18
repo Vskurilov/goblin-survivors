@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cyvcf4hhdms1e"]
 
-[ext_resource type="Texture2D" uid="uid://cot1ocehj02a" path="res://media/battered-axe-svgrepo-com.svg" id="2_softn"]
+[ext_resource type="Texture2D" uid="uid://b1d8bs66hspoq" path="res://media/weapons/dwarven_axe.png" id="2_softn"]
 
 [node name="Projectile" type="Node2D" unique_id=1713508641]
 

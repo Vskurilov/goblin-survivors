@@ -2,6 +2,7 @@ extends CanvasLayer
 
 @export var upgrade_pool: Array[UpgradeData] = []
 
+@onready var wheel := $UpdateButtons
 @onready var buttons: Array[Button] = [
 	$UpdateButtons/UpButtonOne,
 	$UpdateButtons/UpButtonTwo,
@@ -13,25 +14,13 @@ var current_choices: Array[UpgradeData] = []
 var _current_player: Node
 ## Уровни, полученные, пока окно открыто: каждый получит своё окно после выбора.
 var _pending_levels: int = 0
+var _absorbing := false
 
 func _ready() -> void:
 	for i in buttons.size():
 		buttons[i].pressed.connect(_on_button_pressed.bind(i))
-		# Иконки апгрейдов бывают любого размера — кнопка сама ужимает до 36 px базы 640×360.
-		buttons[i].add_theme_constant_override("icon_max_width", 36)
-		# Курсор — это фокус кнопки: мышь переносит его на карточку под собой.
 		buttons[i].mouse_entered.connect(buttons[i].grab_focus)
-		buttons[i].add_theme_stylebox_override("focus", _make_cursor_style())
 	_validate_upgrade_pool()
-
-## Рамка карточки под курсором. Рисуется поверх кнопки, фон не трогает.
-func _make_cursor_style() -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.draw_center = false
-	style.set_border_width_all(6)
-	style.border_color = Color(1.0, 0.741, 1.0, 1.0)
-	style.set_expand_margin_all(1)
-	return style
 
 ## Передвигает курсор для выбора апгрейда
 func _move_cursor(step: int) -> void:
@@ -51,7 +40,7 @@ func _move_cursor(step: int) -> void:
 ## Стрелки и Enter/Space кнопки обрабатывают сами (ui_left/ui_right/ui_accept).
 ## A/D (move_left/move_right) двигаем курсор вручную.
 func _unhandled_input(event: InputEvent) -> void:
-	if not visible:
+	if not visible or _absorbing:
 		return
 	if event.is_action_pressed("move_left"):
 		_move_cursor(-1)
@@ -61,13 +50,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	get_viewport().set_input_as_handled()
 
-## Окно стави паузу само и само её снимает в _on_button_pressed.
+## Симуляция останавливается сразу, даже пока проигрывается появление круга.
 func _on_player_leveled_up(player: Player) -> void:
 	if not has_upgrades(player):
 		return
 	# Окно уже открыто: сигналы одного шага физики идут и после паузы (закон 63).
 	if visible:
 		_pending_levels += 1
+		wheel.set_level(player.level - _pending_levels)
 		return
 	get_tree().paused = true
 	show_choices(player)
@@ -81,13 +71,15 @@ func show_choices(player:Node) -> void:
 	for upgrade in available_pool:
 		offers.append_array(upgrade.make_offers(player))
 	current_choices = _pick_random(offers, buttons.size())
+	var count := current_choices.size()
 	for i in buttons.size():
-		if i < current_choices.size():
-			buttons[i].visible = true
-			buttons[i].text = current_choices[i].get_card_text(player)
-			buttons[i].icon = current_choices[i].icon
-		else:
-			buttons[i].visible = false
+		buttons[i].visible = i < count
+		if i < count:
+			buttons[i].prepare(current_choices[i], player, wheel.slot(i, count))
+			buttons[i].focus_neighbor_left = buttons[i].get_path_to(buttons[maxi(i - 1, 0)])
+			buttons[i].focus_neighbor_right = buttons[i].get_path_to(buttons[mini(i + 1, count - 1)])
+	wheel.set_level(player.level - _pending_levels)
+	wheel.open(player, count, visible)
 	visible = true
 	# Каждое новое окно начинает с первой карточки.
 	if not current_choices.is_empty():
@@ -99,15 +91,21 @@ func _pick_random(pool:Array[UpgradeData], count:int) -> Array[UpgradeData]:
 	return shuffled.slice(0, min(count, pool.size()))
 
 func _on_button_pressed(index:int) -> void:
+	if _absorbing or not visible or index >= current_choices.size():
+		return
+	_absorbing = true
 	_current_player.apply_upgrade(current_choices[index])
+	if DisplayServer.get_name() != "headless":
+		await wheel.absorb(buttons[index], _pending_levels > 0 and has_upgrades(_current_player))
+	_absorbing = false
 	# Следующий уровень из очереди: новые карточки, пауза не снимается.
 	if _pending_levels > 0 and has_upgrades(_current_player):
 		_pending_levels -= 1
 		show_choices(_current_player)
 		return
 	_pending_levels = 0
-	get_tree().paused = false
 	visible = false
+	get_tree().paused = false
 
 func has_upgrades(player:Node) -> bool:
 	return upgrade_pool.any(func(upgrade: UpgradeData): return upgrade.is_available(player))

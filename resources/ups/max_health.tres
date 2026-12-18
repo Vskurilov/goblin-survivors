@@ -7,6 +7,6 @@
 script = ExtResource("1_ewlta")
 stat_name = "max_health"
 amount = 20.0
-upgrade_name = "max_health"
+upgrade_name = "Запас здоровья"
 icon = ExtResource("1_v8fii")
 metadata/_custom_type_script = "uid://cvu3bercwdyqm"

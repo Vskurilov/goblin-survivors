@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://ha47uucc8d37"]
+
+[ext_resource type="PackedScene" path="res://scenes/debug/shaman_test.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://15u2ev2j51lg" path="res://scripts/debug/archer_commanders.gd" id="2_bows"]
+
+[node name="ArcherCommanders" unique_id=130601119 instance=ExtResource("1_base")]
+
+[node name="BowCompanies" type="Node2D" parent="." index="14" unique_id=1130838531]
+z_index = 12
+script = ExtResource("2_bows")

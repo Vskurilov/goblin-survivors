@@ -15,6 +15,8 @@ class_name Horde
 
 ## Убит враг: раньше гема и уборки, как раньше сигнал Enemy.died.
 signal died(target: int)
+## Враг пережил прямое попадание. Для смертельного удара достаточно died.
+signal struck(target: int)
 
 ## Номер игрока как цели удара и эффекта.
 const PLAYER: int = -1
@@ -40,8 +42,18 @@ const HIT_FLASH_COLOR := Color(1, 0.3, 0.3)
 ## Картинка типа без своей текстуры: голова гоблина, как в прежней сцене врага.
 const DEFAULT_TEXTURE: Texture2D = preload("res://media/goblin-head-svgrepo-com.svg")
 const TINT_SHADER: Shader = preload("res://resources/shader/black_shader.gdshader")
-# Чисел на экземпляр MultiMesh: базис и позиция (8), цвет (4).
-const STRIDE: int = 12
+# Базис и позиция (8), цвет (4), INSTANCE_CUSTOM с кадром бега (4).
+const STRIDE: int = 16
+const RUN_SHEETS := {
+	"res://media/enemies/goblin_grunt.png": preload("res://media/enemies/run/goblin_grunt.png"),
+	"res://media/enemies/goblin_archer.png": preload("res://media/enemies/run/goblin_archer.png"),
+	"res://media/enemies/goblin_bomber.png": preload("res://media/enemies/run/goblin_bomber.png"),
+	"res://media/enemies/goblin_shaman.png": preload("res://media/enemies/run/goblin_shaman.png"),
+	"res://media/enemies/black_orc.png": preload("res://media/enemies/run/black_orc.png"),
+	"res://media/enemies/orc_brute.png": preload("res://media/enemies/run/orc_brute.png"),
+}
+## Частота полного цикла при обычной скорости врага.
+@export_range(0.5, 4.0, 0.1) var run_cycles_per_second := 1.8
 
 ## Предел расталкивания каждого врага не ниже его скорости, умноженной на это число.
 ## Иначе враг идёт к игроку быстрее, чем соседи успевают его отталкивать, продавливает
@@ -69,6 +81,9 @@ enum ProfileSlot {
 	RETIRE,
 	UPLOAD,
 	EFFECTS,
+	ACT_TINT,
+	ACT_MOVE,
+	ACT_ATTACK,
 	COUNT
 }
 
@@ -168,6 +183,8 @@ var _grid_ok: bool = false
 var _core: Object
 
 var _player: Player
+const Meadow = preload("res://scripts/meadow.gd")
+@onready var _meadow: Meadow = get_node_or_null("../Meadow")
 # Позиция игрока в начале шага: по ней удары врагов попадают в игрока.
 var _player_pos := Vector2.ZERO
 var _effects: EffectTable
@@ -181,6 +198,10 @@ var _end_queued: bool = false
 # в порядке появления: раньше спрайты одного типа так и ложились друг на друга.
 var _kind_ids: Dictionary = {}
 var _views: Array[MultiMeshInstance2D] = []
+var _has_run_sheet := PackedByteArray()
+var _run_phase := PackedFloat32Array()
+var _run_frame := PackedByteArray()
+var _facing := PackedInt32Array()
 var _buffers: Array[PackedFloat32Array] = []
 var _drawn: Array[PackedInt32Array] = []
 # Тип переписывается в буфер целиком: появился или ушёл его враг.
@@ -236,7 +257,12 @@ func spawn(data: EnemyData, at: Vector2) -> int:
 	_removed[t] = 0
 	_inactive[t] = 0
 	_health[t] = data.health
+	if _meadow != null:
+		at = _meadow.move_body(at, Vector2.ZERO, data.body_radius)
 	pos[t] = at
+	_facing[t] = -1 if at.x > _player_pos.x else 1
+	_run_phase[t] = fposmod(t * 0.618034, 1.0)
+	_run_frame[t] = 0
 	_snap[t] = at
 	_sep_vel[t] = Vector2.ZERO
 	speed[t] = data.speed
@@ -304,6 +330,8 @@ func hurt(target: int, amount: float, effect: StatusEffectData = null) -> void:
 	_health[target] = left
 	damage_dealt += before - left
 	if left > 0.0:
+		if effect == null and amount > 0.0 and struck.has_connections():
+			struck.emit(target)
 		return
 	# Смерть — событие: флаг поднят до сигнала, подписчик видит уже мёртвого.
 	_dead[target] = 1
@@ -323,7 +351,7 @@ func hurt(target: int, amount: float, effect: StatusEffectData = null) -> void:
 ## На убитого не ложатся ни стаки, ни реакции: он только ждёт уборки.
 ## carrier — заряд снаряда (Shots.Charge) или зона: скорость атаки и крит в момент удара.
 func apply_effect(target: int, effect: StatusEffectData, carrier: Object = null) -> void:
-	if is_dead(target):
+	if is_dead(target) or (target == PLAYER and _player.invulnerable):
 		return
 	if _effects == null:
 		push_warning("В сцене нет узла EffectTable: эффект %s не наложен." % effect.resource_path)
@@ -567,6 +595,11 @@ func _act(delta: float) -> void:
 	var p_arr := pos
 	var sep := _sep_vel
 	var behaviors := _behavior
+	var measure := profiling_enabled
+	var started := 0
+	var tint_us := 0
+	var move_us := 0
+	var attack_us := 0
 	for k in count:
 		var t: int = order[k]
 		# Убитый или убранный ждёт конца кадра: ход и атака ему уже не положены.
@@ -574,16 +607,51 @@ func _act(delta: float) -> void:
 		if inactive[t]:
 			continue
 		if pending[t]:
+			if measure:
+				started = Time.get_ticks_usec()
 			_update_tint(t, delta)
+			if measure:
+				tint_us += Time.get_ticks_usec() - started
 		if not player_alive:
 			continue
 		var behavior := behaviors[t]
+		if measure:
+			started = Time.get_ticks_usec()
 		var velocity: Vector2 = behavior.get_velocity(self, t, player_pos, delta) + sep[t]
 		# Пользовательское поведение может синхронно убрать свою строку.
 		if inactive[t]:
+			if measure:
+				move_us += Time.get_ticks_usec() - started
 			continue
-		p_arr[t] += velocity * delta
+		var motion := velocity * delta
+		var before := p_arr[t]
+		if _meadow != null:
+			p_arr[t] = _meadow.move_body(p_arr[t], motion, _radius[t], true)
+		else:
+			p_arr[t] += motion
+		# При отступлении тоже смотрим на героя; у вертикали не дрожим.
+		var dx := player_pos.x - p_arr[t].x
+		if absf(dx) > 4.0:
+			_facing[t] = 1 if dx > 0 else -1
+		var travel := before.distance_to(p_arr[t])
+		if travel > delta * 5.0:
+			var rate := clampf(travel / maxf(speed[t], 1.0), delta * 0.45, delta * 1.6)
+			var phase := _run_phase[t] + rate * run_cycles_per_second
+			_run_phase[t] = phase - floorf(phase)
+			_run_frame[t] = 1 + (int(phase * 8.0) % 8)
+		else:
+			_run_frame[t] = 0
+		if measure:
+			var moved := Time.get_ticks_usec()
+			move_us += moved - started
+			started = moved
 		behavior.try_attack(self, t, player_pos, delta)
+		if measure:
+			attack_us += Time.get_ticks_usec() - started
+	if measure:
+		_profile_us[ProfileSlot.ACT_TINT] += tint_us
+		_profile_us[ProfileSlot.ACT_MOVE] += move_us
+		_profile_us[ProfileSlot.ACT_ATTACK] += attack_us
 	if player_alive:
 		_moved = true
 		_queue_frame_end()
@@ -1062,28 +1130,32 @@ func _upload() -> void:
 			# Тип ещё ни разу не рисовали и рисовать некого.
 			redraw[kind] = 0
 			continue
-		if redraw[kind]:
+		if redraw[kind] or _moved:
+			var full := redraw[kind] != 0
+			var animated := _has_run_sheet[kind] != 0
 			redraw[kind] = 0
 			for i in count:
 				var t: int = drawn[i]
 				var p: Vector2 = p_arr[t]
-				var c: Color = shown[t]
 				var at := i * STRIDE
-				# Поворота и масштаба у врага нет: базис единичный. Размер — у квада типа.
-				buffer[at] = 1.0
+				buffer[at] = _facing[t]
 				buffer[at + 3] = p.x
-				buffer[at + 5] = 1.0
 				buffer[at + 7] = p.y
+				if animated:
+					buffer[at + 12] = _run_frame[t]
+				else:
+					# Технические SVG без покадрового набора.
+					buffer[at + 5] = 1.04 if _run_frame[t] in [1, 2, 5, 6] else 1.0
+				if not full:
+					continue
+				if animated:
+					buffer[at + 5] = 1.0
+					buffer[at + 13] = 9.0
+				var c: Color = shown[t]
 				buffer[at + 8] = c.r
 				buffer[at + 9] = c.g
 				buffer[at + 10] = c.b
 				buffer[at + 11] = c.a
-		elif _moved:
-			for i in count:
-				var p: Vector2 = p_arr[drawn[i]]
-				var at := i * STRIDE
-				buffer[at + 3] = p.x
-				buffer[at + 7] = p.y
 		elif not recolored:
 			continue
 		var rid := multimesh.get_rid()
@@ -1101,6 +1173,11 @@ func _kind_of(data: EnemyData) -> int:
 	_kind_ids[data] = kind
 	var texture := data.texture if data.texture != null else DEFAULT_TEXTURE
 	var size := texture.get_size() * data.visual_scale
+	var sheet: Texture2D = RUN_SHEETS.get(texture.resource_path)
+	_has_run_sheet.append(int(sheet != null))
+	if sheet:
+		texture = sheet
+		size = sheet.get_size() * Vector2(1.0 / 9.0, 1.0) * data.visual_scale
 	# Высота квада со знаком минус: QuadMesh в 2D иначе рисует картинку вверх ногами.
 	var quad := QuadMesh.new()
 	quad.size = Vector2(size.x, -size.y)
@@ -1108,6 +1185,7 @@ func _kind_of(data: EnemyData) -> int:
 	multimesh.transform_format = MultiMesh.TRANSFORM_2D
 	# Цвет экземпляра — оттенок врага: шейдер берёт его из COLOR, как раньше self_modulate.
 	multimesh.use_colors = true
+	multimesh.use_custom_data = true
 	multimesh.mesh = quad
 	# Своя рамка на весь мир: рамку MultiMesh для отсечения за экраном Godot берёт
 	# один раз и потом не обновляет (закон 72).
@@ -1144,6 +1222,9 @@ func _grow() -> void:
 	aim.resize(size)
 	_kind.resize(size)
 	_inst.resize(size)
+	_run_phase.resize(size)
+	_run_frame.resize(size)
+	_facing.resize(size)
 	_gen.resize(size)
 	_dead.resize(size)
 	_removed.resize(size)
@@ -1195,17 +1276,27 @@ class HitShape extends RefCounted:
 
 	## Масштаб в p_basis одинаковый по осям, как у снаряда (projectile_scale).
 	static func from_shape(p_shape: Shape2D, p_basis: Transform2D) -> HitShape:
+		var hit := HitShape.new()
+		hit.reset(p_shape, p_basis)
+		return hit
+
+	## Строка может сменить тип между выстрелами: перезаписываем и поля
+	## неактивной ветки, поскольку Shots передаёт их в C++ в любом случае.
+	func reset(p_shape: Shape2D, p_basis: Transform2D) -> void:
 		var scale := p_basis.get_scale().x
 		var round_shape := p_shape as CircleShape2D
 		if round_shape != null:
-			return circle(round_shape.radius * scale)
-		var hit := HitShape.new()
-		hit.shape = p_shape
-		hit.basis = p_basis
+			circle_radius = round_shape.radius * scale
+			bound = circle_radius
+			shape = null
+			basis = Transform2D.IDENTITY
+			return
+		circle_radius = -1.0
+		shape = p_shape
+		basis = p_basis
 		var rect := p_shape.get_rect()
-		for corner: Vector2 in [rect.position, rect.end, Vector2(rect.position.x, rect.end.y), Vector2(rect.end.x, rect.position.y)]:
-			hit.bound = maxf(hit.bound, corner.length() * scale)
-		return hit
+		# Самый дальний угол AABB: выбираем большую абсолютную координату по каждой оси.
+		bound = rect.position.abs().max(rect.end.abs()).length() * scale
 
 	## Задевает ли фигура с центром at круг радиусом radius вокруг center.
 	func touches(at: Vector2, center: Vector2, radius: float) -> bool:

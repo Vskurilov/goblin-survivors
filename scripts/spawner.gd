@@ -12,6 +12,8 @@ extends Node2D
 ## Враг дальше стольких радиусов спавна убирается молча:
 ## иначе отставшие навсегда занимают места капа.
 @export var despawn_radius_mult: float = 2.0
+## Дальние отряды должны оставаться в игре и при приближении камеры.
+@export var min_despawn_distance: float = 0.0
 ## Угроза на экране в начале забега: сумма threat_cost живых врагов.
 @export var threat_start: float = 10.0
 ## На сколько угроза на экране растёт за минуту забега.
@@ -61,7 +63,7 @@ func _on_timer_timeout() -> void:
 	var radius := _spawn_radius()
 	# Отставших далеко убираем молча: без гема, без убийства и без сигнала died.
 	# Заметка: продумать работу для боссов/уникальных противник - возможно их не стоит удалять
-	_horde.despawn_far(player.global_position, radius * despawn_radius_mult)
+	_horde.despawn_far(player.global_position, maxf(min_despawn_distance, radius * despawn_radius_mult))
 	var alive := _horde.alive_count()
 	if alive >= max_alive:
 		return

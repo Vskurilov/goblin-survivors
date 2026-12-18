@@ -8,6 +8,6 @@ script = ExtResource("1_pjd01")
 stat_name = "damage"
 amount = 5.0
 required_tags = Array[String](["Fire"])
-upgrade_name = "fire damage up"
+upgrade_name = "Урон огнём"
 icon = ExtResource("1_tmi2u")
 metadata/_custom_type_script = "uid://cvu3bercwdyqm"

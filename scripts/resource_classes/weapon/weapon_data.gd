@@ -67,6 +67,17 @@ func arm_carrier(carrier: Object, foes: StringName) -> void:
 	#Снимок списка: эффект, выданный позже, не попадёт в уже летящий снаряд
 	carrier.on_hit_effects = on_hit_effects.duplicate()
 
+## Проверка снимка arm_carrier для общего залпа. Сравнение содержимого
+## учитывает и правки списков на месте, без замены ресурса.
+func _matches_carrier(charge: Shots.Charge, foes: StringName) -> bool:
+	return (charge.hits_enemies == (foes == &"enemies" or friendly_fire)
+		and charge.hits_player == (foes == &"player")
+		and charge.crit_chance == crit_chance
+		and charge.crit_mult == crit_mult
+		and charge.attack_speed_mult == attack_speed_mult
+		and charge.weapon_bonuses == weapon_bonuses
+		and charge.on_hit_effects == on_hit_effects)
+
 ## Ключ словаря набирается руками — опечатка («fire») молча не сработает.
 ## Поэтому громкая проверка на старте забега.
 func validate_grant_effects() -> void:

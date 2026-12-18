@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://c3h8u2h37kd0y"]
+
+[ext_resource type="PackedScene" uid="uid://bgkounbcg8gj5" path="res://scenes/Main.tscn" id="1_main"]
+[ext_resource type="Script" uid="uid://sjbrj2yo5y7r" path="res://scripts/debug/readability.gd" id="2_review"]
+
+[node name="Readability" unique_id=643330931 instance=ExtResource("1_main")]
+script = ExtResource("2_review")
+
+[node name="Player" parent="Scene" parent_id_path=PackedInt32Array(887944876) index="0" unique_id=691450919]
+max_health = 150.0

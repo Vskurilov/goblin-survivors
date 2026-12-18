@@ -169,7 +169,12 @@ func fire(weapon: ProjectileWeaponData, at: Vector2, dir: Vector2, charge: Charg
 	# и фигура удара строилась уже по нему.
 	var turn := Vector2(dir.angle() + weapon.sprite_angle_offset, 0.0).x
 	var shot_scale := Vector2.ONE * weapon.projectile_scale
-	var hit_shape := Horde.HitShape.from_shape(_hit_shape_of(weapon, sprite[1]),
+	# Объект принадлежит строке: при новом выстреле меняются только данные.
+	var hit_shape := _hit_shape[shot]
+	if hit_shape == null:
+		hit_shape = Horde.HitShape.new()
+		_hit_shape[shot] = hit_shape
+	hit_shape.reset(_hit_shape_of(weapon, sprite[1]),
 			Transform2D(turn + weapon.hitbox_angle_offset, shot_scale, 0.0, Vector2.ZERO))
 	var view := Transform2D(turn, shot_scale, 0.0, Vector2.ZERO)
 	pos[shot] = at
@@ -196,7 +201,6 @@ func fire(weapon: ProjectileWeaponData, at: Vector2, dir: Vector2, charge: Charg
 	_owner_row[shot] = owner_row
 	_owner_gen[shot] = owner_gen
 	_charge[shot] = charge
-	_hit_shape[shot] = hit_shape
 	_radius[shot] = hit_shape.circle_radius
 	_bound[shot] = hit_shape.bound
 	_basis[shot * 2] = hit_shape.basis.x
@@ -451,7 +455,6 @@ func _finish(shot: int) -> void:
 	retired.emit(shot)
 	_owner[shot] = null
 	_charge[shot] = null
-	_hit_shape[shot] = null
 	_trajectory[shot] = null
 	_leaving.append(shot)
 

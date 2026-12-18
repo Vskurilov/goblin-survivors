@@ -1,6 +1,151 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
-<svg fill="#000000" width="800px" height="800px" viewBox="0 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg">
-<title>battered-axe</title>
-<path d="M29.574 2.608c-3.002 6.689-7.804 6.471-12.624 4.056l1.179-1.69c-0.774-1.171-2.183-2.020-3.485-2.401l-1.313 1.923c-1.098-0.75-2.172-1.555-3.201-2.356l-0 0c-0.124 0.189-0.239 0.371-0.346 0.548-2.12-1.198-4.921-1.731-8.070-1.731 3.119 1.26 5.566 2.932 6.661 5.777-0.063 0.865-0.010 1.739-0.010 2.807 0.371 0.205 0.731 0.421 1.080 0.645l-8.161 11.95 0.050 6.904 11.299-16.19c3.362 3.722 3.784 8.533-2.155 12.281 3.241 0.943 6.263 0.992 8.965 0.364l0.547-3.462 2.313 2.41c1.916-1.098 4.74-3.122 5.994-4.926l-2.003-3.461 3.425 0.947c2.102-3.231 2.327-10.235-0.146-14.394z"></path>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <title>Dwarven forged axe</title>
+  <defs>
+    <linearGradient id="gWood" gradientUnits="userSpaceOnUse" x1="0" y1="-33" x2="0" y2="33">
+      <stop offset="0" stop-color="#d29555"/>
+      <stop offset="0.45" stop-color="#9c6230"/>
+      <stop offset="1" stop-color="#5a3217"/>
+    </linearGradient>
+    <linearGradient id="gGrip" gradientUnits="userSpaceOnUse" x1="0" y1="-41" x2="0" y2="41">
+      <stop offset="0" stop-color="#b8553c"/>
+      <stop offset="0.55" stop-color="#883727"/>
+      <stop offset="1" stop-color="#521f18"/>
+    </linearGradient>
+    <linearGradient id="gBronze" gradientUnits="userSpaceOnUse" x1="0" y1="-50" x2="0" y2="50">
+      <stop offset="0" stop-color="#ffe9ad"/>
+      <stop offset="0.35" stop-color="#f2b95c"/>
+      <stop offset="0.7" stop-color="#c5843b"/>
+      <stop offset="1" stop-color="#8a5524"/>
+    </linearGradient>
+    <linearGradient id="gBronzeH" gradientUnits="userSpaceOnUse" x1="0" y1="-124" x2="0" y2="124">
+      <stop offset="0" stop-color="#ffe9ad"/>
+      <stop offset="0.35" stop-color="#f2b95c"/>
+      <stop offset="0.7" stop-color="#c5843b"/>
+      <stop offset="1" stop-color="#8a5524"/>
+    </linearGradient>
+    <linearGradient id="gSocket" gradientUnits="userSpaceOnUse" x1="0" y1="-98" x2="0" y2="98">
+      <stop offset="0" stop-color="#eef5fb"/>
+      <stop offset="0.4" stop-color="#bdcddb"/>
+      <stop offset="1" stop-color="#7a8ea3"/>
+    </linearGradient>
+    <linearGradient id="gBlade" gradientUnits="userSpaceOnUse" x1="170" y1="60" x2="-50" y2="346">
+      <stop offset="0" stop-color="#eaf2f9"/>
+      <stop offset="0.35" stop-color="#c1d2df"/>
+      <stop offset="0.68" stop-color="#90a4b8"/>
+      <stop offset="1" stop-color="#64788e"/>
+    </linearGradient>
+    <linearGradient id="gEdge" gradientUnits="userSpaceOnUse" x1="0" y1="288" x2="0" y2="346">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#e2eff9"/>
+      <stop offset="1" stop-color="#bdd6e8"/>
+    </linearGradient>
+    <linearGradient id="gSpike" gradientUnits="userSpaceOnUse" x1="-96" y1="-250" x2="70" y2="-120">
+      <stop offset="0" stop-color="#f4f9fd"/>
+      <stop offset="0.45" stop-color="#b6c8d7"/>
+      <stop offset="1" stop-color="#64788d"/>
+    </linearGradient>
+    <linearGradient id="gMedal" gradientUnits="userSpaceOnUse" x1="0" y1="-44" x2="0" y2="44">
+      <stop offset="0" stop-color="#ffe9ad"/>
+      <stop offset="0.5" stop-color="#e0a048"/>
+      <stop offset="1" stop-color="#8a5524"/>
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(340.5,257.3) rotate(-62) scale(1.16)">
+
+    <!-- ============ back war-pick / crow-beak (-Y) ============ -->
+    <path d="M -80,-96 C -98,-148 -88,-216 -20,-286 C -12,-248 8,-204 34,-166 C 50,-142 72,-116 92,-96 Z"
+          fill="url(#gSpike)" stroke="#1b111b" stroke-width="13" stroke-linejoin="round"/>
+    <path d="M -74,-114 L -75.8,-121.4 L -77.2,-129.1 L -78.1,-136.9 L -78.6,-144.9 L -78.6,-153.1 L -78.1,-161.4 L -77.2,-169.8 L -75.7,-178.4 L -73.8,-187 L -71.2,-195.7 L -68.2,-204.5 L -64.5,-213.3 L -60.3,-222.1 L -55.5,-230.9 L -50.1,-239.7 L -44,-248.5 L -37.3,-257.3 L -30,-266"
+          fill="none" stroke="#f8fcff" stroke-width="7" stroke-linecap="round" opacity="0.9"/>
+    <path d="M 34,-160 C 8,-190 -10,-230 -16,-268 C 10,-220 36,-180 66,-132 Z"
+          fill="#3c4e63" opacity="0.42"/>
+
+    <!-- ============ massive forged blade (+Y) ============ -->
+    <path d="M 70,44 C 128,72 194,120 242,184 C 273,262 198,344 54,344 C -74,340 -192,300 -264,194 C -208,200 -154,168 -116,116 L -98,82 L -92,44 Z" fill="url(#gBlade)" stroke="#1b111b" stroke-width="13" stroke-linejoin="round"/>
+    <!-- cast shadow under the socket -->
+    <path d="M -84,104 C -62,166 -26,222 36,262 C 10,214 2,164 8,106 Z"
+          fill="#2e3f53" opacity="0.34"/>
+    <!-- forged fuller / hammer shading on the blade body -->
+    <path d="M 66,262 L 77.4,259.2 L 88.5,255.9 L 99.3,252.2 L 109.7,248 L 119.8,243.4 L 129.6,238.4 L 139,233 L 148,227.2 L 156.7,221.1 L 165,214.7 L 172.8,208 L 180.3,200.9 L 187.4,193.6 L 194,186"
+          fill="none" stroke="#5d7186" stroke-width="6" stroke-linecap="round" opacity="0.45"/>
+    <path d="M -206,244 L -196.9,249 L -187.4,253.7 L -177.8,258.1 L -167.9,262.1 L -157.8,265.9 L -147.6,269.3 L -137.2,272.5 L -126.8,275.3 L -116.3,277.9 L -105.8,280.1 L -95.3,282.1 L -84.8,283.7 L -74.3,285 L -64,286"
+          fill="none" stroke="#dbe8f2" stroke-width="5" stroke-linecap="round" opacity="0.5"/>
+    <!-- polished shoulder bevel -->
+    <path d="M 74,56 L 81.4,60.2 L 88.8,64.6 L 96.2,69.2 L 103.5,74.1 L 110.9,79.1 L 118.2,84.3 L 125.5,89.7 L 132.7,95.3 L 139.9,101 L 147,106.9 L 154,113 L 160.9,119.2 L 167.7,125.6 L 174.4,132 L 180.9,138.7 L 187.3,145.4 L 193.5,152.3 L 199.6,159.2 L 205.5,166.3 L 211.2,173.4 L 216.7,180.7 L 222,188"
+          fill="none" stroke="#f5faff" stroke-width="7" stroke-linecap="round" opacity="0.78"/>
+    <!-- sharpened cutting edge band -->
+    <path d="M 242,184 L 244.6,191.3 L 246.6,198.7 L 248,206 L 248.7,213.3 L 248.9,220.5 L 248.5,227.7 L 247.5,234.9 L 246,241.9 L 243.8,248.8 L 241.1,255.7 L 237.9,262.4 L 234.1,268.9 L 229.8,275.3 L 224.9,281.5 L 219.5,287.5 L 213.6,293.2 L 207.2,298.8 L 200.3,304.1 L 192.9,309.2 L 184.9,313.9 L 176.5,318.4 L 167.7,322.6 L 158.3,326.5 L 148.5,330 L 138.2,333.1 L 127.5,335.9 L 116.3,338.3 L 104.7,340.3 L 92.7,341.9 L 80.2,343.1 L 67.3,343.8 L 54,344 L 42,343.5 L 30.1,342.8 L 18.3,341.9 L 6.5,340.8 L -5.1,339.4 L -16.7,337.8 L -28.2,335.9 L -39.6,333.8 L -50.8,331.4 L -62,328.8 L -73,325.9 L -83.9,322.7 L -94.6,319.3 L -105.2,315.6 L -115.7,311.6 L -126,307.2 L -136.1,302.6 L -146.1,297.7 L -155.9,292.5 L -165.5,287 L -174.9,281.1 L -184.1,275 L -193.1,268.4 L -201.9,261.6 L -210.5,254.4 L -218.9,246.9 L -227,239 L -234.9,230.7 L -242.6,222.1 L -250,213.1 L -257.1,203.7 L -264,194 L -261.5,192.3 L -251.9,199.9 L -243.3,207.8 L -234.8,215.5 L -226.4,222.8 L -217.8,229.8 L -209.2,236.5 L -200.5,242.8 L -191.6,248.8 L -182.7,254.5 L -173.6,259.9 L -164.5,265 L -155.2,269.8 L -145.8,274.3 L -136.2,278.5 L -126.6,282.5 L -116.8,286.2 L -106.9,289.7 L -96.9,292.9 L -86.8,295.9 L -76.5,298.7 L -66.2,301.2 L -55.7,303.5 L -45.1,305.6 L -34.4,307.5 L -23.6,309.3 L -12.6,310.8 L -1.6,312.1 L 9.5,313.2 L 20.7,314.2 L 32,315 L 43.4,315.6 L 54.3,316 L 66.3,315.8 L 78.1,315.2 L 89.6,314.3 L 100.5,313 L 111.1,311.3 L 121.2,309.4 L 130.8,307.1 L 140.1,304.6 L 148.8,301.8 L 157.2,298.8 L 165.1,295.5 L 172.5,292 L 179.5,288.4 L 186.1,284.5 L 192.3,280.5 L 198.1,276.4 L 203.4,272 L 208.4,267.6 L 212.9,263 L 217.1,258.2 L 220.9,253.3 L 224.3,248.3 L 227.4,243.1 L 230.1,237.7 L 232.4,232.1 L 234.4,226.4 L 235.9,220.3 L 237.1,214 L 237.9,207.5 L 238.3,200.6 L 238.4,193.3 L 239.2,185 Z" fill="url(#gEdge)"/>
+    <path d="M 242,184 L 244.6,191.3 L 246.6,198.7 L 248,206 L 248.7,213.3 L 248.9,220.5 L 248.5,227.7 L 247.5,234.9 L 246,241.9 L 243.8,248.8 L 241.1,255.7 L 237.9,262.4 L 234.1,268.9 L 229.8,275.3 L 224.9,281.5 L 219.5,287.5 L 213.6,293.2 L 207.2,298.8 L 200.3,304.1 L 192.9,309.2 L 184.9,313.9 L 176.5,318.4 L 167.7,322.6 L 158.3,326.5 L 148.5,330 L 138.2,333.1 L 127.5,335.9 L 116.3,338.3 L 104.7,340.3 L 92.7,341.9 L 80.2,343.1 L 67.3,343.8 L 54,344 L 42,343.5 L 30.1,342.8 L 18.3,341.9 L 6.5,340.8 L -5.1,339.4 L -16.7,337.8 L -28.2,335.9 L -39.6,333.8 L -50.8,331.4 L -62,328.8 L -73,325.9 L -83.9,322.7 L -94.6,319.3 L -105.2,315.6 L -115.7,311.6 L -126,307.2 L -136.1,302.6 L -146.1,297.7 L -155.9,292.5 L -165.5,287 L -174.9,281.1 L -184.1,275 L -193.1,268.4 L -201.9,261.6 L -210.5,254.4 L -218.9,246.9 L -227,239 L -234.9,230.7 L -242.6,222.1 L -250,213.1 L -257.1,203.7 L -264,194" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.95"/>
+    <path d="M 239.2,185 L 238.4,193.3 L 238.3,200.6 L 237.9,207.5 L 237.1,214 L 235.9,220.3 L 234.4,226.4 L 232.4,232.1 L 230.1,237.7 L 227.4,243.1 L 224.3,248.3 L 220.9,253.3 L 217.1,258.2 L 212.9,263 L 208.4,267.6 L 203.4,272 L 198.1,276.4 L 192.3,280.5 L 186.1,284.5 L 179.5,288.4 L 172.5,292 L 165.1,295.5 L 157.2,298.8 L 148.8,301.8 L 140.1,304.6 L 130.8,307.1 L 121.2,309.4 L 111.1,311.3 L 100.5,313 L 89.6,314.3 L 78.1,315.2 L 66.3,315.8 L 54.3,316 L 43.4,315.6 L 32,315 L 20.7,314.2 L 9.5,313.2 L -1.6,312.1 L -12.6,310.8 L -23.6,309.3 L -34.4,307.5 L -45.1,305.6 L -55.7,303.5 L -66.2,301.2 L -76.5,298.7 L -86.8,295.9 L -96.9,292.9 L -106.9,289.7 L -116.8,286.2 L -126.6,282.5 L -136.2,278.5 L -145.8,274.3 L -155.2,269.8 L -164.5,265 L -173.6,259.9 L -182.7,254.5 L -191.6,248.8 L -200.5,242.8 L -209.2,236.5 L -217.8,229.8 L -226.4,222.8 L -234.8,215.5 L -243.3,207.8 L -251.9,199.9 L -261.5,192.3" fill="none" stroke="#46596d" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+    <!-- battle nicks on the edge -->
+    <path d="M 106,338 L 121,330 L 123,345 Z" fill="#1b111b"/>
+    <path d="M -164,290 L -155,277 L -148,294 Z" fill="#1b111b"/>
+    <!-- riveted langet studs on the blade root -->
+    <circle cx="134" cy="106" r="9" fill="url(#gBronze)" stroke="#1b111b" stroke-width="4"/>
+    <circle cx="-106" cy="108" r="9" fill="url(#gBronze)" stroke="#1b111b" stroke-width="4"/>
+
+    <!-- glowing runes: engraved groove, glow, bright core -->
+    <path d="M -128,168 L -128,252" fill="none" stroke="#16242f" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -128,168 L -157,200" fill="none" stroke="#16242f" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -128,170 L -99,202" fill="none" stroke="#16242f" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -6,164 L -6,250" fill="none" stroke="#16242f" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -6,164 L 22,190 L 22,220" fill="none" stroke="#16242f" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 114,160 L 142,206 L 114,252 L 86,206 L 114,160" fill="none" stroke="#16242f" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -128,168 L -128,252" fill="none" stroke="#57e0fb" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -128,168 L -157,200" fill="none" stroke="#57e0fb" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -128,170 L -99,202" fill="none" stroke="#57e0fb" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -6,164 L -6,250" fill="none" stroke="#57e0fb" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -6,164 L 22,190 L 22,220" fill="none" stroke="#57e0fb" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 114,160 L 142,206 L 114,252 L 86,206 L 114,160" fill="none" stroke="#57e0fb" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -128,168 L -128,252" fill="none" stroke="#effdff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -128,168 L -157,200" fill="none" stroke="#effdff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -128,170 L -99,202" fill="none" stroke="#effdff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -6,164 L -6,250" fill="none" stroke="#effdff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -6,164 L 22,190 L 22,220" fill="none" stroke="#effdff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 114,160 L 142,206 L 114,252 L 86,206 L 114,160" fill="none" stroke="#effdff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- ============ sturdy haft ============ -->
+    <rect x="-350" y="-33" width="432" height="66" rx="18" fill="url(#gWood)" stroke="#1b111b" stroke-width="12"/>
+    <!-- wood grain on exposed part of the haft -->
+    <path d="M -178,-16 C -164,-20 -150,-10 -128,-15" fill="none" stroke="#d39a5d" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+    <path d="M -178,12 C -162,7 -148,17 -126,10" fill="none" stroke="#4a2813" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+    <!-- leather wrapped grip -->
+    <rect x="-320" y="-41" width="140" height="82" rx="10" fill="url(#gGrip)" stroke="#1b111b" stroke-width="10"/>
+    <path d="M -314,-36 L -299,36" fill="none" stroke="#46191a" stroke-width="7" stroke-linecap="round"/><path d="M -296,-36 L -281,36" fill="none" stroke="#46191a" stroke-width="7" stroke-linecap="round"/><path d="M -278,-36 L -263,36" fill="none" stroke="#46191a" stroke-width="7" stroke-linecap="round"/><path d="M -260,-36 L -245,36" fill="none" stroke="#46191a" stroke-width="7" stroke-linecap="round"/><path d="M -242,-36 L -227,36" fill="none" stroke="#46191a" stroke-width="7" stroke-linecap="round"/><path d="M -224,-36 L -209,36" fill="none" stroke="#46191a" stroke-width="7" stroke-linecap="round"/><path d="M -206,-36 L -191,36" fill="none" stroke="#46191a" stroke-width="7" stroke-linecap="round"/>
+    <path d="M -305,-36 L -291,36" fill="none" stroke="#d06c4b" stroke-width="4" stroke-linecap="round" opacity="0.85"/><path d="M -287,-36 L -273,36" fill="none" stroke="#d06c4b" stroke-width="4" stroke-linecap="round" opacity="0.85"/><path d="M -269,-36 L -255,36" fill="none" stroke="#d06c4b" stroke-width="4" stroke-linecap="round" opacity="0.85"/><path d="M -251,-36 L -237,36" fill="none" stroke="#d06c4b" stroke-width="4" stroke-linecap="round" opacity="0.85"/><path d="M -233,-36 L -219,36" fill="none" stroke="#d06c4b" stroke-width="4" stroke-linecap="round" opacity="0.85"/><path d="M -215,-36 L -201,36" fill="none" stroke="#d06c4b" stroke-width="4" stroke-linecap="round" opacity="0.85"/><path d="M -197,-36 L -183,36" fill="none" stroke="#d06c4b" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+    <!-- bronze ferrules -->
+    <rect x="-336" y="-46" width="22" height="92" rx="6" fill="url(#gBronze)" stroke="#1b111b" stroke-width="8"/>
+    <rect x="-190" y="-46" width="22" height="92" rx="6" fill="url(#gBronze)" stroke="#1b111b" stroke-width="8"/>
+    <path d="M -325,-36 L -325,36" fill="none" stroke="#fff2c6" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+    <path d="M -179,-36 L -179,36" fill="none" stroke="#fff2c6" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+    <!-- bronze collar next to the socket -->
+    <rect x="-136" y="-40" width="20" height="80" rx="6" fill="url(#gBronze)" stroke="#1b111b" stroke-width="8"/>
+    <path d="M -126,-30 L -126,30" fill="none" stroke="#fff2c6" stroke-width="3.5" stroke-linecap="round" opacity="0.8"/>
+    <!-- bronze pommel -->
+    <path d="M -350,-48 L -378,-48 L -408,-24 L -408,24 L -378,48 L -350,48 Z"
+          fill="url(#gBronze)" stroke="#1b111b" stroke-width="12" stroke-linejoin="round"/>
+    <path d="M -378,-46 L -406,-24 L -406,24 L -378,46 Z" fill="#6f4620" opacity="0.32"/>
+    <path d="M -368,-37 L -350,-37" fill="none" stroke="#fff2c6" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+    <path d="M -408,-23 L -436,0 L -408,23 Z" fill="url(#gBronze)" stroke="#1b111b" stroke-width="12" stroke-linejoin="round"/>
+    <path d="M -417,-4 L -427,0" fill="none" stroke="#fff2c6" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+
+    <!-- ============ forged socket / collar ============ -->
+    <path d="M -78,-98 L 60,-98 L 88,-68 L 88,68 L 60,98 L -78,98 L -100,70 L -100,-70 Z"
+          fill="url(#gSocket)" stroke="#1b111b" stroke-width="13" stroke-linejoin="round"/>
+    <path d="M -68,-82 L 52,-82 L 72,-58 L 72,58 L 52,82 L -68,82 L -82,58 L -82,-58 Z"
+          fill="none" stroke="#3d4f61" stroke-width="5" stroke-linejoin="round" opacity="0.85"/>
+    <!-- bronze collars -->
+    <rect x="-108" y="-122" width="206" height="34" rx="10" fill="url(#gBronzeH)" stroke="#1b111b" stroke-width="10"/>
+    <rect x="-108" y="88" width="206" height="34" rx="10" fill="url(#gBronzeH)" stroke="#1b111b" stroke-width="10"/>
+    <path d="M -94,-105 L 84,-105" fill="none" stroke="#fff2c6" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+    <path d="M -94,105 L 84,105" fill="none" stroke="#fff2c6" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+    <circle cx="-82" cy="-105" r="7.5" fill="#ffe9a8" stroke="#5c3818" stroke-width="3"/><circle cx="-41" cy="-105" r="7.5" fill="#ffe9a8" stroke="#5c3818" stroke-width="3"/><circle cx="0" cy="-105" r="7.5" fill="#ffe9a8" stroke="#5c3818" stroke-width="3"/><circle cx="41" cy="-105" r="7.5" fill="#ffe9a8" stroke="#5c3818" stroke-width="3"/><circle cx="82" cy="-105" r="7.5" fill="#ffe9a8" stroke="#5c3818" stroke-width="3"/><circle cx="-82" cy="105" r="7.5" fill="#ffe9a8" stroke="#5c3818" stroke-width="3"/><circle cx="-41" cy="105" r="7.5" fill="#ffe9a8" stroke="#5c3818" stroke-width="3"/><circle cx="0" cy="105" r="7.5" fill="#ffe9a8" stroke="#5c3818" stroke-width="3"/><circle cx="41" cy="105" r="7.5" fill="#ffe9a8" stroke="#5c3818" stroke-width="3"/><circle cx="82" cy="105" r="7.5" fill="#ffe9a8" stroke="#5c3818" stroke-width="3"/>
+    <!-- bronze medallion with rune gem -->
+    <path d="M 0,-44 L 38,0 L 0,44 L -38,0 Z" fill="url(#gMedal)" stroke="#1b111b" stroke-width="9" stroke-linejoin="round"/>
+    <path d="M 0,-21 L 19,0 L 0,21 L -19,0 Z" fill="#5fe6ff" stroke="#173040" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 0,-11 L 8.5,0 L 0,11 L -8.5,0 Z" fill="#f0feff"/>
+
+  </g>
 </svg>

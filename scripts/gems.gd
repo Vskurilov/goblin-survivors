@@ -10,8 +10,13 @@ class_name Gems
 ## Вид гема задаёт его сцена (EnemyData.gem_scene), в игру она не попадает.
 ## Узел стоит в начале координат: позиции гемов — мировые.
 
-## Сверх этого числа новые гемы не появляются: их опыт копится в одном геме-копилке.
 const MAX_ON_MAP: int = 300
+const MERGE_TARGET := 250
+const STRIDE := 12 # 8 чисел трансформации и RGBA.
+const TIERS := [1, 5, 10, 25, 50, 100]
+const COLORS := [Color("22baff"), Color("38e878"), Color("ffdf35"),
+		Color("ff9028"), Color("ff414b"), Color("c367ff")]
+const POINTER_XP := 50
 const ATTRACT_ACCELERATION: float = 1500.0
 ## Гем летит быстрее игрока.
 const ATTRACT_MAX_SPEED: float = 900.0
@@ -21,89 +26,140 @@ const FOUND_NONE: int = 0
 const FOUND_MAGNET: int = 1
 const FOUND_PICKUP: int = 2
 
-# Обычные гемы: строка i — экземпляр i в MultiMesh.
+# Строка i — экземпляр i в MultiMesh.
 var _pos := PackedVector2Array()
-var _xp := PackedInt32Array()
+var _xp := PackedInt64Array()
 # Скорость полёта к игроку. Меньше нуля — магнит гем ещё не взял.
 # float64, как было поле гема: иначе путь гема разойдётся с прежним.
 var _speed := PackedFloat64Array()
 var _found := PackedByteArray()
 
-# Копилка: не больше одной, свои поля и свой спрайт.
-var _bank_on: bool = false
-var _bank_pos := Vector2.ZERO
-var _bank_xp: int = 0
-var _bank_speed: float = -1.0
-var _bank_found: int = FOUND_NONE
-
-# Подобраны в начале этого шага. Раньше такой гем удалялся в конце шага и до тех пор
-# считался в лимите MAX_ON_MAP: выпавшее в этом шаге видит лимит так же.
-var _picked_now: int = 0
-
 var _player: Player
-# Вид: сцена гема, радиус гема и копилки.
 var _look: PackedScene
 var _other_look_warned: bool = false
 var _radius: float = 10.0
-var _bank_radius: float = 15.0
+var _extent: float
 var _multimesh: MultiMesh
-# Экземпляры MultiMesh одним буфером: 8 чисел на гем, в отрисовку уходит одним вызовом.
 var _buffer := PackedFloat32Array()
 var _upload_queued: bool = false
-var _bank_sprite: Sprite2D
+const GemPointer := preload("res://scripts/ui/gem_pointer.gd")
+@onready var _pointer := GemPointer.new()
+@onready var _second_pointer := GemPointer.new()
 
 
 func _enter_tree() -> void:
 	add_to_group(&"gems")
+	# Раньше всех узлов шага: так приходили сигналы областей игрока.
+	get_tree().physics_frame.connect(_apply_found)
+
+
+func _exit_tree() -> void:
+	# При рестарте до удаления старой сцены возможен ещё один шаг физики.
+	get_tree().physics_frame.disconnect(_apply_found)
 
 
 func _ready() -> void:
 	# Позже всех узлов: гемы летят за уже сдвинутым игроком, касание — по итогу шага.
 	process_physics_priority = 1000
 	_player = get_tree().get_first_node_in_group(&"player") as Player
-	# Раньше всех узлов шага: так приходили сигналы областей игрока.
-	get_tree().physics_frame.connect(_apply_found)
+	var layer := CanvasLayer.new()
+	add_child(layer)
+	layer.add_child(_pointer)
+	layer.add_child(_second_pointer)
 
 
-## Гем с опытом xp в точке at. Сверх MAX_ON_MAP опыт уходит в копилку.
+## Сначала освобождаем место, чтобы свежий гем всегда выпал на месте гибели.
 func drop(scene: PackedScene, xp: int, at: Vector2) -> void:
 	if not _ensure_look(scene):
 		return
-	var alive := _pos.size() + int(_bank_on) + _picked_now
-	if alive >= MAX_ON_MAP and _bank_on:
-		_bank_xp += xp
-		return
-	# Лимит набран, но копилки нет — этот гем станет ей.
-	if alive + 1 > MAX_ON_MAP:
-		_bank_on = true
-		_bank_pos = at
-		_bank_xp = xp
-		_bank_speed = -1.0
-		_bank_found = FOUND_NONE
-		_bank_sprite.position = at
-		_bank_sprite.visible = true
-		return
+	if count() >= MAX_ON_MAP:
+		_merge(at)
 	var i := _pos.size()
 	_pos.append(at)
 	_xp.append(xp)
 	_speed.append(-1.0)
 	_found.append(FOUND_NONE)
-	_buffer[i * 8 + 3] = at.x
-	_buffer[i * 8 + 7] = at.y
+	_write_row(i)
 	_queue_upload()
 
 
-## Гемов на карте, с копилкой.
 func count() -> int:
-	return _pos.size() + int(_bank_on)
+	return _pos.size()
 
 
-## Опыт в гемах на карте, с копилкой.
 func xp_on_map() -> int:
-	var total := _bank_xp if _bank_on else 0
+	var total := 0
 	for xp in _xp:
 		total += xp
 	return total
+
+
+func _tier(xp: int) -> int:
+	for t in range(TIERS.size() - 1, 0, -1):
+		if xp >= TIERS[t]:
+			return t
+	return 0
+
+
+func _write_row(i: int) -> void:
+	var tier := _tier(_xp[i])
+	var color: Color = COLORS[tier]
+	var base := i * STRIDE
+	_buffer[base] = 1.0 + tier * 0.1
+	_buffer[base + 5] = _buffer[base]
+	_buffer[base + 3] = _pos[i].x
+	_buffer[base + 7] = _pos[i].y
+	_buffer[base + 8] = color.r
+	_buffer[base + 9] = color.g
+	_buffer[base + 10] = color.b
+	_buffer[base + 11] = 1.0
+
+
+## За экраном и в кадре объединяем отдельно. Летящие гемы оставляем
+## магниту; если летят все, объединяем их с сохранением полёта.
+func _merge(at: Vector2) -> void:
+	var target := _player.global_position if is_instance_valid(_player) else at
+	var camera := get_canvas_transform()
+	var zoom := camera.get_scale().abs()
+	var screen := get_viewport_rect().grow(_extent * maxf(zoom.x, zoom.y))
+	var outside: Array[int] = []
+	var outside_large: Array[int] = []
+	var inside: Array[int] = []
+	var inside_large: Array[int] = []
+	var flying: Array[int] = []
+	for i in count():
+		if _speed[i] >= 0.0 or _found[i] != FOUND_NONE:
+			flying.append(i)
+		elif screen.has_point(camera * _pos[i]):
+			(inside_large if _xp[i] >= POINTER_XP else inside).append(i)
+		else:
+			(outside_large if _xp[i] >= POINTER_XP else outside).append(i)
+	var removed: Array[int] = []
+	# Не превращаем самый дальний крупный гем в новую постоянную копилку.
+	for group in [outside, outside_large, inside, inside_large, flying]:
+		var needed := count() - MERGE_TARGET - removed.size()
+		if needed == 0:
+			break
+		if group.size() < 2:
+			continue
+		var anchor: int = group[0]
+		for i: int in group:
+			if target.distance_squared_to(_pos[i]) > target.distance_squared_to(_pos[anchor]):
+				anchor = i
+		# Собираем соседей дальнего гема, не переносим опыт в пустую точку.
+		group.erase(anchor)
+		var center := _pos[anchor]
+		group.sort_custom(func(a: int, b: int) -> bool:
+			return center.distance_squared_to(_pos[a]) < center.distance_squared_to(_pos[b]))
+		for n in mini(needed, group.size()):
+			var i: int = group[n]
+			_xp[anchor] += _xp[i]
+			removed.append(i)
+		_write_row(anchor)
+	# До этого момента индексы всех групп должны оставаться действительными.
+	removed.sort()
+	for n in range(removed.size() - 1, -1, -1):
+		_remove_row(removed[n])
 
 
 func _physics_process(delta: float) -> void:
@@ -128,41 +184,51 @@ func _fly(target: Vector2, delta: float) -> void:
 		speed[i] = s
 		var p: Vector2 = pos[i].move_toward(target, s * delta)
 		pos[i] = p
-		buffer[i * 8 + 3] = p.x
-		buffer[i * 8 + 7] = p.y
+		buffer[i * STRIDE + 3] = p.x
+		buffer[i * STRIDE + 7] = p.y
 		moved = true
 	if moved:
 		_queue_upload()
-	if _bank_on and _bank_speed >= 0.0:
-		_bank_speed = minf(_bank_speed + ATTRACT_ACCELERATION * delta, ATTRACT_MAX_SPEED)
-		_bank_pos = _bank_pos.move_toward(target, _bank_speed * delta)
-		_bank_sprite.position = _bank_pos
 
 
 ## Касание с кругами игрока по итогу шага: круг подбора и круг магнита плюс радиус гема.
 ## Срабатывает в начале следующего шага (_apply_found).
 func _find(target: Vector2) -> void:
-	var pick := _player.pickup_radius + _radius
-	var pick2 := pick * pick
-	var pull := _player.magnet_radius + _radius
-	var pull2 := pull * pull
+	var camera := get_canvas_transform()
+	var screen := get_viewport_rect()
+	var best := -1
+	var best_distance := INF
+	var second := -1
+	var second_distance := INF
 	var pos := _pos
 	var speed := _speed
 	var found := _found
 	for i in pos.size():
 		var d2 := target.distance_squared_to(pos[i])
-		if d2 < pick2:
+		var radius := _radius * _buffer[i * STRIDE]
+		var pick := _player.pickup_radius + radius
+		var pull := _player.magnet_radius + radius
+		if d2 < pick * pick:
 			found[i] = FOUND_PICKUP
-		elif d2 < pull2 and speed[i] < 0.0:
+		elif d2 < pull * pull and speed[i] < 0.0:
 			found[i] = FOUND_MAGNET
-	if _bank_on:
-		var d2 := target.distance_squared_to(_bank_pos)
-		var bank_pick := _player.pickup_radius + _bank_radius
-		var bank_pull := _player.magnet_radius + _bank_radius
-		if d2 < bank_pick * bank_pick:
-			_bank_found = FOUND_PICKUP
-		elif d2 < bank_pull * bank_pull and _bank_speed < 0.0:
-			_bank_found = FOUND_MAGNET
+		elif speed[i] < 0.0 and _xp[i] >= POINTER_XP and not screen.has_point(camera * pos[i]):
+			if best < 0 or _xp[i] > _xp[best] or (_xp[i] == _xp[best] and d2 < best_distance):
+				second = best
+				second_distance = best_distance
+				best = i
+				best_distance = d2
+			elif second < 0 or _xp[i] > _xp[second] or (_xp[i] == _xp[second] and d2 < second_distance):
+				second = i
+				second_distance = d2
+	_pointer.visible = best >= 0
+	if best >= 0:
+		_pointer.point_to(camera * pos[best], _xp[best], COLORS[_tier(_xp[best])])
+	# Вторая стрелка только для пары гемов максимального размера.
+	_second_pointer.visible = second >= 0 and _xp[second] >= TIERS[-1]
+	if _second_pointer.visible:
+		_second_pointer.point_to(camera * pos[second], _xp[second], COLORS[-1])
+		_second_pointer.avoid_overlap(_pointer.bounds())
 
 
 ## Начало шага: подбор и магнит по тому, что нашёл конец прошлого шага. На паузе шага
@@ -172,7 +238,6 @@ func _find(target: Vector2) -> void:
 func _apply_found() -> void:
 	if get_tree().paused or not is_instance_valid(_player):
 		return
-	var picked := false
 	# С конца: удалённую строку занимает последняя, а она уже пройдена.
 	for i in range(_pos.size() - 1, -1, -1):
 		var f: int = _found[i]
@@ -184,28 +249,8 @@ func _apply_found() -> void:
 			continue
 		var xp: int = _xp[i]
 		_remove_row(i)
-		_picked_now += 1
-		picked = true
+		_queue_upload()
 		_player.gain_xp(xp)
-	if _bank_on and _bank_found != FOUND_NONE:
-		var f := _bank_found
-		_bank_found = FOUND_NONE
-		if f == FOUND_MAGNET:
-			_bank_speed = 0.0
-		else:
-			_bank_on = false
-			_bank_sprite.visible = false
-			_picked_now += 1
-			picked = true
-			_player.gain_xp(_bank_xp)
-	if picked:
-		# Конец этого шага, где раньше удалялся узел гема. Отложенный вызов
-		# доходит и на паузе от окна уровня.
-		_forget_picked.call_deferred()
-
-
-func _forget_picked() -> void:
-	_picked_now = 0
 
 
 ## Строку i занимает последняя: номера остальных не сдвигаются.
@@ -216,8 +261,7 @@ func _remove_row(i: int) -> void:
 		_xp[i] = _xp[last]
 		_speed[i] = _speed[last]
 		_found[i] = _found[last]
-		_buffer[i * 8 + 3] = _buffer[last * 8 + 3]
-		_buffer[i * 8 + 7] = _buffer[last * 8 + 7]
+		_write_row(i)
 	_pos.resize(last)
 	_xp.resize(last)
 	_speed.resize(last)
@@ -258,12 +302,13 @@ func _ensure_look(scene: PackedScene) -> bool:
 	var sprite := gem.get_node("Sprite2D") as Sprite2D
 	var size := sprite.texture.get_size() * sprite.scale
 	_radius = gem.radius
-	_bank_radius = gem.radius * gem.overflow_scale
+	_extent = maxf(size.x, size.y) * 0.75
 	# Высота квада со знаком минус: QuadMesh в 2D иначе рисует картинку вверх ногами.
 	var quad := QuadMesh.new()
 	quad.size = Vector2(size.x, -size.y)
 	_multimesh = MultiMesh.new()
 	_multimesh.transform_format = MultiMesh.TRANSFORM_2D
+	_multimesh.use_colors = true
 	_multimesh.mesh = quad
 	# Своя рамка на весь мир. Рамку MultiMesh для отсечения за экраном Godot берёт один раз
 	# и потом не обновляет: без своей гемы пропадали, когда камера уходила от первых гемов.
@@ -271,19 +316,13 @@ func _ensure_look(scene: PackedScene) -> bool:
 	_multimesh.custom_aabb = AABB(Vector3(-1.0e6, -1.0e6, -1.0), Vector3(2.0e6, 2.0e6, 2.0))
 	_multimesh.instance_count = MAX_ON_MAP
 	_multimesh.visible_instance_count = 0
-	# Поворота и масштаба у гема нет: базис единичный, меняется только позиция.
-	_buffer.resize(MAX_ON_MAP * 8)
-	for i in MAX_ON_MAP:
-		_buffer[i * 8] = 1.0
-		_buffer[i * 8 + 5] = 1.0
+	_buffer.resize(MAX_ON_MAP * STRIDE)
 	var view := MultiMeshInstance2D.new()
+	var gem_material := ShaderMaterial.new()
+	gem_material.shader = preload("res://resources/shader/gem.gdshader")
+	view.material = gem_material
 	view.multimesh = _multimesh
 	view.texture = sprite.texture
 	add_child(view)
-	_bank_sprite = Sprite2D.new()
-	_bank_sprite.texture = gem.overflow_texture if gem.overflow_texture != null else sprite.texture
-	_bank_sprite.scale = sprite.scale * gem.overflow_scale
-	_bank_sprite.visible = false
-	add_child(_bank_sprite)
 	gem.free()
 	return true

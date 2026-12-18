@@ -1,10 +1,18 @@
 [gd_scene format=3 uid="uid://bgkounbcg8gj5"]
 
+[ext_resource type="Script" path="res://scripts/ui/rune_wheel.gd" id="wheel"]
+[ext_resource type="Script" path="res://scripts/ui/rune_button.gd" id="rune"]
+
 [ext_resource type="Texture2D" uid="uid://bpsa4iftgpavr" path="res://media/grass_0001.png" id="1_muem4"]
 [ext_resource type="Script" uid="uid://c235ncj8swekr" path="res://scripts/background.gd" id="2_8cp6k"]
 [ext_resource type="Script" uid="uid://7uy64d6q8wct" path="res://scripts/spawner.gd" id="2_dp3eg"]
 [ext_resource type="Script" uid="uid://cdgl5iy1g7ikt" path="res://scripts/resource_classes/enemy/enemy_data.gd" id="4_gqmmt"]
 [ext_resource type="Resource" uid="uid://xh5uae15vyo2" path="res://resources/enemy/goblin/goblin.tres" id="6_dg70y"]
+[ext_resource type="Resource" uid="uid://bfweg5wxad0uy" path="res://resources/enemy/mage/mage.tres" id="6_dp3eg"]
+[ext_resource type="Resource" uid="uid://cxbkfn77tr5b4" path="res://resources/enemy/archer/archer.tres" id="7_pnhog"]
+[ext_resource type="Resource" uid="uid://dbdbks14exkom" path="res://resources/enemy/orc/orc.tres" id="8_2c4at"]
+[ext_resource type="Resource" uid="uid://d3lu1ygq7r0k" path="res://resources/enemy/orc_brute/orc_brute.tres" id="9_g6wdg"]
+[ext_resource type="Resource" uid="uid://b188p0gf78eex" path="res://resources/enemy/trickster/trickster.tres" id="10_hq6as"]
 [ext_resource type="Script" uid="uid://dov45wj6jxyj2" path="res://scripts/resource_classes/weapon/weapon_data.gd" id="7_jbj1t"]
 [ext_resource type="PackedScene" uid="uid://8fo604okdckr" path="res://scenes/player.tscn" id="9_og1vs"]
 [ext_resource type="Script" uid="uid://gpy44pl4dlu2" path="res://scripts/resource_classes/ups/level_up_ui.gd" id="10_2wyq8"]
@@ -35,6 +43,7 @@
 [ext_resource type="Script" uid="uid://dypw2bdc5yu2k" path="res://scripts/effect_table.gd" id="38_eftbl"]
 [ext_resource type="Script" uid="uid://d15w1txv7brx2" path="res://scripts/gems.gd" id="39_gems"]
 [ext_resource type="Script" uid="uid://bg6eth0sojks1" path="res://scripts/shots.gd" id="40_shots"]
+[ext_resource type="Script" path="res://scripts/meadow.gd" id="41_meadow"]
 
 [node name="Main" type="Node2D" unique_id=1517189486]
 
@@ -51,7 +60,7 @@ script = ExtResource("2_8cp6k")
 
 [node name="Spawner" type="Node2D" parent="." unique_id=1794418041]
 script = ExtResource("2_dp3eg")
-enemy_pool = Array[ExtResource("4_gqmmt")]([ExtResource("6_dg70y")])
+enemy_pool = Array[ExtResource("4_gqmmt")]([ExtResource("7_pnhog"), ExtResource("6_dp3eg"), ExtResource("10_hq6as"), ExtResource("8_2c4at"), ExtResource("9_g6wdg"), ExtResource("6_dg70y")])
 max_alive = 3000
 spawn_margin = 10.0
 threat_start = 1000.0
@@ -59,6 +68,7 @@ threat_per_minute = 100.0
 threat_acceleration = 10.0
 
 [node name="Timer" type="Timer" parent="Spawner" unique_id=284293117]
+wait_time = 0.6666667
 autostart = true
 
 [node name="Scene" type="Node2D" parent="." unique_id=887944876]
@@ -74,38 +84,22 @@ script = ExtResource("39_gems")
 
 [node name="LevelUpUI" type="CanvasLayer" parent="." unique_id=1196080755]
 process_mode = 3
+layer = 2
 visible = false
 script = ExtResource("10_2wyq8")
 upgrade_pool = Array[ExtResource("11_vxglm")]([ExtResource("17_bb450"), ExtResource("23_e2s0e"), ExtResource("14_1iba3"), ExtResource("15_yxlcp"), ExtResource("16_ebg2g"), ExtResource("17_yxlcp"), ExtResource("25_hq6as"), ExtResource("26_kxyth"), ExtResource("27_cobve"), ExtResource("28_cmqll"), ExtResource("29_8cp6k"), ExtResource("30_8b871"), ExtResource("31_pdwbg")])
 
-[node name="UpdateButtons" type="HBoxContainer" parent="LevelUpUI" unique_id=487369555]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -168.5
-offset_top = -107.0
-offset_right = 168.5
-offset_bottom = 107.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/separation = 2
+[node name="UpdateButtons" type="Node2D" parent="LevelUpUI" unique_id=487369555]
+script = ExtResource("wheel")
 
 [node name="UpButtonOne" type="Button" parent="LevelUpUI/UpdateButtons" unique_id=430492941]
-custom_minimum_size = Vector2(111, 28)
-layout_mode = 2
-text = "+40 скр"
+script = ExtResource("rune")
 
 [node name="UpButtonTwo" type="Button" parent="LevelUpUI/UpdateButtons" unique_id=804400187]
-custom_minimum_size = Vector2(111, 28)
-layout_mode = 2
-text = "0.9 плч урн"
+script = ExtResource("rune")
 
 [node name="UpButtonThree" type="Button" parent="LevelUpUI/UpdateButtons" unique_id=112784696]
-custom_minimum_size = Vector2(111, 28)
-layout_mode = 2
-text = "здр +10"
+script = ExtResource("rune")
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1583140629]
 
@@ -201,6 +195,11 @@ script = ExtResource("38_eftbl")
 
 [node name="Shots" type="Node2D" parent="." unique_id=1364316506]
 script = ExtResource("40_shots")
+
+[node name="Meadow" type="Node2D" parent="."]
+z_index = -150
+texture_filter = 1
+script = ExtResource("41_meadow")
 
 [connection signal="timeout" from="Spawner/Timer" to="Spawner" method="_on_timer_timeout"]
 [connection signal="health_changed" from="Scene/Player" to="HUD/HealthBar" method="_on_player_health_changed"]

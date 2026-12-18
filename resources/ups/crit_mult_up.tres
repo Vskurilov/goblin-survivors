@@ -7,6 +7,6 @@
 script = ExtResource("2_qjfn0")
 stat_name = "crit_mult"
 amount = 0.5
-upgrade_name = "crit mult up"
+upgrade_name = "Сила крита"
 icon = ExtResource("1_16o38")
 metadata/_custom_type_script = "uid://cvu3bercwdyqm"

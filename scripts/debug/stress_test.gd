@@ -35,9 +35,11 @@ const COLUMNS: Array[String] = [
 const PROFILE_NAMES: Array[String] = [
 	"horde_total", "horde_core", "horde_snapshot", "horde_grid",
 	"horde_separation", "horde_contact", "horde_bridge", "horde_act",
-	"horde_retire", "horde_upload", "effects", "shots_physics", "shots_draw",
+	"horde_retire", "horde_upload", "effects", "act_tint", "act_move", "act_attack",
+	"shots_physics", "shots_draw",
 ]
-const PROFILE_SHOTS_DRAW: int = 12
+const PROFILE_SHOTS_DRAW: int = Horde.ProfileSlot.COUNT + 1
+const FRAME_BUDGET_MS := 1000.0 / 60.0
 const ARROW_COLUMNS: Array[String] = [
 	"arrows_requested", "arrows_avg", "arrows_min", "arrows_max",
 	"arrows_after_spawn_avg", "arrows_after_spawn_min", "arrows_after_spawn_max",
@@ -133,6 +135,9 @@ class Span extends RefCounted:
 	var tick_frames := 0
 	var ticks := 0
 	var frame_ms := PackedFloat64Array()
+	var all_frame_ms := PackedFloat64Array()
+	var all_over_budget := 0
+	var tick_over_budget := 0
 	var parts := PackedFloat64Array()
 	var gpu_ms := 0.0
 	var draws := 0.0
@@ -239,6 +244,7 @@ func _ready() -> void:
 	_project_max_steps = ProjectSettings.get_setting("physics/common/max_physics_steps_per_frame", 8)
 	Engine.max_physics_steps_per_frame = _project_max_steps
 	_main = MAIN_SCENE.instantiate()
+	_main.get_node("Meadow").map_seed = stress_seed if stress_seed != 0 else 1
 	# До add_child: Horde и Shots выбирают ядро в своём _ready.
 	(_main.get_node("Horde") as Horde).native_core = native_core
 	(_main.get_node("Shots") as Shots).native_core = native_core
@@ -623,6 +629,7 @@ func _close_span() -> Dictionary:
 	var tick_frames := maxi(s.tick_frames, 1)
 	var sorted := s.frame_ms.duplicate()
 	sorted.sort()
+	s.all_frame_ms.sort()
 	var frame_sum := 0.0
 	for value in sorted:
 		frame_sum += value
@@ -648,6 +655,9 @@ func _close_span() -> Dictionary:
 		"frames": s.frames, "tick_frames": s.tick_frames, "fps": s.frames / maxf(wall_s, 0.001),
 		"steps_per_frame": s.ticks / float(maxi(s.frames, 1)),
 		"frame_avg_ms": frame_sum / tick_frames,
+		"all_over_budget": s.all_over_budget, "tick_over_budget": s.tick_over_budget,
+		"all_p99_ms": s.all_frame_ms[int(0.99 * (s.frames - 1))] if s.frames else "",
+		"all_max_ms": s.all_frame_ms[-1] if s.frames else "",
 		"frame_p99_ms": sorted[int(0.99 * (sorted.size() - 1))] if sorted.size() > 0 else 0.0,
 		"frame_max_ms": sorted[sorted.size() - 1] if sorted.size() > 0 else 0.0,
 		"pre_ms": s.parts[0] / tick_frames, "phys_scripts_ms": s.parts[1] / tick_frames,
@@ -784,6 +794,10 @@ func _end_frame(now: int) -> void:
 	frame_ended.emit()
 
 
+func _is_physics_metric(i: int) -> bool:
+	return i != Horde.ProfileSlot.RETIRE and i != Horde.ProfileSlot.UPLOAD and i != PROFILE_SHOTS_DRAW
+
+
 ## C8.1: очищаем накопители даже вне окна, чтобы не учитывать разгон.
 func _collect_profile_frame() -> void:
 	var values := _horde.take_profile_us()
@@ -791,12 +805,7 @@ func _collect_profile_frame() -> void:
 	if _span == null:
 		return
 	for i in PROFILE_NAMES.size():
-		var deferred_metric: bool = (
-			i == Horde.ProfileSlot.RETIRE
-			or i == Horde.ProfileSlot.UPLOAD
-			or i == PROFILE_SHOTS_DRAW
-		)
-		if not deferred_metric and _f_ticks == 0:
+		if _is_physics_metric(i) and _f_ticks == 0:
 			continue
 		if not _profile_native:
 			if i == Horde.ProfileSlot.CORE or i == Horde.ProfileSlot.BRIDGE:
@@ -815,9 +824,16 @@ func _append_profile_row(row: Dictionary, s: Span) -> void:
 		if samples.is_empty():
 			continue
 		var total_us: int = 0
-		for value: int in samples:
-			total_us += value
+		var slow_us: int = 0
 		var metric_name: String = PROFILE_NAMES[i]
+		# Только метрики физики имеют те же индексы, что и frame_ms.
+		var physics := _is_physics_metric(i)
+		for j in samples.size():
+			total_us += samples[j]
+			if physics and s.frame_ms[j] > FRAME_BUDGET_MS:
+				slow_us += samples[j]
+		if physics and s.tick_over_budget > 0:
+			row[metric_name + "_slow_tick_ms"] = slow_us / (1000.0 * s.tick_over_budget)
 		row[metric_name + "_ms"] = float(total_us) / float(samples.size()) / 1000.0
 		samples.sort()
 		var p99_index: int = int(0.99 * float(samples.size() - 1))
@@ -868,6 +884,11 @@ func _account_frame(frame_ms: float, parts: PackedFloat64Array) -> void:
 		return
 	_span.frames += 1
 	_span.ticks += _f_ticks
+	_span.all_frame_ms.append(frame_ms)
+	if frame_ms > FRAME_BUDGET_MS:
+		_span.all_over_budget += 1
+		if _f_ticks > 0:
+			_span.tick_over_budget += 1
 	if _f_ticks == 0:
 		return
 	_span.tick_frames += 1
@@ -952,7 +973,7 @@ func _on_enemy_died(target: int) -> void:
 
 ## Долгий бой с апгрейдами: окно уровня сразу берёт первую карточку.
 func _auto_pick_upgrade() -> void:
-	if not get_tree().paused or not _level_ui.visible or _done_text != "":
+	if not get_tree().paused or not _level_ui.visible or _level_ui._absorbing or _done_text != "":
 		return
 	for button: Button in _level_ui.find_children("*", "Button", true, false):
 		if button.visible:
@@ -1003,6 +1024,10 @@ func _columns() -> PackedStringArray:
 		columns.append(metric_name + "_ms")
 		columns.append(metric_name + "_p99_ms")
 	columns.append_array(PackedStringArray(ARROW_COLUMNS))
+	columns.append_array(PackedStringArray(["all_over_budget", "tick_over_budget", "all_p99_ms", "all_max_ms"]))
+	for i in PROFILE_NAMES.size():
+		if _is_physics_metric(i):
+			columns.append(PROFILE_NAMES[i] + "_slow_tick_ms")
 	return columns
 
 
@@ -1027,6 +1052,11 @@ func _write_header() -> void:
 	file.store_line("# profiling=%s | native_profile_detail=%s" % [
 		str(profiling_enabled), str(_profile_native_detail)])
 	file.store_line("# profile_basis: physics=tick_frames; deferred=all_frames")
+	var pool_paths := PackedStringArray()
+	for enemy: EnemyData in _spawner.enemy_pool:
+		pool_paths.append(enemy.resource_path if enemy != null else "<empty>")
+	file.store_line("# enemy_pool=" + ";".join(pool_paths))
+	file.store_line("# over_budget: >1000/60 ms; all=frames; tick=tick_frames (one or more physics steps)")
 	file.store_line(",".join(_columns()))
 	file.close()
 

@@ -7,6 +7,6 @@
 script = ExtResource("1_mivlr")
 stat_name = "crit_chance"
 amount = 0.05
-upgrade_name = "crit chance up"
+upgrade_name = "Шанс крита"
 icon = ExtResource("1_orx44")
 metadata/_custom_type_script = "uid://cvu3bercwdyqm"

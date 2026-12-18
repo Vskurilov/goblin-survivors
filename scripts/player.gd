@@ -3,8 +3,8 @@ class_name Player
 
 ## Сигнал сообщающий о здоровье игрока
 signal health_changed(current: float, maximum: float)
-## Уровень и опыт меняются вместе - один сигнал на три значения
-signal xp_changed(level: int, current_xp: int, xp_to_next: int)
+## Прогресс внутри уровня и полная цена перехода на следующий.
+signal xp_changed(level: int, progress: int, cost: int)
 signal kills_changed(kills: int)
 ## Раз в секунду обновляем таймер времени жизни
 signal survival_time_changed(seconds: float)
@@ -33,12 +33,31 @@ const MIN_FIRE_PERIOD: float = 0.01
 ## радиус 10 при масштабе 4.
 @export var pickup_radius: float = 40.0
 
-var current_xp:int = 0
-var level:int = 1
-var xp_to_next_lv:int = 10
+@export_group("Прогрессия опыта")
+## Цена первой карты. Рядовой гоблин даёт 10 XP.
+@export_range(1, 5000, 1, "or_greater") var first_level_xp := 250
+## Постоянная прибавка к цене за уровень, определяет поздний темп.
+@export_range(1, 500, 1, "or_greater") var xp_per_level := 25
+## Дополнительный рост цены по мере уплотнения орды. Ноль — линейная цена.
+@export_range(0, 10000, 10, "or_greater") var xp_ramp := 1800
+## Через сколько повышений достигается половина дополнительного роста.
+@export_range(0.1, 30.0, 0.1, "or_greater") var xp_ramp_half_levels := 3.0
+
+## За весь забег, включая уже потраченный опыт. Используется в статистике.
+var current_xp := 0
+var level := 1
+var _level_start_xp := 0
+var xp_to_next_lv: int:
+	get:
+		return level_cost(level)
 var survival_time:float = 0.0
 var kills:int = 0
 var weapon_timers: Array[Timer] = []
+## Ультимейт может взять движение на себя, не останавливая таймеры и оружие.
+var movement_locked := false
+var invulnerable := false
+const Meadow = preload("res://scripts/meadow.gd")
+@onready var _meadow: Meadow = get_node_or_null("../../Meadow")
 
 func get_target_group() -> StringName:
 	return &"enemies"
@@ -46,7 +65,7 @@ func get_target_group() -> StringName:
 func _ready():
 	# Начальное состояние объявляется так же, как любое изменение.
 	heal_to_full()
-	xp_changed.emit(level, current_xp, xp_to_next_lv)
+	xp_changed.emit(level, current_xp - _level_start_xp, xp_to_next_lv)
 	kills_changed.emit(kills)
 	survival_time_changed.emit(survival_time)
 	_setup_weapons()
@@ -54,15 +73,30 @@ func _ready():
 func _physics_process(delta):
 	if _tint_pending:
 		_update_tint(delta)
-	var direction = Input.get_vector("move_left", "move_right", "move_up","move_down")
-	velocity = direction * speed * status_speed_mult
-	# Маска у игрока была 0, поэтому move_and_slide() и так просто сдвигал на velocity * delta.
-	global_position += velocity * delta
+	if not movement_locked:
+		_walk(delta)
 	if not is_dead:
 		var whole_seconds := int(survival_time)
 		survival_time = survival_time + delta
 		if int(survival_time) != whole_seconds:
 			survival_time_changed.emit(survival_time)
+
+func take_damage(amount: float, source_effect: StatusEffectData = null) -> void:
+	if not invulnerable:
+		super.take_damage(amount, source_effect)
+
+func _walk(delta: float) -> void:
+	var direction := Input.get_vector("move_left", "move_right", "move_up","move_down")
+	velocity = direction * speed * status_speed_mult
+	var motion: Vector2 = velocity * delta
+	if _meadow != null:
+		var start := global_position
+		global_position = _meadow.move_body(start, motion, body_radius)
+		# Командиры прогнозируют движение по фактической скорости героя.
+		if global_position != start + motion and delta > 0.0:
+			velocity = (global_position - start) / delta
+	else:
+		global_position += motion
 	
 func _on_health_changed() -> void:
 	health_changed.emit(current_health, max_health)
@@ -79,19 +113,30 @@ static func format_time(seconds_value: float) -> String:
 	else:
 		return str(seconds) + " сек"
 
-func gain_xp(amount):
+## Цена одного перехода, а не сумма XP с начала забега.
+func level_cost(from_level: int) -> int:
+	var n := maxi(0, from_level - 1)
+	var ramp := maxf(0.0, xp_ramp) * n / (n + maxf(0.1, xp_ramp_half_levels))
+	return maxi(1, first_level_xp) + maxi(1, xp_per_level) * n + roundi(ramp)
+
+
+func gain_xp(amount: int) -> void:
+	if amount <= 0:
+		return
 	current_xp += amount
-	var levels_gained := 0	
-	while current_xp >= xp_to_next_lv:
+	var levels_gained := 0
+	var cost := xp_to_next_lv
+	while current_xp - _level_start_xp >= cost:
+		_level_start_xp += cost
 		level += 1
-		xp_to_next_lv = xp_to_next_lv + int(xp_to_next_lv * ((1.1**2)/2))
+		cost = xp_to_next_lv
 		levels_gained += 1
 	if levels_gained > 0:
 		heal_to_full()
 		# Сигнал на каждый уровень: окно выбора ставит лишние в очередь.
 		for i in levels_gained:
 			leveled_up.emit(self)
-	xp_changed.emit(level, current_xp,xp_to_next_lv)
+	xp_changed.emit(level, current_xp - _level_start_xp, cost)
 
 func add_kill():
 	kills = kills + 1

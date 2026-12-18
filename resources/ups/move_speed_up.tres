@@ -7,6 +7,6 @@
 script = ExtResource("1_h135f")
 stat_name = "speed"
 amount = 15.0
-upgrade_name = "Move Speed Up"
+upgrade_name = "Скорость бега"
 icon = ExtResource("1_qylcc")
 metadata/_custom_type_script = "uid://cvu3bercwdyqm"

@@ -8,6 +8,6 @@ script = ExtResource("1_6fnph")
 stat_name = "damage_taken_mult"
 amount = 0.9
 is_multiplicative = true
-upgrade_name = "Absorb Damage"
+upgrade_name = "Входящий урон"
 icon = ExtResource("1_eu0of")
 metadata/_custom_type_script = "uid://cvu3bercwdyqm"
